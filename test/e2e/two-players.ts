@@ -22,6 +22,8 @@ async function join(name: string, starter: string, spawn: string): Promise<Page>
   if (name === 'Alpha') await page.screenshot({ path: `${shots}/1-creation.png` });
   await page.getByRole('button', { name: /Commencer/ }).click();
   await page.locator('nav').waitFor({ timeout: 60_000 });
+  // Un sauvage sur le chemin fausserait les pas comptes plus bas.
+  await page.evaluate(() => { (window as any).game.wander = () => false; });
   return page;
 }
 const state = (p: Page) => p.evaluate(() => {

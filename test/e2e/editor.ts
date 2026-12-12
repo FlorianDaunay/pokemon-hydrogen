@@ -14,7 +14,7 @@ try {
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('404')) { console.log('ERREUR', m.text()); process.exitCode = 1; } });
   page.on('dialog', d => void d.accept());
   const shot = (n: string) => page.screenshot({ path: `${shots}/ed-${n}.png` });
-  const save = async () => { await page.getByRole('button', { name: 'Enregistrer' }).click(); await page.getByText(/Enregistré à/).waitFor(); };
+  const keep = async () => { await page.getByRole('button', { name: 'Enregistrer' }).click(); await page.getByText(/Enregistré à/).waitFor(); };
   const tab = (name: string) => page.locator('header .tabs').getByRole('button', { name }).click();
 
   // 1. Equipes : un dresseur a trois paliers, retrouve identique apres rechargement.
@@ -44,7 +44,7 @@ try {
   await card.getByLabel('EV Vit').blur();
   await card.scrollIntoViewIfNeeded();
   await shot('2-dresseur');
-  await save();
+  await keep();
   const t = read(0).find((x: any) => x.id === 'essai-e-1');
   assert.deepEqual(t.tiers.map((k: any) => k.badges), [0, 1, 2]);
   assert.deepEqual(t.tiers[2].team, [{ species: 'garchomp', level: 45, moves: ['earthquake', 'surf', 'aeroblast'], item: 'leftovers', shiny: true, evs: { spe: 252 } }]);
@@ -67,13 +67,13 @@ try {
   await page.getByLabel('Chances affichées pour').selectOption('nuit');
   assert.match(await page.locator('.odds tr').last().innerText(), /%/);
   await shot('4-apparitions');
-  await save();
+  await keep();
   const e = read(1), old = JSON.parse(before[1]);
   assert.deepEqual(e.biomes, old.biomes);
   assert.equal(e.places['Route 1'].mons[0].rate, 80);
   assert.deepEqual(e.places['Route 1'].mons.at(-1), { species: 'pikachu', rate: 10, time: 'nuit' });
   await page.getByRole('button', { name: 'Revenir aux taux du biome' }).click();
-  await save();
+  await keep();
   assert.equal(fs.readFileSync(files[1], 'utf8'), before[1], 'mise en page conservée');
 
   // 3. Carte.
@@ -147,6 +147,55 @@ try {
   await game.locator('nav').waitFor();
   assert.deepEqual(await pos(), ['atomia', 309, 256]);
   assert.ok(await page.getByRole('button', { name: 'Annuler' }).isEnabled(), 'l’éditeur garde son historique');
+
+  // 5. Partie : creee dans l'editeur, importee dans le jeu.
+  await tab('Partie');
+  await page.getByLabel('Nom du joueur').fill('Léa');
+  await page.getByRole('button', { name: 'Héroïne' }).click();
+  await page.getByLabel('Argent').fill('12345');
+  const sheet = page.locator('.moncard');
+  await sheet.getByLabel('Espèce').fill('Carchacrok');
+  await sheet.getByLabel('Niveau').fill('10');
+  await sheet.getByLabel('Niveau').blur();
+  assert.equal(await sheet.getByLabel('Niveau').inputValue(), '48', 'jamais sous le niveau d’évolution');
+  await sheet.getByLabel('Attaque 1').fill('Séisme');
+  await sheet.getByLabel('EV Attaque').fill('252');
+  await sheet.getByLabel('EV Vitesse').fill('255');
+  await sheet.getByLabel('EV PV').fill('100');
+  await sheet.getByLabel('EV PV').blur();
+  assert.equal(await sheet.getByLabel('EV PV').inputValue(), '3', 'total de 510 EV');
+  await page.getByLabel('Lieu de départ').selectOption('centre@valence');
+  assert.match(await page.locator('.problems').innerText(), /col encore fermé/);
+  await page.locator('.badges').getByText('Gorges Anciennes').click();
+  for (const b of ['Marais Salins', 'Plateau Cristallin', 'Port Alluvial']) await page.locator('.badges').getByText(b).click();
+  assert.equal(await page.locator('.problems').count(), 0);
+  await page.getByLabel('Ajouter un objet').fill('Master Ball');
+  await page.getByLabel('Réaction en chaîne').selectOption({ label: 'Terminée' });
+  await page.locator('.saves').evaluate(e => e.scrollTo(0, 0));
+  await shot('10-partie');
+  await page.getByRole('heading', { name: 'Quêtes' }).scrollIntoViewIfNeeded();
+  await shot('11-partie-bas');
+  const got = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Télécharger la partie' }).click();
+  const path = await (await got).path();
+  await game.goto(`${BASE}/#salon=editeur2-${Math.random().toString(36).slice(2)}`);
+  await game.reload();
+  game.on('dialog', d => void d.accept());
+  const chooser = game.waitForEvent('filechooser');
+  await game.getByRole('button', { name: 'Importer une sauvegarde' }).click();
+  await (await chooser).setFiles(path);
+  await game.locator('nav').waitFor();
+  const save = await game.evaluate(() => JSON.parse(JSON.stringify((window as any).game.save)));
+  assert.deepEqual([save.name, save.look, save.money, save.pos.map, save.home.map, save.badges.length, save.bag.masterball, save.quests.reaction], ['Léa', 'heroine', 12345, 'centre@valence', 'centre@valence', 4, 1, 3]);
+  assert.deepEqual([save.party[0].species, save.party[0].moves[0].id, save.party[0].evs.spe], ['garchomp', 'earthquake', 255]);
+  await game.waitForTimeout(1500);
+  await game.screenshot({ path: `${shots}/ed-12-importee.png` });
+  // Et retour : la partie du jeu s'ouvre dans l'editeur.
+  const again = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Ouvrir une sauvegarde' }).click();
+  await (await again).setFiles(path);
+  await page.waitForTimeout(300);
+  assert.equal(await page.getByLabel('Argent').inputValue(), '12345');
   console.log('OK');
 } finally {
   await browser.close();

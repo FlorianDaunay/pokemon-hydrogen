@@ -11,7 +11,7 @@ Fangame Pokémon multijoueur dans le navigateur, entre potes. Projet non officie
 
 ## Éditeur
 
-Avec `npm run dev`, ouvrir `/editeur.html` : carte, équipes des dresseurs, taux d'apparition. Il enregistre directement dans `content/`. Les 30 versions précédentes de chaque fichier sont dans `packs/copies/`. Il n'est pas dans le site publié.
+Avec `npm run dev`, ouvrir `/editeur.html` : carte, équipes des dresseurs, taux d'apparition, et création d'une partie à importer. Les trois premiers onglets enregistrent directement dans `content/`. Les 30 versions précédentes de chaque fichier sont dans `packs/copies/`. Il n'est pas dans le site publié.
 
 `npm test` et `npm run typecheck` vérifient le code. `roms/` et `packs/` ne sont jamais commités.
 

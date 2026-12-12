@@ -5,10 +5,11 @@ import { loadNames } from '../ui/names.ts';
 import { Pack } from '../world/assets.ts';
 import { unsaved } from './kit.tsx';
 import { MapEditor } from './maps.tsx';
+import { SaveEditor } from './saves.tsx';
 import { Spawns } from './spawns.tsx';
 import { Teams } from './teams.tsx';
 
-const TABS = { carte: 'Carte', equipes: 'Équipes', apparitions: 'Apparitions' };
+const TABS = { carte: 'Carte', equipes: 'Équipes', apparitions: 'Apparitions', partie: 'Partie' };
 type Tab = keyof typeof TABS;
 const asked = location.hash.slice(1);
 
@@ -31,6 +32,6 @@ function Editor() {
     setTab(t);
   };
   return <div class="editor"><header><h1>Éditeur Hydrogen</h1><div class="tabs">{(Object.keys(TABS) as Tab[]).map(t => <button key={t} aria-pressed={tab === t} onClick={() => go(t)}>{TABS[t]}</button>)}</div><a href="/" target="hydrogen">Ouvrir le jeu</a></header>
-    {tab === 'carte' ? <MapEditor pack={pack} /> : tab === 'equipes' ? <Teams pack={pack} /> : <Spawns pack={pack} />}</div>;
+    {tab === 'carte' ? <MapEditor pack={pack} /> : tab === 'equipes' ? <Teams pack={pack} /> : tab === 'apparitions' ? <Spawns pack={pack} /> : <SaveEditor pack={pack} />}</div>;
 }
 render(<Editor />, document.getElementById('app')!);

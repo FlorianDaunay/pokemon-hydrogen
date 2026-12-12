@@ -29,33 +29,40 @@ export function write(file: string, doc: unknown): string {
 export const unsaved = new Set<string>();
 addEventListener('beforeunload', e => { if (unsaved.size) e.preventDefault(); });
 
-export interface Doc<T> { value: T; edit(f: (draft: T) => void): void; undo(): void; redo(): void; canUndo: boolean; canRedo: boolean; dirty: boolean; save(): Promise<void>; status: string }
+export interface Doc<T> { value: T; edit(f: (draft: T) => void): void; /** Remplace tout, comme une modification. */ replace(v: T): void; undo(): void; redo(): void; canUndo: boolean; canRedo: boolean; dirty: boolean; save(): Promise<void>; status: string }
 
 export const savedAt = () => `Enregistré à ${new Date().toLocaleTimeString('fr-FR')}`;
 
+interface Source<T> { load(file: string): Promise<T>; store(file: string, v: T): Promise<void>; done(): string }
+const CONTENT: Source<never> = { load, store, done: savedAt };
+
 /** Un fichier JSON en memoire, avec annulation. */
-export function useDoc<T>(file: string): Doc<T> | string {
+export function useDoc<T>(file: string, source: Source<T> = CONTENT as unknown as Source<T>): Doc<T> | string {
   const h = useRef<{ list: T[]; at: number; saved: T } | null>(null), [, refresh] = useReducer((n: number, _: void) => n + 1, 0), [status, setStatus] = useState('Chargement...');
-  useEffect(() => { load<T>(file).then(v => { h.current = { list: [v], at: 0, saved: v }; setStatus(''); }, e => setStatus(String(e.message))); }, [file]);
+  useEffect(() => { source.load(file).then(v => { h.current = { list: [v], at: 0, saved: v }; setStatus(''); }, e => setStatus(String(e.message))); }, [file]);
   const s = h.current;
   if (!s) return status;
   const mark = () => { if (s.list[s.at] === s.saved) unsaved.delete(file); else unsaved.add(file); refresh(); };
   const move = (by: number) => { if (s.list[s.at + by] !== undefined) { s.at += by; mark(); } };
+  const push = (d: T) => {
+    s.list = [...s.list.slice(Math.max(0, s.at - 100), s.at + 1), d];
+    s.at = s.list.length - 1;
+    setStatus('');
+    mark();
+  };
   return {
     value: s.list[s.at], status, canUndo: s.at > 0, canRedo: s.at < s.list.length - 1, dirty: s.list[s.at] !== s.saved,
     async save() {
       const v = s.list[s.at];
-      try { await store(file, v); s.saved = v; setStatus(savedAt()); } catch (e) { setStatus((e as Error).message); }
+      try { await source.store(file, v); s.saved = v; setStatus(source.done()); } catch (e) { setStatus((e as Error).message); }
       mark();
     },
     edit(f) {
       const d = structuredClone(s.list[s.at]);
       f(d);
-      s.list = [...s.list.slice(Math.max(0, s.at - 100), s.at + 1), d];
-      s.at = s.list.length - 1;
-      setStatus('');
-      mark();
+      push(d);
     },
+    replace: push,
     undo() { move(-1); },
     redo() { move(1); },
   };
@@ -63,13 +70,14 @@ export function useDoc<T>(file: string): Doc<T> | string {
 
 export const typing = (e: Event) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement;
 
-export function Bar({ doc, children }: { doc: Omit<Doc<unknown>, 'value' | 'edit'>; children?: ComponentChildren }) {
+/** `action` : nom du bouton principal, alors toujours actif sauf si `blocked`. */
+export function Bar({ doc, children, action, blocked }: { doc: Omit<Doc<unknown>, 'value' | 'edit' | 'replace'>; children?: ComponentChildren; action?: string; blocked?: boolean }) {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (!e.ctrlKey && !e.metaKey) return;
       const k = e.key.toLowerCase();
       // Un champ en cours de saisie prend sa valeur avant l'enregistrement.
-      if (k === 's') { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); setTimeout(() => void latest.current.save()); }
+      if (k === 's') { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); setTimeout(() => { if (!block.current) void latest.current.save(); }); }
       else if (!typing(e) && k === 'z' && !e.shiftKey) { e.preventDefault(); latest.current.undo(); }
       else if (!typing(e) && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); latest.current.redo(); }
     };
@@ -78,9 +86,11 @@ export function Bar({ doc, children }: { doc: Omit<Doc<unknown>, 'value' | 'edit
   }, []);
   const latest = useRef(doc);
   latest.current = doc;
-  return <div class="bar">{children}<span class="state" role="status">{doc.status || (doc.dirty ? 'Modifications non enregistrées' : '')}</span>
+  const block = useRef(false);
+  block.current = !!blocked;
+  return <div class="bar">{children}<span class="state" role="status">{doc.status || (doc.dirty && !action ? 'Modifications non enregistrées' : '')}</span>
     <button disabled={!doc.canUndo} onClick={() => doc.undo()}>Annuler</button><button disabled={!doc.canRedo} onClick={() => doc.redo()}>Rétablir</button>
-    <button class="primary" disabled={!doc.dirty} onClick={() => void doc.save()}>Enregistrer</button></div>;
+    <button class="primary" disabled={action ? blocked : !doc.dirty} onClick={() => void doc.save()}>{action ?? 'Enregistrer'}</button></div>;
 }
 
 export type Option = [id: string, label: string];
@@ -111,7 +121,7 @@ export function Num({ value, min = 0, max = 999, step = 1, label, onSet }: { val
 }
 
 /** Texte valide en quittant le champ : une seule etape d'annulation par modification. */
-export function Text({ value, onSet, rows, label, ...more }: { value: string; onSet: (s: string) => void; rows?: number; label: string; title?: string; placeholder?: string }) {
+export function Text({ value, onSet, rows, label, ...more }: { value: string; onSet: (s: string) => void; rows?: number; label: string; title?: string; placeholder?: string; maxLength?: number }) {
   const p = { 'aria-label': label, value, ...more, onChange: (e: Event) => { const v = (e.currentTarget as HTMLInputElement).value; if (v !== value) onSet(v); } };
   return rows ? <textarea rows={rows} {...p} /> : <input {...p} />;
 }

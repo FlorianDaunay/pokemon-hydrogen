@@ -1,4 +1,4 @@
-# Avancement (12/12/2026)
+# Avancement (13/12/2026)
 
 | Tâche | Statut | Modèle |
 |---|---|---|
@@ -17,15 +17,16 @@
 | [014 Sauvages visibles](tasks/014-sauvages-visibles.md) | **faite** | opus |
 | [015 Jour, saisons, météo](tasks/015-temps-meteo.md) | **faite** | opus |
 | [016 Éditeur des apparitions](tasks/016-editeur-apparitions.md) | **faite** | opus |
+| [017 Éditeur de partie](tasks/017-editeur-partie.md) | **faite** | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 75 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage).
+- `npm test` : 84 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
 - `test/e2e/solo.ts` : quête dans le désordre, saut de rebord au clavier. `test/e2e/published.ts` : site construit, import du pack, export/import de partie, double onglet refusé.
-- `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les trois onglets, « Jouer ici », rechargement du jeu (remet `content/` en état).
+- `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les quatre onglets, « Jouer ici », partie créée puis importée, rechargement du jeu (remet `content/` en état).
 
 ## Pas encore vérifié
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
@@ -35,13 +36,10 @@
 - Connexion entre deux réseaux différents. Sans serveur TURN, certaines box ou réseaux 4G peuvent empêcher deux joueurs de se voir (le jeu reste alors en solo).
 - Publication sur GitHub Pages : `.github/workflows/pages.yml` est écrit mais n'a jamais tourné. Il faut activer Pages (source : GitHub Actions).
 - Table des accents des textes 4G (`readGen4Messages`), non utilisée pour l'instant.
+- `two-players.ts` a échoué une fois le 12/12 à une étape « le joueur avance » (cause probable : un sauvage sur le chemin, désormais désactivé dans ce test). 4 réussites de suite avant cette correction.
+- Contenu de la tâche 010 : jamais joué par un humain (ton, difficulté).
 
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
 - Absents : combats doubles, CT/CS, pêche et surf, bruitages et cris, intérieurs des maisons et des 7 autres arènes.
 - Pas de commandes tactiles.
-
-## À reprendre (arrêt demandé par Florian le 12/12/2026)
-- `test/e2e/two-players.ts` échoue depuis l'ajout des sauvages visibles, de la météo et du réveil au Centre. Cause pas encore cherchée : le relancer en premier (`node test/e2e/two-players.ts <dossier>`).
-- Pas relancés depuis ces ajouts : `music.ts`, `wild.ts` (depuis le réveil au Centre), `published.ts`, et `npm run build`.
-- `solo`, `battle`, `interiors`, `map`, `editor` passent.
