@@ -1,0 +1,665 @@
+[
+ {
+  "id": "route1-tom",
+  "name": "Tom",
+  "class": "Gamin",
+  "char": "pl2",
+  "money": 16,
+  "lines": {
+   "intro": "Hé, {joueur} ! Mon équipe est prête. En garde !",
+   "lose": "Bien joué... Tiens, des Poké Balls.",
+   "after": "Tu es trop fort, {joueur} !"
+  },
+  "win": [
+   {
+    "give": "pokeball",
+    "count": 3
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "starly",
+      "level": 5,
+      "moves": []
+     },
+     {
+      "species": "shinx",
+      "level": 6,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "staravia",
+      "level": 30,
+      "moves": []
+     },
+     {
+      "species": "luxio",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "heracross",
+      "level": 33,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cristallin-theo",
+  "name": "Théo",
+  "class": "Montagnard",
+  "char": "pl19",
+  "money": 32,
+  "lines": {
+   "intro": "Je t’ai vu ! La roche ne laisse passer personne !",
+   "lose": "Éboulement...",
+   "after": "Je regarde à gauche, puis vers le bas. Il suffisait d’attendre le bon moment !"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "geodude",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "geodude",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "graveler",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "onix",
+      "level": 24,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "golem",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "crustle",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "golem",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "rhyperior",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "crustle",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cristallin-lise",
+  "name": "Lise",
+  "class": "Exploratrice",
+  "char": "pl48",
+  "money": 32,
+  "lines": {
+   "intro": "Mes jumelles te voient de loin ! En garde !",
+   "lose": "J’aurais dû rester à couvert.",
+   "after": "Je ne vois rien à travers un rocher. Tu pouvais t’en servir."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "roggenrola",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "nosepass",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "boldore",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "anorith",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "lileep",
+      "level": 24,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "gigalith",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "armaldo",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "gigalith",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "cradily",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "omastar",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cristallin-marius",
+  "name": "Marius",
+  "class": "Ornithologue",
+  "char": "pl9",
+  "money": 28,
+  "lines": {
+   "intro": "Rien n’échappe à l’œil d’un rapace !",
+   "lose": "Plumé...",
+   "after": "Le vent de la salle vient de l’ouest. Coupe-le, et la voie est libre."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "pidove",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "starly",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "hoothoot",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "staravia",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "gligar",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "tranquill",
+      "level": 24,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "staraptor",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "gliscor",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "staraptor",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gliscor",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cristallin-elia",
+  "name": "Élia",
+  "class": "Aviatrice",
+  "char": "pl12",
+  "money": 36,
+  "lines": {
+   "intro": "Si près du but ? Pas si vite !",
+   "lose": "Atterrissage forcé.",
+   "after": "Le Champion est juste derrière. Bonne chance !"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "ducklett",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "woobat",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "drifblim",
+      "level": 26,
+      "moves": []
+     },
+     {
+      "species": "swoobat",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "swanna",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "skarmory",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "swanna",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "skarmory",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cristallin",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Tu as franchi le vide et le vent. Voyons si ton équipe tient aussi bien debout !",
+   "lose": "Ni la roche ni le vent ne t’ont arrêté. Le Badge Métalloïde est à toi !",
+   "after": "Reviens quand tu veux admirer la vue. Le courant d’air, à droite, te ramène à l’entrée."
+  },
+  "win": [
+   {
+    "badge": "cristallin"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Métalloïde ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "hyperpotion",
+    "count": 3
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "roggenrola",
+      "level": 12,
+      "moves": [
+       "tackle",
+       "sandattack",
+       "headbutt"
+      ]
+     },
+     {
+      "species": "pidove",
+      "level": 12,
+      "moves": [
+       "gust",
+       "quickattack",
+       "growl",
+       "leer"
+      ]
+     },
+     {
+      "species": "archen",
+      "level": 14,
+      "moves": [
+       "wingattack",
+       "rocktomb",
+       "quickattack",
+       "leer"
+      ],
+      "nature": "adamant",
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "boldore",
+      "level": 25,
+      "moves": [
+       "rockslide",
+       "irondefense",
+       "mudslap"
+      ]
+     },
+     {
+      "species": "staravia",
+      "level": 25,
+      "moves": [
+       "wingattack",
+       "quickattack",
+       "uturn",
+       "doubleteam"
+      ]
+     },
+     {
+      "species": "larvitar",
+      "level": 25,
+      "moves": [
+       "rockslide",
+       "crunch",
+       "screech",
+       "scaryface"
+      ]
+     },
+     {
+      "species": "archen",
+      "level": 27,
+      "moves": [
+       "acrobatics",
+       "rockslide",
+       "uturn",
+       "dragonclaw"
+      ],
+      "nature": "adamant"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "gigalith",
+      "level": 36,
+      "moves": [
+       "rockslide",
+       "earthquake",
+       "stealthrock",
+       "explosion"
+      ]
+     },
+     {
+      "species": "staraptor",
+      "level": 36,
+      "moves": [
+       "bravebird",
+       "closecombat",
+       "uturn",
+       "quickattack"
+      ]
+     },
+     {
+      "species": "aerodactyl",
+      "level": 37,
+      "moves": [
+       "rockslide",
+       "aerialace",
+       "crunch",
+       "thunderfang"
+      ]
+     },
+     {
+      "species": "archeops",
+      "level": 38,
+      "moves": [
+       "acrobatics",
+       "rockslide",
+       "uturn",
+       "dragonclaw"
+      ],
+      "nature": "jolly"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "gigalith",
+      "level": 46,
+      "moves": [
+       "stoneedge",
+       "earthquake",
+       "stealthrock",
+       "explosion"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "skarmory",
+      "level": 46,
+      "moves": [
+       "bravebird",
+       "steelwing",
+       "spikes",
+       "roost"
+      ]
+     },
+     {
+      "species": "aerodactyl",
+      "level": 47,
+      "moves": [
+       "stoneedge",
+       "aerialace",
+       "crunch",
+       "thunderfang"
+      ]
+     },
+     {
+      "species": "gyarados",
+      "level": 47,
+      "moves": [
+       "waterfall",
+       "crunch",
+       "dragondance",
+       "earthquake"
+      ]
+     },
+     {
+      "species": "archeops",
+      "level": 48,
+      "moves": [
+       "acrobatics",
+       "stoneedge",
+       "earthquake",
+       "uturn"
+      ],
+      "nature": "jolly"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "tyranitar",
+      "level": 58,
+      "moves": [
+       "stoneedge",
+       "crunch",
+       "earthquake",
+       "dragondance"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "togekiss",
+      "level": 58,
+      "moves": [
+       "airslash",
+       "aurasphere",
+       "roost",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "skarmory",
+      "level": 58,
+      "moves": [
+       "bravebird",
+       "steelwing",
+       "spikes",
+       "roost"
+      ]
+     },
+     {
+      "species": "gigalith",
+      "level": 58,
+      "moves": [
+       "stoneedge",
+       "earthquake",
+       "stealthrock",
+       "explosion"
+      ]
+     },
+     {
+      "species": "aerodactyl",
+      "level": 59,
+      "moves": [
+       "stoneedge",
+       "aerialace",
+       "earthquake",
+       "icefang"
+      ]
+     },
+     {
+      "species": "archeops",
+      "level": 60,
+      "moves": [
+       "acrobatics",
+       "stoneedge",
+       "earthquake",
+       "uturn"
+      ],
+      "nature": "jolly"
+     }
+    ]
+   }
+  ]
+ }
+]

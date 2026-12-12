@@ -1,0 +1,59 @@
+import type { Command, Condition, Quest, Save } from './types.ts';
+
+export function check(c: Condition, s: Save): boolean {
+  if ('flag' in c) return (s.flags[c.flag] ?? 0) >= (c.min ?? 1);
+  if ('badges' in c) return s.badges.length >= c.badges;
+  if ('badge' in c) return s.badges.includes(c.badge);
+  if ('item' in c) return (s.bag[c.item] ?? 0) >= (c.count ?? 1);
+  if ('quest' in c) return (s.quests[c.quest] ?? -1) >= (c.step ?? 0);
+  if ('all' in c) return c.all.every(x => check(x, s));
+  if ('any' in c) return c.any.some(x => check(x, s));
+  return !check(c.not, s);
+}
+
+/** Fait avancer les quetes commencees. Les etapes deja remplies sont franchies d'un coup : aucun ordre n'est impose au joueur. */
+export function advanceQuests(quests: Quest[], s: Save): Quest[] {
+  const changed: Quest[] = [];
+  for (const q of quests) {
+    const from = s.quests[q.id];
+    if (from === undefined) continue;
+    let step = from;
+    while (step < q.steps.length && check(q.steps[step].done, s)) step++;
+    if (step !== from) { s.quests[q.id] = step; changed.push(q); }
+  }
+  return changed;
+}
+
+export interface ScriptHost {
+  save: Save;
+  say(text: string): Promise<void>;
+  heal(): void;
+  shop(): Promise<void>;
+  /** Renvoie vrai si le joueur gagne. */
+  battle(trainerId: string): Promise<boolean>;
+  changed(): void;
+  /** Le joueur vient de recevoir quelque chose. */
+  got?(what: 'item' | 'badge'): void;
+}
+
+export async function runScript(commands: Command[], host: ScriptHost): Promise<void> {
+  const s = host.save;
+  for (const c of commands) {
+    if ('say' in c) { await host.say(c.say.replaceAll('{joueur}', s.name)); continue; }
+    if ('if' in c) { await runScript((check(c.if, s) ? c.then : c.else) ?? [], host); continue; }
+    if ('battle' in c) {
+      if (!(await host.battle(c.battle))) return;
+      s.flags[`battu.${c.battle}`] = 1;
+      host.changed();
+      await runScript(c.win ?? [], host);
+      continue;
+    }
+    if ('shop' in c) { await host.shop(); continue; }
+    if ('set' in c) s.flags[c.set] = c.value ?? 1;
+    else if ('give' in c) { s.bag[c.give] = (s.bag[c.give] ?? 0) + (c.count ?? 1); host.got?.('item'); }
+    else if ('quest' in c) s.quests[c.quest] ??= 0;
+    else if ('badge' in c) { if (!s.badges.includes(c.badge)) s.badges.push(c.badge); host.got?.('badge'); }
+    else host.heal();
+    host.changed();
+  }
+}

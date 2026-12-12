@@ -1,0 +1,13 @@
+{
+  "sign": {"name":"Panneau","w":1,"h":1,"building":2},
+  "house-teal": {"name":"Maison (toit turquoise)","w":4,"h":4,"building":22,"offsetY":0.5,"door":[67,2,1.1,12.8]},
+  "house-teal-big": {"name":"Grande maison (toit turquoise)","w":5,"h":5,"building":23,"offsetY":0.5,"door":[67,-6.2,0.6,21]},
+  "house-blue": {"name":"Maison (toit bleu)","w":4,"h":4,"building":71,"offsetY":0.5,"door":[68,2.1,1.1,12.8]},
+  "house-blue-big": {"name":"Grande maison (toit bleu)","w":5,"h":5,"building":25,"offsetY":0.5,"door":[68,-6.5,1,20.2]},
+  "pokecenter": { "interior":"centre","entry":[2],"name":"Centre Pokémon","w":5,"h":4,"building":4},
+  "mart": { "interior":"boutique","entry":[1,2],"name":"Boutique","w":4,"h":3,"building":5,"offsetY":0.5},
+  "trou": {"name":"Entrée du réseau souterrain","w":2,"h":1,"building":429,"passage":true,"entry":[0,1]},
+  "gym": { "interior":"arene","entry":[3],"name":"Arène","w":7,"h":5,"building":8,"offsetY":0.5},
+  "tower-a": {"name":"Immeuble large","w":5,"h":4,"building":9},
+  "tower-b": {"name":"Immeuble étroit","w":4,"h":5,"building":11}
+}

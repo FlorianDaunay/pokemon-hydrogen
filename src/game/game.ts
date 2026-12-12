@@ -1,0 +1,765 @@
+import questsJson from '../../content/quests.json';
+import startersJson from '../../content/starters.json';
+import trainersJson from '../../content/trainers.json';
+import type { Jingle, Moment } from '../audio/soundtrack.ts';
+import { BattleSession } from '../battle/session.ts';
+import { Mesh, type Meeting, type Place, type Profile } from '../net/mesh.ts';
+import { Trades } from '../net/trade.ts';
+import { isMon } from '../save/schema.ts';
+import type { Store } from '../save/store.ts';
+import type { Pack } from '../world/assets.ts';
+import { DELTA, OPPOSITE, World, type Npc } from '../world/map.ts';
+import { Puzzle, type Boulder } from '../world/puzzle.ts';
+import { Actor, Scene } from '../world/scene.ts';
+import { monName, speciesName } from '../ui/names.ts';
+import { useItem, type Prompt, type UseResult } from './bag.ts';
+import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
+import { followerSheet } from './followers.ts';
+import { basePp, createMon, dex, heal } from './mons.ts';
+import { atDoor, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
+import { advanceQuests, check, runScript } from './quests.ts';
+import { scriptFor, teamFor } from './trainers.ts';
+import type { Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
+import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
+import { Roam, type Roamer } from '../world/roam.ts';
+import { RATE, wildMon } from './wild.ts';
+
+export const QUESTS = questsJson as Quest[];
+export const STARTERS = startersJson;
+const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
+export const START_MAP = 'atomia';
+export const CHARS = { hero: 'pl417', heroine: 'pl418' };
+
+/** Secondes par case. */
+const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09;
+/** Secondes entre deux regards d'un dresseur qui surveille plusieurs directions. */
+const GLANCE = 1.8;
+/** Secondes entre deux sauvegardes pendant la marche. */
+const AUTOSAVE = 2;
+const KEYS: Record<string, Dir> = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
+};
+
+export interface Remote { profile: Profile; actor: Actor; trail: Actor; at: Place | null }
+export interface Invite { from: string; name: string; id: string; what: Meeting; flat: boolean }
+interface Figure { def: Npc; actor: Actor; glance: number }
+interface Duel { id: string; partner: string; name: string; flat: boolean; seed: number[]; team: Mon[] }
+
+export class Game {
+  readonly scene: Scene;
+  world: World;
+  puzzle: Puzzle;
+  readonly remotes = new Map<string, Remote>();
+  readonly trades: Trades;
+  readonly save: Save;
+  dialog: string | null = null;
+  invite: Invite | null = null;
+  battle: BattleSession | null = null;
+  /** Decor du combat en cours. */
+  arena = { biome: 'prairie', hour: 12 };
+  /** Evolutions et attaques a apprendre, une a la fois. */
+  readonly prompts: Prompt[] = [];
+  shop = false;
+  /** Ecran noir pendant un changement de lieu. */
+  fading = false;
+  /** Dresseur qui vient de reperer le joueur. */
+  spotted: Actor | null = null;
+  /** Dresseur qui defie le joueur, de son approche a la fin du combat. */
+  private facing: Trainer | null = null;
+  /** Combat gagne : la musique de victoire commence avant la fin des textes. */
+  private won = false;
+  /** Petit air joue par-dessus la musique. */
+  jingle: (name: Jingle) => void = () => undefined;
+  /** Joueur a qui l'on parle. */
+  meeting: string | null = null;
+  notice = '';
+  saveError = '';
+  peers = 0;
+  private asked: { to: string; id: string; what: Meeting; flat: boolean } | null = null;
+  private duel: Duel | null = null;
+  /** Dernier duel fini : l'autre joueur peut encore avoir besoin de mon dernier choix. */
+  private lastDuel: BattleSession | null = null;
+  private sinceNudge = 0;
+  private battleDone: ((won: boolean) => void) | null = null;
+  private arrived = false;
+  private mesh: Mesh;
+  private me: Actor;
+  private follower: Actor;
+  private shownFollower = '';
+  private npcs: Figure[] = [];
+  /** Sauvages qui se promenent, et leur personnage. */
+  readonly roam = new Roam();
+  private roamers = new Map<Roamer, Actor>();
+  private rocks: { boulder: Boulder; actor: Actor }[] = [];
+  private shopDone: (() => void) | null = null;
+  private held: Dir[] = [];
+  private running = false;
+  private busy = false;
+  private dirty = false;
+  private sinceSave = 0;
+  private next: (() => void) | null = null;
+  private listeners = new Set<() => void>();
+  private noticeTimer = 0;
+  private abort = new AbortController();
+  private store: Store;
+  private pack: Pack;
+
+  constructor(canvas: HTMLCanvasElement, save: Save, store: Store, pack: Pack, room: string) {
+    this.save = save;
+    this.store = store;
+    this.pack = pack;
+    const map = openMap(save.pos.map) ?? MAPS[START_MAP];
+    this.world = new World(map, KINDS);
+    this.puzzle = new Puzzle(this.world);
+    // La map a pu changer depuis la derniere partie : on ne laisse jamais le joueur coince dans un mur.
+    // Les rochers d'une enigme ne sont pas sauvegardes : on reprend a l'entree de la salle.
+    if (save.pos.map !== map.id || !this.world.open(save.pos.x, save.pos.y) || map.boulders) {
+      const s = map.spawns[0];
+      save.pos = { map: map.id, x: s.x, y: s.y, dir: s.dir };
+    }
+    this.scene = new Scene(canvas, pack, KINDS);
+    this.me = this.actor(CHARS[save.look], save.name);
+    this.follower = this.actor('');
+    this.me.place(save.pos.x, save.pos.y, save.pos.dir);
+    const [dx, dy] = DELTA[OPPOSITE[save.pos.dir]];
+    const behind = this.world.open(save.pos.x + dx, save.pos.y + dy);
+    this.follower.place(save.pos.x + (behind ? dx : 0), save.pos.y + (behind ? dy : 0), save.pos.dir);
+    this.scene.target = this.me;
+    this.populate();
+    this.trades = new Trades(save, {
+      send: (to, msg) => this.mesh.send(to, { kind: 'trade', msg }),
+      persist: () => this.persist(),
+      changed: () => { this.refreshFollower(); this.emit(); },
+      received: (mon, gave) => {
+        mon.friendship = baseFriendship(mon.species);
+        save.dex[mon.species] = 2;
+        const to = evolution(mon, { on: 'trade', partner: gave }, this.around());
+        if (to) this.prompts.push({ t: 'evolve', uid: mon.uid, to, when: { on: 'trade' } });
+      },
+    });
+    this.mesh = new Mesh(room, this.profile(), this.place(), {
+      profile: p => this.onProfile(p),
+      place: (id, at) => this.onPlace(id, at),
+      left: id => this.onLeft(id),
+      status: n => { this.peers = n; this.emit(); },
+      direct: (id, m) => {
+        const name = this.remotes.get(id)?.profile.name ?? '???';
+        if (m.kind === 'trade') this.trades.receive(id, m.msg).catch(e => { this.saveError = String((e as Error).message); this.emit(); });
+        else if (m.kind === 'battle') { if (this.duel?.partner === id && this.battle) this.battle.receive(m.msg); else this.lastDuel?.receive(m.msg); }
+        else if (m.kind === 'team') {
+          // L'autre n'a pas encore recu mon equipe alors que mon combat est lance : on la renvoie.
+          if (m.again && this.battle && this.duel?.id === m.id && this.duel.partner === id) this.mesh.send(id, { kind: 'team', id: m.id, team: this.duel.team, seed: this.duel.seed });
+          this.onTeam(id, m.id, m.team, m.seed);
+        }
+        else if (m.kind === 'invite') {
+          if (this.engaged || this.invite) this.mesh.send(id, { kind: 'invite-no', id: m.id });
+          else { this.invite = { from: id, name, id: m.id, what: m.what === 'battle' ? 'battle' : 'trade', flat: !!m.flat }; this.emit(); }
+        } else if (this.asked?.id === m.id && this.asked.to === id) {
+          const { what, flat } = this.asked;
+          this.asked = null;
+          if (m.kind === 'invite-no') this.say(`${name} n'est pas disponible.`);
+          else if (this.engaged) { if (what === 'battle') this.mesh.send(id, { kind: 'battle', msg: { t: 'abort', id: m.id } }); }
+          else if (what === 'battle') this.openDuel(m.id, id, name, flat);
+          else this.trades.open(m.id, id, name);
+        }
+      },
+    });
+    this.refreshFollower();
+    this.refreshNpcs();
+    this.input();
+    this.scene.onFrame = dt => this.frame(dt);
+  }
+
+  async start(): Promise<void> {
+    // Page fermee au milieu d'une defaite.
+    const beaten = this.save.party.every(m => m.hp <= 0);
+    await this.scene.setWorld(this.world, this.puzzle);
+    this.scene.start();
+    if (beaten) await this.blackout();
+  }
+
+  stop(): void {
+    this.abort.abort();
+    this.mesh.leave();
+    this.scene.stop();
+  }
+
+  subscribe(f: () => void): () => void {
+    this.listeners.add(f);
+    return () => { this.listeners.delete(f); };
+  }
+  private emit(): void { for (const f of this.listeners) f(); }
+
+  private actor(char: string, label = ''): Actor {
+    const a = new Actor(this.world, label);
+    if (char) void a.look(this.pack, char);
+    this.scene.add(a);
+    return a;
+  }
+
+  /** Personnages et rochers de la map en cours. */
+  private populate(): void {
+    for (const { actor } of [...this.npcs, ...this.rocks]) this.scene.remove(actor);
+    this.npcs = this.world.map.npcs.map(def => {
+      const actor = this.actor(def.char);
+      actor.place(def.x, def.y, def.dir);
+      return { def, actor, glance: 0 };
+    });
+    this.rocks = this.puzzle.boulders.map(boulder => {
+      const actor = this.actor('pl82');
+      actor.place(boulder.x, boulder.y, 'down');
+      return { boulder, actor };
+    });
+  }
+
+  /** Change de lieu, derriere un fondu au noir. */
+  async travel(to: Position): Promise<void> {
+    const map = openMap(to.map);
+    if (!map || this.fading) return;
+    this.fading = true;
+    this.held = [];
+    this.emit();
+    await new Promise(ok => setTimeout(ok, 220));
+    try {
+      if (map.id !== this.world.map.id || map.boulders) {
+        this.world = new World(map, KINDS);
+        this.puzzle = new Puzzle(this.world);
+        for (const a of this.scene.actors) a.world = this.world;
+        this.populate();
+        this.refreshNpcs();
+        this.settle(to.x, to.y, to.dir);
+        await this.scene.setWorld(this.world, this.puzzle);
+        for (const [id, r] of this.remotes) if (r.at) this.onPlace(id, r.at);
+      } else { this.settle(to.x, to.y, to.dir); this.scene.jump(); await this.scene.ready(); }
+    } catch (e) { console.error('Lieu illisible', e); }
+    this.fading = false;
+    this.say(this.world.area(this.me.x, this.me.y));
+    this.persist().catch(() => undefined);
+  }
+
+  /** Pose le joueur sur la case libre la plus proche. */
+  private settle(x: number, y: number, dir: Dir): void {
+    this.roam.clear();
+    this.showRoamers();
+    for (let r = 0; r < 60; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !this.world.open(x + dx, y + dy)) continue;
+      this.me.place(x + dx, y + dy, dir);
+      this.follower.place(x + dx, y + dy, dir);
+      this.save.pos = { map: this.world.map.id, x: x + dx, y: y + dy, dir };
+      if (this.world.map.wake) this.save.home = refuge(this.save.pos);
+      this.arrived = false;
+      this.mesh.move(this.place());
+      return;
+    }
+  }
+
+  /** Position sur la carte exterieure, meme depuis un interieur. */
+  outside(at: Position = this.save.pos): Position { return doorOf(at.map) ?? at; }
+
+  private followerChar(): string { return followerSheet(this.save.party[0]); }
+
+  refreshFollower(): void {
+    const c = this.followerChar();
+    if (c === this.shownFollower) return;
+    this.shownFollower = c;
+    if (c) void this.follower.look(this.pack, c);
+    else this.follower.hidden = true;
+    if (c) this.follower.hidden = false;
+    this.mesh.update(this.profile());
+  }
+
+  private refreshNpcs(): void { for (const n of this.npcs) n.actor.hidden = !!n.def.when && !check(n.def.when, this.save); }
+
+  private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: CHARS[this.save.look], follower: this.followerChar() }; }
+  private place(): Place { return { ...this.save.pos, run: this.running }; }
+
+  // --- Sauvegarde ---
+
+  async persist(): Promise<void> {
+    this.dirty = false;
+    this.sinceSave = 0;
+    try {
+      await this.store.write(this.save);
+      this.saveError = '';
+    } catch (e) {
+      this.dirty = true;
+      this.saveError = `Sauvegarde impossible : ${(e as Error).message}`;
+      this.emit();
+      throw e;
+    }
+    this.emit();
+  }
+
+  /** Progression importante : sauvegarde immediate. */
+  progressed(): void {
+    for (const q of advanceQuests(QUESTS, this.save)) {
+      if (this.save.quests[q.id] >= q.steps.length) this.jingle('quest');
+      this.say(this.save.quests[q.id] >= q.steps.length ? `Quête terminée : ${q.title}` : `Quête mise à jour : ${q.title}`);
+    }
+    this.refreshNpcs();
+    this.persist().catch(() => undefined);
+  }
+
+  say(text: string): void {
+    this.notice = text;
+    this.emit();
+    clearTimeout(this.noticeTimer);
+    this.noticeTimer = window.setTimeout(() => { this.notice = ''; this.emit(); }, 4000);
+  }
+
+  // --- Autres joueurs ---
+
+  private onProfile(p: Profile): void {
+    let r = this.remotes.get(p.playerId);
+    const fresh = !r;
+    if (!r) this.remotes.set(p.playerId, r = { profile: p, actor: this.actor('', p.name), trail: this.actor(''), at: null });
+    if (fresh || r.profile.look !== p.look) void r.actor.look(this.pack, p.look);
+    if (p.follower && (fresh || r.profile.follower !== p.follower)) void r.trail.look(this.pack, p.follower);
+    r.profile = p;
+    r.actor.hidden = r.at?.map !== this.world.map.id;
+    r.trail.hidden = r.actor.hidden || !p.follower;
+    if (fresh) {
+      this.say(`${p.name} est là !`);
+      this.trades.peerJoined(p.playerId);
+    }
+    this.emit();
+  }
+
+  private onPlace(id: string, at: Place): void {
+    const r = this.remotes.get(id);
+    if (!r) return;
+    const t = (at.run ? RUN : WALK) * 1.05, here = at.map === this.world.map.id, was = !r.actor.hidden;
+    r.actor.hidden = !here;
+    r.trail.hidden = !here || !r.profile.follower;
+    if (!here) { r.at = at; return; }
+    if (was && r.at?.map === at.map && Math.abs(r.actor.x - at.x) + Math.abs(r.actor.y - at.y) <= 1) {
+      if (r.actor.x !== at.x || r.actor.y !== at.y) r.trail.walk(r.actor.x, r.actor.y, toward(r.trail, r.actor), t);
+      r.actor.walk(at.x, at.y, at.dir, t, at.run);
+    } else {
+      const [dx, dy] = DELTA[OPPOSITE[at.dir]];
+      r.actor.place(at.x, at.y, at.dir);
+      r.trail.place(at.x + dx, at.y + dy, at.dir);
+    }
+    r.at = at;
+  }
+
+  private onLeft(id: string): void {
+    const r = this.remotes.get(id);
+    if (!r) return;
+    this.scene.remove(r.actor);
+    this.scene.remove(r.trail);
+    this.remotes.delete(id);
+    if (this.invite?.from === id) this.invite = null;
+    if (this.asked?.to === id) this.asked = null;
+    if (this.meeting === id) this.meeting = null;
+    if (this.duel?.partner === id) { this.battle?.cancel(`${r.profile.name} a été déconnecté : duel annulé, sans conséquence.`); if (!this.battle) this.duel = null; }
+    this.trades.peerLeft(id);
+    this.say(`${r.profile.name} a quitté la partie.`);
+  }
+
+  ask(to: string, what: Meeting, flat = false): void {
+    this.asked = { to, id: crypto.randomUUID(), what, flat };
+    this.meeting = null;
+    this.mesh.send(to, { kind: 'invite', id: this.asked.id, what, flat });
+    this.say('Invitation envoyée...');
+  }
+
+  answerInvite(yes: boolean): void {
+    const i = this.invite;
+    if (!i) return;
+    this.invite = null;
+    if (yes && i.what === 'trade') this.trades.open(i.id, i.from, i.name);
+    this.mesh.send(i.from, { kind: yes ? 'invite-ok' : 'invite-no', id: i.id });
+    if (yes && i.what === 'battle') this.openDuel(i.id, i.from, i.name, i.flat);
+    this.emit();
+  }
+
+  // --- Combats ---
+
+  /** Occupe a autre chose qu'a marcher. */
+  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || this.shop || !!this.meeting || this.fading; }
+  private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
+  /** Decor de combat : le biome, habille par la saison. */
+  private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? this.world.skin(x, y); }
+  private weather() { const { x, y } = this.save.pos; return this.world.outdoors ? weatherAt(Date.now(), this.world.biome(x, y)) : 'clair' as const; }
+  private wild(x = this.save.pos.x, y = this.save.pos.y): Mon {
+    const now = Date.now();
+    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)) }, this.save.badges.length);
+  }
+
+  /** Situation, pour choisir la musique. */
+  moment(): Moment {
+    const b = this.battle, { x, y } = this.save.pos;
+    return {
+      map: this.world.map.id, area: this.world.area(x, y), night: isNight(hourAt(Date.now())), won: this.won,
+      battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : this.facing?.win?.some(c => 'badge' in c) ? 'leader' : 'trainer',
+      facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
+    };
+  }
+  victory(): void { this.won = true; this.emit(); }
+
+  private fight(b: BattleSession, biome: string): void {
+    this.held = [];
+    this.won = false;
+    this.arena = { biome, hour: this.world.outdoors || b.kind === 'player' ? hourAt(Date.now()) : 12 };
+    this.battle = b;
+    this.emit();
+  }
+
+  private meetWild(foe = this.wild()): void {
+    const { hour } = this.around();
+    const lead = this.save.party.find(m => m.hp > 0);
+    if (!lead) return void this.blackout();
+    if (this.save.flags.repousse > 0 && foe.level < lead.level) return;
+    this.fight(new BattleSession({ kind: 'wild', save: this.save, foes: [foe], hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
+  }
+
+  private meetTrainer(id: string): Promise<boolean> {
+    const t = TRAINERS.get(id);
+    if (!t) { this.say(`Dresseur inconnu : ${id}`); return Promise.resolve(false); }
+    this.facing = t;
+    const { hour } = this.around(), foes = teamFor(t, this.save.badges.length).map(m => createMon(m, { id: t.id, name: t.name }));
+    return new Promise(done => {
+      this.battleDone = done;
+      this.fight(new BattleSession({ kind: 'trainer', save: this.save, foes, foeName: `${t.class} ${t.name}`, money: t.money, hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
+    });
+  }
+
+  private openDuel(id: string, partner: string, name: string, flat: boolean): void {
+    const seed = [...crypto.getRandomValues(new Uint16Array(4))];
+    // Copie figee : les deux joueurs doivent partir exactement des memes equipes.
+    const team = structuredClone(this.save.party);
+    this.duel = { id, partner, name, flat, seed, team };
+    this.sinceNudge = 0;
+    this.mesh.send(partner, { kind: 'team', id, team, seed });
+    this.say(`Duel contre ${name} : préparation...`);
+  }
+
+  /** Rien ne doit rester fige si un message s'est perdu. */
+  private nudge(): void {
+    const d = this.duel!;
+    if (this.battle) this.battle.nudge();
+    else this.mesh.send(d.partner, { kind: 'team', id: d.id, team: d.team, seed: d.seed, again: true });
+  }
+
+  /** Les deux equipes sont connues : chacun lance la meme simulation, sur des copies soignees. */
+  private onTeam(from: string, id: string, team: unknown, seed: unknown): void {
+    const d = this.duel;
+    if (!d || d.id !== id || d.partner !== from || this.battle) return;
+    const ok = Array.isArray(team) && team.length > 0 && team.length <= 6 && team.every(m => isMon(m) && dex.species.get(m.species).exists && m.moves.every(x => dex.moves.get(x.id).exists))
+      && Array.isArray(seed) && seed.length === 4 && seed.every(n => Number.isInteger(n) && n >= 0 && n < 65536);
+    const ready = (list: Mon[]) => structuredClone(list).map(m => { if (d.flat) m.level = 50; heal(m); return m; });
+    try {
+      if (!ok) throw new Error('équipe illisible');
+      const me = this.save.playerId < from ? 'p1' : 'p2';
+      this.fight(new BattleSession({
+        kind: 'player', save: this.save, foes: ready(team as Mon[]), foeName: d.name, seed: d.seed.map((n, i) => n ^ (seed as number[])[i]) as [number, number, number, number],
+        duel: { id, me, team: ready(d.team), send: msg => this.mesh.send(from, { kind: 'battle', msg }) },
+      }), 'duel');
+    } catch (e) {
+      console.error('Duel impossible', e);
+      this.mesh.send(from, { kind: 'battle', msg: { t: 'abort', id } });
+      this.duel = null;
+      this.say('Duel impossible : les deux jeux n’ont peut-être pas la même version. Rechargez la page.');
+    }
+  }
+
+  /** Appele par l'ecran de combat une fois tout affiche. */
+  endBattle(): void {
+    const b = this.battle;
+    if (!b?.outcome) return;
+    this.battle = null;
+    this.duel = null;
+    this.facing = null;
+    if (b.kind === 'player') this.lastDuel = b;
+    if (b.kind !== 'player') {
+      const at = this.around();
+      for (const m of this.save.party) {
+        const to = b.leveled.has(m.uid) ? evolution(m, { on: 'level' }, at) : null;
+        if (to) this.prompts.push({ t: 'evolve', uid: m.uid, to, when: { on: 'level' } });
+      }
+      if (this.save.party.every(m => m.hp <= 0)) void this.blackout();
+      this.refreshFollower();
+      this.progressed();
+    }
+    this.battleDone?.(b.outcome === 'win');
+    this.battleDone = null;
+    this.emit();
+  }
+
+  /** Toute l'equipe est K.O. : on se reveille au Centre Pokemon, ou l'infirmiere finit de soigner l'equipe. */
+  private async blackout(): Promise<void> {
+    this.save.party.forEach(heal);
+    await this.travel(refuge(this.save.home));
+    const { wake } = this.world.map, nurse = this.npcs.find(n => n.def.id === wake?.npc);
+    if (!wake || !nurse) return;
+    this.busy = true;
+    nurse.actor.dir = 'up';
+    this.jingle('heal');
+    await new Promise(ok => setTimeout(ok, 1500));
+    await this.talk(nurse.def, nurse.actor, wake.script);
+  }
+
+  private healParty(): void {
+    this.save.party.forEach(heal);
+    this.jingle('heal');
+  }
+
+  /** Objet du sac utilise hors combat. */
+  use(id: string, uid?: string, move?: string): UseResult {
+    const r = useItem(this.save, id, this.save.party.find(m => m.uid === uid), move, this.around());
+    for (const p of r.prompts ?? []) this.prompts.push(p);
+    this.autoLearn();
+    this.progressed();
+    return r;
+  }
+
+  /** Une place libre : l'attaque est apprise sans rien demander. */
+  private autoLearn(): void {
+    for (let p = this.prompts[0]; p?.t === 'learn'; p = this.prompts[0]) {
+      const { uid, move } = p, m = this.owned(uid);
+      if (m && !m.moves.some(x => x.id === move)) {
+        if (m.moves.length >= 4) return;
+        m.moves.push({ id: move, pp: basePp(move) });
+      }
+      this.prompts.shift();
+    }
+  }
+  owned(uid: string): Mon | undefined { return [...this.save.party, ...this.save.box].find(m => m.uid === uid); }
+
+  /** Reponse a la question en cours : evolution acceptee ou non, rang de l'attaque a oublier ou null. */
+  answerPrompt(answer: boolean | number | null): void {
+    const p = this.prompts.shift(), m = p && this.owned(p.uid);
+    if (p && m) {
+      if (p.t === 'learn') { if (typeof answer === 'number') m.moves[answer] = { id: p.move, pp: basePp(p.move) }; }
+      else if (answer === true) {
+        const named = monName(m), { learn, extra } = evolve(m, p.to, p.when, this.save.party.length < 6);
+        this.save.dex[p.to] = 2;
+        if (extra) { this.save.party.push(extra); this.save.dex[extra.species] = 2; }
+        this.prompts.unshift(...learn.map(move => ({ t: 'learn' as const, uid: m.uid, move })));
+        this.jingle('evolved');
+        this.say(`${named} a évolué en ${speciesName(p.to)} !`);
+      }
+    }
+    this.autoLearn();
+    this.refreshFollower();
+    this.progressed();
+  }
+
+  // --- Deplacement ---
+
+  private input(): void {
+    const { signal } = this.abort;
+    addEventListener('keydown', e => {
+      if (e.target instanceof HTMLInputElement) return;
+      this.running = e.shiftKey;
+      const dir = KEYS[e.code];
+      if (dir) {
+        e.preventDefault();
+        if (!this.held.includes(dir)) this.held.push(dir);
+      } else if (!e.repeat && !(e.target instanceof HTMLButtonElement) && ['Enter', 'Space', 'KeyE'].includes(e.code)) {
+        e.preventDefault();
+        this.interact();
+      }
+    }, { signal });
+    addEventListener('keyup', e => {
+      this.running = e.shiftKey;
+      this.held = this.held.filter(d => d !== KEYS[e.code]);
+    }, { signal });
+    addEventListener('blur', () => { this.held = []; }, { signal });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.persist().catch(() => undefined); }, { signal });
+    addEventListener('pagehide', () => this.store.writeOnExit(this.save), { signal });
+  }
+
+  private frame(dt: number): void {
+    this.save.playSeconds += dt;
+    this.sinceSave += dt;
+    if (this.duel && (this.sinceNudge += dt) > 3) { this.sinceNudge = 0; this.nudge(); }
+    if (this.dirty && this.sinceSave > AUTOSAVE) this.persist().catch(() => undefined);
+    const dir = this.held.at(-1);
+    if (this.me.moving || this.engaged) return;
+    const people = (nx: number, ny: number) => this.npcs.some(n => !n.actor.hidden && n.actor.x === nx && n.actor.y === ny);
+    const busy = (nx: number, ny: number) => people(nx, ny) || !!this.roam.at(nx, ny);
+    if (this.wander(dt, people)) return;
+    const gust = this.puzzle.carry(this.me.x, this.me.y, busy);
+    if (gust) return this.go(gust.x, gust.y, this.me.dir, FLY);
+    if (this.watched(dt)) return;
+    if (this.arrived) {
+      this.arrived = false;
+      const rate = this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.map.wild ?? 0;
+      if (rate && Math.random() < rate) return this.meetWild();
+    }
+    if (!dir) return;
+    const { x, y } = this.me;
+    if (dir === 'down' && this.world.map.exits?.some(e => e.x === x && e.y === y)) {
+      const out = doorOf(this.world.map.id);
+      if (out) return void this.travel(out);
+    }
+    const door = dir === 'up' ? this.world.propAt(x, y - 1) : null;
+    if (door && atDoor(door, x, y - 1)) {
+      const far = passageOf(this.world.map.id, door);
+      if (far) return void this.travel(far);
+      const id = interiorOf(door), to = id && openMap(id)?.spawns[0];
+      if (to) return void this.travel({ map: id, x: to.x, y: to.y, dir: to.dir });
+      if (this.me.dir !== dir || !this.notice) this.say('La porte est fermée pour l’instant.');
+    }
+    const foe = this.roam.at(x + DELTA[dir][0], y + DELTA[dir][1]);
+    if (foe && this.world.move(x, y, dir)) {
+      this.me.dir = this.save.pos.dir = dir;
+      this.mesh.move(this.place());
+      return this.bump(foe);
+    }
+    const step = this.puzzle.step(x, y, dir, busy);
+    if (!step) {
+      if (this.me.dir !== dir) {
+        this.me.walk(x, y, dir, WALK);
+        this.save.pos.dir = dir;
+        this.mesh.move(this.place());
+      }
+      return;
+    }
+    const rock = this.rocks.find(r => r.boulder === step.boulder);
+    if (rock) {
+      rock.actor.walk(rock.boulder.x, rock.boulder.y, 'down', WALK);
+      if (rock.boulder.sunk) setTimeout(() => { rock.actor.hidden = true; this.scene.refresh(); }, WALK * 1000);
+      this.scene.gusts();
+    }
+    const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : this.running && !rock ? RUN : WALK;
+    this.go(step.x, step.y, dir, t);
+    if (this.save.flags.repousse > 0 && --this.save.flags.repousse === 0) this.say('Le Repousse ne fait plus effet.');
+    if (Math.random() < 1 / 128) for (const m of this.save.party) befriend(m, 1);
+  }
+
+  /** Fait bouger les sauvages. Renvoie vrai si l'un d'eux vient de toucher le joueur. */
+  private wander(dt: number, busy: (x: number, y: number) => boolean): boolean {
+    if (this.world.map.exits) return false;
+    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random });
+    this.showRoamers();
+    for (const r of moved) this.roamers.get(r)?.walk(r.x, r.y, r.dir, 0.4);
+    if (touch) this.bump(touch);
+    return !!touch;
+  }
+
+  private showRoamers(): void {
+    for (const [r, a] of this.roamers) if (!this.roam.list.includes(r)) { this.scene.remove(a); this.roamers.delete(r); }
+    for (const r of this.roam.list) if (!this.roamers.has(r)) {
+      const a = this.actor(followerSheet(r.mon));
+      a.place(r.x, r.y, r.dir);
+      this.roamers.set(r, a);
+    }
+  }
+
+  /** Contact avec un sauvage : il quitte la carte et le combat commence. Un Repousse fait fuir les plus faibles. */
+  private bump(r: Roamer): void {
+    this.roam.remove(r);
+    this.showRoamers();
+    this.meetWild(r.mon);
+  }
+
+  private go(nx: number, ny: number, dir: Dir, t: number): void {
+    const { x, y } = this.me, before = this.world.area(x, y);
+    this.follower.walk(x, y, toward(this.follower, this.me), t);
+    this.me.walk(nx, ny, dir, t, this.running && t !== FLY);
+    this.save.pos = { map: this.world.map.id, x: this.me.x, y: this.me.y, dir };
+    this.dirty = this.arrived = true;
+    this.mesh.move(this.place());
+    const zone = this.world.area(this.me.x, this.me.y);
+    if (zone !== before) this.say(zone);
+  }
+
+  /** Outil de developpement : clic sur la carte. */
+  teleport(x: number, y: number, map = this.outside().map): Promise<void> { return this.travel({ map, x, y, dir: 'down' }); }
+
+  /** Dresseurs aux aguets : renvoie vrai si l'un d'eux vient de reperer le joueur. */
+  private watched(dt: number): boolean {
+    for (const n of this.npcs) {
+      const { sight, trainer } = n.def;
+      if (!sight || n.actor.hidden || (trainer && this.save.flags[`battu.${trainer}`])) continue;
+      if (sight.turns && (n.glance += dt) > GLANCE) {
+        n.glance = 0;
+        n.actor.dir = sight.turns[(sight.turns.indexOf(n.actor.dir) + 1) % sight.turns.length];
+      }
+      if (!this.puzzle.seen(n.def, n.actor.dir).some(([x, y]) => x === this.me.x && y === this.me.y)) continue;
+      void this.challenge(n);
+      return true;
+    }
+    return false;
+  }
+
+  /** Le dresseur vient au contact, puis retourne a son poste. */
+  private async challenge({ def, actor }: Figure): Promise<void> {
+    this.busy = true;
+    this.held = [];
+    this.facing = TRAINERS.get(def.trainer ?? '') ?? null;
+    this.spotted = actor;
+    this.emit();
+    const wait = (s: number) => new Promise(ok => setTimeout(ok, s * 1000)), world = this.world, dir = actor.dir, [dx, dy] = DELTA[dir];
+    await wait(0.7);
+    this.spotted = null;
+    this.emit();
+    while (Math.abs(this.me.x - actor.x) + Math.abs(this.me.y - actor.y) > 1) { actor.walk(actor.x + dx, actor.y + dy, dir, WALK); await wait(WALK); }
+    this.me.dir = this.save.pos.dir = OPPOSITE[dir];
+    this.mesh.move(this.place());
+    await this.talk(def, actor);
+    if (world !== this.world || this.fading) return;
+    this.busy = true;
+    while (actor.x !== def.x || actor.y !== def.y) { actor.walk(actor.x - dx, actor.y - dy, OPPOSITE[dir], WALK); await wait(WALK); }
+    actor.dir = dir;
+    this.busy = false;
+  }
+
+  // --- PNJ ---
+
+  interact(): void {
+    if (this.next) {
+      const n = this.next;
+      this.next = null;
+      n();
+      return;
+    }
+    if (this.engaged) return;
+    const x = this.me.x + DELTA[this.me.dir][0], y = this.me.y + DELTA[this.me.dir][1];
+    // Par-dessus un comptoir.
+    const far = this.world.map.room && !this.world.open(x, y) ? DELTA[this.me.dir] : [0, 0];
+    const npc = this.npcs.find(n => !n.actor.hidden && ((n.actor.x === x && n.actor.y === y) || (n.actor.x === x + far[0] && n.actor.y === y + far[1])));
+    if (npc) return void this.talk(npc.def, npc.actor);
+    const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
+    if (other) { this.meeting = other[0]; this.emit(); return; }
+  }
+
+  closeShop(): void {
+    this.shop = false;
+    this.shopDone?.();
+    this.shopDone = null;
+    this.emit();
+  }
+
+  private async talk(def: Npc, actor: Actor, script = def.script): Promise<void> {
+    this.busy = true;
+    actor.dir = OPPOSITE[this.me.dir];
+    if (def.trainer && !this.save.flags[`battu.${def.trainer}`]) this.facing = TRAINERS.get(def.trainer) ?? null;
+    try {
+      await runScript(script ?? scriptFor(TRAINERS.get(def.trainer!)!), {
+        save: this.save,
+        say: text => new Promise(ok => { this.dialog = text; this.next = ok; this.emit(); }),
+        heal: () => this.healParty(),
+        shop: () => new Promise(ok => { this.dialog = null; this.shop = true; this.shopDone = ok; this.emit(); }),
+        battle: id => { this.dialog = null; return this.meetTrainer(id); },
+        changed: () => this.progressed(),
+        got: what => this.jingle(what),
+      });
+    } finally {
+      this.facing = null;
+      actor.dir = def.dir;
+      this.busy = false;
+      this.dialog = null;
+      this.emit();
+    }
+  }
+}
+
+function toward(a: { x: number; y: number; dir: Dir }, b: { x: number; y: number }): Dir {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  if (!dx && !dy) return a.dir;
+  return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+}

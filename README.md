@@ -1,1 +1,20 @@
-# pokemon-hydrogen
+# Pokémon Hydrogen
+
+Fangame Pokémon multijoueur dans le navigateur, entre potes. Projet non officiel et sans but lucratif, sans lien avec Nintendo, Game Freak ou The Pokémon Company.
+
+## Développer
+
+1. `npm install`
+2. Placer ses ROMs de Platine, SoulSilver et Blanche dans `roms/` (noms libres, `.nds` ou `.bin`).
+3. `npm run pack` crée `packs/hydrogen.pack` (graphismes et noms français).
+4. `npm run dev`
+
+## Éditeur
+
+Avec `npm run dev`, ouvrir `/editeur.html` : carte, équipes des dresseurs, taux d'apparition. Il enregistre directement dans `content/`. Les 30 versions précédentes de chaque fichier sont dans `packs/copies/`. Il n'est pas dans le site publié.
+
+`npm test` et `npm run typecheck` vérifient le code. `roms/` et `packs/` ne sont jamais commités.
+
+## Jouer
+
+Ouvrir le site, choisir `hydrogen.pack` à la première visite, créer sa partie. Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou Espace pour parler, Échap pour le menu.

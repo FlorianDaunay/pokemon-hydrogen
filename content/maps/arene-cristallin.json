@@ -1,0 +1,379 @@
+{
+ "id": "arene-cristallin",
+ "name": "Arène du Plateau Cristallin",
+ "width": 23,
+ "height": 41,
+ "arena": "arene-vol-roche",
+ "terrain": [
+  "ooooooooooooooooooooooo",
+  "oooooo...........oooooo",
+  "oooooo...........oooooo",
+  "oooooo...........oooooo",
+  "oooooo...........oooooo",
+  "oooooo...........oooooo",
+  "oooooo.............oooo",
+  "oooooo...........oooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooo............=oooooo",
+  "oooo.............=ooooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooo...ooooooo...oooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "oooo.....ooo.....oooooo",
+  "oooo.....ooo.....oooooo",
+  "oooo.....ooo.....oooooo",
+  "oooo.....ooo.....oooooo",
+  "oooo.....ooo.....oooooo",
+  "oooo.....ooo.....oooooo",
+  "ooooooooooooooooooooooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooo.............=.oooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooo.............oooooo",
+  "oooooooooo.oooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo"
+ ],
+ "heights": [
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555"
+ ],
+ "cover": [
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "....bbbbb...bbbbb......",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "....bb.bbbbbbb.bb......",
+  ".......................",
+  "............b..........",
+  "........b..............",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "......................."
+ ],
+ "biomes": [
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "sssssssssssssssssssssss",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo"
+ ],
+ "areas": [
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "......................."
+ ],
+ "areaNames": {},
+ "places": [],
+ "props": [],
+ "spawns": [
+  {
+   "id": "entree",
+   "name": "Entrée",
+   "description": "",
+   "x": 10,
+   "y": 38,
+   "dir": "up"
+  }
+ ],
+ "exits": [
+  {
+   "x": 10,
+   "y": 38
+  }
+ ],
+ "boulders": [
+  {
+   "x": 8,
+   "y": 15
+  },
+  {
+   "x": 12,
+   "y": 15
+  },
+  {
+   "x": 13,
+   "y": 28
+  },
+  {
+   "x": 10,
+   "y": 34
+  }
+ ],
+ "winds": [
+  {
+   "x": 5,
+   "y": 23,
+   "dir": "up",
+   "length": 6
+  },
+  {
+   "x": 15,
+   "y": 23,
+   "dir": "up",
+   "length": 6
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "dir": "right",
+   "length": 12
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "dir": "up",
+   "length": 3
+  },
+  {
+   "x": 18,
+   "y": 7,
+   "dir": "down",
+   "length": 27
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guide",
+   "char": "pl14",
+   "x": 12,
+   "y": 36,
+   "dir": "left",
+   "script": [
+    {
+     "if": {
+      "badge": "cristallin"
+     },
+     "then": [
+      {
+       "say": "Tu as dompté la roche et le vent. Bravo, {joueur} !"
+      }
+     ],
+     "else": [
+      {
+       "say": "Ici, les Pokémon sont de type Vol ou Roche. Parfois les deux !"
+      },
+      {
+       "say": "Un rocher poussé dans le vide le comble. Sur le passage du vent, il le coupe. Et devant un Dresseur, il te cache."
+      },
+      {
+       "say": "Tu as coincé un rocher ? Ressors et reviens : tout reprend sa place. Les Dresseurs, eux, ne te défient que s’ils te voient."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo",
+   "char": "pl19",
+   "x": 8,
+   "y": 26,
+   "dir": "left",
+   "trainer": "cristallin-theo",
+   "sight": {
+    "range": 4,
+    "turns": [
+     "left",
+     "down"
+    ]
+   }
+  },
+  {
+   "id": "lise",
+   "char": "pl48",
+   "x": 16,
+   "y": 26,
+   "dir": "left",
+   "trainer": "cristallin-lise",
+   "sight": {
+    "range": 4
+   }
+  },
+  {
+   "id": "marius",
+   "char": "pl9",
+   "x": 4,
+   "y": 14,
+   "dir": "right",
+   "trainer": "cristallin-marius",
+   "sight": {
+    "range": 6
+   }
+  },
+  {
+   "id": "elia",
+   "char": "pl12",
+   "x": 13,
+   "y": 6,
+   "dir": "left",
+   "trainer": "cristallin-elia",
+   "sight": {
+    "range": 3
+   }
+  },
+  {
+   "id": "champion",
+   "char": "template",
+   "x": 11,
+   "y": 2,
+   "dir": "down",
+   "trainer": "cristallin"
+  }
+ ]
+}

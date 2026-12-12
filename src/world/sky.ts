@@ -1,0 +1,154 @@
+/** Lumiere du jour, lueurs des batiments, pluie, neige, brume... Tout est dessine par-dessus la scene, sous l'interface. */
+import * as THREE from 'three';
+import type { Ambient, Weather } from './climate.ts';
+
+interface Fall {
+  /** Particules pour un ecran de DS. */
+  count: number; speed: [number, number]; size: [number, number]; color: number; alpha: number; sway?: number;
+  /** Scintille (lucioles). */
+  blink?: boolean;
+  haze?: [color: number, alpha: number];
+  /** Assombrit la scene. */
+  dim?: number;
+}
+const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
+  soleil: { count: 0, speed: [0, 0], size: [1, 1], color: 0, alpha: 0, haze: [0xffe08a, 0.1] },
+  pluie: { count: 130, speed: [-60, 400], size: [1, 8], color: 0xcfe4ff, alpha: 0.5, dim: 0.86 },
+  orage: { count: 220, speed: [-140, 540], size: [1, 10], color: 0xcfe4ff, alpha: 0.55, dim: 0.68 },
+  neige: { count: 90, speed: [-12, 30], size: [2, 2], color: 0xffffff, alpha: 0.9, sway: 9, dim: 0.84 },
+  blizzard: { count: 260, speed: [-190, 110], size: [2, 2], color: 0xffffff, alpha: 0.9, sway: 5, dim: 0.76, haze: [0xdfe9f5, 0.22] },
+  sable: { count: 170, speed: [250, 36], size: [3, 1], color: 0xe6c487, alpha: 0.75, dim: 0.95, haze: [0xd8b070, 0.24] },
+  cendres: { count: 80, speed: [-8, 20], size: [2, 2], color: 0x8b8180, alpha: 0.85, sway: 7, dim: 0.85, haze: [0x6d5a58, 0.12] },
+  brume: { count: 0, speed: [0, 0], size: [1, 1], color: 0, alpha: 0, haze: [0xe6edf2, 0.5] },
+  petales: { count: 16, speed: [14, 20], size: [3, 2], color: 0xffb3d1, alpha: 0.9, sway: 14 },
+  feuilles: { count: 16, speed: [18, 22], size: [3, 2], color: 0xd9772b, alpha: 0.95, sway: 16 },
+  lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
+};
+const MAX = 2600, LIGHTS = 10;
+/** Secondes pour qu'un temps en remplace un autre. */
+const FADE = 2.5;
+
+const screen = /* glsl */`varying vec2 at; void main() { at = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const overlay = (order: number, more: THREE.ShaderMaterialParameters) => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: screen, transparent: true, depthTest: false, depthWrite: false, ...more }));
+  m.frustumCulled = false;
+  m.renderOrder = order;
+  return m;
+};
+const plain = (hex: number) => new THREE.Vector3((hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255);
+
+export class Sky {
+  /** Lumieres a l'ecran : x et y en pixels de sprite depuis le bas gauche, puis rayon. */
+  readonly lights = Array.from({ length: LIGHTS }, () => new THREE.Vector3(0, 0, 0));
+  private tint: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  private haze: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  private drops: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
+  private size = new THREE.Vector2(1, 1);
+  private shown: Weather | Ambient | null = null;
+  private wanted: Weather | Ambient | null = null;
+  private level = 0;
+  private time = 0;
+  private flash = 0;
+  private storm = 6;
+
+  constructor(scene: THREE.Scene) {
+    this.drops = new THREE.Mesh(Sky.grid(), new THREE.ShaderMaterial({
+      uniforms: { size: { value: this.size }, time: { value: 0 }, scroll: { value: new THREE.Vector2() }, speed: { value: new THREE.Vector2() }, grain: { value: new THREE.Vector2(1, 1) }, color: { value: new THREE.Vector3() }, alpha: { value: 0 }, sway: { value: 0 }, blink: { value: 0 } },
+      vertexShader: /* glsl */`
+        attribute vec4 seed;
+        uniform vec2 size, scroll, speed, grain; uniform float time, sway, blink, alpha;
+        varying float a;
+        void main() {
+          vec2 room = size + 24.0;
+          vec2 p = seed.xy * room + speed * time * (0.7 + 0.6 * seed.z) - scroll * (0.85 + 0.3 * seed.z);
+          p.x += sin(time * (0.8 + seed.w) + seed.w * 40.0) * sway;
+          p = mod(p, room) - 12.0;
+          a = alpha * (blink > 0.5 ? pow(max(0.0, sin(time * (1.0 + seed.w) + seed.z * 50.0)), 2.0) : 0.6 + 0.4 * seed.z);
+          vec2 q = floor(p) + position.xy * grain;
+          // Les gouttes suivent le vent.
+          q.x += position.y * grain.y * (abs(speed.y) > 200.0 ? speed.x / speed.y : 0.0);
+          gl_Position = vec4(q.x / size.x * 2.0 - 1.0, 1.0 - q.y / size.y * 2.0, 0.0, 1.0);
+        }`,
+      fragmentShader: 'uniform vec3 color; varying float a; void main() { gl_FragColor = vec4(color, a); }',
+      transparent: true, depthTest: false, depthWrite: false,
+    }));
+    this.drops.frustumCulled = false;
+    this.drops.renderOrder = 90;
+    this.tint = overlay(91, {
+      uniforms: { light: { value: new THREE.Vector3(1, 1, 1) }, dark: { value: 0 }, lights: { value: this.lights }, size: { value: this.size } },
+      fragmentShader: /* glsl */`
+        uniform vec3 light; uniform float dark; uniform vec3 lights[${LIGHTS}]; uniform vec2 size; varying vec2 at;
+        void main() {
+          vec2 p = floor(at * size); float glow = 0.0;
+          for (int i = 0; i < ${LIGHTS}; i++) if (lights[i].z > 0.0) { float d = length((p - lights[i].xy) * vec2(1.0, 1.35)) / lights[i].z; glow = max(glow, 1.0 - d * d); }
+          // Paliers nets, comme un halo dessine.
+          glow = floor(clamp(glow, 0.0, 1.0) * 8.0) / 8.0;
+          gl_FragColor = vec4(mix(light, vec3(1.0, 0.84, 0.6), glow * dark * 0.5), 1.0);
+        }`,
+      blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, premultipliedAlpha: false,
+    });
+    this.haze = overlay(92, {
+      uniforms: { color: { value: new THREE.Vector3() }, alpha: { value: 0 }, flash: { value: 0 }, time: { value: 0 }, size: { value: this.size }, scroll: { value: new THREE.Vector2() } },
+      fragmentShader: /* glsl */`
+        uniform vec3 color; uniform float alpha, flash, time; uniform vec2 size, scroll; varying vec2 at;
+        float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float blur(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+        void main() {
+          vec2 p = floor(at * size / 2.0) * 2.0 + vec2(scroll.x, -scroll.y);
+          float n = blur(p / 70.0 + vec2(time * 0.12, 0.0)) * 0.65 + blur(p / 31.0 - vec2(time * 0.17, 0.0)) * 0.35;
+          float a = alpha * (0.45 + 1.1 * n);
+          gl_FragColor = vec4(mix(color, vec3(0.93, 0.95, 1.0), flash / max(0.001, flash + a)), min(0.85, a + flash));
+        }`,
+    });
+    scene.add(this.drops, this.tint, this.haze);
+  }
+
+  private static grid(): THREE.InstancedBufferGeometry {
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0], 3));
+    g.setAttribute('seed', new THREE.InstancedBufferAttribute(Float32Array.from({ length: MAX * 4 }, Math.random), 4));
+    g.instanceCount = 0;
+    return g;
+  }
+
+  /**
+   * `size` : ecran en pixels de sprite. `scroll` : position du point de vue. `weather` nul : a l'abri.
+   * `now` : sans transition, apres un changement de lieu.
+   */
+  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; weather: Weather | null; ambient: Ambient | null }, now = false): void {
+    this.size.set(o.width, o.height);
+    this.time += dt;
+    this.wanted = o.weather === 'clair' || !o.weather ? o.ambient : o.weather;
+    if (now) { this.shown = this.wanted; this.level = this.shown ? 1 : 0; }
+    else if (this.shown !== this.wanted && (this.level = Math.max(0, this.level - dt / FADE)) === 0) this.shown = this.wanted;
+    else if (this.shown === this.wanted) this.level = Math.min(1, this.level + dt / FADE);
+    const f = this.shown ? FALLS[this.shown] ?? null : null;
+
+    const d = this.drops.material.uniforms, h = this.haze.material.uniforms, t = this.tint.material.uniforms;
+    // Au-dela d'une heure, la precision du calcul baisserait.
+    const time = this.time % 3600;
+    d.time.value = h.time.value = time;
+    d.scroll.value.set(...o.scroll); h.scroll.value.set(...o.scroll);
+    this.drops.geometry.instanceCount = f ? Math.min(MAX, Math.round(f.count * o.width * o.height / (256 * 192) * this.level)) : 0;
+    this.drops.visible = this.drops.geometry.instanceCount > 0;
+    if (f) {
+      d.speed.value.set(...f.speed); d.grain.value.set(...f.size); d.color.value.copy(plain(f.color)); d.alpha.value = f.alpha; d.sway.value = f.sway ?? 0; d.blink.value = f.blink ? 1 : 0;
+      if (f.haze) h.color.value.copy(plain(f.haze[0]));
+    }
+    h.alpha.value = (f?.haze?.[1] ?? 0) * this.level;
+    // Eclairs : rares et doux, jamais en rafale.
+    if (this.shown === 'orage' && this.level === 1 && (this.storm -= dt) < 0) { this.flash = 0.3; this.storm = 7 + Math.random() * 10; }
+    this.flash = Math.max(0, this.flash - dt * 0.6);
+    h.flash.value = this.flash;
+    this.haze.visible = h.alpha.value > 0 || this.flash > 0;
+
+    const dim = 1 - (1 - (f?.dim ?? 1)) * this.level, [r, g, b] = o.light ?? [1, 1, 1];
+    t.light.value.set(r * dim, g * dim, b * Math.min(1, dim * 1.04));
+    t.dark.value = o.light ? Math.min(1, Math.max(0, (1 - g * dim) * 2.2)) : 0;
+    this.tint.visible = !!o.light && (dim < 1 || g < 1);
+  }
+
+  dispose(): void { for (const m of [this.drops, this.tint, this.haze]) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
+}

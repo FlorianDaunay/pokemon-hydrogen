@@ -1,0 +1,82 @@
+/** Sac, boutique et soins en dehors des combats. */
+import shopJson from '../../content/shop.json';
+import { applyMedicine, ITEMS } from '../battle/session.ts';
+import { itemName, monName } from '../ui/names.ts';
+import { evolution, levelUp, type Surroundings } from './growth.ts';
+import { dex } from './mons.ts';
+import type { Mon, Save } from './types.ts';
+
+export type Prompt = { t: 'evolve'; uid: string; to: string; when: { on: 'level' | 'trade' } | { on: 'item'; item: string } } | { t: 'learn'; uid: string; move: string };
+export interface UseResult { text: string; prompts?: Prompt[] }
+const NONE: UseResult = { text: "Cela n'aurait aucun effet." };
+
+export const price = (id: string) => ITEMS[id]?.price || (dex.items.get(id).isBerry ? 80 : dex.items.get(id).exists ? 2000 : 0);
+export const stock = (badges: number) => (shopJson as { badges: number; items: string[] }[]).filter(s => s.badges <= badges).flatMap(s => s.items);
+export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
+export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone); };
+
+export function add(s: Save, id: string, n: number): void {
+  s.bag[id] = (s.bag[id] ?? 0) + n;
+  if (s.bag[id] <= 0) delete s.bag[id];
+}
+
+/** `m` absent pour les objets sans cible. L'objet n'est depense que s'il a un effet. */
+export function useItem(s: Save, id: string, m: Mon | undefined, move: string | undefined, at: Surroundings): UseResult {
+  const it = ITEMS[id];
+  if (!it || !(s.bag[id] > 0)) return NONE;
+  const spend = (text: string, prompts?: Prompt[]): UseResult => { add(s, id, -1); return { text, prompts }; };
+  if (it.repel) {
+    if (s.flags.repousse > 0) return { text: 'Un Repousse fait encore effet.' };
+    s.flags.repousse = it.repel;
+    return spend(`${itemName(id)} éloigne les Pokémon sauvages faibles.`);
+  }
+  if (it.allParty) {
+    const done = s.party.filter(x => applyMedicine('maxrevive', x));
+    return done.length ? spend('Les Pokémon K.O. sont de nouveau en forme !') : NONE;
+  }
+  if (!m) return NONE;
+  if (it.stone) {
+    const to = evolution(m, { on: 'item', item: id }, at);
+    return to ? spend('', [{ t: 'evolve', uid: m.uid, to, when: { on: 'item', item: id } }]) : NONE;
+  }
+  if (it.candy) {
+    if (m.level >= 100) return NONE;
+    const learn = levelUp(m), to = evolution(m, { on: 'level' }, at);
+    const prompts: Prompt[] = learn.map(x => ({ t: 'learn', uid: m.uid, move: x }));
+    if (to) prompts.push({ t: 'evolve', uid: m.uid, to, when: { on: 'level' } });
+    return spend(`${monName(m)} monte au niveau ${m.level} !`, prompts);
+  }
+  const text = applyMedicine(id, m, move);
+  return text ? spend(text) : NONE;
+}
+
+export function give(s: Save, id: string, m: Mon): string {
+  if (!(s.bag[id] > 0) || !holdable(id)) return NONE.text;
+  if (m.item) add(s, m.item, 1);
+  m.item = id;
+  add(s, id, -1);
+  return `${monName(m)} tient maintenant ${itemName(id)}.`;
+}
+export function take(s: Save, m: Mon): string {
+  if (!m.item) return NONE.text;
+  const id = m.item;
+  add(s, id, 1);
+  delete m.item;
+  return `${itemName(id)} retourne dans le sac.`;
+}
+export function buy(s: Save, id: string, n: number): string {
+  const cost = price(id) * n;
+  if (cost > s.money) return "Tu n'as pas assez d'argent.";
+  s.money -= cost;
+  add(s, id, n);
+  // Une Honor Ball offerte pour 10 Poke Balls, comme dans les jeux.
+  if (id === 'pokeball' && n >= 10) { add(s, 'premierball', 1); return `Merci ! Et voici une ${itemName('premierball')} en cadeau.`; }
+  return `${n} × ${itemName(id)} : ${cost} ₽. Merci !`;
+}
+export function sell(s: Save, id: string, n: number): string {
+  if ((s.bag[id] ?? 0) < n) return NONE.text;
+  const gain = Math.floor(price(id) / 2) * n;
+  add(s, id, -n);
+  s.money += gain;
+  return `${n} × ${itemName(id)} vendu : ${gain} ₽.`;
+}

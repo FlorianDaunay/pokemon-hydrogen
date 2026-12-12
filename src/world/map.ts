@@ -1,0 +1,195 @@
+/**
+ * Format des maps : des couches superposees, une ligne de texte par rangee de cases.
+ * Lisible, modifiable a la main et par l'editeur.
+ */
+import type { Command, Condition, Dir } from '../game/types.ts';
+import { CLIMATE, type Season } from './climate.ts';
+
+export type Terrain = 'ground' | 'path' | 'tall' | 'flower' | 'water' | 'beach' | 'bridge' | 'lava' | 'void' | 'up' | 'down' | 'left' | 'right';
+/** ^ v < > : escaliers, nommes d'apres le cote qui monte. Un escalier porte le niveau du bas. */
+export const TERRAINS: Record<string, Terrain> = {
+  '.': 'ground', ',': 'path', t: 'tall', f: 'flower', '~': 'water', b: 'beach', '=': 'bridge', l: 'lava', o: 'void',
+  '^': 'up', v: 'down', '<': 'left', '>': 'right',
+};
+/** L'ordre donne la priorite : un biome deborde sur ceux qui le precedent. Memes noms dans tools/rom/biomes.ts. */
+export const BIOMES: Record<string, string> = {
+  g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', o: 'arene-roche', s: 'arene-ciel',
+  w: 'souterrain-roc', u: 'souterrain', e: 'egouts',
+};
+const RANK = Object.keys(BIOMES);
+
+/** x, y = coin haut gauche de l'emprise, en cases. */
+export interface Prop { model: string; x: number; y: number; /** Ville du batiment : relie sa porte a son interieur. */ id?: string }
+export interface Npc {
+  id: string; char: string; x: number; y: number; dir: Dir; when?: Condition;
+  script?: Command[];
+  /** Dresseur de content/trainers.json, avec ses repliques. Sans `script`. */
+  trainer?: string;
+  /** Defie le joueur qui passe devant lui. `turns` : il regarde tour a tour dans ces directions. */
+  sight?: { range: number; turns?: Dir[] };
+}
+export interface Spawn { id: string; name: string; description: string; x: number; y: number; dir: Dir }
+export interface PlaceName { name: string; x: number; y: number; kind: 'town' | 'gym' | 'gate' | 'place' }
+export interface GameMap {
+  id: string; name: string; width: number; height: number;
+  terrain: string[];
+  /** Niveau de chaque case, en base 36. */
+  heights: string[];
+  biomes: string[];
+  /** Obstacles poses par leur coin haut gauche : A et B arbres, R rocher (2x2 cases), b buisson ou caillou, # mur invisible (1 case). */
+  cover: string[];
+  /** Lieu de chaque case, nomme dans `areaNames`. */
+  areas: string[];
+  areaNames: Record<string, string>;
+  places: PlaceName[];
+  props: Prop[]; npcs: Npc[]; spawns: Spawn[];
+  /** Interieur : cases d'ou l'on sort en marchant vers le bas. On y entre par `spawns[0]`. */
+  exits?: { x: number; y: number }[];
+  /** Modifiee dans l'editeur : les generateurs de tools/ ne l'ecrasent plus, sauf avec --force. */
+  edited?: boolean;
+  /** Centre Pokemon : y entrer en fait le lieu de reveil apres une defaite. Place du joueur, et soignant qui lui parle. */
+  wake?: { npc: string; x: number; y: number; dir: Dir; script: Command[] };
+  /** Decor de combat, si ce n'est pas celui du biome. */
+  arena?: string;
+  /** Chance de rencontre a chaque pas, hors des hautes herbes. */
+  wild?: number;
+  /** Piece d'origine de Platine (interieur/<nom> dans le pack) et ses meubles : [modele, x, y, z]. Remplace le terrain. */
+  room?: string;
+  furniture?: [number, number, number, number][];
+  /** Rochers a pousser et courants d'air (voir puzzle.ts). */
+  boulders?: { x: number; y: number }[];
+  winds?: { x: number; y: number; dir: Dir; length: number }[];
+}
+
+/** Emprise au sol des modeles, en cases. `building` : numero dans build_model de Platine. */
+export interface PropKind {
+  name: string; w: number; h: number; building: number; offsetY?: number;
+  /** Interieur et colonnes de la porte, depuis la gauche. `arene` : interieur propre a chaque ville (arene-<ville>). */
+  interior?: string; entry?: number[];
+  /** Trou qui mene a celui du meme nom, sur l'autre map. */
+  passage?: boolean;
+  /** Porte, modele separe : numero puis decalage x, y, z. */
+  door?: number[];
+}
+
+export const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+export const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
+export const DIRS = Object.keys(DELTA) as Dir[];
+const STAIRS = new Set<Terrain | null>(DIRS);
+
+export class World {
+  readonly map: GameMap;
+  private solid: Uint8Array;
+  private kinds: Record<string, PropKind>;
+  /** Vides combles par un rocher. */
+  readonly filled = new Set<number>();
+  /** Saison : certains biomes changent d'apparence. Nulle a l'abri. */
+  season: Season | null = null;
+
+  constructor(map: GameMap, kinds: Record<string, PropKind>) {
+    this.map = map;
+    this.kinds = kinds;
+    this.solid = new Uint8Array(map.width * map.height);
+    const block = (x0: number, y0: number, w: number, h: number) => {
+      for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (this.inside(x, y)) this.solid[y * map.width + x] = 1;
+    };
+    for (const p of map.props) {
+      const k = kinds[p.model];
+      if (!k) throw new Error(`Décor inconnu : ${p.model}`);
+      block(p.x, p.y, k.w, k.h);
+    }
+    map.cover.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] !== '.') { const size = 'b#'.includes(row[x]) ? 1 : 2; block(x, y, size, size); } });
+  }
+
+  inside(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.map.width && y < this.map.height; }
+  terrain(x: number, y: number): Terrain | null {
+    if (!this.inside(x, y)) return null;
+    const t = TERRAINS[this.map.terrain[y][x]] ?? 'ground';
+    return t === 'void' && this.filled.has(y * this.map.width + x) ? 'ground' : t;
+  }
+  level(x: number, y: number): number { return this.inside(x, y) ? parseInt(this.map.heights[y][x], 36) : 0; }
+  biome(x: number, y: number): string { return BIOMES[this.map.biomes[y]?.[x]] ?? 'prairie'; }
+  /** Biome dont on emprunte les textures. */
+  skin(x: number, y: number): string { const b = this.biome(x, y); return this.season && CLIMATE.skins[b]?.[this.season] || b; }
+  /** A ciel ouvert : soleil, pluie et saisons. */
+  get outdoors(): boolean { return !this.map.exits && !this.map.wild; }
+  biomeRank(x: number, y: number): number { return RANK.indexOf(this.map.biomes[y]?.[x]); }
+  stairs(x: number, y: number): Dir | null { const t = this.terrain(x, y); return STAIRS.has(t) ? t as Dir : null; }
+
+  /** Hauteur affichee au centre de la case, en niveaux. */
+  standing(x: number, y: number): number { return this.level(x, y) + (this.stairs(x, y) ? 0.5 : 0); }
+
+  open(x: number, y: number): boolean {
+    const t = this.terrain(x, y);
+    return t !== null && t !== 'water' && t !== 'lava' && t !== 'void' && !this.solid[y * this.map.width + x];
+  }
+
+  /**
+   * Deplacement d'une case, ou null s'il est impossible. On peut sauter d'un rebord d'un niveau, jamais le remonter.
+   * `busy` : cases occupees par les PNJ du joueur. Les autres joueurs ne bloquent jamais.
+   */
+  move(x: number, y: number, dir: Dir, busy: (x: number, y: number) => boolean = () => false): 'walk' | 'jump' | null {
+    const [dx, dy] = DELTA[dir], nx = x + dx, ny = y + dy;
+    if (!this.open(nx, ny) || busy(nx, ny)) return null;
+    const drop = this.edge(x, y, dir) - this.edge(nx, ny, OPPOSITE[dir]);
+    if (drop === 0) return 'walk';
+    return drop === 1 && !this.stairs(x, y) && !this.stairs(nx, ny) ? 'jump' : null;
+  }
+
+  /** Niveau du bord de la case dans une direction. Lateralement, un escalier ne communique qu'avec son jumeau. */
+  private edge(x: number, y: number, dir: Dir): number {
+    const l = this.level(x, y), s = this.stairs(x, y);
+    if (!s) return l;
+    return dir === s ? l + 1 : dir === OPPOSITE[s] ? l : l + 0.5;
+  }
+
+  /** Batiment sur une case. */
+  propAt(x: number, y: number): Prop | null {
+    return this.map.props.find(q => { const k = this.kinds[q.model]; return x >= q.x && y >= q.y && x < q.x + k.w && y < q.y + k.h; }) ?? null;
+  }
+
+  area(x: number, y: number): string { return this.map.areaNames[this.map.areas[y]?.[x]] ?? this.map.name; }
+}
+
+/**
+ * Cases accessibles depuis un point, sauts compris : sert a verifier qu'une map est jouable.
+ * `back` : a l'inverse, cases d'ou l'on peut rejoindre ce point.
+ */
+export function reachable(w: World, x: number, y: number, busy?: (x: number, y: number) => boolean, back = false): Uint8Array {
+  const W = w.map.width, seen = new Uint8Array(W * w.map.height), todo = [y * W + x];
+  seen[todo[0]] = 1;
+  for (let c = todo.pop(); c !== undefined; c = todo.pop()) {
+    const cx = c % W, cy = (c / W) | 0;
+    for (const dir of DIRS) {
+      const [dx, dy] = DELTA[dir], nx = back ? cx - dx : cx + dx, ny = back ? cy - dy : cy + dy, n = ny * W + nx;
+      if (!w.inside(nx, ny) || seen[n]) continue;
+      if (back ? w.open(nx, ny) && w.move(nx, ny, dir, busy) : w.move(cx, cy, dir, busy)) { seen[n] = 1; todo.push(n); }
+    }
+  }
+  return seen;
+}
+
+export function validateMap(map: GameMap, kinds: Record<string, PropKind>): string[] {
+  const errors: string[] = [];
+  const layers = { terrain: map.terrain, heights: map.heights, biomes: map.biomes, cover: map.cover, areas: map.areas };
+  for (const [key, rows] of Object.entries(layers)) {
+    if (rows.length !== map.height) errors.push(`${key} : ${rows.length} rangées au lieu de ${map.height}`);
+    rows.forEach((r, y) => { if (r.length !== map.width) errors.push(`${key}, rangée ${y} : ${r.length} cases au lieu de ${map.width}`); });
+  }
+  if (errors.length) return errors;
+  map.terrain.forEach((r, y) => [...r].forEach((c, x) => { if (!TERRAINS[c]) errors.push(`terrain « ${c} » inconnu en ${x},${y}`); }));
+  map.biomes.forEach((r, y) => [...r].forEach((c, x) => { if (!BIOMES[c]) errors.push(`biome « ${c} » inconnu en ${x},${y}`); }));
+  const unknown = map.props.filter(p => !kinds[p.model]);
+  if (unknown.length) return [...errors, ...unknown.map(p => `décor inconnu : ${p.model}`)];
+  const w = new World(map, kinds);
+  for (const s of map.spawns) if (!w.open(s.x, s.y)) errors.push(`départ ${s.id} sur une case bloquée`);
+  if (errors.length) return errors;
+  const reach = map.spawns.map(s => reachable(w, s.x, s.y));
+  map.spawns.forEach((s, k) => {
+    const back = reachable(w, s.x, s.y, undefined, true), traps = reach[k].reduce((n, v, i) => n + (v && !back[i] ? 1 : 0), 0);
+    if (traps) errors.push(`depuis ${s.id} : ${traps} cases sans retour possible après un saut`);
+  });
+  for (const n of map.npcs)
+    if (!reach.some(r => Object.values(DELTA).some(([dx, dy]) => r[(n.y + dy) * map.width + n.x + dx]))) errors.push(`PNJ ${n.id} inaccessible`);
+  return errors;
+}

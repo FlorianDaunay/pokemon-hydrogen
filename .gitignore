@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# ROMs et graphismes extraits : jamais dans le depot public
+roms/
+packs/
+*.nds
+
+*.log
+.DS_Store

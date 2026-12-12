@@ -1,0 +1,184 @@
+/** Geometrie du terrain : sols, bords automatiques, eau, falaises, escaliers, arbres. Une case = 16 unites. */
+import type { Dir } from '../game/types.ts';
+import type { World } from './map.ts';
+
+export const CELL = 16;
+const WATER_DROP = 6;
+/** Profondeur du ciel sous les ilots d'une arene. */
+const VOID_DROP = CELL * 4;
+/** Decalage vertical entre deux couches de sol superposees. */
+const LAYER = 0.12;
+
+/** Triangles accumules par texture. */
+export class Builder {
+  readonly parts = new Map<string, { pos: number[]; uv: number[] }>();
+  /** Quatre coins dans l'ordre : haut gauche, bas gauche, bas droite, haut droite. UV en texels, origine en haut. */
+  quad(tex: string, p: number[][], uv: number[][]): void {
+    let part = this.parts.get(tex);
+    if (!part) this.parts.set(tex, part = { pos: [], uv: [] });
+    for (const i of [0, 1, 2, 0, 2, 3]) { part.pos.push(...p[i]); part.uv.push(...uv[i]); }
+  }
+}
+
+export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: number): Builder {
+  const b = new Builder();
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    cell(b, w, x, y);
+    const c = w.map.cover[y][x];
+    if (c !== '.' && c !== '#') cover(b, `${w.skin(x, y)}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : TREE);
+  }
+  return b;
+}
+
+/** Ciel sous une arene : une seule grande nappe qui deborde de la map. */
+export function sky(w: World): Builder {
+  const b = new Builder(), far = 40 * CELL, Y = w.level(0, 0) * CELL - VOID_DROP, x = w.map.width * CELL + far, z = w.map.height * CELL + far;
+  if (w.map.terrain[0][0] === 'o') b.quad('ciel', [[-far, Y, -far], [-far, Y, z], [x, Y, z], [x, Y, -far]], [[-far, -far], [-far, z], [x, z], [x, -far]]);
+  return b;
+}
+
+type Same = (dx: number, dy: number) => boolean;
+
+function cell(b: Builder, w: World, x: number, y: number): void {
+  const t = w.terrain(x, y)!, level = w.level(x, y), stairs = w.stairs(x, y), biome = w.skin(x, y);
+  const Y = level * CELL;
+  if (stairs) return ramp(b, w, x, y, Y, stairs, biome);
+  // Les couches ne debordent pas d'un niveau a l'autre : le bord d'une falaise reste net.
+  const near = (dx: number, dy: number) => w.inside(x + dx, y + dy) && w.level(x + dx, y + dy) === level;
+  const like = (kinds: string[]): Same => (dx, dy) => !near(dx, dy) || kinds.includes(w.terrain(x + dx, y + dy)!) || (w.stairs(x + dx, y + dy) !== null && kinds.includes('path'));
+
+  if (t === 'void') return;
+  if (t === 'water' || t === 'lava') {
+    const top = Y - WATER_DROP;
+    if (t === 'lava') flat(b, 'lave', x, top, y);
+    else tile(b, 'eau', 'eau-bord', x, top, y, (dx, dy) => {
+      const n = w.terrain(x + dx, y + dy);
+      return n === null || n === 'water' || n === 'bridge';
+    });
+    // Chute d'eau quand le niveau baisse.
+    walls(b, w, x, y, top, () => [t === 'lava' ? 'lave' : 'cascade', t === 'lava' ? 'lave' : 'cascade'], false);
+    return;
+  }
+  if (t === 'bridge') {
+    const levels = AROUND.filter(([dx, dy]) => w.terrain(x + dx, y + dy) === 'water').map(([dx, dy]) => w.level(x + dx, y + dy));
+    if (levels.length) flat(b, 'eau', x, Math.min(...levels) * CELL - WATER_DROP, y);
+    else flat(b, `${biome}-sol`, x, Y, y);
+    flat(b, 'pont', x, Y + LAYER, y);
+    if (!levels.length) walls(b, w, x, y, Y, () => [`${biome}-falaise`, `${biome}-paroi`], true);
+    return;
+  }
+  // Sol, avec debordement arrondi sur le biome voisin de moindre priorite.
+  const rank = w.biomeRank(x, y);
+  const lower = AROUND.find(([dx, dy]) => near(dx, dy) && w.biomeRank(x + dx, y + dy) < rank);
+  if (lower) {
+    flat(b, `${w.skin(x + lower[0], y + lower[1])}-sol`, x, Y, y);
+    tile(b, `${biome}-sol`, `${biome}-bord`, x, Y + LAYER, y, (dx, dy) => !near(dx, dy) || w.biomeRank(x + dx, y + dy) >= rank);
+  } else flat(b, `${biome}-sol`, x, Y, y);
+
+  if (t === 'path') tile(b, 'chemin', 'chemin-bord', x, Y + LAYER * 2, y, like(['path', 'bridge']));
+  else if (t === 'beach') tile(b, 'sable', 'sable-bord', x, Y + LAYER * 2, y, like(['beach', 'water', 'bridge']));
+  else if (t === 'tall') flat(b, `${biome}-herbes`, x, Y + LAYER * 2, y);
+  else if (t === 'flower' && biome !== 'neige') flat(b, 'fleurs', x, Y + LAYER * 2, y);
+
+  walls(b, w, x, y, Y, drop => drop === 1 && w.level(x, y) === 1 ? [`${biome}-berge`, `${biome}-berge`] : [`${biome}-falaise`, `${biome}-paroi`], true);
+}
+
+const AROUND = [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+
+function flat(b: Builder, tex: string, x: number, Y: number, y: number): void {
+  const X = x * CELL, Z = y * CELL, u = X, v = Z;
+  b.quad(tex, [[X, Y, Z], [X, Y, Z + CELL], [X + CELL, Y, Z + CELL], [X + CELL, Y, Z]], [[u, v], [u, v + CELL], [u + CELL, v + CELL], [u + CELL, v]]);
+}
+
+/** Couche a bords automatiques. */
+function tile(b: Builder, base: string, edge: string, x: number, Y: number, y: number, same: Same): void {
+  if (AROUND.every(([dx, dy]) => same(dx, dy))) return flat(b, base, x, Y, y);
+  for (const sy of [0, 1]) for (const sx of [0, 1]) {
+    const dx = sx ? 1 : -1, dy = sy ? 1 : -1;
+    corner(b, base, edge, x * CELL, Y, y * CELL, sx, sy, same(dx, 0), same(0, dy), same(dx, dy));
+  }
+}
+
+/**
+ * Un quart de case, selon que les voisins horizontal, vertical et diagonal sont du meme type.
+ * Planche de bords 32x32 de Platine : coin en (0,0), coin interieur en (16,0), bord droit en bas (0..32,16).
+ */
+function corner(b: Builder, base: string, edge: string, X: number, Y: number, Z: number, sx: number, sy: number, h: boolean, v: boolean, d: boolean): void {
+  const x = X + sx * 8, z = Z + sy * 8;
+  const p = [[x, Y, z], [x, Y, z + 8], [x + 8, Y, z + 8], [x + 8, Y, z]];
+  const local = [[0, 0], [0, 8], [8, 8], [8, 0]].map(([a, c]) => [sx * 8 + a, sy * 8 + c]);
+  const fromX = (a: number) => sx ? 16 - a : a, fromZ = (c: number) => sy ? 16 - c : c;
+  if (!h && !v) b.quad(edge, p, local.map(([a, c]) => [fromX(a), fromZ(c)]));
+  else if (!v) b.quad(edge, p, local.map(([a, c]) => [a, 32 - fromZ(c)]));
+  else if (!h) b.quad(edge, p, local.map(([a, c]) => [c, 32 - fromX(a)]));
+  else if (!d) b.quad(edge, p, local.map(([a, c]) => [16 + fromX(a), fromZ(c)]));
+  else b.quad(base, p, local.map(([a, c]) => [X + a, Z + c]));
+}
+
+/** Hauteur d'un bord de case, vue de l'exterieur, pour savoir jusqu'ou descend la paroi voisine. */
+function surface(w: World, x: number, y: number): number | null {
+  const t = w.terrain(x, y);
+  if (t === null) return null;
+  const drop = t === 'water' || t === 'lava' ? WATER_DROP : t === 'void' ? VOID_DROP : 0;
+  return w.level(x, y) * CELL - drop;
+}
+
+/** Parois visibles : sud, est et ouest. La camera ne voit jamais les faces nord. `names` : haut de paroi, puis suite. */
+function walls(b: Builder, w: World, x: number, y: number, top: number, names: (levels: number) => [string, string], solid: boolean): void {
+  const X = x * CELL, Z = y * CELL;
+  const wall = (nx: number, ny: number, a: number[], c: number[], along: number) => {
+    const low = surface(w, nx, ny);
+    if (low === null || low >= top || (!solid && w.terrain(nx, ny) !== w.terrain(x, y))) return;
+    const u = along * 16, [first, rest] = names(top - low < CELL ? 1 : 2);
+    // Une planche de 32 texels couvre deux niveaux.
+    for (let hi = top, n = 0; hi > low; n++) {
+      const lo = Math.max(low, hi - CELL * 2), tall = first.endsWith('berge') ? 16 : 32;
+      b.quad(n ? rest : first, [[a[0], hi, a[1]], [a[0], lo, a[1]], [c[0], lo, c[1]], [c[0], hi, c[1]]], [[u, 0], [u, tall], [u + 16, tall], [u + 16, 0]]);
+      hi = lo;
+    }
+  };
+  // Faces nord et laterales peu ou pas visibles : un lisere de roche marque le bord, sinon les deux sols semblent se toucher.
+  const rim = (nx: number, ny: number, x0: number, z0: number, x1: number, z1: number) => {
+    const next = surface(w, nx, ny);
+    if (!solid || next === null || next >= top) return;
+    const Y = top + LAYER * 3, u = (x + y) * 16, side = nx !== x;
+    b.quad(`${w.skin(x, y)}-paroi`, [[x0, Y, z0], [x0, Y, z1], [x1, Y, z1], [x1, Y, z0]],
+      side ? [[u, 5], [u + 16, 5], [u + 16, 10], [u, 10]] : [[u, 10], [u, 5], [u + 16, 5], [u + 16, 10]]);
+  };
+  rim(x, y - 1, X, Z, X + CELL, Z + 3);
+  rim(x - 1, y, X, Z, X + 3, Z + CELL);
+  rim(x + 1, y, X + CELL - 3, Z, X + CELL, Z + CELL);
+  wall(x, y + 1, [X, Z + CELL], [X + CELL, Z + CELL], x);
+  wall(x - 1, y, [X, Z], [X, Z + CELL], y);
+  wall(x + 1, y, [X + CELL, Z + CELL], [X + CELL, Z], y);
+}
+
+/** `newstep` fait 2 cases de large : une bordure de chaque cote de la volee. */
+function ramp(b: Builder, w: World, x: number, y: number, Y: number, dir: Dir, biome: string): void {
+  const X = x * CELL, Z = y * CELL, hi = Y + CELL, vertical = dir === 'up' || dir === 'down';
+  const second = w.stairs(x - (vertical ? 1 : 0), y - (vertical ? 0 : 1)) === dir ? 16 : 0;
+  const h = { up: [hi, Y, Y, hi], down: [Y, hi, hi, Y], left: [hi, hi, Y, Y], right: [Y, Y, hi, hi] }[dir];
+  const p = [[X, h[0], Z], [X, h[1], Z + CELL], [X + CELL, h[2], Z + CELL], [X + CELL, h[3], Z]];
+  const uv = vertical ? [[second, 0], [second, 16], [second + 16, 16], [second + 16, 0]] : [[second, 0], [second + 16, 0], [second + 16, 16], [second, 16]];
+  b.quad('escalier', p, uv);
+  // Joues laterales, pour ne pas voir sous la volee.
+  const side = (q: number[][]) => b.quad(`${biome}-paroi`, q, [[0, 0], [0, 32], [16, 32], [16, 0]]);
+  if (vertical) { side([p[0], [X, Y, Z], [X, Y, Z + CELL], p[1]]); side([p[3], [X + CELL, Y, Z], [X + CELL, Y, Z + CELL], p[2]]); }
+  else side([p[1], [X, Y, Z + CELL], [X + CELL, Y, Z + CELL], p[2]]);
+}
+
+/** Arbre de Platine (2x2 cases) : quatre couches inclinees, relevees sur les maps d'origine. [x, x, y et z proches, y et z loin, uv] */
+export const TREE = [
+  [0, 32, 1, 31, 1, 1, 34, 64, 28, 0],
+  [-4, 36, 7, 26, 27, -2, 22, 64, 64, 28],
+  [-1, 32, 18, 23, 36, -1, 0, 34, 30, 0],
+  [5, 27, 30, 18, 42, 0, 0, 22, 64, 42],
+];
+export const ROCK = [[0, 32, 1, 30, 26, 8, 0, 32, 32, 0]];
+export const BUSH = [[0, 16, 1, 15, 13, 4, 0, 16, 16, 0]];
+
+function cover(b: Builder, tex: string, x: number, y: number, level: number, layers: number[][]): void {
+  const X = x * CELL, Y = level * CELL, Z = y * CELL;
+  for (const [xa, xb, yn, zn, yf, zf, ua, ub, vn, vf] of layers)
+    b.quad(tex, [[X + xa, Y + yf, Z + zf], [X + xa, Y + yn, Z + zn], [X + xb, Y + yn, Z + zn], [X + xb, Y + yf, Z + zf]], [[ua, vf], [ua, vn], [ub, vn], [ub, vf]]);
+}

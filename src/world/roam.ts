@@ -1,0 +1,79 @@
+/** Pokemon sauvages visibles : chacun flane autour de sa touffe d'herbe. Propres a chaque joueur, sans affichage ici. */
+import type { Dir, Mon } from '../game/types.ts';
+import { DELTA, DIRS, type World } from './map.ts';
+
+export interface Roamer { mon: Mon; x: number; y: number; dir: Dir; home: [number, number]; /** Secondes avant le prochain mouvement. */ wait: number; age: number }
+export interface Around {
+  world: World; x: number; y: number;
+  /** Personnage sur la case. */
+  busy(x: number, y: number): boolean;
+  make(x: number, y: number): Mon;
+  random(): number;
+}
+const MOST = 7;
+/** Eloignement maximal du point d'apparition, et des hautes herbes. */
+const LEASH = 4, SPILL = 2;
+/** Demi-ecran, en cases : on n'apparait ni ne disparait sous les yeux du joueur. */
+const VIEW: [number, number] = [14, 9];
+const FAR = 26, LIFE = 150;
+
+/** Case ou un sauvage peut se tenir : herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
+export function roamable(w: World, x: number, y: number): boolean {
+  if (!w.open(x, y)) return false;
+  const t = w.terrain(x, y);
+  if (t === 'tall') return true;
+  if (t !== 'ground' && t !== 'flower' && t !== 'beach') return false;
+  if (w.map.wild) return true;
+  for (let dy = -SPILL; dy <= SPILL; dy++) for (let dx = -SPILL; dx <= SPILL; dx++) if (w.terrain(x + dx, y + dy) === 'tall') return true;
+  return false;
+}
+
+export class Roam {
+  readonly list: Roamer[] = [];
+  private clock = 0;
+  private fresh = true;
+
+  at(x: number, y: number): Roamer | undefined { return this.list.find(r => r.x === x && r.y === y); }
+  remove(r: Roamer): void { const i = this.list.indexOf(r); if (i >= 0) this.list.splice(i, 1); }
+  clear(): void { this.list.length = 0; this.fresh = true; this.clock = 0; }
+
+  /** Fait vivre les sauvages. Renvoie ceux qui ont bouge, et celui qui vient de toucher le joueur. */
+  tick(dt: number, a: Around): { moved: Roamer[]; touch: Roamer | null } {
+    for (const r of [...this.list]) {
+      r.age += dt;
+      const dx = Math.abs(r.x - a.x), dy = Math.abs(r.y - a.y), seen = dx <= VIEW[0] && dy <= VIEW[1];
+      if (Math.max(dx, dy) > FAR || (!seen && r.age > LIFE)) this.remove(r);
+    }
+    if ((this.clock -= dt) <= 0) { this.clock = 0.4; this.populate(a); }
+    const moved: Roamer[] = [];
+    let touch: Roamer | null = null;
+    for (const r of this.list) {
+      if ((r.wait -= dt) > 0) continue;
+      // Curieux : un joueur tout proche attire parfois leur attention.
+      const gx = a.x - r.x, gy = a.y - r.y, near = Math.abs(gx) + Math.abs(gy) <= 4 && a.random() < 0.3;
+      const dir = !near ? DIRS[Math.floor(a.random() * 4)] : Math.abs(gx) > Math.abs(gy) ? gx > 0 ? 'right' : 'left' : gy > 0 ? 'down' : 'up';
+      const [dx, dy] = DELTA[dir], x = r.x + dx, y = r.y + dy;
+      // Quelques pas de suite, puis une pause.
+      r.wait = a.random() < 0.45 ? 0.5 : 1.5 + a.random() * 4;
+      r.dir = dir;
+      moved.push(r);
+      if (x === a.x && y === a.y && a.world.move(r.x, r.y, dir) === 'walk') { touch = r; break; }
+      if (Math.max(Math.abs(x - r.home[0]), Math.abs(y - r.home[1])) > LEASH || a.world.move(r.x, r.y, dir, a.busy) !== 'walk' || !roamable(a.world, x, y) || this.at(x, y)) continue;
+      r.x = x; r.y = y;
+    }
+    return { moved, touch };
+  }
+
+  private populate(a: Around): void {
+    // A l'arrivee dans un lieu, tout le monde est deja la ; ensuite on n'apparait que hors de l'ecran.
+    const tries = this.fresh ? 150 : 12;
+    for (let k = 0; k < tries && this.list.length < MOST; k++) {
+      const dx = Math.floor(a.random() * 41) - 20, dy = Math.floor(a.random() * 29) - 14, x = a.x + dx, y = a.y + dy;
+      if (Math.abs(dx) + Math.abs(dy) < 5 || (!this.fresh && Math.abs(dx) <= VIEW[0] && Math.abs(dy) <= VIEW[1])) continue;
+      if (!a.world.open(x, y) || a.busy(x, y) || this.at(x, y) || (a.world.map.wild ? !roamable(a.world, x, y) : a.world.terrain(x, y) !== 'tall')) continue;
+      if (this.list.some(r => Math.max(Math.abs(r.home[0] - x), Math.abs(r.home[1] - y)) < 4)) continue;
+      this.list.push({ mon: a.make(x, y), x, y, dir: DIRS[Math.floor(a.random() * 4)], home: [x, y], wait: a.random() * 3, age: 0 });
+    }
+    this.fresh = false;
+  }
+}

@@ -1,0 +1,93 @@
+body { background: #e9eee8; font-size: 15px; }
+#app > p { padding: 2rem; }
+.editor { height: 100%; display: flex; flex-direction: column; }
+.editor > header { display: flex; align-items: center; gap: 1.2rem; padding: .5rem 1rem; background: var(--ink); color: #fff; }
+.editor > header h1 { font-size: 1.1rem; margin: 0; }
+.editor > header .tabs { gap: .3rem; }
+.editor > header button { color: var(--ink); }
+.editor > header button[aria-pressed=true] { color: #fff; }
+.editor > header a { color: #fff; margin-left: auto; }
+.bar { display: flex; align-items: center; gap: .5rem; padding: .45rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.bar .state { flex: 1; text-align: right; }
+.editor button, .editor .button { padding: .3rem .7rem; }
+.button { color: inherit; background: #fff; border: 2px solid var(--line); border-radius: 6px; text-decoration: none; }
+.editor select, .editor textarea { font: inherit; color: inherit; background: #fff; border: 2px solid var(--line); border-radius: 6px; padding: .3rem .4rem; width: 100%; }
+.bar select { width: auto; }
+.editor input:not([type=radio]) { padding: .3rem .45rem; }
+.editor input[type=checkbox] { width: auto; }
+.editor input[type=range] { padding: 0; border: 0; background: none; }
+.editor input[data-odd=true] { border-color: #d98000; }
+.editor input[data-bad=true] { border-color: var(--danger); background: #fff0ee; }
+.editor input::placeholder { color: #6d7c80; opacity: 1; }
+.editor label { display: block; }
+.check { display: flex !important; align-items: center; gap: .4rem; }
+.warn { color: #a34b00; }
+
+.split { flex: 1; min-height: 0; display: grid; grid-template-columns: 17rem 1fr; }
+.split > nav, .mapeditor > nav { overflow: auto; padding: .7rem; background: var(--paper); border-right: 1px solid var(--line); }
+.split > nav > button { display: flex; align-items: center; gap: .5rem; width: 100%; text-align: left; margin-top: .3rem; min-height: 2.8rem; }
+.split > nav .sprite { max-height: 2.4rem; }
+.split > nav h3 { margin: .9rem 0 .2rem; }
+.split small { display: block; }
+.split > main { overflow: auto; padding: 1rem 1.3rem 3rem; }
+.fields { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: end; margin-bottom: 1rem; }
+.fields > label { flex: 0 1 11rem; }
+.fields.lines > label { flex: 1 1 16rem; }
+.fields.small { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .6rem; margin: .4rem 0; }
+.chars { position: relative; }
+.chars > span { display: block; }
+.chars .grid { position: absolute; z-index: 5; top: 100%; left: 0; width: 34rem; max-width: 80vw; max-height: 22rem; overflow: auto; display: flex; flex-wrap: wrap; gap: 2px; background: var(--paper); border: 2px solid var(--line); border-radius: 6px; padding: .4rem; }
+.chars .grid button { padding: 2px; }
+.mapeditor .chars .grid { position: static; width: auto; }
+
+.tier { border-top: 2px solid var(--line); padding-top: .8rem; margin-top: 1.2rem; }
+.tier > header { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .7rem; }
+.tier > header h2 { margin: 0 auto 0 0; }
+.tier > header label { display: flex; align-items: center; gap: .4rem; }
+.tier > header input[type=number] { width: 4rem; }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: .8rem; }
+.team .add { border-style: dashed; min-height: 8rem; background: none; }
+.moncard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .7rem; }
+.moncard header { display: flex; gap: .6rem; align-items: center; }
+.moncard header > div { flex: 1; }
+.moncard header label { display: flex; align-items: center; gap: .4rem; }
+.moncard header label input { width: 5rem; }
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; margin: .4rem 0; }
+.moncard table { width: 100%; }
+.moncard th { text-align: left; font-weight: normal; }
+.moncard footer { display: flex; align-items: center; margin-top: .4rem; }
+.moncard footer label { margin-right: auto; }
+.preview { display: flex; flex-wrap: wrap; gap: 1rem; }
+.preview > span { display: flex; flex-direction: column; align-items: center; }
+
+.odds { border-collapse: collapse; width: 100%; max-width: 72rem; background: #fff; margin-bottom: 1rem; }
+.odds th { text-align: left; padding: .4rem .6rem; border-bottom: 2px solid var(--line); }
+.odds td { padding: .25rem .6rem; border-bottom: 1px solid #d5ddd8; vertical-align: middle; }
+.odds tr[data-off=true] { background: #eef0ee; }
+.odds tr[data-off=true] .who .sprite { opacity: .4; }
+.who { display: flex; align-items: center; gap: .6rem; min-width: 15rem; }
+.who > span:last-child { flex: 1; }
+.odds td input[type=number] { width: 5rem; }
+.chance { position: relative; min-width: 9rem; }
+.chance i { position: absolute; left: .6rem; top: 25%; bottom: 25%; max-width: calc(100% - 1.2rem); background: #a8d3c2; border-radius: 3px; }
+.chance span { position: relative; padding-left: .4rem; }
+
+.mapeditor { flex: 1; min-height: 0; display: grid; grid-template-columns: 17rem minmax(0, 1fr) clamp(18rem, 30vw, 34rem); }
+.mapeditor h3 { margin: .8rem 0 .3rem; }
+.mapeditor nav small, .mapeditor aside small { display: block; margin: .4rem 0; }
+.tools { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .4rem; }
+.palette { display: grid; gap: .2rem; margin-bottom: .5rem; }
+.palette button { text-align: left; }
+.inspector { border-top: 2px solid var(--line); margin-top: .6rem; display: grid; gap: .5rem; }
+.code { font-family: Consolas, monospace !important; font-size: .8rem !important; }
+.canvas { position: relative; overflow: hidden; background: #20262b; }
+.canvas canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.where { position: absolute; left: .5rem; bottom: .5rem; background: rgb(20 35 30 / .8); color: #fff; padding: .1rem .5rem; border-radius: 4px; pointer-events: none; }
+.where:empty { display: none; }
+.errors { position: absolute; right: .6rem; top: .6rem; max-width: 26rem; max-height: 60%; overflow: auto; background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: .7rem; }
+.errors > button { float: right; }
+.errors ul { padding-left: 1rem; margin: .4rem 0 0; }
+.errors li button { text-align: left; padding: 0; }
+.mapeditor > aside { padding: .7rem; background: var(--paper); border-left: 1px solid var(--line); overflow: auto; }
+.preview3d canvas { width: 100%; aspect-ratio: 4 / 3; display: block; background: #16261c; border-radius: 6px; margin: .4rem 0; }
+.preview3d label { display: flex; align-items: center; gap: .4rem; }

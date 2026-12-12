@@ -1,0 +1,9 @@
+[
+  {"badges":0,"items":["pokeball","potion","antidote","paralyzeheal","awakening","repel","oranberry"]},
+  {"badges":1,"items":["greatball","superpotion","burnheal","iceheal","nestball","healball","quickclaw","expshare"]},
+  {"badges":2,"items":["netball","duskball","quickball","xattack","xdefense","xspeed","xspatk","xspdef","xaccuracy","direhit","soothebell"]},
+  {"badges":3,"items":["hyperpotion","revive","fullheal","superrepel","repeatball","timerball","luxuryball","leftovers"]},
+  {"badges":4,"items":["ultraball","firestone","waterstone","thunderstone","leafstone","sunstone","moonstone","kingsrock","metalcoat","dragonscale","upgrade"]},
+  {"badges":6,"items":["maxpotion","maxrepel","ether","shinystone","duskstone","dawnstone","ovalstone","razorclaw","razorfang","protector","electirizer","magmarizer","dubiousdisc","reapercloth","prismscale","deepseatooth","deepseascale"]},
+  {"badges":8,"items":["fullrestore","luckyegg"]}
+]

@@ -1,0 +1,38 @@
+# Décisions
+
+| # | Décision | Raison |
+|---|---|---|
+| 1 | Rendu 3D comme Platine : modèles extraits de la ROM, personnages en sprites | Choix de Florian. Validé techniquement : 590/590 bâtiments et 666/666 maps lus |
+| 2 | GitHub Pages + P2P WebRTC (Trystero), sans serveur | Choix de Florian |
+| 3 | **Pas d'hôte** : maillage complet, chacun est autonome | Florian demandait un passage d'hôte sans coupure. Sans hôte, il n'y a rien à transférer, et seul un échange ou un combat en cours est touché par un départ |
+| 4 | Le jeu tourne toujours en local, le réseau ne fait que s'y ajouter | Perte réseau = retour en solo immédiat, sans écran d'erreur |
+| 5 | Sauvegardes IndexedDB avec copies tournantes, export/import JSON, un seul onglet actif | Priorité de Florian : aucune perte de données |
+| 6 | Échange en deux phases avec journal dans la sauvegarde | En cas de coupure au pire moment, l'échange est repris à la reconnexion. Dans le doute on préfère un doublon à une perte |
+| 7 | Graphismes extraits dans un pack séparé (`packs/`), hors dépôt et hors Pages | Un site Pages gratuit impose un dépôt public : y mettre les graphismes Nintendo expose à un retrait. Chaque joueur importe le pack une fois, il est gardé dans son navigateur |
+| 8 | Mécaniques de combat Gen 5 via `@pkmn/sim` (moteur de Pokémon Showdown, licence MIT) | Mécaniques complètes et éprouvées, 649 Pokémon |
+| 9 | Équipes des dresseurs par paliers de badges (`tiers`) : composition complète par palier, niveaux ajustés automatiquement entre deux paliers | Arènes dans n'importe quel ordre |
+| 10 | Une seule grande map, affichée par blocs de 32x32 cases comme Platine | Pas de chargement entre les zones, intérieurs en maps séparées |
+| 11 | Deux parties séparées par une chaîne continue, trois cols à 4 badges au choix | Florian voulait une meilleure articulation entre les arènes 1 à 4 et 5 à 8 |
+| 12 | Contenu ajouté petit à petit, région entière d'abord | Demande de Florian |
+| 13 | Rebords franchissables en sautant, dans toutes les directions, d'un seul niveau | Demande de Florian. Le générateur bloque par un buisson ou un caillou les sauts qui mèneraient dans un creux sans sortie |
+| 14 | Personnages dessinés à taille d'écran constante, calés sur les pixels (`flat` dans `scene.ts`) | La perspective les déformait en haut et en bas de l'écran |
+| 15 | Bâtiments laissés droits | Inclinaison essayée puis refusée par Florian : rendu bizarre |
+| 16 | Capture, objets, fuite ratée : choix `pass` ajouté au simulateur, calculs dans `src/game/growth.ts` | `@pkmn/sim` ne connaît que le combat pur |
+| 17 | Duel : chaque joueur simule, choix verrouillé (empreinte) puis révélé, équipes soignées et copiées | Pas de triche ni d'hôte, aucune conséquence sur la sauvegarde, coupure sans perte |
+| 18 | Centre Pokémon et Boutique utilisables depuis leur façade | En attendant les intérieurs |
+| 19 | Niveaux sauvages augmentés de 3 par badge | Région non linéaire |
+| 20 | Intérieurs partagés nommés par ville (`centre@salins`), sortie retrouvée par le bâtiment | Pas de changement de sauvegarde, et on ne voit que les joueurs du même Centre. Remplace la décision 18 |
+| 21 | Arènes à deux types : chaque Pokémon a au moins l'un des deux (contrôlé par test) | Demande de Florian |
+| 22 | Arène Vol et Roche au Plateau Cristallin | Plateau rocheux en altitude. À confirmer par Florian |
+| 23 | Personnage `template` (silhouette grise) pour tous les personnages importants | Florian les dessinera plus tard |
+| 24 | Énigmes remises à zéro à chaque entrée, et chargement d'une partie à l'entrée de la salle | Impossible de rester coincé, rien à sauvegarder |
+| 25 | Souterrain : map à l'échelle 1/2 sous la région, tunnel partie 1 vers partie 2 barré à 4 badges, égouts à part | Suit le croquis sans contourner les cols |
+| 26 | Plus de zone de démonstration : départ et tests sur Atomia | Demande de Florian |
+| 27 | Musiques jouées par un synthétiseur à partir des partitions et instruments des ROMs, dans le pack | 2,3 Mo pour 90 morceaux au lieu de dizaines de Mo d'audio, boucles exactes |
+| 28 | Heure, saison et météo calculées depuis l'horloge | Identiques chez tous sans rien échanger |
+| 29 | Une saison = un jour réel | Confirmé par Florian le 12/12/2026. Réglable (`seasonHours`) |
+| 30 | Sauvages visibles propres à chaque joueur | Aucun événement partagé, demande initiale |
+| 31 | Taux d'apparition par biome, remplacés par lieu si besoin | Région cohérente par défaut, réglage fin possible |
+| 32 | Éditeur en page locale seulement, qui écrit dans `content/` ; 30 copies par fichier dans `packs/copies/` | Rien à exporter à la main, et toute erreur se rattrape |
+| 33 | Une carte modifiée à la main n'est plus écrasée par son générateur (`edited`, `--force`) | Ne jamais perdre le travail de Florian |
+| 34 | Réveil au dernier Centre où l'on est entré, devant l'infirmière | Demande de Florian. Remplace le dernier lieu de soins |

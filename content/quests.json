@@ -1,0 +1,10 @@
+[
+  {
+    "id": "reperage",
+    "title": "Repérage des lieux",
+    "steps": [
+      { "text": "Parler au garçon de Port Alluvial et au randonneur du Quartier Atome-Sud, dans l'ordre de ton choix.", "done": { "all": [{ "flag": "reperage.port" }, { "flag": "reperage.atome-sud" }] } },
+      { "text": "Retourner voir la fille de Bourg Hydrogène.", "done": { "flag": "reperage.fin" } }
+    ]
+  }
+]

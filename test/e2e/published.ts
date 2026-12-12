@@ -1,0 +1,42 @@
+/** Site construit (`npx vite build && npx vite preview --port 5198`) : import du pack, partie, export puis import de la sauvegarde. */
+import { chromium } from 'playwright-core';
+
+const tmp = process.argv[2];
+const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await (await browser.newContext()).newPage();
+page.on('pageerror', e => { console.log('ERREUR', e.message); process.exitCode = 1; });
+page.on('console', m => { if (m.text().includes('Pas de musique')) { console.log('ERREUR', m.text()); process.exitCode = 1; } });
+// Ecoute la sortie audio : le site publie n'expose pas la musique.
+await page.addInitScript(() => {
+  const connect = AudioNode.prototype.connect as (n: AudioNode) => AudioNode;
+  (AudioNode.prototype as any).connect = function (this: AudioNode, to: AudioNode) { if (to === this.context.destination) { const a = this.context.createAnalyser(); connect.call(this, a); (window as any).ear = a; } return connect.call(this, to); };
+});
+page.on('dialog', d => void d.accept());
+const url = `http://localhost:5198/#salon=pub-${Math.random().toString(36).slice(2)}`;
+await page.goto(url);
+await page.getByText('Première visite').waitFor();
+const files = page.locator('input[type=file]');
+await files.setInputFiles({ name: 'x.pack', mimeType: '', buffer: Buffer.from('nimporte quoi') });
+await page.getByText("n'est pas un pack").waitFor();
+await files.setInputFiles('packs/hydrogen.pack');
+await page.getByRole('button', { name: 'Nouvelle partie' }).click();
+await page.getByLabel('Ton nom').fill('Pote');
+await page.getByRole('button', { name: /Commencer/ }).click();
+await page.locator('nav').waitFor({ timeout: 60_000 });
+await page.waitForFunction(() => { const a = (window as any).ear; if (!a) return false; const b = new Float32Array(2048); a.getFloatTimeDomainData(b); return b.some(v => Math.abs(v) > 0.005); }, undefined, { timeout: 20_000 });
+await page.getByRole('button', { name: 'Sauvegarde' }).click();
+const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Exporter/ }).click()]);
+await dl.saveAs(`${tmp}/export.json`);
+await page.reload();
+const save = page.locator('input[accept*=json]');
+await save.setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1}') });
+await page.getByText('Sauvegarde abîmée').waitFor();
+await page.getByRole('button', { name: /Continuer/ }).waitFor();
+await save.setInputFiles(`${tmp}/export.json`);
+await page.locator('nav').waitFor({ timeout: 60_000 });
+// Deuxieme onglet du meme navigateur : refuse tant que le premier est ouvert.
+const second = await page.context().newPage();
+await second.goto(url);
+await second.getByText('déjà ouvert').waitFor();
+await browser.close();
+console.log('OK');

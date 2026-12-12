@@ -1,0 +1,116 @@
+/** Types partages. Les especes, attaques, talents et objets utilisent les identifiants de Pokemon Showdown. */
+export type Dir = 'up' | 'down' | 'left' | 'right';
+export type Stats = { hp: number; atk: number; def: number; spa: number; spd: number; spe: number };
+export type StatusId = '' | 'brn' | 'par' | 'slp' | 'frz' | 'psn' | 'tox';
+
+export interface MoveSlot { id: string; pp: number }
+
+export interface Mon {
+  /** Unique et stable : sert a suivre un Pokemon a travers les echanges. */
+  uid: string;
+  species: string;
+  nickname?: string;
+  level: number;
+  exp: number;
+  nature: string;
+  ability: string;
+  gender: 'M' | 'F' | 'N';
+  shiny: boolean;
+  ivs: Stats;
+  evs: Stats;
+  moves: MoveSlot[];
+  hp: number;
+  status: StatusId;
+  item?: string;
+  /** Bonheur, de 0 a 255. */
+  friendship: number;
+  /** Ball de capture, si ce n'est pas une Poke Ball. */
+  ball?: string;
+  /** Dresseur d'origine. */
+  ot: { id: string; name: string };
+}
+
+export interface Position { map: string; x: number; y: number; dir: Dir }
+
+export interface PendingTrade { id: string; partner: string; partnerName: string; give: string; receive: Mon; at: number }
+
+export interface Save {
+  version: number;
+  playerId: string;
+  name: string;
+  look: 'hero' | 'heroine';
+  createdAt: number;
+  updatedAt: number;
+  playSeconds: number;
+  pos: Position;
+  party: Mon[];
+  box: Mon[];
+  bag: Record<string, number>;
+  money: number;
+  badges: string[];
+  flags: Record<string, number>;
+  /** Etape courante de chaque quete commencee. */
+  quests: Record<string, number>;
+  trades: { pending: PendingTrade[]; done: string[] };
+  /** Pokedex : 1 vu, 2 attrape, par espece. */
+  dex: Record<string, number>;
+  /** Dernier Centre Pokemon visite : on s'y reveille apres une defaite (voir refuge). */
+  home: Position;
+}
+
+export type Condition =
+  | { flag: string; min?: number }
+  | { badges: number }
+  | { badge: string }
+  | { item: string; count?: number }
+  | { quest: string; step?: number }
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition };
+
+/** Scripts de PNJ : suites de commandes, editables en JSON. */
+export type Command =
+  | { say: string }
+  | { set: string; value?: number }
+  | { give: string; count?: number }
+  | { quest: string }
+  | { heal: true }
+  | { shop: true }
+  | { badge: string }
+  | { battle: string; win?: Command[] }
+  | { if: Condition; then: Command[]; else?: Command[] };
+
+export interface Quest {
+  id: string;
+  title: string;
+  main?: boolean;
+  requires?: Condition;
+  steps: { text: string; done: Condition }[];
+}
+
+export interface TrainerMon {
+  species: string;
+  level: number;
+  moves: string[];
+  ability?: string;
+  nature?: string;
+  item?: string;
+  gender?: 'M' | 'F' | 'N';
+  shiny?: boolean;
+  ivs?: Partial<Stats>;
+  evs?: Partial<Stats>;
+}
+
+export interface Trainer {
+  id: string;
+  name: string;
+  class: string;
+  char: string;
+  money: number;
+  /** Repliques : avant le combat, en perdant, puis quand on lui reparle. */
+  lines?: { intro: string; lose: string; after: string };
+  /** Suite de la victoire : badge, objets... */
+  win?: Command[];
+  /** Equipes completes par nombre de badges du joueur, dans l'ordre croissant. */
+  tiers: { badges: number; team: TrainerMon[] }[];
+}
