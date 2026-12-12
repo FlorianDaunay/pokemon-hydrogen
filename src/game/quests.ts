@@ -32,6 +32,8 @@ export interface ScriptHost {
   /** Renvoie vrai si le joueur gagne. */
   battle(trainerId: string): Promise<boolean>;
   changed(): void;
+  /** Pokemon offert. */
+  receive?(species: string, level: number): void;
   /** Le joueur vient de recevoir quelque chose. */
   got?(what: 'item' | 'badge'): void;
 }
@@ -51,6 +53,9 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     if ('shop' in c) { await host.shop(); continue; }
     if ('set' in c) s.flags[c.set] = c.value ?? 1;
     else if ('give' in c) { s.bag[c.give] = (s.bag[c.give] ?? 0) + (c.count ?? 1); host.got?.('item'); }
+    else if ('take' in c) { const left = (s.bag[c.take] ?? 0) - (c.count ?? 1); if (left > 0) s.bag[c.take] = left; else delete s.bag[c.take]; }
+    else if ('money' in c) { s.money += c.money; host.got?.('item'); }
+    else if ('mon' in c) { host.receive?.(c.mon, c.level); host.got?.('item'); }
     else if ('quest' in c) s.quests[c.quest] ??= 0;
     else if ('badge' in c) { if (!s.badges.includes(c.badge)) s.badges.push(c.badge); host.got?.('badge'); }
     else host.heal();

@@ -4,6 +4,7 @@ import { saveMap } from '../save-map.ts';
 import { DELTA, DIRS, reachable, validateMap, World, type GameMap, type Npc, type PropKind } from '../../src/world/map.ts';
 import { hash, noise, segDist } from '../noise.ts';
 import { PEOPLE } from './people.ts';
+import { settle } from './settle.ts';
 import { BIOME_SEEDS, COAST, ISLANDS, NODES, PEAKS, POOLS, RIDGE, RIVERS, ROADS, SIZE, SKETCH, type Pt } from './plan.ts';
 
 const { w: W, h: H } = SIZE, N = W * H;
@@ -333,21 +334,7 @@ for (const g of gates) {
   }));
 }
 
-// --- 10. Habitants ---
-const doors = new Set(props.flatMap(p => Array.from({ length: kinds[p.model].w }, (_, k) => [1, 2].map(d => (p.y + kinds[p.model].h - 1 + d) * W + p.x + k)).flat()));
-for (const { area: zone, near, ...npc } of PEOPLE) {
-  const [cx, cy] = cellOf(near);
-  let best: { x: number; y: number; d: number } | null = null;
-  for (let y = cy - 25; y <= cy + 25; y++) for (let x = cx - 25; x <= cx + 25; x++) {
-    const d = Math.hypot(x - cx, y - cy), i = y * W + x;
-    if ((best && d >= best.d) || !inside(x, y) || areaNames[area[i]] !== zone || road[i] || doors.has(i)) continue;
-    // Tout est libre autour : personne ne bouche un passage.
-    if ([-1, 0, 1].every(dy => [-1, 0, 1].every(dx => { const j = i + dy * W + dx; return fixed[j] === fixed[i] && '.,tf'.includes(terrain[j]) && cover[j] === '.' && !busy[j] && level[j] === level[i]; }))) best = { x, y, d };
-  }
-  if (best) npcs.push({ ...npc, x: best.x, y: best.y }); else errors.push(`${zone} : pas de place pour ${npc.id}`);
-}
-
-// --- 11. Points de depart ---
+// --- 10. Points de depart ---
 const spawnAt = (id: string): { x: number; y: number } => { const [x, y] = nodes.get(id)!.c; return { x, y }; };
 const rows = (f: (i: number) => string) => Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => f(y * W + x)).join(''));
 const out: GameMap = {
@@ -374,9 +361,12 @@ for (let again = true; again;) {
   }
 }
 out.cover = rows(i => cover[i]);
+
+// --- Habitants ---
+errors.push(...settle(out, kinds, PEOPLE));
 console.log(`${blocked} receptions de saut bloquees`);
 
-// --- 12. Controles ---
+// --- 11. Controles ---
 errors.push(...validateMap(out, kinds));
 if (!errors.length) {
   const w = new World(out, kinds), guard = (badges: number) => {

@@ -1,0 +1,74 @@
+/** Le contenu se tient : chaque quete se finit, chaque nom existe, et rien n'est hors d'atteinte. */
+import { describe, expect, it } from 'vitest';
+import itemsJson from '../content/items.json';
+import questsJson from '../content/quests.json';
+import trainersJson from '../content/trainers.json';
+import { dex } from '../src/game/mons.ts';
+import { KINDS, MAPS } from '../src/game/places.ts';
+import { advanceQuests, check, runScript } from '../src/game/quests.ts';
+import { scriptFor } from '../src/game/trainers.ts';
+import type { Command, Condition, Quest, Save, Trainer } from '../src/game/types.ts';
+import { DELTA, reachable, World } from '../src/world/map.ts';
+
+const quests = questsJson as Quest[], trainers = trainersJson as Trainer[], npcs = Object.values(MAPS).flatMap(m => m.npcs);
+const of = (id: string) => trainers.find(t => t.id === id)!;
+const flat = (list: Command[]): Command[] => list.flatMap(c => [c, ...'if' in c ? [...flat(c.then), ...flat(c.else ?? [])] : 'battle' in c ? flat(c.win ?? []) : []]);
+const script = (n: typeof npcs[number]) => n.script ?? scriptFor(of(n.trainer!));
+const conditions = (c: Condition): Condition[] => [c, ...'all' in c ? c.all.flatMap(conditions) : 'any' in c ? c.any.flatMap(conditions) : 'not' in c ? conditions(c.not) : []];
+
+/** Un joueur qui parle a tout le monde, gagne tous ses combats et ne ferme jamais une porte. */
+async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
+  const save = { name: 'Flo', badges: Array(badges).fill('x'), flags: {}, quests: {}, bag: { antidote: 1 }, money: 0 } as unknown as Save, gifts: string[] = [];
+  const map = MAPS.atomia, w = new World(map, KINDS), guards = new Set(map.npcs.filter(n => n.id.startsWith('garde-') && check(n.when!, save)).map(n => `${n.x},${n.y}`));
+  const seen = reachable(w, map.spawns[0].x, map.spawns[0].y, (x, y) => guards.has(`${x},${y}`));
+  const people = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));
+  for (let before = ''; before !== JSON.stringify(save);) {
+    before = JSON.stringify(save);
+    for (const n of people) {
+      if (n.when && !check(n.when, save)) continue;
+      await runScript(script(n), { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); } });
+      advanceQuests(quests, save);
+    }
+  }
+  return { save, gifts };
+}
+const done = (s: Save) => quests.filter(q => (s.quests[q.id] ?? -1) >= q.steps.length).map(q => q.id).sort();
+
+describe('contenu', () => {
+  it('toutes les quêtes commencées sans badge se finissent sans badge', async () => {
+    const { save } = await play(0);
+    expect(done(save)).toEqual(Object.keys(save.quests).sort());
+    expect(done(save)).toEqual(['camp', 'colis', 'fossile', 'reaction', 'remede', 'reperage', 'reportage']);
+    expect(save.bag.antidote).toBeUndefined();
+  });
+  it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
+    const { save, gifts } = await play(4);
+    expect(done(save)).toEqual(quests.map(q => q.id).sort());
+    expect(gifts.sort()).toEqual(['archen', 'eevee']);
+  });
+  it('chaque drapeau attendu est posé quelque part', () => {
+    const all = npcs.flatMap(n => flat(script(n))), set = new Set([...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
+    const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
+    for (const c of wanted) if ('flag' in c) expect(set.has(c.flag), c.flag).toBe(true); else if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
+    for (const c of all) {
+      const item = 'give' in c ? c.give : 'take' in c ? c.take : null;
+      if (item) expect(item in itemsJson || dex.items.get(item).exists, item).toBe(true);
+      if ('mon' in c) expect(dex.species.get(c.mon).exists, c.mon).toBe(true);
+      if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
+    }
+  });
+  it('identifiants uniques, équipes valides et niveaux croissants', () => {
+    expect(new Set(MAPS.atomia.npcs.map(n => n.id)).size).toBe(MAPS.atomia.npcs.length);
+    expect(new Set(trainers.map(t => t.id)).size).toBe(trainers.length);
+    for (const t of trainers) {
+      let last = 0;
+      for (const k of t.tiers) {
+        expect(k.team.length > 0 && k.team.length <= 6, t.id).toBe(true);
+        for (const m of k.team) { const s = dex.species.get(m.species); expect(s.exists && s.num <= 649 && m.level <= 100, `${t.id} ${m.species}`).toBe(true); }
+        const top = Math.max(...k.team.map(m => m.level));
+        expect(top, t.id).toBeGreaterThan(last);
+        last = top;
+      }
+    }
+  });
+});

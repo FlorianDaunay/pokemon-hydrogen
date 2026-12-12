@@ -661,5 +661,2004 @@
     ]
    }
   ]
+ },
+ {
+  "id": "route1-ines",
+  "name": "Inès",
+  "class": "Fillette",
+  "char": "pl5",
+  "money": 16,
+  "lines": {
+   "intro": "Mon Pokémon est trop mignon pour perdre !",
+   "lose": "Il est quand même trop mignon.",
+   "after": "On s’entraîne tous les jours après le goûter."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "buneary",
+      "level": 6,
+      "moves": []
+     },
+     {
+      "species": "hoppip",
+      "level": 6,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "buneary",
+      "level": 30,
+      "moves": []
+     },
+     {
+      "species": "jumpluff",
+      "level": 30,
+      "moves": []
+     },
+     {
+      "species": "lopunny",
+      "level": 31,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route2-loic",
+  "name": "Loïc",
+  "class": "Pêcheur",
+  "char": "pl52",
+  "money": 24,
+  "lines": {
+   "intro": "Chut... Ah, trop tard, ça mordait presque. Tu vas m’occuper !",
+   "lose": "Encore un qui m’échappe.",
+   "after": "Il paraît qu’un jour, la pluie m’amènera le gros lot."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magikarp",
+      "level": 5,
+      "moves": []
+     },
+     {
+      "species": "magikarp",
+      "level": 6,
+      "moves": []
+     },
+     {
+      "species": "poliwag",
+      "level": 8,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "gyarados",
+      "level": 29,
+      "moves": []
+     },
+     {
+      "species": "whiscash",
+      "level": 30,
+      "moves": []
+     },
+     {
+      "species": "poliwrath",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 33,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route2-sarah",
+  "name": "Sarah",
+  "class": "Pique-Niqueuse",
+  "char": "pl51",
+  "money": 16,
+  "lines": {
+   "intro": "Un combat avant le dessert ?",
+   "lose": "J’ai renversé ma limonade...",
+   "after": "Attention, un type louche rôde plus haut, en uniforme."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "oddish",
+      "level": 7,
+      "moves": []
+     },
+     {
+      "species": "pidgey",
+      "level": 7,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "vileplume",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "pidgeotto",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "bellossom",
+      "level": 32,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route3-hugo",
+  "name": "Hugo",
+  "class": "Gamin",
+  "char": "pl4",
+  "money": 16,
+  "lines": {
+   "intro": "Moi, je connais tous les types par cœur ! Enfin, presque.",
+   "lose": "J’avais oublié celui-là.",
+   "after": "Feu, Eau, Plante, et après... ?"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "lillipup",
+      "level": 7,
+      "moves": []
+     },
+     {
+      "species": "patrat",
+      "level": 7,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "herdier",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "watchog",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "stoutland",
+      "level": 32,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route3-paul",
+  "name": "Paul",
+  "class": "Ouvrier",
+  "char": "pl38",
+  "money": 30,
+  "lines": {
+   "intro": "Pause de midi. Juste le temps d’un combat !",
+   "lose": "Retour au boulot.",
+   "after": "Le labo d’Atome-Sud embauche. Enfin, embauchait, avant les vols."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "machop",
+      "level": 8,
+      "moves": []
+     },
+     {
+      "species": "magnemite",
+      "level": 8,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "machamp",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "magneton",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 33,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route4-nathan",
+  "name": "Nathan",
+  "class": "Campeur",
+  "char": "pl50",
+  "money": 16,
+  "lines": {
+   "intro": "J’ai monté ma tente en trois minutes. Tu vas tomber plus vite !",
+   "lose": "Trois minutes aussi...",
+   "after": "La cheffe du camp est à Covalence. Dis-lui que c’était serré !"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "mankey",
+      "level": 9,
+      "moves": []
+     },
+     {
+      "species": "sentret",
+      "level": 9,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "primeape",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "furret",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "heracross",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route4-clara",
+  "name": "Clara",
+  "class": "Éleveuse",
+  "char": "pl12",
+  "money": 40,
+  "lines": {
+   "intro": "Mes Pokémon ont bien mangé, bien dormi. Et les tiens ?",
+   "lose": "Les tiens aussi, visiblement.",
+   "after": "Un Pokémon heureux se bat mieux. C’est prouvé."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "cherubi",
+      "level": 9,
+      "moves": []
+     },
+     {
+      "species": "happiny",
+      "level": 9,
+      "moves": []
+     },
+     {
+      "species": "mareep",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "cherrim",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "chansey",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "blissey",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route5-yvon",
+  "name": "Yvon",
+  "class": "Montagnard",
+  "char": "pl19",
+  "money": 32,
+  "lines": {
+   "intro": "La forêt, c’est comme la montagne, mais avec des arbres !",
+   "lose": "Je suis tombé de haut.",
+   "after": "Plus au sud, le plateau brille. Ne pars pas sans Potions."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "geodude",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "diglett",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "golem",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "dugtrio",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "rhyperior",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route5-maelle",
+  "name": "Maëlle",
+  "class": "Topdresseuse",
+  "char": "pl63",
+  "money": 60,
+  "lines": {
+   "intro": "Je n’ai pas perdu depuis le printemps. C’était hier, d’accord.",
+   "lose": "Bon. Le compteur repart de zéro.",
+   "after": "Change de Pokémon quand le type ne va pas. C’est tout le secret."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "ralts",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "gardevoir",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "arcanine",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route6-bastien",
+  "name": "Bastien",
+  "class": "Fermier",
+  "char": "pl39",
+  "money": 24,
+  "lines": {
+   "intro": "Tu marches dans mon champ ! Enfin, à côté.",
+   "lose": "Tu peux passer. À côté aussi.",
+   "after": "Les gens en uniforme ont piétiné mes semis. Va donc leur dire deux mots !"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "miltank",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "tauros",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "miltank",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "tauros",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "bouffalant",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route7-lucie",
+  "name": "Lucie",
+  "class": "Campeuse",
+  "char": "pl51",
+  "money": 16,
+  "lines": {
+   "intro": "Un feu de camp, des amis, un combat : la belle vie !",
+   "lose": "Il reste toujours le feu de camp.",
+   "after": "Le lac est juste à l’est. Au coucher du soleil, c’est le plus bel endroit d’Atomia."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sewaddle",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "deerling",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "leavanny",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "sawsbuck",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "sunflora",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route7-armand",
+  "name": "Armand",
+  "class": "Gentleman",
+  "char": "pl34",
+  "money": 100,
+  "lines": {
+   "intro": "Un duel entre gens de bonne compagnie ? Après vous.",
+   "lose": "Quelle élégance dans la victoire.",
+   "after": "Mon majordome m’attend quelque part. Ou l’inverse."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "glameow",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "snubbull",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "purugly",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "granbull",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "persian",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route8-kevin",
+  "name": "Kevin",
+  "class": "Cycliste",
+  "char": "pl36",
+  "money": 24,
+  "lines": {
+   "intro": "J’ai perdu mon vélo, mais pas ma vitesse !",
+   "lose": "À pied, je suis nettement moins bon.",
+   "after": "De Métropole au lac en deux minutes. À vélo, hein."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "doduo",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "ponyta",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "dodrio",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "rapidash",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "zebstrika",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route9-jade",
+  "name": "Jade",
+  "class": "Exploratrice",
+  "char": "pl48",
+  "money": 32,
+  "lines": {
+   "intro": "Port Alluvial d’un côté, le plateau de l’autre. Et toi au milieu !",
+   "lose": "Je note cette défaite dans mon carnet.",
+   "after": "Mon carnet dit : ne pas provoquer les inconnus."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sandshrew",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "drilbur",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sandslash",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "excadrill",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "hippowdon",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route9-ronan",
+  "name": "Ronan",
+  "class": "Marin",
+  "char": "pl54",
+  "money": 32,
+  "lines": {
+   "intro": "À terre, je m’ennuie. Distrais-moi !",
+   "lose": "Mal de terre...",
+   "after": "Le capitaine cherche quelqu’un pour un colis. Il est au port."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "wingull",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "krabby",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "tentacool",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "pelipper",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "kingler",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "tentacruel",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route10-simon",
+  "name": "Simon",
+  "class": "Campeur",
+  "char": "pl50",
+  "money": 16,
+  "lines": {
+   "intro": "Je garde le camp tout seul. Presque tout seul.",
+   "lose": "Le camp est mal gardé.",
+   "after": "La nuit, les bruits des Gorges font peur. Surtout le mien."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "nidoranm",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "sandile",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "nidoking",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "krokorok",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route11-odile",
+  "name": "Odile",
+  "class": "Dame Parasol",
+  "char": "pl13",
+  "money": 48,
+  "lines": {
+   "intro": "Entre marais et plateau, il faut savoir marcher avec grâce.",
+   "lose": "Et perdre avec grâce.",
+   "after": "La brume se lève toujours. Il suffit d’attendre."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "budew",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "lotad",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "roserade",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "ludicolo",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "lilligant",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route11-gregoire",
+  "name": "Grégoire",
+  "class": "Karatéka",
+  "char": "pl49",
+  "money": 24,
+  "lines": {
+   "intro": "Mille coups de poing par jour ! Tu veux les compter ?",
+   "lose": "Mille et un, et je tombe.",
+   "after": "Je reprends à zéro. Un. Deux. Trois..."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "tyrogue",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "timburr",
+      "level": 13,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "hitmonlee",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "conkeldurr",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "hitmontop",
+      "level": 38,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-route2",
+  "name": "???",
+  "class": "Sbire Atomic",
+  "char": "template",
+  "money": 36,
+  "lines": {
+   "intro": "Ce capteur ? Quel capteur ? Dégage, gamin !",
+   "lose": "D’accord, reprends-le ! On en a d’autres, de toute façon...",
+   "after": "La Team Atomic n’oublie pas."
+  },
+  "win": [
+   {
+    "give": "greatball",
+    "count": 2
+   },
+   {
+    "set": "reaction.route2"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "koffing",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "voltorb",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "koffing",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "muk",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-route6",
+  "name": "???",
+  "class": "Sbire Atomic",
+  "char": "template",
+  "money": 36,
+  "lines": {
+   "intro": "Encore un curieux. La boss a dit : pas de témoins. Enfin, pas trop.",
+   "lose": "Tiens, ton capteur. Moi, je rentre.",
+   "after": "La Team Atomic n’oublie pas."
+  },
+  "win": [
+   {
+    "give": "superpotion",
+    "count": 2
+   },
+   {
+    "set": "reaction.route6"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "grimer",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "elekid",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "grimer",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "toxicroak",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-metropole",
+  "name": "???",
+  "class": "Sbire Atomic",
+  "char": "template",
+  "money": 36,
+  "lines": {
+   "intro": "L’énergie, c’est l’avenir. Et l’avenir nous appartient !",
+   "lose": "Garde ton vieux capteur. La lieutenante réglera ça elle-même, au lac.",
+   "after": "La Team Atomic n’oublie pas."
+  },
+  "win": [
+   {
+    "give": "revive"
+   },
+   {
+    "set": "reaction.metropole"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "trubbish",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "magmortar",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-lieutenante",
+  "name": "???",
+  "class": "Lieutenante Atomic",
+  "char": "template",
+  "money": 90,
+  "lines": {
+   "intro": "C’est toi qui fais pleurer mes sbires ? Tu sais au moins ce que tu protèges ? Des villes qui ont froid, des usines à l’arrêt. Nous, nous avons la solution.",
+   "lose": "Tu te bats bien. Dommage que tu sois du mauvais côté. Nous avons déjà ce qu’il nous fallait.",
+   "after": "Nous nous reverrons."
+  },
+  "win": [
+   {
+    "set": "reaction.lieutenante"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 18,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 42,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 43,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "col-nord-marc",
+  "name": "Marc",
+  "class": "Karatéka",
+  "char": "pl49",
+  "money": 24,
+  "lines": {
+   "intro": "Le froid forge les poings !",
+   "lose": "Mes poings ont fondu.",
+   "after": "Plus haut, il y a une forge. Plus haut encore, la neige."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "machamp",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "hariyama",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "machamp",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "hariyama",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "conkeldurr",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "col-gorges-lea",
+  "name": "Léa",
+  "class": "Exploratrice",
+  "char": "pl48",
+  "money": 32,
+  "lines": {
+   "intro": "Tu as passé les gardes ? Alors tu vaux le coup !",
+   "lose": "Tu vaux vraiment le coup.",
+   "after": "Les Ruines d’Isotopia sont juste au nord. Des gens y creusent, et ce ne sont pas des archéologues."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sandslash",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "krokorok",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "gliscor",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "sandslash",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "gliscor",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "flygon",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "col-metropole-jules",
+  "name": "Jules",
+  "class": "Cycliste",
+  "char": "pl36",
+  "money": 24,
+  "lines": {
+   "intro": "Premier arrivé en haut du col ! Second, c’est toi.",
+   "lose": "Premier battu aussi.",
+   "after": "La descente vers Valence, c’est du bonheur."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "jolteon",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route12-adele",
+  "name": "Adèle",
+  "class": "Mademoiselle",
+  "char": "pl35",
+  "money": 160,
+  "lines": {
+   "intro": "Papa dit que tout s’achète. Pas les Badges, hélas.",
+   "lose": "Papa ne va pas être content.",
+   "after": "Les Collines sont charmantes par grand soleil. Emportez une ombrelle."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "persian",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "roserade",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "persian",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "roserade",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gardevoir",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route12-fabien",
+  "name": "Fabien",
+  "class": "Artiste",
+  "char": "pl42",
+  "money": 48,
+  "lines": {
+   "intro": "Ne bouge plus ! Voilà, tu es parfait en vaincu.",
+   "lose": "Je vais devoir refaire la toile.",
+   "after": "Le blanc des falaises, personne n’a jamais su le peindre."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "smeargle",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "beautifly",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "dustox",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "smeargle",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "beautifly",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "dustox",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "volcarona",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route13-noemie",
+  "name": "Noémie",
+  "class": "Topdresseuse",
+  "char": "pl63",
+  "money": 60,
+  "lines": {
+   "intro": "Montre-moi ce que valent tes Badges.",
+   "lose": "Ils valent cher.",
+   "after": "Les Sources sont au nord. L’air y sent le soufre, et les ennuis."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lucario",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "ninetales",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "lucario",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "ninetales",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "dragonite",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route14-igor",
+  "name": "Igor",
+  "class": "Costaud",
+  "char": "pl18",
+  "money": 32,
+  "lines": {
+   "intro": "J’ai porté un Grolem sur mon dos jusqu’ici !",
+   "lose": "Il va falloir le redescendre.",
+   "after": "Grolem dit que tu es un bon Dresseur. Je crois."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "golem",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "magmortar",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "golem",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "magmortar",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "emboar",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route14-estelle",
+  "name": "Estelle",
+  "class": "Scientifique",
+  "char": "pl28",
+  "money": 48,
+  "lines": {
+   "intro": "Hypothèse : tu vas perdre. Vérifions.",
+   "lose": "Hypothèse réfutée. C’est ça, la science.",
+   "after": "Les pompes des Sources ne figurent sur aucun plan. J’ai vérifié deux fois."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "klang",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "klang",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "metagross",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route15-axel",
+  "name": "Axel",
+  "class": "Skieur",
+  "char": "pl30",
+  "money": 32,
+  "lines": {
+   "intro": "Tu bloques la piste ! Combat !",
+   "lose": "Chute dans la dernière ligne droite...",
+   "after": "Le moniteur t’envoie ? Aïe. Dis-lui que j’arrive."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "mamoswine",
+      "level": 38,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "mamoswine",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "walrein",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route15-flora",
+  "name": "Flora",
+  "class": "Skieuse",
+  "char": "pl31",
+  "money": 32,
+  "lines": {
+   "intro": "Essaie de suivre le rythme !",
+   "lose": "Tu descends vite, toi.",
+   "after": "La poudreuse est parfaite aujourd’hui. Comme hier. Comme demain."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "snover",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "glalie",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "vanillish",
+      "level": 38,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "abomasnow",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "glalie",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "vanilluxe",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "froslass",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route16-victor",
+  "name": "Victor",
+  "class": "Montagnard",
+  "char": "pl19",
+  "money": 32,
+  "lines": {
+   "intro": "Je suis passé par les trois cols, rien que pour comparer !",
+   "lose": "Le quatrième, c’était toi.",
+   "after": "Le plus beau, c’est celui des Gorges. Le plus dur aussi."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "steelix",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "donphan",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "steelix",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "donphan",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "rhyperior",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "route17-diane",
+  "name": "Diane",
+  "class": "Éleveuse",
+  "char": "pl12",
+  "money": 40,
+  "lines": {
+   "intro": "Mes Pokémon sont nerveux depuis qu’on approche du Cratère.",
+   "lose": "Ça les a calmés. Merci.",
+   "after": "Ils refusent d’avancer plus loin. Ils sentent quelque chose sous la terre."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "ampharos",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "altaria",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "ampharos",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "altaria",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "togekiss",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-isotopia",
+  "name": "???",
+  "class": "Capitaine Atomic",
+  "char": "template",
+  "money": 70,
+  "lines": {
+   "intro": "Ces ruines appartiennent à la Team Atomic. Les anciens savaient. Nous allons finir leur travail !",
+   "lose": "Garde tes vieilles pierres. Nous avons déjà copié les plans.",
+   "after": "La Team Atomic n’oublie pas."
+  },
+  "win": [
+   {
+    "give": "rarecandy"
+   },
+   {
+    "set": "fission.isotopia"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "muk",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 40,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "muk",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "aggron",
+      "level": 51,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-alkali",
+  "name": "???",
+  "class": "Capitaine Atomic",
+  "char": "template",
+  "money": 70,
+  "lines": {
+   "intro": "Ces pompes refroidissent quelque chose que tu ne veux pas voir exploser. Alors, recule.",
+   "lose": "Tu as coupé les pompes ?! Tu ne sais pas ce que tu viens de faire...",
+   "after": "La Team Atomic n’oublie pas."
+  },
+  "win": [
+   {
+    "give": "rarecandy"
+   },
+   {
+    "set": "fission.alkali"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "weezing",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "torkoal",
+      "level": 39,
+      "moves": []
+     },
+     {
+      "species": "magmortar",
+      "level": 40,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "weezing",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "torkoal",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "magmortar",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "camerupt",
+      "level": 51,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-roxane",
+  "name": "Roxane",
+  "class": "Topdresseuse",
+  "char": "pl63",
+  "money": 60,
+  "lines": {
+   "intro": "Huit Badges, et encore du chemin. Le dernier obstacle, c’est moi !",
+   "lose": "La voie est libre.",
+   "after": "Respire. La Ligue ne s’enfuira pas."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "garchomp",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "arcanine",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "salamence",
+      "level": 57,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-edgar",
+  "name": "Edgar",
+  "class": "Topdresseur",
+  "char": "pl62",
+  "money": 60,
+  "lines": {
+   "intro": "Je m’entraîne ici depuis un an. Tu comptes passer en un jour ?",
+   "lose": "En un jour. Incroyable.",
+   "after": "Encore un an, et je tente la Ligue. Promis."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "gengar",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "tyranitar",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "scizor",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "hydreigon",
+      "level": 57,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

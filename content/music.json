@@ -69,7 +69,7 @@
  },
  "spotted": {
   "default": "pl.EYE_BOY",
-  "Gamin": "pl.EYE_KID",
+  "Fillette": "pl.EYE_GIRL", "Pique-Niqueuse": "pl.EYE_GIRL", "Campeuse": "pl.EYE_GIRL", "Campeur": "pl.EYE_KID", "Éleveuse": "pl.EYE_LADY", "Dame Parasol": "pl.EYE_LADY", "Mademoiselle": "pl.EYE_LADY", "Ouvrier": "pl.EYE_MOUNT", "Pêcheur": "pl.EYE_MOUNT", "Marin": "pl.EYE_MOUNT", "Costaud": "pl.EYE_MOUNT", "Karatéka": "pl.EYE_SPORT", "Cycliste": "pl.EYE_SPORT", "Skieur": "pl.EYE_SPORT", "Skieuse": "pl.EYE_SPORT", "Topdresseur": "pl.EYE_ELITE", "Topdresseuse": "pl.EYE_ELITE", "Gamin": "pl.EYE_KID",
   "Montagnard": "pl.EYE_MOUNT",
   "Exploratrice": "pl.EYE_GIRL",
   "Ornithologue": "pl.EYE_SPORT",

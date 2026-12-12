@@ -73,6 +73,11 @@ export type Command =
   | { say: string }
   | { set: string; value?: number }
   | { give: string; count?: number }
+  /** Retire un objet du sac. A proteger par une condition `item`. */
+  | { take: string; count?: number }
+  | { money: number }
+  /** Pokemon offert : dans l'equipe s'il y a de la place, sinon dans les boites. */
+  | { mon: string; level: number }
   | { quest: string }
   | { heal: true }
   | { shop: true }

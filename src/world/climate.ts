@@ -2,7 +2,8 @@
  * Heure, saison et meteo, calculees depuis l'horloge : tous les joueurs voient la meme chose sans rien echanger.
  * Reglages dans content/climate.json.
  */
-import data from '../../content/climate.json';
+// `with` : les outils lancent ce fichier directement avec Node.
+import data from '../../content/climate.json' with { type: 'json' };
 
 export type Season = 'printemps' | 'ete' | 'automne' | 'hiver';
 export type Weather = keyof typeof data.weathers;

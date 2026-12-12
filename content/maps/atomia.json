@@ -2560,6 +2560,1752 @@
    "trainer": "route1-tom",
    "x": 335,
    "y": 230
+  },
+  {
+   "id": "professeure",
+   "char": "template",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "reaction.fin"
+     },
+     "then": [
+      {
+       "say": "Mon collègue t’attend à Valence, derrière la Dorsale. Sois prudent."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "reaction",
+        "step": 2
+       },
+       "then": [
+        {
+         "say": "Mes capteurs ! Et tu as tenu tête à une de leurs lieutenants ? Incroyable."
+        },
+        {
+         "say": "Regarde les relevés : ils cherchent une source d’énergie enfouie sous le Cratère de l’Atome, de l’autre côté de la Dorsale."
+        },
+        {
+         "say": "Les cols n’ouvrent qu’aux Dresseurs qui ont 4 Badges. Prends ceci, et va voir mon collègue à Valence quand tu y seras."
+        },
+        {
+         "give": "expshare"
+        },
+        {
+         "give": "rarecandy",
+         "count": 2
+        },
+        {
+         "set": "reaction.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "reaction"
+         },
+         "then": [
+          {
+           "say": "La Team Atomic a été vue sur la Route 2, sur la Route 6 et à Métropole. Si tu as déjà tout récupéré, quelqu’un d’important risque de t’attendre au Lac Central."
+          }
+         ],
+         "else": [
+          {
+           "say": "Je dirige le laboratoire d’Atome-Sud. Trois de mes capteurs d’énergie ont été volés cette semaine."
+          },
+          {
+           "say": "À chaque fois, des gens en uniforme traînaient à côté : la Team Atomic. On les a revus sur la Route 2, sur la Route 6 et à Métropole."
+          },
+          {
+           "say": "La police ne me croit pas. Toi, {joueur}, tu as l’air de savoir te défendre. Commence par où tu veux !"
+          },
+          {
+           "quest": "reaction"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 362,
+   "y": 272
+  },
+  {
+   "id": "atomic-route2",
+   "char": "template",
+   "dir": "up",
+   "trainer": "atomic-route2",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "not": {
+     "flag": "reaction.route2"
+    }
+   },
+   "x": 310,
+   "y": 277
+  },
+  {
+   "id": "atomic-route6",
+   "char": "template",
+   "dir": "right",
+   "trainer": "atomic-route6",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "not": {
+     "flag": "reaction.route6"
+    }
+   },
+   "x": 143,
+   "y": 186
+  },
+  {
+   "id": "atomic-metropole",
+   "char": "template",
+   "dir": "down",
+   "trainer": "atomic-metropole",
+   "when": {
+    "not": {
+     "flag": "reaction.metropole"
+    }
+   },
+   "x": 329,
+   "y": 179
+  },
+  {
+   "id": "atomic-lieutenante",
+   "char": "template",
+   "dir": "down",
+   "trainer": "atomic-lieutenante",
+   "when": {
+    "all": [
+     {
+      "quest": "reaction",
+      "step": 1
+     },
+     {
+      "not": {
+       "flag": "reaction.lieutenante"
+      }
+     }
+    ]
+   },
+   "x": 266,
+   "y": 181
+  },
+  {
+   "id": "collegue",
+   "char": "pl27",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "fission.fin"
+     },
+     "then": [
+      {
+       "say": "Je travaille toujours sur l’entrée du quartier général. Continue à entraîner ton équipe !"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "fission",
+        "step": 2
+       },
+       "then": [
+        {
+         "say": "Une machine sous le Cratère, qui aspire l’énergie des Pokémon ? C’est encore pire que ce que je craignais."
+        },
+        {
+         "say": "Leur quartier général doit être là-dessous. Je cherche un moyen d’ouvrir l’entrée. En attendant, garde ceci : tu en auras besoin."
+        },
+        {
+         "give": "rarecandy",
+         "count": 3
+        },
+        {
+         "give": "maxrevive",
+         "count": 2
+        },
+        {
+         "set": "fission.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "fission"
+         },
+         "then": [
+          {
+           "say": "Un capitaine aux Ruines d’Isotopia, une capitaine aux Sources d’Alkali. Ensuite, va jeter un œil au Cratère de l’Atome."
+          }
+         ],
+         "else": [
+          {
+           "say": "C’est toi qui as récupéré les capteurs d’Atome-Sud ? On m’a prévenu de ton arrivée."
+          },
+          {
+           "say": "La Team Atomic fouille les Ruines d’Isotopia et pompe les Sources d’Alkali. Chaque équipe obéit à un capitaine."
+          },
+          {
+           "say": "Sans ces deux chantiers, leur projet sous le Cratère prendra des mois de retard."
+          },
+          {
+           "quest": "fission"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 412,
+   "y": 159
+  },
+  {
+   "id": "atomic-isotopia",
+   "char": "template",
+   "dir": "down",
+   "trainer": "atomic-isotopia",
+   "when": {
+    "not": {
+     "flag": "fission.isotopia"
+    }
+   },
+   "x": 480,
+   "y": 222
+  },
+  {
+   "id": "atomic-alkali",
+   "char": "template",
+   "dir": "down",
+   "trainer": "atomic-alkali",
+   "when": {
+    "not": {
+     "flag": "fission.alkali"
+    }
+   },
+   "x": 444,
+   "y": 107
+  },
+  {
+   "id": "transfuge",
+   "char": "template",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "fission"
+       },
+       {
+        "not": {
+         "flag": "fission.cratere"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Chut ! J’étais avec eux. Je n’en peux plus."
+      },
+      {
+       "say": "Sous nos pieds, la boss fait construire un réacteur. Il se nourrit de l’énergie des Pokémon. Elle dit que la région n’aura plus jamais froid..."
+      },
+      {
+       "say": "Elle y croit vraiment, c’est ça le pire. Répète-le à quelqu’un qui pourra l’arrêter."
+      },
+      {
+       "set": "fission.cratere"
+      }
+     ],
+     "else": [
+      {
+       "say": "Cet endroit vibre jour et nuit. Je ne devrais pas être ici, et toi non plus."
+      }
+     ]
+    }
+   ],
+   "x": 425,
+   "y": 202
+  },
+  {
+   "id": "capitaine-port",
+   "char": "pl54",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "colis.fin"
+     },
+     "then": [
+      {
+       "say": "Bon vent, {joueur} !"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "colis",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Elle l’a bien reçu ? Merci ! Tiens, ça flotte et ça attrape tout ce qui nage."
+        },
+        {
+         "give": "netball",
+         "count": 5
+        },
+        {
+         "set": "colis.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "colis"
+         },
+         "then": [
+          {
+           "say": "La fleuriste habite à Métropole. Elle porte une ombrelle, tu ne peux pas la rater."
+          }
+         ],
+         "else": [
+          {
+           "say": "J’ai un colis pour la fleuriste de Métropole, mais je ne peux pas quitter mon bateau."
+          },
+          {
+           "say": "Tu me rendrais service ? Attention, c’est fragile."
+          },
+          {
+           "quest": "colis"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 288,
+   "y": 289
+  },
+  {
+   "id": "fleuriste",
+   "char": "pl53",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "colis"
+       },
+       {
+        "not": {
+         "flag": "colis.remis"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Un colis du port ? Mes graines ! Elles viennent de très loin."
+      },
+      {
+       "say": "Dis au marin que tout est arrivé entier."
+      },
+      {
+       "set": "colis.remis"
+      }
+     ],
+     "else": [
+      {
+       "say": "Au printemps, les pétales volent jusque dans la ville. Reviens un jour de beau temps."
+      }
+     ]
+    }
+   ],
+   "x": 306,
+   "y": 180
+  },
+  {
+   "id": "enfant-malade",
+   "char": "pl6",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "remede.fin"
+     },
+     "then": [
+      {
+       "say": "Mon Axoloto court partout maintenant. Enfin... il essaie."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "remede"
+       },
+       "then": [
+        {
+         "if": {
+          "item": "antidote"
+         },
+         "then": [
+          {
+           "say": "Un Antidote ! Je peux vraiment le prendre ?"
+          },
+          {
+           "take": "antidote"
+          },
+          {
+           "say": "Regarde, il va déjà mieux ! Mon papi m’avait donné ça, mais c’est à toi maintenant."
+          },
+          {
+           "give": "bigmushroom"
+          },
+          {
+           "give": "duskball",
+           "count": 3
+          },
+          {
+           "set": "remede.fin"
+          }
+         ],
+         "else": [
+          {
+           "say": "Mon Axoloto a toujours mal... Un Antidote, ça se trouve à la Boutique."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "Mon Axoloto a mangé une baie bizarre, il est empoisonné..."
+        },
+        {
+         "say": "Tu n’aurais pas un Antidote, s’il te plaît ?"
+        },
+        {
+         "quest": "remede"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 106,
+   "y": 184
+  },
+  {
+   "id": "reporter",
+   "char": "pl20",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "reportage.fin"
+     },
+     "then": [
+      {
+       "say": "Mon reportage passe en boucle à la télé du Centre. Enfin, quand elle marche."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "reportage",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Quels récits ! La légende du lac, le chant des cristaux, l’empreinte géante... Voilà ta part !"
+        },
+        {
+         "money": 5000
+        },
+        {
+         "give": "soothebell"
+        },
+        {
+         "set": "reportage.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "reportage"
+         },
+         "then": [
+          {
+           "say": "Il me faut le Lac Central, le Plateau Cristallin et les Gorges Anciennes. L’ordre m’est égal, c’est au montage que tout se joue !"
+          }
+         ],
+         "else": [
+          {
+           "say": "Je prépare un reportage : « Atomia vue par ses habitants »."
+          },
+          {
+           "say": "Il me faut un témoignage du Lac Central, un du Plateau Cristallin et un des Gorges Anciennes. Tu t’en charges ?"
+          },
+          {
+           "quest": "reportage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 322,
+   "y": 164
+  },
+  {
+   "id": "temoin-lac",
+   "char": "pl16",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "reportage"
+       },
+       {
+        "not": {
+         "flag": "reportage.lac"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Un témoignage pour la télé ? On raconte que le lac s’est rempli en une seule nuit."
+      },
+      {
+       "say": "Au matin, un Pokémon que personne n’avait jamais vu buvait au bord. Moi, je l’ai vu. Enfin, mon grand-père."
+      },
+      {
+       "set": "reportage.lac"
+      }
+     ],
+     "else": [
+      {
+       "say": "Assieds-toi, écoute l’eau. Les Pokémon aussi viennent ici pour ça."
+      }
+     ]
+    }
+   ],
+   "x": 261,
+   "y": 184
+  },
+  {
+   "id": "temoin-plateau",
+   "char": "pl17",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "reportage"
+       },
+       {
+        "not": {
+         "flag": "reportage.plateau"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Ici, les cristaux chantent quand le vent tourne. Chaque famille reconnaît sa note."
+      },
+      {
+       "say": "Dis-le dans ton reportage : il faut venir les écouter en silence."
+      },
+      {
+       "set": "reportage.plateau"
+      }
+     ],
+     "else": [
+      {
+       "say": "L’Arène ? On y grimpe, on y pousse, on s’y envole. Prends des forces avant d’y entrer."
+      }
+     ]
+    }
+   ],
+   "x": 196,
+   "y": 278
+  },
+  {
+   "id": "temoin-gorges",
+   "char": "pl48",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "reportage"
+       },
+       {
+        "not": {
+         "flag": "reportage.gorges"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "J’ai trouvé une empreinte au fond des Gorges. Trois doigts, et plus grande que moi !"
+      },
+      {
+       "say": "Elle est vieille de plusieurs millions d’années. Enfin... j’espère."
+      },
+      {
+       "set": "reportage.gorges"
+      }
+     ],
+     "else": [
+      {
+       "say": "Les Gorges se sont creusées toutes seules, goutte après goutte. Ça rend patient."
+      }
+     ]
+    }
+   ],
+   "x": 415,
+   "y": 278
+  },
+  {
+   "id": "chef-camp",
+   "char": "pl40",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "camp.fin"
+     },
+     "then": [
+      {
+       "say": "Le feu de camp est toujours allumé pour toi."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "camp",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Tous les trois ? Ils m’ont dit que c’était serré. Ils mentent très mal."
+        },
+        {
+         "give": "superpotion",
+         "count": 5
+        },
+        {
+         "give": "revive",
+         "count": 2
+        },
+        {
+         "set": "camp.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "camp"
+         },
+         "then": [
+          {
+           "say": "Route 4, Route 7 et Route 10. Bats les trois, dans l’ordre que tu veux !"
+          }
+         ],
+         "else": [
+          {
+           "say": "Trois de mes campeurs s’entraînent sur les routes : la Route 4, la Route 7 et la Route 10."
+          },
+          {
+           "say": "Va donc leur lancer un défi, ça les changera de moi. Si tu les bats tous les trois, je te donne de quoi soigner une équipe."
+          },
+          {
+           "quest": "camp"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 196,
+   "y": 181
+  },
+  {
+   "id": "eleveuse",
+   "char": "pl39",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "evoli.donne"
+     },
+     "then": [
+      {
+       "say": "Évoli change selon ce qu’il vit avec toi : une pierre, l’heure, le lieu, ton affection... Ne te presse pas."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "badges": 2
+       },
+       "then": [
+        {
+         "say": "Deux Badges, déjà ? Alors tu sais t’occuper d’un Pokémon."
+        },
+        {
+         "say": "Cet Évoli attend quelqu’un comme toi. Prends-en soin !"
+        },
+        {
+         "mon": "eevee",
+         "level": 15
+        },
+        {
+         "set": "evoli.donne"
+        }
+       ],
+       "else": [
+        {
+         "say": "J’ai un Évoli qui cherche une famille. Je le confierai à quelqu’un d’expérimenté : reviens avec 2 Badges."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 190,
+   "y": 168
+  },
+  {
+   "id": "paleontologue",
+   "char": "pl28",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "fossile.fin"
+     },
+     "then": [
+      {
+       "say": "Comment va le petit Arkéapti ? J’ai des millions d’années de questions à lui poser."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "fossile",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Tu as les deux ! Recule un peu, ça va faire du bruit..."
+        },
+        {
+         "say": "Il est vivant ! Un Arkéapti ! Il te regarde déjà comme si tu étais sa mère. Il est à toi."
+        },
+        {
+         "mon": "archen",
+         "level": 20
+        },
+        {
+         "set": "fossile.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "fossile"
+         },
+         "then": [
+          {
+           "say": "La roche ambrée : l’ouvrier de la Route 10. Les réglages : le technicien du Quartier Atome-Sud."
+          }
+         ],
+         "else": [
+          {
+           "say": "J’ai là un fossile magnifique, mais il me manque deux choses pour le réveiller."
+          },
+          {
+           "say": "Une roche ambrée que ramasse l’ouvrier de la Route 10, et les réglages de la machine, que connaît le technicien d’Atome-Sud."
+          },
+          {
+           "quest": "fossile"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 424,
+   "y": 271
+  },
+  {
+   "id": "ouvrier",
+   "char": "pl38",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "fossile"
+       },
+       {
+        "not": {
+         "flag": "fossile.roche"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Une roche ambrée ? J’en ai plein les poches. Prends la plus jolie !"
+      },
+      {
+       "set": "fossile.roche"
+      }
+     ],
+     "else": [
+      {
+       "say": "Je casse des cailloux toute la journée. Le soir, je les compte. J’en suis à douze mille."
+      }
+     ]
+    }
+   ],
+   "x": 395,
+   "y": 282
+  },
+  {
+   "id": "technicien",
+   "char": "pl27",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "fossile"
+       },
+       {
+        "not": {
+         "flag": "fossile.reglages"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Les réglages pour réveiller un fossile ? Trois tours à gauche, un à droite, et on retient son souffle. Note bien !"
+      },
+      {
+       "set": "fossile.reglages"
+      }
+     ],
+     "else": [
+      {
+       "say": "Dans ce quartier, tout tourne à l’énergie du labo. Même les réverbères ont un diplôme."
+      }
+     ]
+    }
+   ],
+   "x": 373,
+   "y": 278
+  },
+  {
+   "id": "facteur",
+   "char": "pl361",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "courrier.fin"
+     },
+     "then": [
+      {
+       "say": "Le courrier passe toujours, {joueur}. Toujours."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "courrier",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Elle a pleuré de joie ? Voilà pourquoi je fais ce métier. Prends ça, je l’ai trouvé sur la route."
+        },
+        {
+         "give": "sunstone"
+        },
+        {
+         "give": "maxpotion",
+         "count": 2
+        },
+        {
+         "set": "courrier.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "courrier"
+         },
+         "then": [
+          {
+           "say": "La lettre est pour la vieille dame des Cimes d’Aurore, tout au nord-ouest."
+          }
+         ],
+         "else": [
+          {
+           "say": "Il me reste une lettre pour les Cimes d’Aurore, et la neige a eu raison de mes chaussures."
+          },
+          {
+           "say": "Elle est pour une dame qui n’a pas eu de nouvelles de son fils depuis l’hiver. Tu veux bien la porter ?"
+          },
+          {
+           "quest": "courrier"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 510,
+   "y": 178
+  },
+  {
+   "id": "vieille-dame",
+   "char": "pl17",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "courrier"
+       },
+       {
+        "not": {
+         "flag": "courrier.remis"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Une lettre ? De mon fils ? Donne, donne vite !"
+      },
+      {
+       "say": "Il va bien ! Il travaille dans une grande entreprise d’énergie, sous un cratère... Il dit qu’il ne peut pas en parler."
+      },
+      {
+       "set": "courrier.remis"
+      }
+     ],
+     "else": [
+      {
+       "say": "La nuit, le ciel danse au-dessus des Cimes. On oublie le froid."
+      }
+     ]
+    }
+   ],
+   "x": 182,
+   "y": 112
+  },
+  {
+   "id": "historienne",
+   "char": "pl15",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "isotopia.fin"
+     },
+     "then": [
+      {
+       "say": "L’histoire se répète toujours, sauf quand quelqu’un l’a lue."
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "isotopia",
+        "step": 2
+       },
+       "then": [
+        {
+         "say": "« Nous avons réveillé la lumière sous la montagne, et la lumière avait faim. »"
+        },
+        {
+         "say": "Alors Isotopia avait trouvé la même énergie que la Team Atomic... Il faut que je publie tout ça. Merci, {joueur} !"
+        },
+        {
+         "give": "dawnstone"
+        },
+        {
+         "money": 8000
+        },
+        {
+         "set": "isotopia.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "isotopia"
+         },
+         "then": [
+          {
+           "say": "D’abord l’inscription, aux Ruines d’Isotopia. Puis le sage, aux Monts Métalliques."
+          }
+         ],
+         "else": [
+          {
+           "say": "J’étudie Isotopia, la cité disparue. Personne ne sait pourquoi ses habitants sont partis."
+          },
+          {
+           "say": "L’archéologue des Ruines a relevé une inscription. Le vieux sage des Monts Métalliques est le dernier à savoir la lire."
+          },
+          {
+           "quest": "isotopia"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 419,
+   "y": 151
+  },
+  {
+   "id": "archeologue",
+   "char": "pl19",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "isotopia"
+       },
+       {
+        "not": {
+         "flag": "isotopia.inscription"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "L’inscription ? La voilà, recopiée avec soin. Je n’en comprends pas un mot."
+      },
+      {
+       "set": "isotopia.inscription"
+      }
+     ],
+     "else": [
+      {
+       "say": "Ces murs n’ont pas brûlé, ils ont fondu. Je n’aime pas ça du tout."
+      }
+     ]
+    }
+   ],
+   "x": 475,
+   "y": 227
+  },
+  {
+   "id": "sage",
+   "char": "pl143",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "isotopia",
+        "step": 1
+       },
+       {
+        "not": {
+         "flag": "isotopia.traduction"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "Cette écriture... Mon grand-père me l’a apprise."
+      },
+      {
+       "say": "Elle parle d’une lumière affamée, sous la montagne. Je t’écris la traduction. Ne la lis pas la nuit."
+      },
+      {
+       "set": "isotopia.traduction"
+      }
+     ],
+     "else": [
+      {
+       "say": "Le métal garde la mémoire de tous ceux qui l’ont forgé. Les vieilles écritures aussi."
+      }
+     ]
+    }
+   ],
+   "x": 320,
+   "y": 94
+  },
+  {
+   "id": "moniteur",
+   "char": "pl30",
+   "dir": "down",
+   "script": [
+    {
+     "if": {
+      "flag": "descente.fin"
+     },
+     "then": [
+      {
+       "say": "La neige fraîche, c’est la meilleure. Tu verras, en hiver il y en a partout !"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "descente",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "Ils sont revenus au pas de course. Bien joué ! Voilà une pierre que j’ai trouvée sous la neige."
+        },
+        {
+         "give": "shinystone"
+        },
+        {
+         "give": "fullheal",
+         "count": 3
+        },
+        {
+         "set": "descente.fin"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "descente"
+         },
+         "then": [
+          {
+           "say": "Mes deux élèves sont sur la Route 15. Un grand et une rapide."
+          }
+         ],
+         "else": [
+          {
+           "say": "Tu viens par la Route 15 ? Mes deux élèves y traînent au lieu de s’entraîner. Bats-les tous les deux, ça leur remettra les idées au froid !"
+          },
+          {
+           "quest": "descente"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "x": 174,
+   "y": 102
+  },
+  {
+   "id": "hydrogene-papi",
+   "char": "pl16",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Les Pokémon se promènent en dehors des hautes herbes, maintenant. Avance vers l’un d’eux et le combat commence."
+    },
+    {
+     "say": "Si l’un d’eux scintille, ne le laisse surtout pas filer !"
+    }
+   ],
+   "x": 314,
+   "y": 246
+  },
+  {
+   "id": "hydrogene-maman",
+   "char": "pl11",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Pense à passer au Centre Pokémon dans chaque ville. En cas de coup dur, tu te réveilleras dans le dernier que tu as visité."
+    }
+   ],
+   "x": 329,
+   "y": 244
+  },
+  {
+   "id": "atome-ingenieur",
+   "char": "pl38",
+   "dir": "down",
+   "script": [
+    {
+     "say": "La Dorsale coupe Atomia en deux. Trois cols la traversent, et les gardes veulent voir 4 Badges. N’importe lesquels !"
+    }
+   ],
+   "x": 374,
+   "y": 269
+  },
+  {
+   "id": "alluvial-mousse",
+   "char": "pl44",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Les quatre Arènes de ce côté de la Dorsale se font dans l’ordre que tu veux. Les Dresseurs s’adaptent à ton nombre de Badges."
+    }
+   ],
+   "x": 273,
+   "y": 291
+  },
+  {
+   "id": "alluvial-dame",
+   "char": "pl12",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Quand il pleut, les Pokémon Eau sortent bien plus souvent. Ne reste pas à l’abri !"
+    }
+   ],
+   "x": 279,
+   "y": 294
+  },
+  {
+   "id": "cristallin-gamin",
+   "char": "pl3",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Les rochers de l’Arène, je les pousse dans ma tête avant de les pousser en vrai. Ça marche mieux."
+    }
+   ],
+   "x": 188,
+   "y": 278
+  },
+  {
+   "id": "covalence-couple",
+   "char": "pl9",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Covalence, c’est le partage ! Tu peux échanger des Pokémon avec tes amis où que tu sois : approche-toi d’eux et parle-leur."
+    }
+   ],
+   "x": 199,
+   "y": 169
+  },
+  {
+   "id": "covalence-promeneuse",
+   "char": "pl13",
+   "dir": "down",
+   "script": [
+    {
+     "say": "En automne, les feuilles tombent sur toute la forêt. La saison change chaque jour, à minuit."
+    }
+   ],
+   "x": 186,
+   "y": 182
+  },
+  {
+   "id": "salins-pecheur",
+   "char": "pl52",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Dans le Marais, la brume tombe d’un coup. Garde le sentier à l’œil."
+    }
+   ],
+   "x": 97,
+   "y": 174
+  },
+  {
+   "id": "metropole-cadre",
+   "char": "pl34",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Métropole est le centre de tout : deux cols partent d’ici, au nord et à l’est. Et sous nos pieds, il y a tout un réseau."
+    }
+   ],
+   "x": 305,
+   "y": 167
+  },
+  {
+   "id": "metropole-idole",
+   "char": "pl33",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Un autographe ? Bon, vite fait. Tu sais que ton premier Pokémon te suit partout ? C’est exactement comme mes fans."
+    }
+   ],
+   "x": 325,
+   "y": 175
+  },
+  {
+   "id": "metropole-enfant",
+   "char": "pl7",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Mon frère dit qu’il y a des Pokémon dans les égouts. Mon frère sent mauvais, alors je le crois."
+    }
+   ],
+   "x": 306,
+   "y": 183
+  },
+  {
+   "id": "gorges-vieux",
+   "char": "pl143",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Dix minutes de jour, dix minutes de nuit. Certains Pokémon ne sortent que d’un côté."
+    }
+   ],
+   "x": 423,
+   "y": 282
+  },
+  {
+   "id": "valence-cycliste",
+   "char": "pl37",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Bienvenue de l’autre côté ! Ici les Pokémon sauvages sont plus forts, et les Dresseurs aussi."
+    }
+   ],
+   "x": 407,
+   "y": 151
+  },
+  {
+   "id": "calcaires-fermiere",
+   "char": "pl40",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Par grand soleil, mes cultures poussent toutes seules, et les Pokémon Feu et Plante sont de sortie."
+    }
+   ],
+   "x": 519,
+   "y": 177
+  },
+  {
+   "id": "calcaires-guide",
+   "char": "pl14",
+   "dir": "down",
+   "script": [
+    {
+     "say": "La Ligue Pokémon est à l’est, au bout de la Route Victoire. Il faut les 8 Badges pour passer la porte."
+    }
+   ],
+   "x": 518,
+   "y": 166
+  },
+  {
+   "id": "alkali-baigneuse",
+   "char": "pl46",
+   "dir": "down",
+   "script": [
+    {
+     "say": "L’eau des Sources est brûlante depuis que la Team Atomic a installé ses pompes. Avant, on pouvait y tremper un orteil."
+    }
+   ],
+   "x": 437,
+   "y": 107
+  },
+  {
+   "id": "metallique-forgeron",
+   "char": "pl18",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Par ici, on descend à Sub-Atoma par le trou. Emporte un Repousse si tu n’aimes pas les surprises."
+    }
+   ],
+   "x": 312,
+   "y": 92
+  },
+  {
+   "id": "aurore-skieuse",
+   "char": "pl31",
+   "dir": "down",
+   "script": [
+    {
+     "say": "Il neige souvent ici, et la neige gêne tous les Pokémon qui ne sont pas de type Glace. La grêle, ça pique !"
+    }
+   ],
+   "x": 176,
+   "y": 112
+  },
+  {
+   "id": "route1-ines",
+   "char": "pl5",
+   "dir": "up",
+   "trainer": "route1-ines",
+   "sight": {
+    "range": 3
+   },
+   "x": 330,
+   "y": 209
+  },
+  {
+   "id": "route2-loic",
+   "char": "pl52",
+   "dir": "down",
+   "trainer": "route2-loic",
+   "x": 300,
+   "y": 277
+  },
+  {
+   "id": "route2-sarah",
+   "char": "pl51",
+   "dir": "up",
+   "trainer": "route2-sarah",
+   "sight": {
+    "range": 4
+   },
+   "x": 290,
+   "y": 280
+  },
+  {
+   "id": "route3-hugo",
+   "char": "pl4",
+   "dir": "down",
+   "trainer": "route3-hugo",
+   "sight": {
+    "range": 4
+   },
+   "x": 343,
+   "y": 257
+  },
+  {
+   "id": "route3-paul",
+   "char": "pl38",
+   "dir": "down",
+   "trainer": "route3-paul",
+   "x": 355,
+   "y": 264
+  },
+  {
+   "id": "route4-nathan",
+   "char": "pl50",
+   "dir": "down",
+   "trainer": "route4-nathan",
+   "sight": {
+    "range": 4
+   },
+   "x": 267,
+   "y": 242
+  },
+  {
+   "id": "route4-clara",
+   "char": "pl12",
+   "dir": "down",
+   "trainer": "route4-clara",
+   "x": 224,
+   "y": 252
+  },
+  {
+   "id": "route5-yvon",
+   "char": "pl19",
+   "dir": "down",
+   "trainer": "route5-yvon",
+   "sight": {
+    "range": 4
+   },
+   "x": 168,
+   "y": 240
+  },
+  {
+   "id": "route5-maelle",
+   "char": "pl63",
+   "dir": "down",
+   "trainer": "route5-maelle",
+   "x": 178,
+   "y": 210
+  },
+  {
+   "id": "route6-bastien",
+   "char": "pl39",
+   "dir": "up",
+   "trainer": "route6-bastien",
+   "sight": {
+    "range": 3
+   },
+   "x": 164,
+   "y": 180
+  },
+  {
+   "id": "route7-lucie",
+   "char": "pl51",
+   "dir": "up",
+   "trainer": "route7-lucie",
+   "sight": {
+    "range": 4
+   },
+   "x": 224,
+   "y": 179
+  },
+  {
+   "id": "route7-armand",
+   "char": "pl34",
+   "dir": "down",
+   "trainer": "route7-armand",
+   "x": 243,
+   "y": 181
+  },
+  {
+   "id": "route8-kevin",
+   "char": "pl36",
+   "dir": "down",
+   "trainer": "route8-kevin",
+   "sight": {
+    "range": 4
+   },
+   "x": 284,
+   "y": 183
+  },
+  {
+   "id": "route9-jade",
+   "char": "pl48",
+   "dir": "down",
+   "trainer": "route9-jade",
+   "sight": {
+    "range": 4
+   },
+   "x": 240,
+   "y": 291
+  },
+  {
+   "id": "route9-ronan",
+   "char": "pl54",
+   "dir": "down",
+   "trainer": "route9-ronan",
+   "x": 260,
+   "y": 294
+  },
+  {
+   "id": "route10-simon",
+   "char": "pl50",
+   "dir": "right",
+   "trainer": "route10-simon",
+   "sight": {
+    "range": 4
+   },
+   "x": 389,
+   "y": 283
+  },
+  {
+   "id": "route11-odile",
+   "char": "pl13",
+   "dir": "up",
+   "trainer": "route11-odile",
+   "sight": {
+    "range": 4
+   },
+   "x": 117,
+   "y": 223
+  },
+  {
+   "id": "route11-gregoire",
+   "char": "pl49",
+   "dir": "down",
+   "trainer": "route11-gregoire",
+   "x": 143,
+   "y": 258
+  },
+  {
+   "id": "col-nord-marc",
+   "char": "pl49",
+   "dir": "right",
+   "trainer": "col-nord-marc",
+   "sight": {
+    "range": 4
+   },
+   "x": 314,
+   "y": 121
+  },
+  {
+   "id": "col-gorges-lea",
+   "char": "pl48",
+   "dir": "up",
+   "trainer": "col-gorges-lea",
+   "sight": {
+    "range": 4
+   },
+   "x": 471,
+   "y": 249
+  },
+  {
+   "id": "col-metropole-jules",
+   "char": "pl36",
+   "dir": "down",
+   "trainer": "col-metropole-jules",
+   "sight": {
+    "range": 4
+   },
+   "x": 393,
+   "y": 161
+  },
+  {
+   "id": "route12-adele",
+   "char": "pl35",
+   "dir": "up",
+   "trainer": "route12-adele",
+   "sight": {
+    "range": 4
+   },
+   "x": 457,
+   "y": 163
+  },
+  {
+   "id": "route12-fabien",
+   "char": "pl42",
+   "dir": "down",
+   "trainer": "route12-fabien",
+   "x": 483,
+   "y": 169
+  },
+  {
+   "id": "route13-noemie",
+   "char": "pl63",
+   "dir": "left",
+   "trainer": "route13-noemie",
+   "sight": {
+    "range": 4
+   },
+   "x": 426,
+   "y": 133
+  },
+  {
+   "id": "route14-igor",
+   "char": "pl18",
+   "dir": "down",
+   "trainer": "route14-igor",
+   "sight": {
+    "range": 4
+   },
+   "x": 405,
+   "y": 87
+  },
+  {
+   "id": "route14-estelle",
+   "char": "pl28",
+   "dir": "down",
+   "trainer": "route14-estelle",
+   "x": 371,
+   "y": 83
+  },
+  {
+   "id": "route15-axel",
+   "char": "pl30",
+   "dir": "up",
+   "trainer": "route15-axel",
+   "sight": {
+    "range": 4
+   },
+   "x": 267,
+   "y": 88
+  },
+  {
+   "id": "route15-flora",
+   "char": "pl31",
+   "dir": "up",
+   "trainer": "route15-flora",
+   "sight": {
+    "range": 4
+   },
+   "x": 229,
+   "y": 97
+  },
+  {
+   "id": "route16-victor",
+   "char": "pl19",
+   "dir": "left",
+   "trainer": "route16-victor",
+   "sight": {
+    "range": 4
+   },
+   "x": 509,
+   "y": 199
+  },
+  {
+   "id": "route17-diane",
+   "char": "pl12",
+   "dir": "down",
+   "trainer": "route17-diane",
+   "sight": {
+    "range": 4
+   },
+   "x": 420,
+   "y": 178
+  },
+  {
+   "id": "victoire-roxane",
+   "char": "pl63",
+   "dir": "down",
+   "trainer": "victoire-roxane",
+   "sight": {
+    "range": 4
+   },
+   "x": 563,
+   "y": 190
+  },
+  {
+   "id": "victoire-edgar",
+   "char": "pl62",
+   "dir": "down",
+   "trainer": "victoire-edgar",
+   "sight": {
+    "range": 4
+   },
+   "x": 537,
+   "y": 182
   }
  ],
  "spawns": [

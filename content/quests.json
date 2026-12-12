@@ -3,8 +3,92 @@
     "id": "reperage",
     "title": "Repérage des lieux",
     "steps": [
-      { "text": "Parler au garçon de Port Alluvial et au randonneur du Quartier Atome-Sud, dans l'ordre de ton choix.", "done": { "all": [{ "flag": "reperage.port" }, { "flag": "reperage.atome-sud" }] } },
-      { "text": "Retourner voir la fille de Bourg Hydrogène.", "done": { "flag": "reperage.fin" } }
+      {"text":"Parler au garçon de Port Alluvial et au randonneur du Quartier Atome-Sud, dans l'ordre de ton choix.","done":{"all":[{"flag":"reperage.port"},{"flag":"reperage.atome-sud"}]}},
+      {"text":"Retourner voir la fille de Bourg Hydrogène.","done":{"flag":"reperage.fin"}}
+    ]
+  },
+  {
+    "id": "reaction",
+    "title": "Réaction en chaîne",
+    "main": true,
+    "steps": [
+      {"text":"Reprendre les trois capteurs volés par la Team Atomic : Route 2, Route 6 et Métropole, dans l’ordre de ton choix.","done":{"all":[{"flag":"reaction.route2"},{"flag":"reaction.route6"},{"flag":"reaction.metropole"}]}},
+      {"text":"Quelqu’un de la Team Atomic t’attend à la Rive du Lac Central.","done":{"flag":"reaction.lieutenante"}},
+      {"text":"Rapporter les capteurs à la professeure du Quartier Atome-Sud.","done":{"flag":"reaction.fin"}}
+    ]
+  },
+  {
+    "id": "fission",
+    "title": "Fission",
+    "main": true,
+    "steps": [
+      {"text":"Battre les deux capitaines de la Team Atomic, aux Ruines d’Isotopia et aux Sources d’Alkali.","done":{"all":[{"flag":"fission.isotopia"},{"flag":"fission.alkali"}]}},
+      {"text":"Trouver ce qui se prépare au Cratère de l’Atome.","done":{"flag":"fission.cratere"}},
+      {"text":"Tout raconter au chercheur de Valence.","done":{"flag":"fission.fin"}}
+    ]
+  },
+  {
+    "id": "colis",
+    "title": "Fragile !",
+    "steps": [
+      {"text":"Porter le colis du marin de Port Alluvial à la fleuriste de Métropole.","done":{"flag":"colis.remis"}},
+      {"text":"Retourner voir le marin à Port Alluvial.","done":{"flag":"colis.fin"}}
+    ]
+  },
+  {
+    "id": "remede",
+    "title": "Un Axoloto mal en point",
+    "steps": [
+      {"text":"Apporter un Antidote à l’enfant du Marais Salins.","done":{"flag":"remede.fin"}}
+    ]
+  },
+  {
+    "id": "reportage",
+    "title": "Atomia vue par ses habitants",
+    "steps": [
+      {"text":"Recueillir trois témoignages : Rive du Lac Central, Plateau Cristallin et Gorges Anciennes.","done":{"all":[{"flag":"reportage.lac"},{"flag":"reportage.plateau"},{"flag":"reportage.gorges"}]}},
+      {"text":"Rapporter les témoignages au reporter de Métropole.","done":{"flag":"reportage.fin"}}
+    ]
+  },
+  {
+    "id": "camp",
+    "title": "Les trois campeurs",
+    "steps": [
+      {"text":"Battre les campeurs des Routes 4, 7 et 10.","done":{"all":[{"flag":"battu.route4-nathan"},{"flag":"battu.route7-lucie"},{"flag":"battu.route10-simon"}]}},
+      {"text":"Retourner voir la cheffe du camp à Covalence.","done":{"flag":"camp.fin"}}
+    ]
+  },
+  {
+    "id": "fossile",
+    "title": "Des os dans la roche",
+    "steps": [
+      {"text":"Trouver la roche ambrée de l’ouvrier (Route 10) et les réglages du technicien (Quartier Atome-Sud).","done":{"all":[{"flag":"fossile.roche"},{"flag":"fossile.reglages"}]}},
+      {"text":"Retourner voir la paléontologue des Gorges Anciennes.","done":{"flag":"fossile.fin"}}
+    ]
+  },
+  {
+    "id": "courrier",
+    "title": "La dernière lettre",
+    "steps": [
+      {"text":"Porter la lettre à la vieille dame des Cimes d’Aurore.","done":{"flag":"courrier.remis"}},
+      {"text":"Retourner voir le facteur aux Collines Calcaires.","done":{"flag":"courrier.fin"}}
+    ]
+  },
+  {
+    "id": "isotopia",
+    "title": "La lumière affamée",
+    "steps": [
+      {"text":"Demander l’inscription à l’archéologue des Ruines d’Isotopia.","done":{"flag":"isotopia.inscription"}},
+      {"text":"La faire traduire par le sage des Monts Métalliques.","done":{"flag":"isotopia.traduction"}},
+      {"text":"Rapporter la traduction à l’historienne de Valence.","done":{"flag":"isotopia.fin"}}
+    ]
+  },
+  {
+    "id": "descente",
+    "title": "Hors-piste",
+    "steps": [
+      {"text":"Battre les deux skieurs de la Route 15.","done":{"all":[{"flag":"battu.route15-axel"},{"flag":"battu.route15-flora"}]}},
+      {"text":"Retourner voir le moniteur aux Cimes d’Aurore.","done":{"flag":"descente.fin"}}
     ]
   }
 ]

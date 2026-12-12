@@ -12,7 +12,7 @@
 | [012 Intérieurs, arène, souterrain](tasks/012-interieurs.md) | **faite en première version** : Centre, Boutique, arène Vol et Roche, réseau souterrain, zooms de la carte | opus |
 | [008 Éditeur de carte](tasks/008-editeur-map.md) | **faite en première version** | opus |
 | [009 Sprites 5G](tasks/009-sprites-5g.md) | inventaire prêt à lancer. Suiveurs 5G provisoires faits dans 014 | sonnet / opus |
-| [010 Quêtes et scénario](tasks/010-quetes-scenario.md) | après 007 | opus / haiku |
+| [010 Quêtes et scénario](tasks/010-quetes-scenario.md) | **première vague faite** (11 quêtes, 44 dresseurs), à valider par Florian | opus / haiku |
 | [013 Musiques](tasks/013-musiques.md) | **faite** | opus |
 | [014 Sauvages visibles](tasks/014-sauvages-visibles.md) | **faite** | opus |
 | [015 Jour, saisons, météo](tasks/015-temps-meteo.md) | **faite** | opus |

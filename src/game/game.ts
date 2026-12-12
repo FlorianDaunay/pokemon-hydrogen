@@ -500,6 +500,15 @@ export class Game {
     await this.talk(nurse.def, nurse.actor, wake.script);
   }
 
+  /** Pokemon offert par un habitant. */
+  private receive(species: string, level: number): void {
+    const m = createMon({ species, level }, { id: this.save.playerId, name: this.save.name }), room = this.save.party.length < 6;
+    (room ? this.save.party : this.save.box).push(m);
+    this.save.dex[m.species] = 2;
+    this.refreshFollower();
+    this.say(room ? `${monName(m)} rejoint ton équipe !` : `${monName(m)} est envoyé dans les boîtes.`);
+  }
+
   private healParty(): void {
     this.save.party.forEach(heal);
     this.jingle('heal');
@@ -746,6 +755,7 @@ export class Game {
         shop: () => new Promise(ok => { this.dialog = null; this.shop = true; this.shopDone = ok; this.emit(); }),
         battle: id => { this.dialog = null; return this.meetTrainer(id); },
         changed: () => this.progressed(),
+        receive: (species, level) => this.receive(species, level),
         got: what => this.jingle(what),
       });
     } finally {

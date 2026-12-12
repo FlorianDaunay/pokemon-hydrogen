@@ -36,3 +36,5 @@
 | 32 | Éditeur en page locale seulement, qui écrit dans `content/` ; 30 copies par fichier dans `packs/copies/` | Rien à exporter à la main, et toute erreur se rattrape |
 | 33 | Une carte modifiée à la main n'est plus écrasée par son générateur (`edited`, `--force`) | Ne jamais perdre le travail de Florian |
 | 34 | Réveil au dernier Centre où l'on est entré, devant l'infirmière | Demande de Florian. Remplace le dernier lieu de soins |
+| 35 | Habitants ajoutés par `add-people.ts`, qui ne fait qu'ajouter | Compatible avec une carte retouchée dans l'éditeur |
+| 36 | Les gardiens des Arènes mis à part, aucun dresseur ne barre un chemin | Dresseurs esquivables |
