@@ -34,7 +34,7 @@ export function interiorOf(p: Prop): string | null {
 export function passageOf(from: string, p: Prop): Position | null {
   if (!KINDS[p.model].passage) return null;
   for (const m of Object.values(MAPS)) if (m.id !== from) for (const q of m.props)
-    if (q.id === p.id && KINDS[q.model].passage) return { map: m.id, x: q.x, y: q.y + 1, dir: 'down' };
+    if (q.id === p.id && KINDS[q.model].passage) return { map: m.id, x: q.x + KINDS[q.model].entry![0], y: q.y + KINDS[q.model].h, dir: 'down' };
   return null;
 }
 

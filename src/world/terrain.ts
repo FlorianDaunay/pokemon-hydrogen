@@ -30,6 +30,13 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
   return b;
 }
 
+/** Bouche de grotte : une arche de deux cases de large posee contre la paroi, l'ouverture centree sur la case. */
+export function mouth(b: Builder, w: World, x: number, y: number, texture?: string): void {
+  const X = (x - 0.5) * CELL, Y = w.level(x, y + 1) * CELL, Z = (y + 1) * CELL + 0.5, tall = 30;
+  const tex = w.outdoors ? texture ?? `${w.skin(x, y)}-grotte` : `${w.skin(x, y + 1)}-sortie`;
+  b.quad(tex, [[X, Y + tall, Z], [X, Y, Z], [X + CELL * 2, Y, Z], [X + CELL * 2, Y + tall, Z]], [[0, 0], [0, 28], [64, 28], [64, 0]]);
+}
+
 /** Ciel sous une arene : une seule grande nappe qui deborde de la map. */
 export function sky(w: World): Builder {
   const b = new Builder(), far = 40 * CELL, Y = w.level(0, 0) * CELL - VOID_DROP, x = w.map.width * CELL + far, z = w.map.height * CELL + far;

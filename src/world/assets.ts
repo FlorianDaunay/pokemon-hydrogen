@@ -32,7 +32,7 @@ export class Pack {
   }
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
-  get outdated(): boolean { return !this.has('sol/eau-profonde.png'); }
+  get outdated(): boolean { return !this.has('sol/pierre-grotte.png'); }
 
   has(path: string): boolean { return path in this.index; }
 

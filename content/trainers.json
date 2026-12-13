@@ -666,7 +666,7 @@
   "id": "route1-ines",
   "name": "Inès",
   "class": "Fillette",
-  "char": "pl5",
+  "char": "ss118",
   "money": 16,
   "lines": {
    "intro": "Mon Pokémon est trop mignon pour perdre !",
@@ -823,7 +823,7 @@
   "id": "route3-hugo",
   "name": "Hugo",
   "class": "Gamin",
-  "char": "pl4",
+  "char": "ss116",
   "money": 16,
   "lines": {
    "intro": "Moi, je connais tous les types par cœur ! Enfin, presque.",
@@ -1225,7 +1225,7 @@
   "id": "route7-armand",
   "name": "Armand",
   "class": "Gentleman",
-  "char": "pl34",
+  "char": "ss137",
   "money": 100,
   "lines": {
    "intro": "Un duel entre gens de bonne compagnie ? Après vous.",
@@ -1274,7 +1274,7 @@
   "id": "route8-kevin",
   "name": "Kevin",
   "class": "Cycliste",
-  "char": "pl36",
+  "char": "bl43",
   "money": 24,
   "lines": {
    "intro": "J’ai perdu mon vélo, mais pas ma vitesse !",
@@ -1323,7 +1323,7 @@
   "id": "route9-jade",
   "name": "Jade",
   "class": "Exploratrice",
-  "char": "pl48",
+  "char": "ss212",
   "money": 32,
   "lines": {
    "intro": "Port Alluvial d’un côté, le plateau de l’autre. Et toi au milieu !",
@@ -1480,7 +1480,7 @@
   "id": "route11-odile",
   "name": "Odile",
   "class": "Dame Parasol",
-  "char": "pl13",
+  "char": "bl89",
   "money": 48,
   "lines": {
    "intro": "Entre marais et plateau, il faut savoir marcher avec grâce.",
@@ -1529,7 +1529,7 @@
   "id": "route11-gregoire",
   "name": "Grégoire",
   "class": "Karatéka",
-  "char": "pl49",
+  "char": "ss140",
   "money": 24,
   "lines": {
    "intro": "Mille coups de poing par jour ! Tu veux les compter ?",
@@ -1815,7 +1815,7 @@
   "id": "col-nord-marc",
   "name": "Marc",
   "class": "Karatéka",
-  "char": "pl49",
+  "char": "bl51",
   "money": 24,
   "lines": {
    "intro": "Le froid forge les poings !",
@@ -1864,7 +1864,7 @@
   "id": "col-gorges-lea",
   "name": "Léa",
   "class": "Exploratrice",
-  "char": "pl48",
+  "char": "bl41",
   "money": 32,
   "lines": {
    "intro": "Tu as passé les gardes ? Alors tu vaux le coup !",
@@ -1923,7 +1923,7 @@
   "id": "col-metropole-jules",
   "name": "Jules",
   "class": "Cycliste",
-  "char": "pl36",
+  "char": "bl43",
   "money": 24,
   "lines": {
    "intro": "Premier arrivé en haut du col ! Second, c’est toi.",
@@ -2021,7 +2021,7 @@
   "id": "route12-fabien",
   "name": "Fabien",
   "class": "Artiste",
-  "char": "pl42",
+  "char": "bl133",
   "money": 48,
   "lines": {
    "intro": "Ne bouge plus ! Voilà, tu es parfait en vaincu.",
@@ -2080,7 +2080,7 @@
   "id": "route13-noemie",
   "name": "Noémie",
   "class": "Topdresseuse",
-  "char": "pl63",
+  "char": "bl36",
   "money": 60,
   "lines": {
    "intro": "Montre-moi ce que valent tes Badges.",
@@ -2139,7 +2139,7 @@
   "id": "route14-igor",
   "name": "Igor",
   "class": "Costaud",
-  "char": "pl18",
+  "char": "bl30",
   "money": 32,
   "lines": {
    "intro": "J’ai porté un Grolem sur mon dos jusqu’ici !",
@@ -2188,7 +2188,7 @@
   "id": "route14-estelle",
   "name": "Estelle",
   "class": "Scientifique",
-  "char": "pl28",
+  "char": "bl79",
   "money": 48,
   "lines": {
    "intro": "Hypothèse : tu vas perdre. Vérifions.",
@@ -2355,7 +2355,7 @@
   "id": "route16-victor",
   "name": "Victor",
   "class": "Montagnard",
-  "char": "pl19",
+  "char": "bl69",
   "money": 32,
   "lines": {
    "intro": "Je suis passé par les trois cols, rien que pour comparer !",
@@ -2404,7 +2404,7 @@
   "id": "route17-diane",
   "name": "Diane",
   "class": "Éleveuse",
-  "char": "pl12",
+  "char": "ss117",
   "money": 40,
   "lines": {
    "intro": "Mes Pokémon sont nerveux depuis qu’on approche du Cratère.",
@@ -2626,7 +2626,7 @@
   "id": "victoire-edgar",
   "name": "Edgar",
   "class": "Topdresseur",
-  "char": "pl62",
+  "char": "bl35",
   "money": 60,
   "lines": {
    "intro": "Je m’entraîne ici depuis un an. Tu comptes passer en un jour ?",

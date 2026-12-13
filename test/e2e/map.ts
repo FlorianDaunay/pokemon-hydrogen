@@ -43,11 +43,11 @@ await page.mouse.wheel(0, 100); await page.waitForTimeout(150); await page.mouse
 await shot('3-souterrain');
 await close();
 
-// Aller-retour par le trou de Bourg Hydrogene, puis barrage a moins de 4 badges.
-const hole = () => page.evaluate(async () => { const g = (window as any).game, p = g.world.map.props.find((q: any) => q.model === 'trou' && q.id === 'hydrogene'); await g.teleport(p.x, p.y + 1, g.world.map.id); g.me.place(p.x, p.y + 1, 'down'); Object.assign(g.save.pos, { x: p.x, y: p.y + 1 }); /* meme si la carte a un buisson devant */ return [g.save.pos.x, g.save.pos.y]; });
+// Aller-retour par la grotte de Bourg Hydrogene, puis barrage a moins de 4 badges.
+const hole = () => page.evaluate(async () => { const g = (window as any).game, p = g.world.map.props.find((q: any) => q.model === 'grotte' && q.id === 'hydrogene'); await g.teleport(p.x, p.y + 1, g.world.map.id); return [g.save.pos.x, g.save.pos.y]; });
 const top = await hole();
 await page.waitForTimeout(400);
-await shot('4-trou');
+await shot('4-grotte');
 await enter('souterrain');
 await shot('5-galerie');
 await page.evaluate(() => { const g = (window as any).game, n = g.world.map.npcs[0]; g.settle(n.x, n.y + 1, 'up'); });
@@ -70,9 +70,8 @@ await shot('8-carte-dessous');
 await close();
 await hole();
 await enter('atomia');
-const back = await pos();
-assert.ok(Math.abs(back.x - top[0]) <= 1 && Math.abs(back.y - top[1]) <= 1, 'ressort au bord du trou, ou juste à côté si la case est prise');
-await page.evaluate(() => { const g = (window as any).game, s = g.world.map.props.find((q: any) => q.model === 'trou' && q.id === 'metropole'); return g.teleport(s.x, s.y + 1).then(() => g.travel({ map: 'souterrain', x: 148, y: 86, dir: 'down' })); });
+assert.deepEqual([(await pos()).x, (await pos()).y], top, 'ressort devant la grotte');
+await page.evaluate(() => { const g = (window as any).game, s = g.world.map.props.find((q: any) => q.model === 'station'); return g.teleport(s.x + 2, s.y + 4).then(() => g.travel({ map: 'souterrain', x: 152, y: 84, dir: 'down' })); });
 await page.waitForTimeout(700);
 await shot('9-egouts');
 await browser.close();

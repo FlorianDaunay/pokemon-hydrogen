@@ -39,14 +39,15 @@ describe('portes', () => {
     expect(w.open(here.x, here.y)).toBe(true);
     expect(m.npcs.find(n => n.id === m.wake!.npc)).toMatchObject({ x: here.x, y: here.y - 2 });
   });
-  it('chaque trou mène à son jumeau, et les tunnels respectent la limite des 4 badges', () => {
+  it('chaque entrée mène à sa jumelle, et les tunnels respectent la limite des 4 badges', () => {
     const under = MAPS.souterrain, w = new World(under, KINDS), holes = under.props.filter(p => KINDS[p.model].passage);
     expect(validateMap(under, KINDS)).toEqual([]);
     expect(holes.length).toBe(7);
     for (const p of holes) {
       const up = passageOf('souterrain', p)!, top = new World(MAPS.atomia, KINDS), twin = top.propAt(up.x, up.y - 1)!;
-      // Devant le trou, ou juste a cote si la carte a ete decoree : le jeu pose le joueur sur la case libre la plus proche.
-      expect([-1, 0, 1].some(dy => [-1, 0, 1].some(dx => top.open(up.x + dx, up.y + dy))), p.id).toBe(true);
+      expect(top.open(up.x, up.y), p.id).toBe(true);
+      // Jamais de trou au milieu du terrain : une bouche est creusee dans une paroi d'au moins deux niveaux.
+      for (const [m, q] of [[w, p], [top, twin]] as const) if (KINDS[q.model].building === undefined) for (const dx of [-1, 0, 1]) expect(m.level(q.x + dx, q.y) - m.level(q.x, q.y + 1), q.id).toBeGreaterThanOrEqual(2);
       expect(passageOf('atomia', twin)).toMatchObject({ map: 'souterrain', x: p.x, y: p.y + 1 });
     }
     const guards = new Set(under.npcs.map(n => `${n.x},${n.y}`)), part1 = ['hydrogene', 'metropole', 'lac'];
@@ -54,6 +55,10 @@ describe('portes', () => {
       const seen = reachable(w, a.x, a.y + 1, (x, y) => guards.has(`${x},${y}`));
       for (const b of holes.filter(p => !part1.includes(p.id!))) expect(seen[(b.y + 1) * under.width + b.x], `${a.id} vers ${b.id}`).toBe(0);
     }
+  });
+  it('aucun habitant n’est caché derrière un bâtiment', () => {
+    const m = MAPS.atomia, hidden = m.npcs.filter(n => m.props.some(p => { const k = KINDS[p.model]; return k.building !== undefined && n.x >= p.x && n.x < p.x + k.w && n.y < p.y && n.y >= p.y - 3; }));
+    expect(hidden.map(n => n.id)).toEqual([]);
   });
   it('refuse les lieux inconnus', () => {
     expect(openMap('centre@nulle-part')).toBeNull();

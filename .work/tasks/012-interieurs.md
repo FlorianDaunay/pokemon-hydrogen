@@ -5,7 +5,7 @@ Statut : première version faite, retour de Florian attendu | Modèle : opus | D
 - Centre et Boutique : `node tools/interiors.ts` (pièces de Platine). Portes : `interior` et `entry` dans `content/props.json`.
 - Arène : dessin en texte dans `tools/arene-cristallin.ts`, puis relancer ce script. Règles des rochers et du vent : `src/world/puzzle.ts`.
 - Dresseurs, répliques, équipes par paliers : `content/trainers.json` (`cristallin*`).
-- Souterrain : `tools/atomia/souterrain.ts` (après `generate.ts`). Trous en surface : `trou` dans `plan.ts`.
+- Souterrain : `tools/atomia/souterrain.ts` (après `generate.ts`). Entrées : `tools/atomia/entrees.ts` (bouches de grotte dans un relief, station des eaux en ville, sorties éclairées dessous).
 - Nouvelle arène : créer `arene-<ville>.json`, l'ajouter à `src/game/places.ts`, ajouter ses salles au test `places.test.ts`.
 
 ## Reste

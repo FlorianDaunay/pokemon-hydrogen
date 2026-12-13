@@ -176,7 +176,7 @@ export const PEOPLE: Person[] = [
   talk('calcaires-fermiere', 'pl40', 'Collines Calcaires', [1090, 380], 'Par grand soleil, mes cultures poussent toutes seules, et les Pokémon Feu et Plante sont de sortie.'),
   talk('calcaires-guide', 'pl14', 'Collines Calcaires', [1088, 364], 'La Ligue Pokémon est à l’est, au bout de la Route Victoire. Il faut les 8 Badges pour passer la porte.'),
   talk('alkali-baigneuse', 'pl46', 'Sources d’Alkali', [918, 230], 'L’eau des Sources est brûlante depuis que la Team Atomic a installé ses pompes. Avant, on pouvait y tremper un orteil.'),
-  talk('metallique-forgeron', 'pl18', 'Monts Métalliques', [656, 198], 'Par ici, on descend à Sub-Atoma par le trou. Emporte un Repousse si tu n’aimes pas les surprises.'),
+  talk('metallique-forgeron', 'pl18', 'Monts Métalliques', [656, 198], 'Par ici, on descend à Sub-Atoma par la grotte. Emporte un Repousse si tu n’aimes pas les surprises.'),
   talk('aurore-skieuse', 'pl31', 'Cimes d’Aurore', [370, 240], 'Il neige souvent ici, et la neige gêne tous les Pokémon qui ne sont pas de type Glace. La grêle, ça pique !'),
 
   // --- Dresseurs, partie 1 ---

@@ -11,7 +11,7 @@ import { reachable, World, type GameMap } from '../src/world/map.ts';
 const NAMES = ['atomia', 'souterrain', 'fonds'], worlds = Object.fromEntries(NAMES.map(m => [m, new World(MAPS[m], KINDS)]));
 const busyFor = (map: GameMap, badges: number) => { const s = { badges: Array(badges).fill('x'), flags: {}, quests: {}, bag: {} } as unknown as Save, g = new Set(map.npcs.filter(n => n.id.startsWith('garde-') && check(n.when!, s)).map(n => `${n.x},${n.y}`)); return (x: number, y: number) => g.has(`${x},${y}`); };
 
-/** Cases atteintes sur les trois maps depuis un point, en passant par les trous et les plongees. */
+/** Cases atteintes sur les trois maps depuis un point, en passant par les grottes et les plongees. */
 function explore(badges: number, can: { surf?: boolean; climb?: boolean; dive?: boolean }, from: [string, number, number]): Record<string, Uint8Array> {
   const seen: Record<string, Uint8Array> = Object.fromEntries(NAMES.map(m => [m, new Uint8Array(MAPS[m].width * MAPS[m].height)])), todo = [from], swim = can.surf ? { badges, climb: can.climb } : undefined;
   for (const [m, x, y] of todo) {

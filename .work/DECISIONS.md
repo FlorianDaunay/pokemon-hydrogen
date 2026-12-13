@@ -42,3 +42,5 @@
 | 38 | Courants marins barrés à 4 et 8 badges | Le surf ne doit pas contourner les cols |
 | 39 | Une cascade se descend toujours et se remonte avec Cascade ; chaque bassin a une sortie à pied ou en aval | Demande de Florian, contrôlée par test |
 | 40 | Sauvages visibles tirés dans la table du terrain et qui n'en sortent pas | Un Rattatac marchait sur l'eau |
+| 41 | Entrées du souterrain creusées dans une paroi, ou dans un bâtiment en ville | Refus de Florian : pas de trou au milieu du terrain |
+| 42 | Personnages de Blanche regroupés à la Métropole et dans l'est | Style un peu différent : le regroupement le rend voulu |

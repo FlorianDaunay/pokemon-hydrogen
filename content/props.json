@@ -6,7 +6,9 @@
   "house-blue-big": {"name":"Grande maison (toit bleu)","w":5,"h":5,"building":25,"offsetY":0.5,"door":[68,-6.5,1,20.2]},
   "pokecenter": { "interior":"centre","entry":[2],"name":"Centre Pokémon","w":5,"h":4,"building":4},
   "mart": { "interior":"boutique","entry":[1,2],"name":"Boutique","w":4,"h":3,"building":5,"offsetY":0.5},
-  "trou": {"name":"Entrée du réseau souterrain","w":2,"h":1,"building":429,"passage":true,"entry":[0,1]},
+  "grotte": {"name":"Entrée de grotte (contre une paroi)","w":1,"h":1,"passage":true,"entry":[0]},
+  "aqueduc": {"name":"Arche en pierre (contre une paroi)","w":1,"h":1,"texture":"pierre-grotte","passage":true,"entry":[0]},
+  "station": {"name":"Station des eaux","w":5,"h":4,"building":208,"passage":true,"entry":[2]},
   "gym": { "interior":"arene","entry":[3],"name":"Arène","w":7,"h":5,"building":8,"offsetY":0.5},
   "tower-a": {"name":"Immeuble large","w":5,"h":4,"building":9},
   "tower-b": {"name":"Immeuble étroit","w":4,"h":5,"building":11}

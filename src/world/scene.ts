@@ -7,7 +7,7 @@ import { ambientAt, hourAt, lightAt, seasonAt, weatherAt } from './climate.ts';
 import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
-import { buildTerrain, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
+import { buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
 
 const CHUNK = 32;
 /** Paillasson des sorties. */
@@ -279,7 +279,7 @@ export class Scene {
     w.season = w.outdoors ? seasonAt(Date.now()) : null;
     this.jumped = true;
     this.props.clear();
-    this.lamps = w.outdoors ? w.map.props.flatMap(p => { const k = this.kinds[p.model]; return k.passage ? [] : [{ x: (p.x + (k.entry ? k.entry[0] + 0.5 : k.w / 2)) * CELL, y: w.level(p.x, p.y) * CELL + 10, z: (p.y + k.h) * CELL, r: 20 + k.w * 4 }]; }) : [];
+    this.lamps = w.outdoors ? w.map.props.flatMap(p => { const k = this.kinds[p.model]; return k.building === undefined ? [] : [{ x: (p.x + (k.entry ? k.entry[0] + 0.5 : k.w / 2)) * CELL, y: w.level(p.x, p.y) * CELL + 10, z: (p.y + k.h) * CELL, r: 20 + k.w * 4 }]; }) : [];
     for (const p of w.map.props) {
       const key = `${Math.floor(p.x / CHUNK)},${Math.floor(p.y / CHUNK)}`;
       this.props.set(key, [...this.props.get(key) ?? [], p]);
@@ -377,6 +377,7 @@ export class Scene {
     const b = buildTerrain(w, cx * CHUNK, cy * CHUNK, Math.min((cx + 1) * CHUNK, w.map.width), Math.min((cy + 1) * CHUNK, w.map.height));
     const models = (this.props.get(key) ?? []).flatMap(p => {
       const k = this.kinds[p.model];
+      if (k.building === undefined) { mouth(b, w, p.x, p.y, k.texture); return []; }
       const X = (p.x + k.w / 2) * CELL, Y = w.level(p.x, p.y) * CELL, Z = (p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL;
       return [this.model(`building/${k.building}`, X, Y, Z, group), ...k.door ? [this.model(`building/${k.door[0]}`, X + k.door[1], Y + k.door[2], Z + k.door[3], group)] : []];
     });

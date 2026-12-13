@@ -73,10 +73,14 @@ export type Move = 'walk' | 'jump' | 'fall' | 'climb';
 
 /** Emprise au sol des modeles, en cases. `building` : numero dans build_model de Platine. */
 export interface PropKind {
-  name: string; w: number; h: number; building: number; offsetY?: number;
+  name: string; w: number; h: number; offsetY?: number;
+  /** Modele de Platine. Absent : bouche de grotte creusee dans la paroi au nord de l'entree. */
+  building?: number;
+  /** Texture de la bouche, si ce n'est pas la roche du biome. */
+  texture?: string;
   /** Interieur et colonnes de la porte, depuis la gauche. `arene` : interieur propre a chaque ville (arene-<ville>). */
   interior?: string; entry?: number[];
-  /** Trou qui mene a celui du meme nom, sur l'autre map. */
+  /** Mene au passage du meme nom, sur l'autre map. */
   passage?: boolean;
   /** Porte, modele separe : numero puis decalage x, y, z. */
   door?: number[];

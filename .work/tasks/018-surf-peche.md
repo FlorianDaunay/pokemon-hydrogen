@@ -24,4 +24,3 @@ Demandes de Florian : surf et pêche ; cascades de tailles variées, descendues 
 
 ## Reste
 - Le pack a changé : redistribuer `hydrogen.pack`.
-- Les buissons posés par Florian devant le trou de Bourg Hydrogène (y 254 à 256) empêchent d'y entrer. On peut en sortir. À confirmer avec lui.

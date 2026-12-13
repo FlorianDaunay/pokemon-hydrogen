@@ -19,23 +19,23 @@ const base = ['pokecenter', 'mart'];
 
 export const NODES: Node[] = [
   // Partie 1 : arenes 1 a 4
-  { id: 'hydrogene', name: 'Bourg Hydrogène', at: [672, 535], level: 1, part: 1, kind: 'town', half: TOWN, buildings: [...base, 'house-teal-big', 'house-teal', 'house-teal', 'trou'] },
+  { id: 'hydrogene', name: 'Bourg Hydrogène', at: [672, 535], level: 1, part: 1, kind: 'town', half: TOWN, buildings: [...base, 'house-teal-big', 'house-teal', 'house-teal'] },
   { id: 'atome-sud', name: 'Quartier Atome-Sud', at: [772, 592], level: 1, part: 1, kind: 'town', half: TOWN, buildings: [...base, 'tower-a', 'house-blue-big', 'tower-b'] },
   { id: 'alluvial', name: 'Port Alluvial', at: [588, 636], level: 1, part: 1, kind: 'town', half: TOWN, gym: 'Arène 3 : Métaux pauvres', buildings: [...base, 'gym', 'house-blue', 'house-blue'] },
   { id: 'cristallin', name: 'Plateau Cristallin', at: [405, 588], level: 3, part: 1, kind: 'town', half: TOWN, gym: 'Arène 2 : Métalloïdes', buildings: [...base, 'gym', 'house-teal', 'house-blue'] },
   { id: 'covalence', name: 'Covalence', at: [405, 378], level: 2, part: 1, kind: 'town', half: TOWN, buildings: [...base, 'house-teal-big', 'house-teal', 'house-blue'] },
   { id: 'salins', name: 'Marais Salins', at: [215, 385], level: 1, part: 1, kind: 'town', half: TOWN, gym: 'Arène 1 : Halogènes', buildings: [...base, 'gym', 'house-blue'] },
-  { id: 'metropole', name: 'Métropole', at: [660, 372], level: 2, part: 1, kind: 'city', half: [28, 19], buildings: [...base, 'tower-a', 'tower-b', 'tower-a', 'tower-b', 'house-teal-big', 'house-blue-big', 'tower-b', 'trou'] },
+  { id: 'metropole', name: 'Métropole', at: [660, 372], level: 2, part: 1, kind: 'city', half: [28, 19], buildings: [...base, 'tower-a', 'tower-b', 'tower-a', 'tower-b', 'house-teal-big', 'house-blue-big', 'tower-b'] },
   { id: 'gorges', name: 'Gorges Anciennes', at: [880, 588], level: 3, part: 1, kind: 'town', half: TOWN, gym: 'Arène 4 : Lanthanides', buildings: [...base, 'gym', 'house-teal'] },
-  { id: 'lac', name: 'Rive du Lac Central', at: [560, 388], level: 2, part: 1, kind: 'place', half: PLACE, buildings: ['trou'] },
+  { id: 'lac', name: 'Rive du Lac Central', at: [560, 388], level: 2, part: 1, kind: 'place', half: PLACE, buildings: [] },
   // Partie 2 : arenes 5 a 8
-  { id: 'valence', name: 'Valence', at: [872, 335], level: 3, part: 2, kind: 'town', half: TOWN, buildings: [...base, 'house-blue-big', 'house-blue', 'house-teal', 'trou'] },
+  { id: 'valence', name: 'Valence', at: [872, 335], level: 3, part: 2, kind: 'town', half: TOWN, buildings: [...base, 'house-blue-big', 'house-blue', 'house-teal'] },
   { id: 'calcaires', name: 'Collines Calcaires', at: [1080, 372], level: 3, part: 2, kind: 'town', half: TOWN, gym: 'Arène 5 : Alcalino-terreux', buildings: [...base, 'gym', 'house-blue', 'house-blue'] },
   { id: 'alcalins', name: 'Sources d’Alkali', at: [925, 222], level: 4, part: 2, kind: 'town', half: TOWN, gym: 'Arène 6 : Alcalins', buildings: [...base, 'gym', 'house-teal'] },
-  { id: 'metallique', name: 'Monts Métalliques', at: [665, 190], level: 5, part: 2, kind: 'town', half: TOWN, gym: 'Arène 7 : Métaux de transition', buildings: [...base, 'gym', 'tower-a', 'trou'] },
-  { id: 'aurore', name: 'Cimes d’Aurore', at: [375, 230], level: 7, part: 2, kind: 'town', half: TOWN, gym: 'Arène 8 : Gaz nobles', buildings: [...base, 'gym', 'house-blue', 'trou'] },
+  { id: 'metallique', name: 'Monts Métalliques', at: [665, 190], level: 5, part: 2, kind: 'town', half: TOWN, gym: 'Arène 7 : Métaux de transition', buildings: [...base, 'gym', 'tower-a'] },
+  { id: 'aurore', name: 'Cimes d’Aurore', at: [375, 230], level: 7, part: 2, kind: 'town', half: TOWN, gym: 'Arène 8 : Gaz nobles', buildings: [...base, 'gym', 'house-blue'] },
   { id: 'isotopia', name: 'Ruines d’Isotopia', at: [1010, 480], level: 4, part: 2, kind: 'place', half: [14, 10], buildings: [] },
-  { id: 'cratere', name: 'Cratère de l’Atome', at: [893, 430], level: 5, part: 2, kind: 'place', half: PLACE, buildings: ['trou'] },
+  { id: 'cratere', name: 'Cratère de l’Atome', at: [893, 430], level: 5, part: 2, kind: 'place', half: PLACE, buildings: [] },
   { id: 'ligue', name: 'Ligue Pokémon', at: [1228, 412], level: 1, part: 2, kind: 'place', half: [13, 10], buildings: [] },
 ];
 

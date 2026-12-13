@@ -47,12 +47,12 @@ for (const t of TUNNELS) {
     if (d < 1.7 + noise(x, y, 7, 34) * 1.8) dig(i, t.biome, a);
   });
 }
+// Les entrees elles-memes sont posees par entrees.ts.
 const props: GameMap['props'] = [], places: GameMap['places'] = [];
 for (const id of HOLES) {
   const [x, y] = cell(at(id)), n = NODES.find(q => q.id === id)!;
   const b = ['metropole', 'lac'].includes(id) ? 'e' : 'u';
   for (let j = y - 2; j <= y + 3; j++) for (let i = x - 3; i <= x + 4; i++) dig(j * W + i, b, area[y * W + x]);
-  props.push({ model: 'trou', x, y: y - 1, id });
   places.push({ name: `Vers ${n.name}`, x, y, kind: 'gate' });
 }
 for (const r of ROOMS.filter(q => q.biome !== 'e')) places.push({ name: r.name, x: cell(r.at)[0], y: cell(r.at)[1], kind: 'place' });
@@ -84,7 +84,7 @@ const npcs: Npc[] = [
   { id: 'mineur', char: 'pl38', x: sx - 8, y: sy + 3, dir: 'right', script: [{ say: 'Bienvenue à Sub-Atoma ! Ses galeries relient Aurore, les Monts Métalliques, Valence et le Cratère.' }] },
   { id: 'chercheuse', char: 'pl28', x: sx + 7, y: sy + 2, dir: 'left', script: [{ say: 'Ces cristaux vibrent depuis que la Team Atomic creuse à côté. Ça ne me dit rien qui vaille.' }] },
 ];
-const holes = new Set(props.flatMap(p => [0, 1, 2, 3].flatMap(k => [-1, 0, 1, 2].map(d => (p.y - 1 + k) * W + p.x + d))));
+const holes = new Set(HOLES.map(id => cell(at(id))).flatMap(([x, y]) => [-2, -1, 0, 1, 2].flatMap(k => [-3, -2, -1, 0, 1, 2, 3, 4].map(d => (y + k) * W + x + d))));
 const post = new Set(npcs.flatMap(n => [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => (n.y + a) * W + n.x + b))));
 
 const rows = (f: (i: number) => string) => Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => f(y * W + x)).join(''));

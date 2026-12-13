@@ -111,15 +111,48 @@ function flip(src: Image): Image {
   return out;
 }
 
+/** Personnages de Blanche retenus : metiers et dresseurs absents de Platine, Champions, musiciens. */
+const WHITE = [13, 14, 20, 21, 30, 34, 35, 36, 37, 40, 41, 42, 43, 44, 47, 48, 51, 53, 54, 57, 58, 59, 60, 61, 62, 64, 65, 67, 68, 69, 70, 71, 72, 75, 76, 77, 78, 79, 82, 88, 89,
+  90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 106, 109, 110, 111, 112, 133, 134, 144, 146, 147, 148, 149, 151, 158, 159, 160, 163, 166, 171, 180];
+/** Objets de SoulSilver ranges parmi les personnages. */
+const THINGS = new Set([111, 183, 186, 195, 196, 197, 198, 199, 200, 224, 228, 229, 230, 231]);
+
+/** Personnages des deux autres jeux, remis dans l'ordre de Platine : haut, bas, gauche, droite, quatre poses chacun. */
+function outsiders(add: (key: string, b: Buffer, palette: number) => void): void {
+  const known = new Set([...files].filter(([k]) => k.startsWith('char/pl')).map(([, b]) => b.toString('base64')));
+  ss.narc('a/0/8/1').slice(0, 297).forEach((b, i) => {
+    if (THINGS.has(i) || b.toString('latin1', 0, 4) !== 'BTX0') return;
+    const set = readTextures(b), img = strip(set, 0).png().toString('base64');
+    if (set.textures.length < 16 || set.textures[0].w !== 32 || known.has(img)) return;
+    known.add(img);
+    add(`ss${i}`, b, 0);
+  });
+  const people = wh.narc('a/0/4/9');
+  for (const i of WHITE) add(`bl${i}`, people[i], 0);
+}
+
+/** Poses de Blanche. A 7 images, la droite est le miroir de la gauche, comme un pas sur deux de face et de dos. Negatif : miroir. */
+const POSES: Record<number, number[]> = {
+  7: [0, 1, 0, -1, 2, 3, 2, -3, 4, 5, 4, 6, -4, -5, -4, -6],
+  12: [0, 1, 0, 2, 3, 4, 3, 5, 6, 7, 6, 8, 9, 10, 9, 11],
+};
+
 function characters(): void {
   const index: Record<string, { name: string; w: number; h: number; frames: number }> = {};
   const add = (key: string, b: Buffer, palette: number) => {
     if (b.toString('latin1', 0, 4) !== 'BTX0') return;
-    const set = readTextures(b), img = strip(set, palette);
+    const set = readTextures(b), raw = strip(set, palette), n = set.textures.length, w = raw.w / n, poses = key.startsWith('bl') ? POSES[n === 9 ? 7 : n] : null;
+    if (key.startsWith('bl') && !poses) throw new Error(`Personnage ${key} : ${n} poses`);
+    let img = raw;
+    if (poses) {
+      img = new Image(w * poses.length, raw.h);
+      poses.forEach((p, i) => { const one = new Image(w, raw.h); one.blit(raw, -Math.abs(p) * w, 0); img.blit(p < 0 ? flip(one) : one, i * w, 0); });
+    }
     files.set(`char/${key}.png`, img.png());
-    index[key] = { name: set.textures[0].name.replace(/\.\d+$/, ''), w: img.w / set.textures.length, h: img.h, frames: set.textures.length };
+    index[key] = { name: set.textures[0].name.replace(/\.\d+$/, ''), w, h: img.h, frames: img.w / w };
   };
   pt.narc('data/mmodel/mmodel.narc').forEach((b, i) => add(`pl${i}`, b, 0));
+  outsiders(add);
   ss.narc('a/0/8/1').forEach((b, i) => {
     if (i < 297 || b.toString('latin1', 0, 4) !== 'BTX0') return;
     add(`follow${i - 296}`, b, 0); add(`follow${i - 296}s`, b, 1);

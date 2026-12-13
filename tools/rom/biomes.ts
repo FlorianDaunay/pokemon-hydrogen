@@ -77,6 +77,18 @@ const BIOMES: Record<string, Biome> = {
   neige: { ground: f => f('ngrass', 14), rockSet: 14, trees: [{ tex: 'tree2_01', set: 14 }, { tex: 'tree2_01', set: 14 }], boulder: 14, tall: [[110, 148, 190], [214, 234, 250]] },
 };
 
+/** Arche de 64 x 28, taillee dans la texture d'entree de grotte, avec l'interieur rempli : noir, ou lumiere du jour. */
+function mouth(src: Image, lit: boolean): Image {
+  const out = new Image(64, 28), dark: Rgb = [14, 12, 20], soil: Rgb = [40, 34, 44], day: Rgb = [255, 252, 232], glow: Rgb = [246, 222, 160];
+  for (let y = 0; y < 28; y++) for (let x = 0; x < 64; x++) {
+    const i = ((y + 36) * 64 + x) * 4, t = Math.max(0, (y - 18) / 10);
+    if (src.px[i + 3] > 100) { out.set(x, y, [src.px[i], src.px[i + 1], src.px[i + 2]]); continue; }
+    const [a, b] = lit ? [day, glow] : [dark, soil];
+    out.set(x, y, a.map((v, k) => Math.round(v + (b[k] - v) * t)));
+  }
+  return out;
+}
+
 export function biomeTextures(f: Fetch): Map<string, Image> {
   const out = new Map<string, Image>();
   const pathEdge = f('nsandp', 6), grassColors = new Set<string>();
@@ -117,6 +129,8 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     out.set(`${name}-bord`, map(pathEdge, (c, x, y) => { if (isGreen(c)) return null; const i = ((y % fill.h) * fill.w + (x % fill.w)) * 4; return [fill.px[i], fill.px[i + 1], fill.px[i + 2]]; }));
   }
 
+  out.set('pierre-grotte', mouth(ramp(f('dhole_05', 10), [58, 60, 66], [206, 206, 198]), false));
+
   for (const [name, b] of Object.entries(BIOMES)) {
     const ground = b.ground(f);
     out.set(`${name}-sol`, ground);
@@ -134,6 +148,9 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     out.set(`${name}-falaise`, own === 14 ? f('criffp', 14) : ramp(stone(f('criffp2', own)), lip[0], lip[1], isGreen));
     out.set(`${name}-paroi`, stone(f('criffp', own === 14 ? 6 : own)));
     out.set(`${name}-berge`, stone(f('seaside3', own)));
+    // Bouche de grotte de Platine : noire vue du dehors, claire vue du dedans.
+    out.set(`${name}-grotte`, mouth(stone(f('dhole', 6)), false));
+    out.set(`${name}-sortie`, mouth(stone(f(name === 'egouts' ? 'dhole_05' : 'dhole', name === 'egouts' ? 10 : 6)), true));
     b.trees.forEach((t, i) => {
       const img = f(t.tex, t.set);
       out.set(`${name}-${'AB'[i]}`, t.leaves ? ramp(img, t.leaves[0], t.leaves[1], c => isGreen(c) || (t.set === 62 && c[1] >= c[0])) : img);
