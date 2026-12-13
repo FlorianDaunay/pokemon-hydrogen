@@ -9,11 +9,13 @@ import { dex } from '../game/mons.ts';
 import type { Mon, StatusId } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
 import { Learn, openPocket, Pockets } from './bag.tsx';
-import { Icon, ItemIcon, Sex, Status, TYPE_COLORS, Types } from './icons.tsx';
+import { Icon, ItemIcon, MonIcon, Sex, Status, TYPE_COLORS, Types } from './icons.tsx';
 import { HpBar } from './mon.tsx';
 import { itemDescription, itemName, monImage, monName, moveDescription, moveName } from './names.ts';
 import { MonRow, MoveCard, moveStyle } from './party.tsx';
 
+/** Ce que le joueur sait d'un Pokemon adverse deja vu. */
+interface Seen { species: string; name: string; hp: number; max: number; status: StatusId }
 interface Shown { look: Look; hp: number; max: number; status: StatusId; exp: number; gone: boolean }
 type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party';
 
@@ -33,7 +35,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const [shown, setShown] = useState<Partial<Record<Who, Shown>>>({});
   const [text, setText] = useState(''), [panel, setPanel] = useState<Panel>('play'), [error, setError] = useState('');
   const [learning, setLearning] = useState<{ mon: Mon; move: string; done: (n: number | null) => void } | null>(null);
-  const [scale, setScale] = useState(3);
+  const [seen, setSeen] = useState<Record<string, Seen>>({});
+  const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false);
   const hurry = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -48,7 +51,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
     };
     const change = (who: Who, f: (s: Shown) => Shown) => setShown(all => all[who] ? { ...all, [who]: f(all[who]!) } : all);
     const mine = (uid: string) => session.team.find(m => m.uid === uid);
-    let activeUid = '';
+    let activeUid = '', foeUid = '';
+    const note = (f: (s: Seen) => Partial<Seen>, uid = foeUid) => setSeen(all => all[uid] ? { ...all, [uid]: { ...all[uid], ...f(all[uid]) } } : all);
 
     const play = async (e: Ev): Promise<void> => {
       switch (e.t) {
@@ -56,6 +60,10 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         case 'in': {
           const m = e.who === 'me' ? mine(e.look.uid) : undefined;
           if (e.who === 'me') activeUid = e.look.uid;
+          else {
+            foeUid = e.look.uid;
+            setSeen(all => ({ ...all, [e.look.uid]: { ...e.max < 0 ? all[e.look.uid] ?? { hp: 1, max: 1, status: '' } : { hp: e.hp, max: e.max, status: e.status }, species: e.look.species, name: e.look.name } }));
+          }
           setShown(all => ({ ...all, [e.who]: { look: e.look, hp: e.max < 0 ? all[e.who]?.hp ?? 1 : e.hp, max: e.max < 0 ? all[e.who]?.max ?? 1 : e.max, status: e.max < 0 ? all[e.who]?.status ?? '' : e.status, exp: m ? expRatio(m) : 0, gone: false } }));
           await frame();
           await anim(sprites[e.who].current, [{ transform: 'scale(.1)', filter: 'brightness(4)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], 320);
@@ -66,7 +74,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           break;
         }
         case 'look': change(e.who, s => ({ ...s, look: { ...s.look, species: e.species } })); await wait(300); break;
-        case 'hp': change(e.who, s => e.max < 0 ? { ...s, status: e.status } : { ...s, hp: e.hp, max: e.max, status: e.status }); if (e.max >= 0) await wait(520); break;
+        case 'cured': if (e.who === 'foe') setSeen(all => Object.fromEntries(Object.entries(all).map(([uid, s]) => [uid, !e.uid || e.uid === uid ? { ...s, status: '' } : s]))); break;
+        case 'hp': if (e.who === 'foe') note(() => e.max < 0 ? { status: e.status } : { hp: e.hp, max: e.max, status: e.status }); change(e.who, s => e.max < 0 ? { ...s, status: e.status } : { ...s, hp: e.hp, max: e.max, status: e.status }); if (e.max >= 0) await wait(520); break;
         case 'attack': {
           const m = dex.moves.get(e.move), dir = e.who === 'me' ? 1 : -1, other = e.who === 'me' ? 'foe' : 'me', color = TYPE_COLORS[m.type] ?? '#888';
           const target = m.category === 'Status' && ['self', 'allySide', 'allyTeam', 'adjacentAllyOrSelf'].includes(m.target) ? e.who : other;
@@ -83,6 +92,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         case 'faint':
           await anim(sprites[e.who].current, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(45%)', opacity: 0 }], 420);
           change(e.who, s => ({ ...s, gone: true, hp: 0 }));
+          if (e.who === 'foe') note(() => ({ hp: 0, status: '' }));
           if (e.who === 'foe' && session.outcome === 'win' && !session.events.some(x => x.t === 'in' && x.who === 'foe')) game.victory();
           break;
         case 'ball': {
@@ -139,7 +149,11 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
       const el = stage.current?.parentElement;
       if (!el) return;
       const dpr = devicePixelRatio || 1;
-      setScale(Math.max(1, Math.floor(Math.min(el.clientWidth / 256, el.clientHeight / 144) * dpr)) / dpr);
+      // Pixels entiers, sauf s'ils laissaient trop de vide sur un petit ecran.
+      const fit = Math.min(el.clientWidth / 256, el.clientHeight / 144), whole = Math.max(1, Math.floor(fit * dpr)) / dpr, s = whole < fit * 0.9 ? fit : whole;
+      setScale(s);
+      // Assez de ciel au-dessus du decor pour y poser l'equipe adverse.
+      setRoomy(el.clientHeight - 144 * s >= 125);
     };
     const watch = new ResizeObserver(size);
     if (stage.current?.parentElement) watch.observe(stage.current.parentElement);
@@ -192,11 +206,12 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
 
   return <div class="battle" ref={root} onClick={e => { if (!(e.target as HTMLElement).closest('button')) hurry.current(); }}>
     <div class="view" style={{ backgroundImage: image(`fond-${bg}`) }}>
-      <div class="stage" ref={stage} style={{ width: `${256 * scale}px`, height: `${144 * scale}px` }}>
+      <div class="stage" data-roomy={roomy} ref={stage} style={{ width: `${256 * scale}px`, height: `${144 * scale}px` }}>
         <i class="floor foe" style={{ backgroundImage: image(`sol-${floor}`) }} /><i class="floor me" style={{ backgroundImage: image(`sol-${floor}`) }} />
         {sprite('foe')}{sprite('me')}
         <div class="burst" ref={burst} /><div class="ball" ref={ball} hidden />
         {(['foe', 'me'] as const).map(who => shown[who] && <Plate key={who} who={who} s={shown[who]!} caught={session.kind === 'wild' && who === 'foe' && game.save.dex[shown.foe!.look.species] === 2} />)}
+        {session.kind !== 'wild' && shown.foe && <Squad pack={pack} name={session.foeName ?? ''} count={session.foes.length} seen={seen} now={shown.foe.look.uid} />}
       </div>
     </div>
     <div class="console">
@@ -218,6 +233,14 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         </div>}
     </div>
   </div>;
+}
+
+/** Equipe adverse : ceux deja vus avec leurs PV et leur statut, une Ball fermee pour les autres. */
+function Squad({ pack, name, count, seen, now }: { pack: Pack; name: string; count: number; seen: Record<string, Seen>; now: string }) {
+  const known = Object.entries(seen), up = count - known.filter(([, s]) => s.hp <= 0).length;
+  return <div class="squad" role="group" aria-label={`Équipe de ${name} : ${up} sur ${count} en état de se battre`}><span class="left"><Icon name="ball" size={16} />{up}/{count}</span>
+    {known.map(([uid, s]) => <span key={uid} class="foeslot" data-now={uid === now && s.hp > 0} data-ko={s.hp <= 0} title={s.name}><MonIcon pack={pack} species={s.species} size={36} still={s.hp <= 0} />{s.hp > 0 ? <HpBar hp={s.hp} max={s.max} /> : <b class="ko">K.O.</b>}<Status id={s.status} /></span>)}
+    {Array.from({ length: Math.max(0, count - known.length) }, (_, i) => <span key={i} class="foeslot" title="Pas encore vu"><ItemIcon pack={pack} id="pokeball" size={28} /></span>)}</div>;
 }
 
 /** Cartouche de PV. L'adversaire ne montre qu'une jauge. */

@@ -17,6 +17,7 @@ import { BattleView } from './battle.tsx';
 import { Icon, MonIcon, ItemIcon, Sex, Types, type IconName } from './icons.tsx';
 import { MapPanel } from './map.tsx';
 import { MonImage } from './mon.tsx';
+import { Pad, useTouch } from './pad.tsx';
 import { PartyPanel, PartyStrip } from './party.tsx';
 import { loadNames, monName, speciesName } from './names.ts';
 
@@ -177,10 +178,24 @@ const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party
 const CONTROLS = [['Flèches ou ZQSD', 'Marcher'], ['Maj', 'Courir'], ['Espace ou E', 'Parler, ramasser, surfer, pêcher'], ['Échap', 'Ouvrir ou fermer le menu']];
 function Options() { return <><Volume /><h3>Touches</h3><dl class="keys">{CONTROLS.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl></>; }
 
+/** Les options restent accessibles en plein combat, par-dessus. */
+function BattleOptions() {
+  const [open, setOpen] = useState(false);
+  const close = () => { setOpen(false); document.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.focus(); };
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); } };
+    addEventListener('keydown', key, true);
+    return () => removeEventListener('keydown', key, true);
+  }, [open]);
+  return <div class="overbattle"><button class="gear nav-options" aria-label="Options" title="Options" aria-pressed={open} onClick={() => open ? close() : setOpen(true)}><Icon name="options" size={24} /></button>
+    {open && <aside class="window options"><header><Icon name="options" /><h2>Options</h2><button class="shut" aria-label="Fermer" onClick={close}><Icon name="close" size={18} /></button></header><div class="body"><Options /></div></aside>}</div>;
+}
+
 function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState('');
-  const [, refresh] = useReducer((n: number, _: void) => n + 1, 0);
+  const [, refresh] = useReducer((n: number, _: void) => n + 1, 0), touch = useTouch();
   useEffect(() => {
     const g = new Game(canvas.current!, save, store, pack, room());
     const off = g.subscribe(() => { refresh(); music.follow(g.moment()); });
@@ -195,7 +210,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     e.currentTarget.blur(); // rend le clavier au jeu
     setPanel(panel === id ? null : id);
   }}><Icon name={PANELS[id][1]} size={26} /><small>{PANELS[id][0]}</small>{id === 'players' && !!game?.remotes.size && <i class="pin">{game.remotes.size}</i>}</button>;
-  return <div class="play">
+  return <div class="play" data-touch={touch}>
     <canvas ref={canvas} />
     {error && <p class="error over" role="alert">{error}</p>}
     {game && <>
@@ -213,6 +228,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
         {panel === 'options' && <Options />}
         {panel === 'save' && <SavePanel save={save} game={game} pack={pack} />}
       </div></aside>}
+      {touch && !game.engaged && !panel && <Pad game={game} />}
       {game.dialog && <div class="dialog" onClick={() => game.interact()}><p>{game.dialog}</p><span class="more"><Icon name="next" size={20} /></span></div>}
       {game.invite && <div class="modal"><div>
         <p><b>{game.invite.name}</b> {game.invite.what === 'trade' ? 'te propose un échange.' : `te défie en duel ${game.invite.flat ? '(tous les Pokémon au niveau 50)' : '(niveaux réels)'}. Rien n'est perdu à la fin : ni PV, ni objets.`}</p>
@@ -226,6 +242,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {!game.battle && !game.trades.session && game.prompts[0] && <PromptView game={game} pack={pack} prompt={game.prompts[0]} />}
       <div class="fade" data-on={game.fading} />
       {game.battle && <BattleView key={game.battle} game={game} session={game.battle} pack={pack} />}
+      {game.battle && <BattleOptions key={`options-${game.battle.id}`} />}
     </>}
   </div>;
 }
@@ -241,7 +258,7 @@ function Almanac({ game }: { game: Game }) {
   const now = Date.now(), hour = hourAt(now), { x, y } = game.save.pos, part = phase(hour), season = seasonAt(now);
   const w = game.world.outdoors ? weatherAt(now, game.world.biome(x, y)) : null;
   return <div class="almanac"><b class="area"><Icon name="pin" size={16} />{game.world.area(x, y)}</b>
-    {w && <><span data-part={part}><Icon name={PHASES[part]} size={18} /><b>{String(Math.floor(hour)).padStart(2, '0')} h</b> {part}</span> <span data-season={season}><Icon name={SEASON_ICONS[season]} size={18} />{SEASON_NAMES[season]}</span> <span><Icon name={w === 'clair' && part === 'Nuit' ? 'nuit' : SKY[w]} size={18} />{CLIMATE.weathers[w].name}</span></>}</div>;
+    {w && <><span data-part={part}><Icon name={PHASES[part]} size={18} /><b>{String(Math.floor(hour)).padStart(2, '0')} h</b> <em>{part}</em></span> <span data-season={season}><Icon name={SEASON_ICONS[season]} size={18} /><em>{SEASON_NAMES[season]}</em></span> <span><Icon name={w === 'clair' && part === 'Nuit' ? 'nuit' : SKY[w]} size={18} /><em>{CLIMATE.weathers[w].name}</em></span></>}</div>;
 }
 
 /** Noms au-dessus des autres joueurs. */

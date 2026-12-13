@@ -63,10 +63,10 @@ const deepOf = (map: string): Deep | null => map in DEEP ? map as Deep : null;
 
 export function MapPanel({ game, onClose }: { game: Game; onClose: () => void }) {
   const me = game.outside(), region = deepOf(me.map) ? 'atomia' : me.map, m = MAPS[region];
-  const [under, setUnder] = useState(deepOf(me.map)), [zoom, setZoom] = useState(1);
+  const [under, setUnder] = useState(deepOf(me.map)), [zoom, setZoom] = useState(() => innerHeight > innerWidth ? 4 : 1); // En portrait, la region entiere serait minuscule.
   const canvas = useRef<HTMLCanvasElement>(null), view = useRef<HTMLDivElement>(null);
   /** Point de la carte a garder au centre, de 0 a 1. */
-  const focus = useRef<[number, number] | null>(null), drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
+  const focus = useRef<[number, number] | null>([me.x / m.width, me.y / m.height]), drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
   const world = useMemo(() => new World(m, KINDS), [m]), below = useMemo(() => new World(MAPS[under ?? 'souterrain'], KINDS), [under]);
   const surface = useMemo(() => drawMap(world), [world]), depths = useMemo(() => region === 'atomia' ? drawUnder(surface, below) : null, [surface, below]);
   const roads = useMemo(() => routes(world), [world]);

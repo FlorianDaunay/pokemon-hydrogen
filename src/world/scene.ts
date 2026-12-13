@@ -235,8 +235,8 @@ export class Scene {
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.getDrawingBufferSize(view.size.value);
-      // Environ 13 cases visibles en hauteur, comme sur DS.
-      view.zoom.value = Math.max(1, Math.round(view.size.value.y / (13 * CELL)));
+      // Environ 13 cases visibles en hauteur, comme sur DS, et au moins une dizaine en largeur sur un telephone.
+      view.zoom.value = Math.max(1, Math.round(Math.min(view.size.value.y / 13, view.size.value.x / 10) / CELL));
     };
     this.observer = new ResizeObserver(size);
     this.observer.observe(canvas);

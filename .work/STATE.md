@@ -24,6 +24,7 @@
 | [021 Interfaces en icônes](tasks/021-interfaces.md) | **faite**, avis de Florian attendu | opus |
 | [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour le champion existant | opus |
 | [023 Les huit arènes](tasks/023-arenes.md) | types validés, 1 faite sur 8 | opus |
+| [024 Interface PC et téléphone](tasks/024-telephone.md) | **faite**, à essayer sur un vrai téléphone | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
@@ -36,6 +37,7 @@
 
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
+- `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
@@ -46,9 +48,10 @@
 - Publication sur GitHub Pages : `.github/workflows/pages.yml` est écrit mais n'a jamais tourné. Il faut activer Pages (source : GitHub Actions).
 - Table des accents des textes 4G (`readGen4Messages`), non utilisée pour l'instant.
 - `two-players.ts` a échoué une fois le 12/12 à une étape « le joueur avance » (cause probable : un sauvage sur le chemin, désormais désactivé dans ce test). 4 réussites de suite avant cette correction.
+- Jeu sur un vrai téléphone (tactile simulé seulement, import du pack compris).
+- `battle.ts` a échoué une fois le 13/12 sans message exploitable, puis 4 réussites de suite.
 - Contenu de la tâche 010 : jamais joué par un humain (ton, difficulté).
 
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
 - Absents : combats doubles, CT, bruitages et cris, intérieurs des maisons et des 7 autres arènes.
-- Pas de commandes tactiles.

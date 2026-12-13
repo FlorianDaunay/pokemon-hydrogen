@@ -12,6 +12,8 @@ export type Ev =
   | { t: 'look'; who: Who; species: string }
   /** `max` negatif : seul le statut change. */
   | { t: 'hp'; who: Who; hp: number; max: number; status: StatusId }
+  /** Pokemon gueri hors du terrain ; sans `uid`, toute l'equipe. */
+  | { t: 'cured'; who: Who; uid?: string }
   | { t: 'attack'; who: Who; move: string }
   | { t: 'hit'; who: Who; type: string }
   | { t: 'faint'; who: Who }
@@ -194,11 +196,11 @@ export class Narrator {
         break;
       case '-status': out.push(status(a[1])); say(from.id === 'rest' ? '{p} a dormi et est guéri !' : STATUS[a[1]]); break;
       case '-curestatus':
-        if (!active(p)) break;
+        if (!active(p)) { out.push({ t: 'cured', who: this.who(p), uid: this.mon(p).uid }); break; }
         out.push(status(''));
         if (!('silent' in tags)) say(CURED[a[1]]);
         break;
-      case '-cureteam': out.push(status('')); say('Un son apaisant retentit !'); break;
+      case '-cureteam': out.push(status(''), { t: 'cured', who: this.who(p) }); say('Un son apaisant retentit !'); break;
       case '-boost': case '-unboost': {
         const n = Number(a[2]), plus = kind === '-boost';
         say(n === 0 ? `{x} de {p} ne peut plus ${plus ? 'augmenter' : 'baisser'} !` : `{x} de {p} ${plus ? 'augmente' : 'baisse'}${n === 1 ? '' : n === 2 ? ' beaucoup' : ' énormément'} !`, { x: STAT[a[1]] });

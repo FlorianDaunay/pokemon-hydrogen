@@ -889,6 +889,13 @@ export class Game {
     this.busy = false;
   }
 
+  // --- Commandes tactiles ---
+
+  /** Direction tenue du doigt, ou null quand il se leve. */
+  steer(dir: Dir | null): void { if (this.held.at(-1) !== dir || this.held.length > 1) this.held = dir ? [dir] : []; }
+  /** Courir tant que le bouton reste enclenche. */
+  hurry(on: boolean): void { this.running = on; }
+
   // --- PNJ ---
 
   interact(): void {

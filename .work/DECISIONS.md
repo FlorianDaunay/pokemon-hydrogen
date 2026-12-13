@@ -51,3 +51,5 @@
 | 47 | Revanches : le lieu dépend de l'heure, pas du joueur | Entre amis, on peut se dire où chercher |
 | 48 | Une victoire par période de 3 h, équipe un peu plus forte à chaque fois | Pas de source d'argent infinie |
 | 49 | Types des huit arènes validés par Florian : liste dans `tasks/023-arenes.md` | Chaque type une seule fois, sauf Insecte |
+| 50 | Jouable sur PC et sur téléphone, toute interface est contrôlée aux 8 tailles de `phone.ts` | Demande de Florian |
+| 51 | L'équipe adverse montre le nombre, les PV et le statut des Pokémon déjà vus, pas l'espèce des autres | Demande de Florian, sans gâcher la surprise |
