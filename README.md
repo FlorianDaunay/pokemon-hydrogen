@@ -15,6 +15,10 @@ Avec `npm run dev`, ouvrir `/editeur.html` : carte, équipes des dresseurs, taux
 
 `npm test` et `npm run typecheck` vérifient le code. `roms/` et `packs/` ne sont jamais commités.
 
+## Publier
+
+Chaque envoi sur GitHub lance les tests et la construction. Un envoi sur `main` met ensuite le site en ligne : https://floriandaunay.github.io/pokemon-hydrogen/. Réglage à faire une seule fois : Settings > Pages > Source > GitHub Actions.
+
 ## Jouer
 
 Ouvrir le site, choisir `hydrogen.pack` à la première visite, créer sa partie. Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou Espace pour parler, Échap pour le menu. Face à l'eau, la même touche permet de pêcher ou de surfer, et de plonger sur l'eau sombre.

@@ -1,25 +1,52 @@
-name: Publier le site
+name: Contrôler et publier
+
+# Chaque envoi est contrôlé. Seule la branche main met le site en ligne.
 on:
   push:
+  pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency: { group: pages, cancel-in-progress: true }
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  deploy:
+  controle:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
+      - uses: actions/checkout@v7
+      - name: Aucun fichier de ROM dans le dépôt
+        run: |
+          if git ls-files | grep -iE '^(roms|packs)/|\.(nds|gba|sdat|narc|pack)$'; then
+            echo "::error::Fichier de ROM ou pack de graphismes dans le dépôt"; exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
-      - id: out
-        uses: actions/deploy-pages@v4
+      - name: Vérifier les types et construire le site
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  publication:
+    needs: controle
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@v5
