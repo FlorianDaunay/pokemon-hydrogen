@@ -23,6 +23,7 @@
 | [020 Biomes des profondeurs, Métropole, Dorsale](tasks/020-biomes-metropole-dorsale.md) | **faite**, à jouer par Florian | opus |
 | [021 Interfaces en icônes](tasks/021-interfaces.md) | **faite**, avis de Florian attendu | opus |
 | [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour le champion existant | opus |
+| [023 Les huit arènes](tasks/023-arenes.md) | types validés, 1 faite sur 8 | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié

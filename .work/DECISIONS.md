@@ -23,7 +23,7 @@
 | 19 | Niveaux sauvages augmentés de 3 par badge | Région non linéaire |
 | 20 | Intérieurs partagés nommés par ville (`centre@salins`), sortie retrouvée par le bâtiment | Pas de changement de sauvegarde, et on ne voit que les joueurs du même Centre. Remplace la décision 18 |
 | 21 | Arènes à deux types : chaque Pokémon a au moins l'un des deux (contrôlé par test) | Demande de Florian |
-| 22 | Arène Vol et Roche au Plateau Cristallin | Plateau rocheux en altitude. À confirmer par Florian |
+| 22 | Arène Vol et Roche au Plateau Cristallin | Plateau rocheux en altitude. Confirmé par Florian |
 | 23 | Personnage `template` (silhouette grise) pour tous les personnages importants | Florian les dessinera plus tard |
 | 24 | Énigmes remises à zéro à chaque entrée, et chargement d'une partie à l'entrée de la salle | Impossible de rester coincé, rien à sauvegarder |
 | 25 | Souterrain : map à l'échelle 1/2 sous la région, tunnel partie 1 vers partie 2 barré à 4 badges, égouts à part | Suit le croquis sans contourner les cols |
@@ -50,3 +50,4 @@
 | 46 | Menus dessinés au trait, objets et Pokémon avec les icônes des jeux | Lisible, et dans le style Platine |
 | 47 | Revanches : le lieu dépend de l'heure, pas du joueur | Entre amis, on peut se dire où chercher |
 | 48 | Une victoire par période de 3 h, équipe un peu plus forte à chaque fois | Pas de source d'argent infinie |
+| 49 | Types des huit arènes validés par Florian : liste dans `tasks/023-arenes.md` | Chaque type une seule fois, sauf Insecte |
