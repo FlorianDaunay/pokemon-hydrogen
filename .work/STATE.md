@@ -45,7 +45,7 @@
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.
 - Connexion entre deux réseaux différents. Sans serveur TURN, certaines box ou réseaux 4G peuvent empêcher deux joueurs de se voir (le jeu reste alors en solo).
-- Publication sur GitHub Pages : `.github/workflows/pages.yml` est écrit mais n'a jamais tourné. Il faut activer Pages (source : GitHub Actions).
+- Publication : `.github/workflows/pages.yml` contrôle chaque envoi (vert) et publie depuis `main`. La mise en ligne attend que Florian active Pages (Settings > Pages > Source : GitHub Actions), puis il faut relancer le workflow.
 - Table des accents des textes 4G (`readGen4Messages`), non utilisée pour l'instant.
 - `two-players.ts` a échoué une fois le 12/12 à une étape « le joueur avance » (cause probable : un sauvage sur le chemin, désormais désactivé dans ce test). 4 réussites de suite avant cette correction.
 - Jeu sur un vrai téléphone (tactile simulé seulement, import du pack compris).
