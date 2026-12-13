@@ -110,4 +110,15 @@ describe('pêche et rencontres aquatiques', () => {
     remember(s);
     expect([able({ ...s, party: [] }, 'surf'), able({ ...s, party: [] }, 'dive')]).toEqual([true, false]);
   });
+  it('sous l’eau et sous terre, tous les passages font au moins deux cases de large', () => {
+    // On promene un carre de deux cases : s'il passe partout, aucun goulet n'est cache derriere un decor.
+    for (const id of ['fonds', 'souterrain']) {
+      const m = MAPS[id], w = new World(m, KINDS), W = m.width, fit = (x: number, y: number) => [[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => w.open(x + a, y + b) || w.wet(x + a, y + b));
+      const beside = (x: number, y: number) => [[0, 0], [-1, 0], [0, -1], [-1, -1], [0, 1], [-1, 1]].map(([a, b]) => [x + a, y + b]).filter(([a, b]) => fit(a, b));
+      const goals = [...(m.dives ?? []).map(d => [d.x, d.y]), ...m.props.map(p => [p.x, p.y + 1])];
+      const todo = beside(goals[0][0], goals[0][1]), seen = new Set(todo.map(([x, y]) => y * W + x));
+      for (const [x, y] of todo) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (y + dy) * W + x + dx; if (!seen.has(n) && fit(x + dx, y + dy)) { seen.add(n); todo.push([x + dx, y + dy]); } }
+      for (const [x, y] of goals) if (id === 'fonds' || w.area(x, y) !== 'Égouts de la Métropole') expect(beside(x, y).some(([a, b]) => seen.has(b * W + a)), `${id} ${x},${y}`).toBe(true);
+    }
+  });
 });

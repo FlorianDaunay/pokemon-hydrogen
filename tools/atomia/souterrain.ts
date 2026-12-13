@@ -94,11 +94,13 @@ const build = (): GameMap => ({
   spawns: [{ id: 'sub-atoma', name: 'Sub-Atoma', description: '', x: sx, y: sy + 4, dir: 'down' }, { id: 'egouts', name: 'Égouts', description: '', x: cell(at('metropole'))[0], y: cell(at('metropole'))[1], dir: 'down' }, { id: 'infiltration', name: 'Infiltration', description: '', x: hx, y: hy, dir: 'down' }],
 });
 const reachAll = () => { const w = new World(build(), kinds), busy = (x: number, y: number) => npcs.some(n => n.x === x && n.y === y && !n.when); return reachable(w, sx, sy + 4, busy); };
-// Cristaux et eboulis : retires s'ils coupent une galerie.
+/** Deux cases libres tout autour : un rocher ne resserre jamais une galerie. */
+const roomy = (x: number, y: number) => { for (let b = -2; b <= 3; b++) for (let a = -2; a <= 3; a++) if (!open[(y + b) * W + x + a]) return false; return true; };
+// Cristaux et eboulis : au large, et retires s'ils coupent une galerie.
 let before = reachAll();
 for (let y = 4; y < H - 5; y += 2) for (let x = 4; x < W - 5; x += 2) {
   const c = [y * W + x, y * W + x + 1, (y + 1) * W + x, (y + 1) * W + x + 1];
-  if (c.some(i => !open[i] || water[i] || holes.has(i) || post.has(i) || i === (sy + 4) * W + sx) || hash(x, y, 35) > (biome[c[0]] === 'k' ? 0.22 : 0.08) || (y <= hy && y >= hy - 11 && Math.abs(x - hx) < 5)) continue;
+  if (!roomy(x, y) || c.some(i => water[i] || holes.has(i) || post.has(i) || i === (sy + 4) * W + sx) || hash(x, y, 35) > (biome[c[0]] === 'k' ? 0.22 : 0.08) || (y <= hy && y >= hy - 11 && Math.abs(x - hx) < 5)) continue;
   cover[c[0]] = 'R';
   const now = reachAll();
   if (before.some((v, i) => v && !now[i] && !c.includes(i))) cover[c[0]] = '.'; else before = now;

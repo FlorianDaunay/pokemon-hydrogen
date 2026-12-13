@@ -25,3 +25,5 @@ Demandes de Florian : surf et pêche ; cascades de tailles variées, descendues 
 
 ## Reste
 - Le pack a changé : redistribuer `hydrogen.pack`.
+
+Passages sous l'eau et sous terre : au moins deux cases de large partout (test), coraux et rochers seulement au large. Florian avait été bloqué par un corail au nord du Siphon de Sub-Atoma.

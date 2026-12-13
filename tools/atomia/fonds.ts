@@ -66,12 +66,14 @@ const build = (): GameMap => ({
   places: ROOMS.map(r => ({ name: r.name, x: Math.round(r.at[0]), y: Math.round(r.at[1]), kind: 'place' })), props: [], npcs, currents, dives: spots, spawns: [{ id: 'baie', name: 'Fonds d’Alluvial', description: '', x: spawn[0], y: spawn[1], dir: 'down' }],
 });
 const reach = (badges: number) => reachable(new World(build(), kinds), ...spawn, undefined, false, { badges }), count = (a: Uint8Array) => a.reduce((n, v) => n + v, 0);
-// Coraux et rochers : retires s'ils coupent un passage.
+/** Deux cases libres tout autour : un corail cache ce qui est derriere lui, il ne doit jamais resserrer un passage. */
+const roomy = (x: number, y: number) => { for (let b = -2; b <= 3; b++) for (let a = -2; a <= 3; a++) if (!open[(y + b) * W + x + a] || cover[(y + b) * W + x + a] !== '.') return false; return true; };
+// Coraux et rochers : seulement au large, et retires s'ils coupent un passage.
 let before = reach(99);
 for (let y = 4; y < H - 5; y += 2) for (let x = 4; x < W - 5; x += 2) {
   const c = [y * W + x, y * W + x + 1, (y + 1) * W + x, (y + 1) * W + x + 1], h = hash(x, y, 66);
-  if (c.some(i => !open[i]) || near(x, y) || near(x + 1, y + 1) || h > 0.13) continue;
-  cover[c[0]] = h < 0.07 ? 'R' : h < 0.1 ? 'b' : 'A';
+  if (!roomy(x, y) || near(x, y) || near(x + 1, y + 1) || h > 0.3) continue;
+  cover[c[0]] = h < 0.15 ? 'R' : h < 0.2 ? 'b' : 'A';
   if (cover[c[0]] !== 'b') for (const i of c) terrain[i] = '.';
   const now = reach(99);
   if (before.some((v, i) => v && !now[i] && !c.includes(i))) cover[c[0]] = '.'; else before = now;
