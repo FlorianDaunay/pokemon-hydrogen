@@ -168,7 +168,32 @@ const HEAD = ['........h..h....', '.......kSkkSk...', '......kSSSSsk...', '....k
 const FRONT = ['...h........h...', '..kSk......kSk..', '..kSSk.kk.kSSk..', '..kSSSkSSkSSsk..', '..kSSSSSSSSssk..', '..kSeeSSSSeesk..', '..kSkeSSSSeksk..', '...kSSSSSSssk...', '...kSkSSSSksk...', '...kkffffffkk...', '....kfeeeefk....', '....kkfeefkk....', '...kSSkffkssk...', '..kSSSskksssdk..', '..kkkkkkkkkkkk..', '..kddddddddddk..', '..kkkkkkkkkkkk..'];
 const BACK = FRONT.map((r, y) => y > 4 && y < 12 ? ['..kSSSsddsSSsk..', '..kSSssddssSsk..', '...kSssddsssk...', '...kSssddsssk...', '...kSssddsssk...', '....kssddssk....', '....kssddssk....'][y - 5] : y === 12 ? '...kSSsddsssk...' : r);
 
+// --- Maisons et immeubles ---
+const tone = (c: number, k: number): number => [16, 8, 0].reduce((n, s) => n | Math.max(0, Math.min(255, Math.round((c >> s & 255) * k))) << s, 0);
+const planks = (c: number): Tile => tile(32, 32, (x, y) => { const row = y >> 3, a = (x + row * 13) % 32, v = rnd(row, (x + row * 13) >> 5, 40); return y % 8 === 7 ? tone(c, 0.78) : a === 0 ? tone(c, 0.8) : y % 8 === 0 ? tone(c, 1.08) : rnd(x >> 2, y, 41) > 0.86 ? tone(c, 0.93) : tone(c, 0.97 + v * 0.06); });
+const tiles = (c: number, d: number): Tile => tile(32, 32, (x, y) => { const a = x % 16, b = y % 16, e = (x >> 4) + (y >> 4) & 1 ? c : d; return !a || !b ? tone(e, 1.07) : a === 15 || b === 15 ? tone(e, 0.82) : e; });
+const carpet = (c: number): Tile => tile(32, 32, (x, y) => (x + y) % 8 === 0 && (x - y + 32) % 8 === 0 ? tone(c, 1.18) : rnd(x, y, 42) > 0.8 ? tone(c, 0.94) : (x ^ y) & 1 ? c : tone(c, 1.03));
+const slabs = (c: number): Tile => tile(32, 32, (x, y) => { const row = y >> 4, a = (x + row * 8) % 16, b = y % 16, v = rnd((x + row * 8) >> 4 & 1, row, 43); return !a || !b ? tone(c, 0.72) : a === 1 || b === 1 ? tone(c, 1.1) : rnd(x, y, 44) > 0.9 ? tone(c, 0.9) : tone(c, 0.95 + v * 0.1); });
+/** Mur de 34 de haut : moulure, papier ou revetement, plinthe. */
+const papered = (c: number, base: number, at: (x: number, y: number) => number | null = () => null): Tile => tile(32, 34, (x, y) => y < 3 ? tone(base, [1.25, 1.05, 0.75][y]) : y > 28 ? tone(base, y === 29 ? 1.3 : y === 33 ? 0.7 : 1) : y === 28 ? tone(c, 0.82) : at(x, y) ?? c);
+const striped = (c: number, base: number) => papered(c, base, (x, y) => x % 8 < 2 ? tone(c, 0.94) : x % 8 === 5 && y % 8 === 4 ? tone(c, 1.07) : null);
+
 export const TILES: Record<string, Tile> = {
+  'piece-parquet': planks(0xd8a868), 'piece-parquet-sombre': planks(0x9a6a48), 'piece-parquet-clair': planks(0xe6cfa2), 'piece-carrelage': tiles(0xe9eef0, 0xd3dee6), 'piece-damier': tiles(0xf0ead8, 0x9fb4a8), 'piece-marbre': tiles(0xeeeaf2, 0xe0dae8),
+  'piece-moquette-rouge': carpet(0xb44e4e), 'piece-moquette-bleue': carpet(0x5877b0), 'piece-moquette-verte': carpet(0x5f9070), 'piece-moquette-grise': carpet(0x8f93a2), 'piece-pierre': slabs(0xb0a898), 'piece-metal': tile(32, 32, steel), 'piece-beton': slabs(0x9a9ca4), 'piece-tatami': tile(32, 32, tatami),
+  'mur-creme': striped(0xf3e6c6, 0xa8764a), 'mur-bleu': striped(0xbcd4ea, 0x6a7fa8), 'mur-vert': striped(0xc6dfc0, 0x6f8f62), 'mur-rose': striped(0xf2cfd2, 0xb07882), 'mur-blanc': papered(0xe8eef2, 0x8fa4b6, (x, y) => x % 16 === 0 ? 0xcfdae2 : y === 16 ? 0x9fc4dc : null),
+  'mur-bois': papered(0xc08a56, 0x7d4f2e, (x, y) => x % 8 === 0 ? 0x94643a : x % 8 === 1 ? 0xd09a64 : rnd(x >> 1, y, 45) > 0.9 ? 0xb07c4a : null), 'mur-pierre': papered(0xa8a49c, 0x6c6860, (x, y) => { const row = y >> 3, a = (x + (row & 1) * 8) % 16; return y % 8 === 7 || a === 15 ? 0x847f76 : y % 8 === 0 || !a ? 0xbdb9b0 : null; }),
+  'mur-brique': papered(0xb8705a, 0x6a3f34, (x, y) => { const row = y >> 2, a = (x + (row & 1) * 4) % 8; return y % 4 === 3 || a === 7 ? 0x8e5243 : y % 4 === 0 ? 0xc98470 : null; }), 'mur-nuit': papered(0x2c3764, 0x1a2144, (x, y) => rnd(x, y, 46) > 0.985 ? 0xffffff : rnd(x, y, 47) > 0.97 ? 0x5b6cb0 : null),
+  'mur-acier': papered(0x9aa6b8, 0x4a566a, (x, y) => x % 16 === 0 ? 0x6f7c90 : x % 16 === 1 ? 0xc3cddb : (x % 16 === 4 || x % 16 === 12) && (y === 6 || y === 25) ? 0x6f7c90 : y === 15 ? 0x7fe0d0 : null), 
+  'mur-ascenseur': tile(32, 34, (x, y) => {
+    const a = Math.min(x, 31 - x);
+    if (y < 3) return 0x2e3440;
+    if (y < 8) return a > 11 && y > 3 && y < 7 ? (y === 5 && a > 12 ? 0xffc34d : 0x3a2f1c) : 0x5a6478;
+    if (a < 4) return x === 29 && (y === 19 || y === 22) ? 0xffc34d : a === 3 ? 0x3c4456 : 0x6d7890;
+    if (y === 33) return 0x3c4456;
+    return a === 15 ? 0x4a5468 : a === 14 ? 0xdfe6ee : a === 4 ? 0x8c98aa : (x + y) % 11 === 0 ? 0xd2dbe6 : y % 13 === 12 ? 0xa4b0c0 : 0xb9c4d2;
+  }),
+  'mur-bord': tile(8, 8, () => 0x2e2733),
   'arene-dojo-sol': tile(32, 32, tatami), 'arene-dojo-falaise': tile(32, 32, panel(true)), 'arene-dojo-paroi': tile(32, 32, panel(false)),
   'arene-dojo-roc-sol': tile(32, 32, roofTile), 'arene-dojo-roc-falaise': tile(32, 32, panel(true)), 'arene-dojo-roc-paroi': tile(32, 32, panel(false)),
   // Mannequin d'entrainement.

@@ -1,0 +1,910 @@
+{
+  "metropole-villa": {
+    "name": "Villa des Violettes",
+    "floors": {
+      "0": {
+        "floor": "parquet-clair",
+        "wall": "creme",
+        "rows": [
+          "=f=TT==h==f=",
+          "KKFvv..XX.UU",
+          "..........UU",
+          ".RRRR..rr...",
+          ".RRRR.....I.",
+          "....1.......",
+          "i....E.....i"
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["La fleuriste de la place est ma sœur. Ici tout sent la violette, même la soupe."]}
+        ]
+      },
+      "1": {
+        "floor": "moquette-verte",
+        "wall": "vert",
+        "rows": [
+          "=f==q==f===",
+          "WW.LL.J.CC.",
+          "WW.LL......",
+          "......1...2",
+          "I..OO......"
+        ],
+        "people": [
+          {"duel":"metropole-ines","dir":"down","say":["Tu viens de loin ? Alors tu connais des attaques que personne ne connaît ici !"],"ask":"Montre-les-moi. Un combat ?","no":"Oh. Tu me raconteras, au moins ?"},
+          {"find":"roseincense"}
+        ]
+      }
+    }
+  },
+  "metropole-musee": {
+    "name": "Musée de Métropole",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "wall": "pierre",
+        "rows": [
+          "=f=tt==rrr==tt=f=",
+          "CC..ccc...aa...CC",
+          "CC..ccc...aa...CC",
+          ".................",
+          "..vv.........ww..",
+          "........1........",
+          "I..............UU",
+          "........E...2..UU"
+        ],
+        "keys": {
+          "r": "relief",
+          "C": "colonne",
+          "c": "roche",
+          "a": "cristal-ambre",
+          "v": "vitrine",
+          "w": "vitrine-haute"
+        },
+        "people": [
+          {"char":"ss123","dir":"down","say":["Bienvenue ! L’entrée est gratuite. La sortie aussi, mais on apprécie les compliments.","La nouvelle salle est à l’étage. Si tu entends bourdonner, c’est normal. Enfin, c’est prévu."]},
+          {"char":"bl13","dir":"left","say":["La maîtresse a dit de ne rien toucher. J’ai touché avec les yeux. Très fort."]}
+        ],
+        "looks": {
+          "r": ["« Gardien du sommet », âge inconnu. Le sculpteur a ajouté des ailes. Ou bien il n’a rien ajouté du tout."],
+          "c": ["Roche des Gorges Anciennes. Empreinte à trois doigts, propriétaire introuvable."],
+          "a": ["Ambre de la Route 10. Quelque chose de minuscule dort à l’intérieur."],
+          "v": ["Outils de mineur, Monts Métalliques. Le manche est usé par quatre générations de mains."],
+          "w": ["Costume de fête de Port Alluvial. Porté une fois par an, lavé moins souvent."],
+          "C": ["Colonne des Ruines du Guetteur. Elle regardait vers le Cratère. On l’a remise dans le même sens : sinon, elle tombait."]
+        }
+      },
+      "1": {
+        "name": "Salle d’Isotopia",
+        "floor": "moquette-bleue",
+        "wall": "nuit",
+        "rows": [
+          "=f==rrr==rrr==f=",
+          "WW..aa.....bb..I",
+          "WW..aa.....bb...",
+          ".......ss.......",
+          "..vv...ss.......",
+          ".....1.......2..",
+          "I..........BB..I"
+        ],
+        "keys": {
+          "r": "relief",
+          "a": "cristal-rouge",
+          "b": "cristal-bleu",
+          "s": "sphere",
+          "v": "vitrine"
+        },
+        "people": [
+          {"char":"ss126","dir":"down","script":[{"if":{"flag":"cahier.fin"},"then":[{"say":"Le cahier est complet, dans la vitrine du fond. Les visiteurs ressortent en silence."},{"say":"Je repense à cette femme, il y a dix ans. Je lui ai montré l’inscription. J’aurais dû lui montrer la dernière page."}],"else":[{"if":{"quest":"cahier","step":1},"then":[{"say":"Les cinq pages ! Attends... « Garde une couverture pour les autres. » Alors ils savaient. Ils ont choisi le froid, ensemble."},{"say":"Il y a dix ans, une femme a passé trois jours devant ces pierres. Un manteau bien trop léger pour l’hiver. Elle recopiait tout. Elle m’a seulement demandé : « Et la lumière, elle dort toujours ? »"},{"say":"Je n’avais pas la fin du cahier, à l’époque. Maintenant, si. Merci, {joueur}. Prends ceci."},{"set":"cahier.fin"},{"money":3000},{"find":"dawnstone"}],"else":[{"if":{"quest":"cahier"},"then":[{"say":"Les familles parties d’Isotopia ont gardé les pages sans savoir ce que c’était. Regarde dans les bibliothèques : Bourg Hydrogène, Plateau Cristallin, Covalence, Marais Salins, Gorges Anciennes."}],"else":[{"say":"Ces pierres viennent d’Isotopia. Elles bourdonnent plus fort depuis quelques mois. Nous ne savons pas pourquoi."},{"say":"Un enfant de là-bas tenait un cahier. Cinq pages, dispersées quand la ville s’est vidée. Elles dorment sûrement entre deux livres, chez des gens qui l’ignorent."},{"ask":"Tu pourrais chercher ces pages pour le Musée ?","options":[{"text":"Je m’en occupe","then":[{"quest":"cahier"},{"say":"Merci ! Bourg Hydrogène, Plateau Cristallin, Covalence, Marais Salins et Gorges Anciennes. Dans l’ordre que tu veux, et demande avant de fouiller. Ou pas."}]},{"text":"Pas maintenant","then":[{"say":"Elles attendent depuis mille ans. Elles attendront un peu plus."}]}]}]}]}]}]},
+          {"pokemon":"munna","dir":"left","say":["Munna flotte devant la sphère, les yeux fermés. Il n’arrive pas à manger ce rêve-là."]}
+        ],
+        "looks": {
+          "s": ["La sphère est tiède. Ton premier Pokémon recule d’un pas."],
+          "r": ["Une ville, et au-dessus, un soleil. Non. Le soleil est en dessous."],
+          "a": ["Mmmmmmmm.","C’est la pierre, ce n’est pas toi."],
+          "b": ["Mmmmmmmm, un ton plus bas."],
+          "v": ["Un bol, une cuillère, une petite couverture. Tout a mille ans, sauf la couverture. On dirait qu’elle a servi hier."],
+          "B": ["« Isotopia n’a pas été détruite. Elle a été quittée, en une nuit, sans feu ni lampe. » Le livre s’arrête là."]
+        }
+      }
+    }
+  },
+  "metropole-television": {
+    "name": "Métropole TV",
+    "floors": {
+      "0": {
+        "floor": "moquette-bleue",
+        "wall": "blanc",
+        "rows": [
+          "=f=ee==AA==ee=f=",
+          "I.SS........SS.I",
+          "................",
+          ".......1........",
+          "..Y...aaa....Y..",
+          "................",
+          ".2............D.",
+          ".......E........"
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["Métropole TV, bonjour ! Le plateau est au troisième. Le direct commence dans une minute. Ou il y a une heure. Je ne sais jamais."]},
+          {"char":"bl62","dir":"right","say":["J’attends un autographe de l’idole. J’attends depuis mardi. Pas ce mardi-ci."]}
+        ],
+        "looks": {
+          "e": ["« ...et voici la météo de Métropole : du soleil, sauf ailleurs... »"],
+          "D": [{"if":{"flag":"objet.metropole-tv.distributeur"},"then":[{"say":"Le distributeur réfléchit toujours."}],"else":[{"say":"Le distributeur avale ta pièce, réfléchit, et te la rend avec une limonade."},{"set":"objet.metropole-tv.distributeur"},{"find":"lemonade"}]}]
+        }
+      },
+      "1": {
+        "name": "Métropole TV, rédaction",
+        "floor": "moquette-grise",
+        "wall": "bleu",
+        "rows": [
+          "=f=cc=AA=ee=f=",
+          "OO.OO....OO.OO",
+          "......1.......",
+          "OO.OO....OO.OO",
+          "..........2...",
+          "I.BB........PI"
+        ],
+        "people": [
+          {"char":"pl20","dir":"down","say":["Un scoop par jour, c’est la règle. Aujourd’hui : « Un Ponchiot traverse la rue. » Demain : « Le Ponchiot revient. »"]},
+          {"char":"bl79","dir":"left","say":["J’avais un sujet sur la Tour Atomique. Le lendemain, la Tour achetait toute notre publicité. Mon sujet parle de confiture, maintenant."]}
+        ],
+        "looks": {
+          "B": [{"if":{"flag":"objet.metropole-tv.dossier"},"then":[{"say":"« TOUR, NE PAS DIFFUSER ». La photo montre le Cratère, la nuit. Il est bleu."}],"else":[{"say":"Un dossier barré de rouge : « TOUR, NE PAS DIFFUSER ». Dedans, une photo du Cratère, la nuit. Et une ceinture, va savoir pourquoi."},{"set":"objet.metropole-tv.dossier"},{"find":"expertbelt"}]}],
+          "O": ["« Audience du journal : 12 personnes. Audience du Ponchiot : 48 000. »"]
+        }
+      },
+      "3": {
+        "name": "Métropole TV, plateau",
+        "floor": "damier",
+        "floor2": "moquette-rouge",
+        "wall": "nuit",
+        "rows": [
+          "=ee==AA==ee====",
+          "I...........pp.",
+          "....,,,,,...pp.",
+          "....,,1,,......",
+          "....,,,,,..2...",
+          "SS...........3.",
+          "..............I"
+        ],
+        "keys": {
+          "p": "appareil"
+        },
+        "people": [
+          {"duel":"metropole-nova","dir":"down","say":["Silence sur le plateau ! Oh, un vrai Dresseur. Le public adore les vrais Dresseurs."],"ask":"Combat en direct, devant toute la région ?","no":"On coupe ! On met la pub de la Tour à la place."},
+          {"char":"pl21","dir":"left","say":["La caméra tourne. Souris. Pas toi, le Pokémon."]},
+          {"find":"metronome"}
+        ]
+      }
+    }
+  },
+  "metropole-atomique": {
+    "name": "Tour Atomique",
+    "floors": {
+      "0": {
+        "name": "Atomic Énergie, accueil",
+        "floor": "marbre",
+        "floor2": "moquette-bleue",
+        "wall": "acier",
+        "rows": [
+          "=f=ee==AA===ee=f==",
+          "I................I",
+          ".SS............SS.",
+          "....,,,,,,,,,,....",
+          "....,,,,1,,,,,....",
+          ".2..,,,aaa,,,,..3.",
+          "....,,,,,,,,,,....",
+          "Y................Y",
+          "........E........."
+        ],
+        "people": [
+          {"char":"pl26","dir":"down","say":["Bienvenue chez Atomic Énergie ! Votre chaleur, notre métier.","L’ascenseur dessert les étages ouverts au public. Les autres n’existent pas. Enfin, pas pour le public."]},
+          {"char":"bl57","dir":"right","say":["Ils ont offert le chauffage à tout mon quartier. Gratuitement. Moi, je dis merci. Mon Ponchiot, lui, ne veut plus dormir près du radiateur."]},
+          {"duel":"metropole-vigile","dir":"left","say":["On ne stationne pas dans le hall. Sauf pour se battre, c’est dans le règlement, article neuf."],"ask":"On applique l’article neuf ?","no":"Circulez, alors. Article un."}
+        ],
+        "looks": {
+          "e": ["« En dix ans, 40 000 foyers chauffés. En dix ans, pas une coupure. »","En tout petit : « Origine de l’énergie : nous consulter. »"],
+          "Y": ["« À ceux qui ont eu froid. » Pas de nom, pas de date."]
+        }
+      },
+      "12": {
+        "name": "Atomic Énergie, bureaux",
+        "floor": "moquette-grise",
+        "wall": "acier",
+        "rows": [
+          "=f=ee=AA=ee==f=",
+          "OO.OO....OO.OO.",
+          "...............",
+          "OO.OO..1.OO.OO.",
+          "............2..",
+          "I.BB.......D.PI"
+        ],
+        "people": [
+          {"char":"pl27","dir":"down","say":["Nous sommes soixante à cet étage, et personne ne connaît le métier de son voisin. C’est dans le contrat, page deux."]},
+          {"char":"pl28","dir":"left","say":["Ma mère habite aux Cimes d’Aurore. Je lui écris, mais je n’ai pas le droit de dire où part le courant. Ni d’où il vient."]}
+        ],
+        "looks": {
+          "O": ["« Note : le mot “Pokémon” est remplacé par le mot “source” dans tous les documents. »"],
+          "B": [{"if":{"flag":"objet.atomique.dossier"},"then":[{"say":"Un dossier « Bien-être des sources ». Il est vide."}],"else":[{"say":"Un dossier « Bien-être des sources ». Il est vide, à part un flacon jamais ouvert."},{"set":"objet.atomique.dossier"},{"find":"ether"}]}]
+        }
+      },
+      "18": {
+        "name": "Atomic Énergie, laboratoire",
+        "floor": "carrelage",
+        "wall": "acier",
+        "rows": [
+          "=ee===AA=ee====",
+          "s...........mm.",
+          "s...mm..mm..mm.",
+          "....mm..mm.....",
+          ".......1.......",
+          "o........OO..2.",
+          ".3............I"
+        ],
+        "keys": {
+          "m": "machine-bleue",
+          "s": "serveur"
+        },
+        "people": [
+          {"duel":"metropole-ysee","dir":"down","say":["Cet étage est ouvert au public par erreur. Je corrige l’erreur dès que j’ai fini mon café."],"ask":"Un combat, le temps du café ?","no":"Alors regarde, mais avec les yeux."},
+          {"pokemon":"voltorb","dir":"left","say":["Voltorbe est branché à la machine. Il dort profondément. Trop profondément."]},
+          {"find":"maxelixir"}
+        ],
+        "looks": {
+          "m": ["Une cuve bleue. Au fond, une goutte de lumière suit ton Pokémon du regard."],
+          "O": ["« Essai 388. La source s’endort au bout de six heures. Rendement excellent. »","« La direction demande une couverture pour la source. C’est la troisième fois. »"]
+        }
+      },
+      "30": {
+        "name": "Atomic Énergie, 30e étage",
+        "floor": "moquette-bleue",
+        "floor2": "moquette-grise",
+        "wall": "nuit",
+        "rows": [
+          "=f=VVV=AA=VVV=f=",
+          "BB............BB",
+          "....,,,,,,,,....",
+          "....,,GGG,,,....",
+          "....,,GGG,,,....",
+          ".k............1.",
+          "I..............I"
+        ],
+        "needs": {
+          "flag": "fission.fin"
+        },
+        "refuse": "L’ascenseur demande un badge de direction. Pour monter là-haut, il faudrait d’abord en savoir plus sur le Cratère.",
+        "people": [
+          {"find":"lifeorb"}
+        ],
+        "looks": {
+          "G": ["Un grand bureau, presque vide. Pas une photo, pas un papier.","Si. Sous le sous-main, un dessin d’enfant : une maison aux volets clos, deux bonshommes, et un soleil au crayon bleu."],
+          "V": ["Toute la région, jusqu’aux Cimes d’Aurore. Le fauteuil est tourné vers elles, pas vers le Cratère."],
+          "k": ["Une veilleuse bleue, allumée nuit et jour. C’est donc elle qu’on voit d’en bas.","Une étiquette d’écolière : « Ne pas éteindre. Il a peur du noir. »"],
+          "B": ["« Histoire d’Isotopia », annotée à chaque page. Dans la marge de la dernière : « Ils ont renoncé trop tôt. »"]
+        }
+      }
+    }
+  },
+  "metropole-bleu": {
+    "name": "Résidence Cobalt",
+    "floors": {
+      "0": {
+        "floor": "damier",
+        "wall": "brique",
+        "rows": [
+          "=f=AA=f=",
+          "P....o..",
+          "..1...I.",
+          "........",
+          "I...E..."
+        ],
+        "people": [
+          {"char":"pl14","dir":"right","say":["L’ascenseur marche un jour sur deux. Par chance, c’est toujours l’autre."]}
+        ],
+        "looks": {
+          "o": ["Les boîtes aux lettres. « Pas de publicité » est écrit huit fois. La Tour en a mis quand même."]
+        }
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "bleu",
+        "rows": [
+          "=f=AA=tt=f=",
+          "XX....KKFvv",
+          "...........",
+          "rr.....MM..",
+          "SS..1..MM.2",
+          "I.........."
+        ],
+        "people": [
+          {"char":"pl50","dir":"down","say":["J’ai dormi dehors toute ma vie. Maintenant, j’ai un appartement. J’ai planté la tente dans la chambre."]},
+          {"pokemon":"bidoof","dir":"left","say":["Keunotor ronge le pied de la table. Elle penche de plus en plus. Lui aussi."]}
+        ]
+      },
+      "2": {
+        "floor": "parquet-sombre",
+        "wall": "vert",
+        "rows": [
+          "=f=AA=q==f=",
+          "BB....BB..I",
+          "...........",
+          ".LL..1..GGG",
+          ".LL.J...GGG",
+          "I.....2...."
+        ],
+        "people": [
+          {"duel":"metropole-achille","dir":"down","say":["Je joue aux échecs par correspondance. Mon adversaire n’a pas répondu depuis neuf ans. Il réfléchit."],"ask":"Un combat ? C’est plus rapide.","no":"Je comprends. Prends neuf ans, si tu veux."},
+          {"find":"ether"}
+        ]
+      }
+    }
+  },
+  "metropole-gratte-ciel": {
+    "name": "Gratte-ciel Panorama",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "wall": "blanc",
+        "rows": [
+          "=f==AA==f=",
+          "I........I",
+          ".....1....",
+          "....aaa...",
+          ".SS....SS.",
+          "Y........Y",
+          "....E....."
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["Nous avons la plus belle vue de Métropole. Elle est au dernier étage, avec le loyer."]}
+        ]
+      },
+      "8": {
+        "name": "Panorama, restaurant",
+        "floor": "moquette-rouge",
+        "wall": "creme",
+        "rows": [
+          "=f=AA=TT=f=",
+          "....aaaKK.I",
+          "...........",
+          ".MM..MM....",
+          ".MM.1MM..2.",
+          "...........",
+          ".MM..MM...I",
+          ".MM3.MM...."
+        ],
+        "people": [
+          {"char":"bl71","dir":"down","say":["Le plat du jour : Baies Oran, sauce Oran, sur lit de Baies Oran. La livraison a été répétitive.","Tu n’as plus faim ? Je t’emballe les restes. Ton Pokémon me remerciera à chaque tour."],"gift":{"item":"leftovers"},"after":["Demain : Baies Sitrus. Je le sens."]},
+          {"pokemon":"munchlax","dir":"left","say":["Goinfrex a réservé une table pour quatre. Il est seul."]},
+          {"char":"bl58","dir":"up","say":["D’ici, on voit la Tour Atomique en face. Au trentième, une petite lumière bleue ne s’éteint jamais. Comme une veilleuse."]}
+        ]
+      },
+      "20": {
+        "name": "Panorama, dernier étage",
+        "floor": "parquet-clair",
+        "wall": "nuit",
+        "rows": [
+          "=VVV=AA=VVV=",
+          "I..........I",
+          ".SS.......Y.",
+          "......1.....",
+          ".ZZZ....LL..",
+          ".ZZZ....LL.J"
+        ],
+        "people": [
+          {"duel":"metropole-octave","dir":"down","say":["J’ai acheté le dernier étage pour être tranquille. C’est réussi. C’est affreux."],"ask":"Reste un peu. Un combat ?","no":"Oh... Prends l’ascenseur. Je regarderai les chiffres descendre."}
+        ],
+        "looks": {
+          "V": ["Toute la Métropole. D’ici, les gens ont l’air de savoir où ils vont."],
+          "J": [{"if":{"flag":"objet.panorama.chevet"},"then":[{"say":"La lampe éclaire une place vide."}],"else":[{"say":"Une grosse loupe, posée près de la fenêtre. « Pour voir les gens de plus près », dit l’étiquette."},{"set":"objet.panorama.chevet"},{"find":"widelens"}]}]
+        }
+      }
+    }
+  },
+  "metropole-hotel": {
+    "name": "Hôtel de la Dorsale",
+    "floors": {
+      "0": {
+        "floor": "moquette-rouge",
+        "floor2": "parquet",
+        "wall": "bois",
+        "rows": [
+          "=f=tt==AA==h=f=",
+          "I.....,,....SSI",
+          "..1...,,.......",
+          ".aaa..,,.......",
+          "......,,...rr..",
+          "......,,..2....",
+          "BB....,,......I",
+          "......E........"
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["Bienvenue à l’Hôtel de la Dorsale. Il nous reste des chambres au premier et des fantômes au second. Je plaisante. Nous n’avons plus de chambres au premier."]},
+          {"char":"ss137","dir":"left","say":["Je viens chaque année pour le lever du soleil. La Dorsale devient rose. Je me rendors aussitôt, mais je l’ai vu."]}
+        ]
+      },
+      "1": {
+        "name": "Hôtel, premier étage",
+        "floor": "moquette-rouge",
+        "wall": "creme",
+        "rows": [
+          "=f=q=AA=q=f=",
+          ".LL......LL.",
+          ".LL.J..J.LL.",
+          "............",
+          "........1...",
+          "I.........2I"
+        ],
+        "people": [
+          {"duel":"metropole-celestin","dir":"down","say":["Il y a un Ronflex dans la chambre d’à côté. Je n’ai pas dormi depuis jeudi. Je suis d’une humeur !"],"ask":"Un combat pour me défouler ?","no":"Alors chuchote. On ne sait jamais, je pourrais m’endormir."},
+          {"find":"chestoberry","count":3}
+        ]
+      },
+      "2": {
+        "name": "Hôtel, second étage",
+        "floor": "moquette-bleue",
+        "wall": "nuit",
+        "rows": [
+          "=f=q=AA=q=f=",
+          ".LL......LL.",
+          ".LL.J....LL.",
+          ".......1....",
+          "I.o.......CC"
+        ],
+        "keys": {
+          "o": "peluche-pikachu"
+        },
+        "people": [
+          {"pokemon":"misdreavus","dir":"left","say":["Feuforêve flotte au-dessus du lit. Elle borde les clients qui se découvrent la nuit."]}
+        ],
+        "looks": {
+          "o": [{"if":{"flag":"peluche.trouvee"},"then":[{"if":{"flag":"peluche.fin"},"then":[{"say":"Une autre peluche Pikachu. L’hôtel en a racheté une, au cas où."}],"else":[{"say":"La place de la peluche. Feuforêve veille dessus."}]}],"else":[{"say":"Une peluche Pikachu, oubliée. Sur l’étiquette : « Si je suis perdu, je suis à Timéo, Résidence Céladon. »"},{"set":"peluche.trouvee"},{"say":"{joueur} emporte la peluche, bien au chaud dans son sac."}]}],
+          "C": [{"if":{"flag":"objet.hotel.armoire"},"then":[{"say":"L’armoire est vide. Feuforêve aussi trouve ça dommage."}],"else":[{"say":"Dans l’armoire, un papier plié colle aux doigts. Derrière toi, Feuforêve glousse."},{"set":"objet.hotel.armoire"},{"find":"spelltag"}]}]
+        }
+      }
+    }
+  },
+  "metropole-magasin": {
+    "name": "Grand magasin (en travaux)",
+    "floors": {
+      "0": {
+        "floor": "carrelage",
+        "wall": "blanc",
+        "rows": [
+          "=f=TT=AA=TT=f=",
+          "QQ.QQ....QQ.QQ",
+          "......1.......",
+          "QQ.QQ....xx.xx",
+          ".........xx.xx",
+          "..2.........jj",
+          "I.....E......P"
+        ],
+        "people": [
+          {"char":"pl38","dir":"down","say":["Les travaux ? Ils seront finis dans six mois. On dit ça depuis six ans, on commence à être bons."]},
+          {"char":"ss130","dir":"right","say":["Moi, je viens pour les soldes. Il n’y a rien à vendre, mais c’est moins cher."]}
+        ],
+        "looks": {
+          "Q": ["Un rayon vide. « Bientôt ici : quelque chose ! »"]
+        }
+      },
+      "1": {
+        "name": "Grand magasin, chantier",
+        "floor": "beton",
+        "wall": "brique",
+        "rows": [
+          "=f=AA==f==f=",
+          "..........jj",
+          "xx..jj......",
+          "xx.....1....",
+          ".....xx.....",
+          "I....xx..2.."
+        ],
+        "people": [
+          {"duel":"metropole-hector","dir":"down","say":["Casque obligatoire ! Tu n’en as pas ? Alors bats-moi, et je dirai que je n’ai rien vu."],"ask":"D’accord ?","no":"Dans ce cas, je t’ai vu. Redescends."},
+          {"find":"hyperpotion"}
+        ],
+        "looks": {
+          "x": ["Une caisse marquée « ESCALATOR ». Une autre, « ESCALATOR (LE RESTE) »."]
+        }
+      },
+      "2": {
+        "name": "Grand magasin, jouets",
+        "floor": "moquette-verte",
+        "wall": "rose",
+        "rows": [
+          "=f=AA=TT=f==",
+          "q.p...r.ss..",
+          "............",
+          ".....1......",
+          "QQ.QQ..QQ..2",
+          "I..........."
+        ],
+        "keys": {
+          "p": "peluche-pikachu",
+          "q": "peluche-mucuscule",
+          "r": "chat",
+          "s": "peluche-ronflex"
+        },
+        "people": [
+          {"char":"bl48","dir":"down","say":["Le seul rayon ouvert, c’est le mien. Les peluches ne font pas de poussière. Enfin, si, mais elle leur va bien."]},
+          {"char":"pl1","dir":"left","say":["T’es venu pour la peluche Ronflex ? On peut pas l’acheter, elle passe pas dans l’ascenseur.","Tiens, j’ai gagné ça à la pêche à la ligne. J’en veux pas, c’est pas une peluche."],"gift":{"item":"luckypunch"},"after":["Quand je serai grande, j’aurai un ascenseur plus grand."]}
+        ],
+        "looks": {
+          "s": ["Une peluche Ronflex, grandeur presque nature. Elle bloque le rayon depuis l’ouverture."]
+        }
+      }
+    }
+  },
+  "metropole-vert": {
+    "name": "Résidence Céladon",
+    "floors": {
+      "0": {
+        "floor": "damier",
+        "wall": "vert",
+        "rows": [
+          "=f==AA==f=",
+          "I.......o.",
+          "...1......",
+          "........P.",
+          "i...E....i"
+        ],
+        "people": [
+          {"char":"pl16","dir":"right","say":["J’ai soixante-dix plantes dans l’entrée. Bon, quatre. Mais elles font du bruit pour soixante-dix."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "creme",
+        "rows": [
+          "=f=AA=tt=f==",
+          "XX....KKF.vv",
+          "............",
+          "rr.....MM...",
+          ".1.....MM.2.",
+          "I..........I"
+        ],
+        "people": [
+          {"char":"pl11","dir":"down","say":["Timéo n’a pas dormi depuis qu’on est rentrés de l’hôtel. Il dit que Pikachu a pris une chambre sans lui."]},
+          {"char":"pl2","dir":"left","script":[{"if":{"flag":"peluche.fin"},"then":[{"say":"Pikachu m’a tout raconté ! Il y avait une dame fantôme qui le bordait. Il veut y retourner."}],"else":[{"if":{"flag":"peluche.trouvee"},"then":[{"say":"PIKACHU ! Maman ! Il est revenu ! Il sent l’hôtel !"},{"quest":"peluche"},{"set":"peluche.fin"},{"say":"Tiens, c’est mon trésor. Je l’ai trouvé dans le bac à sable. Maintenant il est à toi."},{"find":"lightball"}],"else":[{"say":"J’ai perdu Pikachu. Pas un vrai. Enfin, SI, un vrai, mais en peluche. On l’a oublié à l’Hôtel, en haut."},{"quest":"peluche"},{"say":"Si tu le vois, dis-lui que je ne suis pas fâché."}]}]}]}
+        ]
+      },
+      "2": {
+        "floor": "parquet-sombre",
+        "wall": "rose",
+        "rows": [
+          "=f=AA=TT=f==",
+          "......ZZZ.BB",
+          "......ZZZ...",
+          "......1..LL.",
+          ".2.......LL.",
+          "I..........I"
+        ],
+        "people": [
+          {"duel":"metropole-carmen","dir":"down","say":["Un, deux, trois, un, deux, trois... Tu marches en rythme, toi. C’est rare."],"ask":"Veux-tu danser ? Avec nos Pokémon, je veux dire.","no":"Dommage. Un, deux, trois..."},
+          {"pokemon":"chatot","dir":"right","say":["Pijako : « Un, deux, trois ! Les voisins ! Les voisins ! »"]}
+        ]
+      }
+    }
+  },
+  "metropole-solaire": {
+    "name": "Résidence Hélios",
+    "floors": {
+      "0": {
+        "floor": "carrelage",
+        "wall": "bleu",
+        "rows": [
+          "=f=AA=ee=f=",
+          "o........I.",
+          "......1....",
+          ".SS........",
+          "I....E....P"
+        ],
+        "people": [
+          {"char":"ss122","dir":"left","say":["Tout l’immeuble marche au soleil. La Tour nous a proposé son courant, gratuit. On a dit non. Depuis, le voisin d’en face ne nous salue plus."]}
+        ]
+      },
+      "1": {
+        "floor": "metal",
+        "wall": "creme",
+        "rows": [
+          "=f=AA=ee=f=",
+          "BB....OO.s.",
+          ".........s.",
+          ".mm..1.....",
+          ".mm.....GGG",
+          "I.......GGG"
+        ],
+        "keys": {
+          "m": "machine-bleue",
+          "s": "serveur"
+        },
+        "people": [
+          {"char":"bl79","dir":"down","say":["Mon panneau produit de quoi allumer une lampe. Une petite. Mais elle n’a jamais endormi personne.","Prends cette pierre, elle garde le soleil plus longtemps que moi."],"gift":{"item":"heatrock"},"after":["Le soleil est gratuit, il ne dort jamais, et il n’a pas de conseil d’administration."]}
+        ],
+        "looks": {
+          "m": ["Une batterie solaire. « Chargée à 4 %. » Il fait pourtant grand jour."],
+          "B": ["Un vieux contrat, déchiré en deux : « Atomic Énergie recrute. » Derrière : « J’ai démissionné le jour où j’ai vu les cuves. »"]
+        }
+      },
+      "2": {
+        "name": "Résidence Hélios, jardin sur le toit",
+        "floor": "parquet-clair",
+        "wall": "vert",
+        "rows": [
+          "=f=AA=VVV==",
+          "Ii.........",
+          ".......yIi.",
+          ".LL..1.....",
+          ".LL.J....2.",
+          "iI........i"
+        ],
+        "people": [
+          {"find":"sunstone"},
+          {"pokemon":"sunflora","dir":"left","say":["Héliatronc suit le soleil des yeux. Le soir, il se sent un peu perdu."]}
+        ]
+      }
+    }
+  },
+  "metropole-beige": {
+    "name": "Résidence Sépia",
+    "floors": {
+      "0": {
+        "floor": "parquet-sombre",
+        "wall": "creme",
+        "rows": [
+          "=f=h=AA==f=",
+          "o.......BB.",
+          "....1......",
+          ".SS......I.",
+          "I....E....P"
+        ],
+        "people": [
+          {"char":"pl17","dir":"down","say":["J’habite au rez-de-chaussée depuis la construction. J’ai vu passer tout le monde, et j’ai un avis sur chacun."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "rose",
+        "rows": [
+          "=f=AA=TT=f==",
+          "XX...KKFvv..",
+          "............",
+          ".MM....1..LL",
+          ".MM.......LL",
+          "I..2.......I"
+        ],
+        "people": [
+          {"char":"bl148","dir":"down","say":["Je suis musicienne. Les voisins adorent. Enfin, ils tapent au mur en rythme."]},
+          {"pokemon":"whismur","dir":"right","say":["Chuchmur dort. Ne fais surtout pas de br..."]}
+        ]
+      },
+      "2": {
+        "floor": "parquet-clair",
+        "wall": "nuit",
+        "rows": [
+          "=f=AA=cc=f==",
+          "BB...BB..OO.",
+          "............",
+          "GGG...1.....",
+          "GGG......LL.",
+          "I..2.....LL."
+        ],
+        "people": [
+          {"duel":"metropole-edgar","dir":"left","say":["Je suis détective. Tu es entré, donc tu es suspect. C’est la base du métier."],"ask":"Prouve ton innocence. Un combat ?","no":"Refus de coopérer. Intéressant. Je le note."},
+          {"find":"widelens"}
+        ],
+        "looks": {
+          "B": ["Un mur de coupures de journaux, reliées par du fil rouge. Tout mène à la Tour. Sauf un fil, qui mène à la boulangerie."],
+          "O": ["« Suspect numéro un : tout le monde. »"]
+        }
+      }
+    }
+  },
+  "metropole-ecole": {
+    "name": "École de dresseurs",
+    "floors": {
+      "0": {
+        "floor": "parquet-clair",
+        "wall": "creme",
+        "rows": [
+          "=f=NNN=h==cc=f==",
+          "I.....1.......BB",
+          "................",
+          "..mm..mm..mm....",
+          ".....2..........",
+          "..mm..mm..mm....",
+          "......3...4...UU",
+          "I........E....UU"
+        ],
+        "people": [
+          {"char":"ss154","dir":"down","say":["Leçon du jour : l’Eau éteint le Feu, le Feu brûle la Plante, et la Plante boit l’Eau. Personne n’a jamais demandé son avis à la Plante.","Le terrain d’exercice est à l’étage. Pas de course dans l’escalier !"]},
+          {"char":"ss115","dir":"up","say":["La dernière fois, j’ai répondu « Ponchiot » à toutes les questions. J’ai eu la moyenne."]},
+          {"char":"pl7","dir":"up","say":["Moi, je veux devenir Championne. Ou boulangère. Ou Championne des boulangères."]},
+          {"char":"pl2","dir":"up","say":["Chut ! Je dors."]}
+        ],
+        "looks": {
+          "N": ["« Un Pokémon paralysé est ralenti et rate parfois son tour. Un élève endormi, aussi. »"],
+          "m": ["Gravé dans le bois : « Ici s’est ennuyé un futur Maître. »"],
+          "B": ["Des manuels. Le plus abîmé est « Comment ne pas abîmer ses manuels »."]
+        }
+      },
+      "1": {
+        "name": "École, terrain d’exercice",
+        "floor": "tatami",
+        "floor2": "parquet",
+        "wall": "bleu",
+        "rows": [
+          "=f==NNN==f==f=",
+          "..............",
+          "...,,,,,,,,...",
+          "...,,,,1,,,..2",
+          "...,,,,,,,,...",
+          "WW............",
+          "WW..3........I"
+        ],
+        "people": [
+          {"duel":"ecole-eugenie","dir":"down","say":["En cours pratique, une seule règle : on apprend plus d’une défaite que d’une dictée."],"ask":"Interrogation surprise ! On commence ?","no":"Absence justifiée. Je le note au crayon."},
+          {"char":"ss119","dir":"left","say":["J’ai fini premier en rapidité ! Mais j’ai oublié d’écrire mon nom sur la copie.","Prends mon prix. J’en aurai un autre l’an prochain, avec mon nom."],"gift":{"item":"quickclaw"},"after":["Cette année, j’écris mon nom d’abord. Et après, tant pis pour les réponses."]},
+          {"char":"pl5","dir":"right","say":["La maîtresse a battu un Champion, une fois. Aux cartes."]}
+        ]
+      }
+    }
+  },
+  "metropole-stade": {
+    "name": "Stade de Métropole",
+    "floors": {
+      "0": {
+        "floor": "carrelage",
+        "wall": "brique",
+        "rows": [
+          "=f=ee==TT==ee==f=",
+          "I.......o......UU",
+          "...............UU",
+          ".......1....SS...",
+          "......aaa........",
+          "..............2..",
+          "I...............D",
+          "........E........"
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["Bienvenue au Stade ! L’épreuve du jour : trois Dresseurs, l’un après l’autre, sur la piste. Personne ne t’y force, mais tout le monde regarde.","Le Centre Pokémon est à deux pas, entre deux combats."]},
+          {"char":"bl20","dir":"left","say":["J’ai vu un Champion perdre ici. Il a souri. Je n’ai toujours pas compris."]}
+        ],
+        "looks": {
+          "o": ["« Record de l’épreuve : trois victoires. » On ne voit pas bien comment faire mieux."]
+        }
+      },
+      "1": {
+        "name": "Stade, la piste",
+        "floor": "beton",
+        "floor2": "pierre",
+        "wall": "brique",
+        "rows": [
+          "=f=ee====ee==f==",
+          "WW.............I",
+          "WW..............",
+          "...,,,,,,,,,,...",
+          "...,1,,,2,,,3...",
+          "...,,,,,,,,,,...",
+          "Y.............4Y"
+        ],
+        "people": [
+          {"duel":"stade-rufus","dir":"down","say":["Premier adversaire ! Je suis l’échauffement. C’est ma mère qui m’a inscrit."],"ask":"Tu commences par moi ?","no":"Je reste là. De toute façon, ma mère vient me chercher à six heures."},
+          {"duel":"stade-ingrid","dir":"down","say":["Deuxième adversaire. Je ne souris pas pendant l’effort. Ni après."],"ask":"Prêts pour le deuxième tour ?","no":"Hm."},
+          {"duel":"stade-leonce","dir":"down","say":["Troisième et dernier ! Trente saisons, deux genoux en plastique, et toujours debout !"],"ask":"On offre un beau final au public ?","no":"Reprends ton souffle, va. Moi aussi, tiens."},
+          {"char":"pl80","dir":"left","script":[{"if":{"flag":"cadeau.stade"},"then":[{"say":"Ton nom est gravé sur le mur du Stade. Avec une petite faute, mais gravé."}],"else":[{"if":{"all":[{"flag":"battu.stade-rufus"},{"flag":"battu.stade-ingrid"},{"flag":"battu.stade-leonce"}]},"then":[{"say":"Trois sur trois ! Le public est debout ! Enfin, les deux qui étaient réveillés."},{"set":"cadeau.stade"},{"money":2500},{"find":"choiceband"}],"else":[{"say":"Bats les trois Dresseurs de la piste et le prix du Stade est à toi. Dans l’ordre que tu veux !"}]}]}]}
+        ]
+      }
+    }
+  },
+  "metropole-brun": {
+    "name": "Résidence Acajou",
+    "floors": {
+      "0": {
+        "floor": "damier",
+        "wall": "bois",
+        "rows": [
+          "=f=h=AA==f=",
+          "P........o.",
+          "...1.......",
+          ".......SS..",
+          "I....E....I"
+        ],
+        "people": [
+          {"char":"pl52","dir":"right","say":["Je pêche dans la fontaine de la place. Je n’ai encore rien pris, mais la fontaine non plus."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "vert",
+        "rows": [
+          "=f=AA=tt=f==",
+          "KKF...vv.XX.",
+          "............",
+          ".RRRR....rr.",
+          ".RRRR.1.....",
+          "I........2.I"
+        ],
+        "people": [
+          {"char":"pl14","dir":"left","say":["Le jeudi, toute la résidence mange chez moi. On est jeudi ? Non ? Alors pourquoi la table est mise ?"]},
+          {"pokemon":"snorlax","dir":"left","say":["Ronflex a compris que c’était jeudi tous les jours."]}
+        ]
+      },
+      "2": {
+        "name": "Résidence Acajou, salle de jeux",
+        "floor": "metal",
+        "floor2": "moquette-rouge",
+        "wall": "nuit",
+        "rows": [
+          "=ee=AA=ee=f=",
+          "g.g.....OO.s",
+          "............",
+          "...,,,,,,...",
+          ".SS,,1,,,..2",
+          "I..,,,,,,.D."
+        ],
+        "keys": {
+          "s": "serveur"
+        },
+        "people": [
+          {"duel":"metropole-pixel","dir":"down","say":["Je tiens le record de toutes les bornes sauf une. Quelqu’un signe « ??? ». Si je l’attrape..."],"ask":"Ce serait toi ? On règle ça en combat !","no":"C’est ce que dirait « ??? »."},
+          {"find":"rarecandy"}
+        ]
+      }
+    }
+  },
+  "metropole-tour": {
+    "name": "Tour des Bureaux",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "wall": "acier",
+        "rows": [
+          "=AA==ee==f==",
+          ".......SS..I",
+          "....1.......",
+          "...aaa......",
+          "..........2.",
+          "I....E.....D"
+        ],
+        "people": [
+          {"char":"pl33","dir":"down","say":["Premier étage : les réclamations. Deuxième étage : les réclamations sur les réclamations."]},
+          {"char":"bl57","dir":"left","say":["J’attends depuis lundi. Mon formulaire est bon, mais le tampon est en vacances."]}
+        ]
+      },
+      "1": {
+        "name": "Bureau des réclamations",
+        "floor": "moquette-grise",
+        "wall": "blanc",
+        "rows": [
+          "=AA=f=ee=f==",
+          "....OO..OO.b",
+          "............",
+          "..1.OO..OO..",
+          "..........2.",
+          "I.BB.......P"
+        ],
+        "people": [
+          {"char":"pl27","dir":"right","say":["Formulaire A, B, ou C ? C ? Nous n’avons pas de C. Vous êtes la première personne à l’avouer.","Pour votre franchise, la maison vous offre ceci. Signez ici. Et là. Et là, pour dire que vous avez signé là."],"gift":{"item":"maxether"},"after":["Votre dossier avance. Il a traversé le couloir ce matin."]},
+          {"char":"pl28","dir":"left","say":["On classe les plaintes contre la Tour Atomique dans la grande armoire. La grande armoire appartient à la Tour Atomique."]}
+        ]
+      },
+      "2": {
+        "name": "Bureau du directeur",
+        "floor": "moquette-bleue",
+        "wall": "acier",
+        "rows": [
+          "=AA=VVV=f===",
+          "......OO..BB",
+          "............",
+          ".....1..SS..",
+          "..........2.",
+          "I.....rr...I"
+        ],
+        "people": [
+          {"duel":"metropole-gaspard","dir":"down","say":["Vous avez rendez-vous ? Non ? Formidable. Personne n’ose jamais venir sans rendez-vous."],"ask":"Une réunion ? Au format combat, j’entends.","no":"Je vous cale jeudi. Dans trois ans."},
+          {"find":"amuletcoin"}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "metallique-mineurs": {
+    "name": "Foyer des mineurs",
+    "floors": {
+      "0": {
+        "floor": "beton",
+        "floor2": "moquette-rouge",
+        "wall": "brique",
+        "rows": [
+          "=AA=f=NNN==f=",
+          "...HH......oP",
+          "........1....",
+          ".RRRR..,,,,..",
+          ".RRRR..,rr,2.",
+          ".......,,,,..",
+          "jj....E.....D"
+        ],
+        "people": [
+          {"char":"pl38","dir":"left","say":["On extrait le métal, la Tour l’achète, et personne ne nous dit ce qu’elle en fait. Trois mille plaques le mois dernier. De quoi doubler une montagne."]},
+          {"pokemon":"aron","dir":"left","say":["Galekid a mangé la poignée de la porte. Puis la porte. C’est pour ça qu’il n’y en a plus."]}
+        ],
+        "looks": {
+          "N": ["« JOURS SANS ACCIDENT : 212. » En dessous : « Jours sans que Boris perde son casque : 0. »"]
+        }
+      },
+      "1": {
+        "name": "Dortoir du foyer",
+        "floor": "metal",
+        "wall": "brique",
+        "rows": [
+          "=AA==f===f==",
+          "...ll.ll.ll.",
+          "...ll.ll.ll.",
+          "........1...",
+          ".CC..2...J.I"
+        ],
+        "people": [
+          {"duel":"maison-brune","dir":"down","say":["Douze heures sous terre, et tu crois que je suis fatiguée ?"],"ask":"Un combat avant la sieste ?","no":"Alors laisse-moi dormir. La pioche, c’est à cinq heures."},
+          {"find":"ironball"}
+        ],
+        "looks": {
+          "C": [{"if":{"flag":"objet.metallique.armoire"},"then":[{"say":"Des bottes. Vides, cette fois."}],"else":[{"say":"Dans une botte, une pépite enveloppée d’un mot : « Ma retraite. Prends-la, j’en ai trouvé une plus grosse. »"},{"set":"objet.metallique.armoire"},{"find":"nugget"}]}]
+        }
+      },
+      "-1": {
+        "name": "Réserve du foyer",
+        "floor": "metal",
+        "wall": "acier",
+        "rows": [
+          "=AA==ee=====",
+          "...OO..xx.xx",
+          ".......xx.xx",
+          ".1..........",
+          "...jj...2..j"
+        ],
+        "keys": {
+          "x": "caisse-bleue"
+        },
+        "people": [
+          {"find":"revive","count":2},
+          {"char":"pl29","dir":"left","say":["Ces caisses partent au Cratère cette nuit. Je n’ai pas le droit de les ouvrir. Alors je les écoute.","Elles ronronnent."]}
+        ],
+        "looks": {
+          "x": ["Un conteneur scellé. « ATOMIC ÉNERGIE. Votre chaleur, notre métier. »"],
+          "O": ["« Livraison 388. Destination : Cratère, niveau moins quatre. »"]
+        }
+      }
+    }
+  }
+}

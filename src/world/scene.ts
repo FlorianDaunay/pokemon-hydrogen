@@ -8,7 +8,7 @@ import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
 import { drawn } from './tiles.ts';
-import { buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
+import { chamber, buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
 
 const CHUNK = 32;
 /** Paillasson des sorties. */
@@ -286,11 +286,28 @@ export class Scene {
     }
   }
 
-  private async model(dir: string, x: number, y: number, z: number, group: THREE.Group): Promise<void> {
+  /** Assombrit chaque face selon son orientation : sans cela, un meuble d'une seule couleur n'a aucun relief. */
+  private static shade(mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>): void {
+    const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+    g.deleteAttribute('normal');
+    g.computeVertexNormals();
+    const n = g.getAttribute('normal'), color = new Float32Array(n.count * 3);
+    for (let i = 0; i < n.count; i++) {
+      const up = Math.abs(n.getY(i)), front = n.getZ(i), side = Math.abs(n.getX(i));
+      color.fill(up > 0.7 ? 1 : 0.35 + up * 0.4 + Math.abs(front) * 0.27 + side * 0.1, i * 3, i * 3 + 3);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(color, 3));
+    mesh.geometry = g;
+    mesh.material = mesh.material.clone();
+    mesh.material.vertexColors = true;
+  }
+
+  private async model(dir: string, x: number, y: number, z: number, group: THREE.Group, shaded = false): Promise<void> {
     for (const m of await this.pack.model(dir)) {
       const mat = m.texture ? await this.material(`${dir}/${m.texture}.png`, m.alpha, m.repeat, m.flip)
         : new THREE.MeshBasicMaterial({ color: new THREE.Color(...m.color.slice(0, 3)), transparent: m.alpha < 1, opacity: m.alpha, side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(Scene.geometry(m.pos, m.uv, ...m.size), mat);
+      if (shaded && m.alpha === 1) Scene.shade(mesh);
       mesh.position.set(x, y, z);
       group.add(mesh);
     }
@@ -399,15 +416,17 @@ export class Scene {
       const at = CHUNK * CELL / 2;
       return Promise.all([this.model(`interieur/${w.map.room}`, at, 0, at, group), ...(w.map.furniture ?? []).map(([id, x, y, z]) => this.model(`building/${id}`, at + x, y, at + z, group))]).then(() => undefined);
     }
-    const b = buildTerrain(w, cx * CHUNK, cy * CHUNK, Math.min((cx + 1) * CHUNK, w.map.width), Math.min((cy + 1) * CHUNK, w.map.height));
+    const house = w.map.house;
+    if (house && key !== '0,0') return Promise.resolve();
+    const b = house ? chamber(w) : buildTerrain(w, cx * CHUNK, cy * CHUNK, Math.min((cx + 1) * CHUNK, w.map.width), Math.min((cy + 1) * CHUNK, w.map.height));
     const models = (this.props.get(key) ?? []).flatMap(p => {
       const k = this.kinds[p.model];
-      if (k.building === undefined) { mouth(b, w, p.x, p.y, k.texture); return []; }
-      const X = (p.x + k.w / 2) * CELL, Y = w.level(p.x, p.y) * CELL, Z = (p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL;
-      return [this.model(`building/${k.building}`, X, Y, Z, group), ...k.door ? [this.model(`building/${k.door[0]}`, X + k.door[1], Y + k.door[2], Z + k.door[3], group)] : []];
+      if (k.building === undefined) { if (!house) mouth(b, w, p.x, p.y, k.texture); return []; }
+      const [sx, sy, sz] = p.shift ?? k.shift ?? [0, 0, 0], X = (p.x + k.w / 2) * CELL + sx, Y = w.level(p.x, p.y) * CELL + sy, Z = (k.wall ? p.y + 1 : p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL + sz;
+      return [this.model(`building/${k.building}`, X, Y, Z, group, k.shaded), ...k.door ? [this.model(`building/${k.door[0]}`, X + k.door[1], Y + k.door[2], Z + k.door[3], group)] : []];
     });
     const mats = (w.map.exits ?? []).map(e => this.model(`building/${MAT}`, (e.x + 0.5) * CELL, w.level(e.x, e.y) * CELL + 0.6, (e.y + 0.5) * CELL, group));
-    return Promise.all([this.meshes(b, group), ...key === '0,0' ? [this.meshes(sky(w), group)] : [], ...models, ...mats]).then(() => undefined);
+    return Promise.all([this.meshes(b, group), ...key === '0,0' && !house ? [this.meshes(sky(w), group)] : [], ...models, ...mats]).then(() => undefined);
   }
 
   /** Lumiere, saison et meteo du moment. */
@@ -455,7 +474,7 @@ export class Scene {
         this.camera.position.set(p.x, p.y + 12 + Math.sin(PITCH) * dist, p.z + Math.cos(PITCH) * dist);
         this.camera.lookAt(p.x, p.y + 12, p.z);
         if (this.world) {
-          this.background.set(this.world.map.room ? 0x000000 : (BACKGROUND[this.world.map.wild && this.world.biome(this.target.x, this.target.y) === 'cristal' ? 'souterrain' : this.world.skin(this.target.x, this.target.y)] ?? BACKGROUND.souterrain));
+          this.background.set(this.world.map.room || this.world.map.house ? 0x000000 : (BACKGROUND[this.world.map.wild && this.world.biome(this.target.x, this.target.y) === 'cristal' ? 'souterrain' : this.world.skin(this.target.x, this.target.y)] ?? BACKGROUND.souterrain));
           this.camera.updateMatrixWorld();
           this.weather(dt);
           this.stream();

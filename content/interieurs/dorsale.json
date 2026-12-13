@@ -1,0 +1,54 @@
+{
+  "dorsale-observatoire": {
+    "name": "Observatoire de la Dorsale",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "wall": "nuit",
+        "rows": [
+          "=f=ee==ee=f==",
+          "OO...ggg...UU",
+          ".....ggg...UU",
+          ".....ggg.....",
+          "I...........I",
+          "..1......BB..",
+          "......E......"
+        ],
+        "keys": {
+          "g": "globe"
+        },
+        "people": [
+          {"char":"pl27","dir":"right","say":["Bienvenue au plus près des étoiles ! Elles ne sont pas beaucoup plus près, mais on fait un effort.","Pour le télescope, c’est en haut. Ne dérange pas le professeur, il compte."]}
+        ],
+        "looks": {
+          "g": ["Atomia tout entière. Un doigt a laissé une trace sur le Cratère, à force de le montrer."],
+          "B": ["Le journal de la coupole.","« Nuit 1 : lueur bleue au-dessus du Cratère. Nuit 9 : elle a doublé. Nuit 20 : elle s’éteint quand les Pokémon quittent la zone. »","« Nuit 21 : j’aimerais m’être trompé. »"]
+        }
+      },
+      "1": {
+        "name": "Coupole de l’Observatoire",
+        "floor": "moquette-bleue",
+        "wall": "nuit",
+        "rows": [
+          "=f==VVV==f=",
+          "WW..aa..OOs",
+          "WW..aa.....",
+          ".......1...",
+          "I..2.......",
+          "....BB....I"
+        ],
+        "keys": {
+          "a": "appareil",
+          "s": "serveur"
+        },
+        "people": [
+          {"char":"pl29","dir":"left","say":["Neuf mille quatre cent douze... neuf mille quatre cent treize...","Tu m’as fait perdre le compte ! Oh, ce n’est rien. Il y a quarante ans que je recommence. Tiens, celle-ci est tombée cette nuit. Je l’avais déjà comptée."],"gift":{"item":"moonstone"},"after":["Un, deux, trois..."]},
+          {"pokemon":"cleffa","dir":"up","say":["Mélo regarde le télescope par le mauvais bout. Il a l’air ravi."]}
+        ],
+        "looks": {
+          "a": ["Tu colles ton œil au télescope.","Des étoiles. Puis, tout en bas de l’image, le Cratère. Une lumière bleue y bat lentement, comme un cœur."]
+        }
+      }
+    }
+  }
+}

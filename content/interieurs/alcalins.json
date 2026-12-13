@@ -1,0 +1,43 @@
+{
+  "alcalins-thermes": {
+    "name": "Petits thermes d’Alkali",
+    "floors": {
+      "0": {
+        "floor": "carrelage",
+        "wall": "bleu",
+        "rows": [
+          "=f=f==tt==f=",
+          "CC.aaa....UU",
+          "..........UU",
+          "I.....1.....",
+          "..rr........",
+          "........SS..",
+          "I....E.....I"
+        ],
+        "people": [
+          {"char":"ss129","dir":"left","say":["Bienvenue ! Le bain est fermé. Trop chaud. Depuis que les pompes tournent, on pourrait y cuire un Crabicoque.","Je t’offre l’eau fraîche. C’est la maison qui régale, et c’est tout ce qui lui reste."],"gift":{"item":"freshwater","count":3},"after":["Les pompes descendent vers le Cratère. Ils disent que c’est pour nous chauffer. On n’avait pas froid, ici."]}
+        ]
+      },
+      "1": {
+        "name": "Salle de repos",
+        "floor": "tatami",
+        "wall": "bois",
+        "rows": [
+          "=f==d==f==",
+          "WW..s.s..I",
+          "WW........",
+          "...1..2...",
+          "I.....LL..",
+          "......LL.J"
+        ],
+        "people": [
+          {"char":"ss188","dir":"right","say":["Quarante ans que je viens pour mon dos. L’eau était à quarante degrés, les bonnes années."]},
+          {"duel":"maison-basile","dir":"left","say":["Je devais me détendre. Je me suis endormi dans l’eau bouillante. Maintenant, je suis ROUGE et EN COLÈRE."],"ask":"Un combat me calmerait. Tu veux bien ?","no":"Bon. Je respire. Je compte jusqu’à mille."}
+        ],
+        "looks": {
+          "J": [{"if":{"flag":"objet.alcalins.chevet"},"then":[{"say":"La table est encore tiède."}],"else":[{"say":"Une pierre encore chaude, oubliée sous la lampe."},{"set":"objet.alcalins.chevet"},{"find":"heatrock"}]}]
+        }
+      }
+    }
+  }
+}

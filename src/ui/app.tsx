@@ -192,6 +192,21 @@ function BattleOptions() {
     {open && <aside class="window options"><header><Icon name="options" /><h2>Options</h2><button class="shut" aria-label="Fermer" onClick={close}><Icon name="close" size={18} /></button></header><div class="body"><Options /></div></aside>}</div>;
 }
 
+/** Question a choix : fleches et Entree au clavier, premier choix deja selectionne. */
+function Choices({ game, pack }: { game: Game; pack: Pack }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { box.current?.querySelector('button')?.focus(); }, []);
+  const move = (e: KeyboardEvent) => {
+    const by = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = [...box.current!.querySelectorAll('button')];
+    if (!by) return;
+    e.preventDefault();
+    all[(all.indexOf(document.activeElement as HTMLButtonElement) + by + all.length) % all.length].focus();
+  };
+  return <div class="modal"><div class="choice" ref={box} onKeyDown={move}>{game.question && <p>{game.question}</p>}
+    {game.choice!.map((c, i) => <button key={c.label} class={i ? '' : 'primary'} onClick={() => game.choose(i)}>{c.item ? <ItemIcon pack={pack} id={c.item} size={36} /> : c.mon ? <MonIcon pack={pack} species={c.mon.species} size={36} /> : c.plain ? null : <Icon name="close" />}<span>{c.label}</span></button>)}
+  </div></div>;
+}
+
 function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState('');
@@ -237,7 +252,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {game.trades.session && <TradeView game={game} pack={pack} />}
       {game.meeting && game.remotes.has(game.meeting) && <div class="modal"><div><p><b>{game.remotes.get(game.meeting)!.profile.name}</b></p><div class="row">
         <Meet game={game} id={game.meeting} /><button class="quiet" onClick={() => { game.meeting = null; refresh(); }}>Rien</button></div></div></div>}
-      {game.choice && <div class="modal"><div class="choice">{game.question && <p>{game.question}</p>}{game.choice.map((c, i) => <button key={c.label} class={i ? '' : 'primary'} autofocus={!i} onClick={() => game.choose(i)}>{c.item ? <ItemIcon pack={pack} id={c.item} size={36} /> : c.mon ? <MonIcon pack={pack} species={c.mon.species} size={36} /> : <Icon name="close" />}<span>{c.label}</span></button>)}</div></div>}
+      {game.choice && <Choices key={game.question} game={game} pack={pack} />}
       {game.shop && <ShopView game={game} pack={pack} />}
       {!game.battle && !game.trades.session && game.prompts[0] && <PromptView game={game} pack={pack} prompt={game.prompts[0]} />}
       <div class="fade" data-on={game.fading} />

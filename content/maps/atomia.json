@@ -2015,17 +2015,20 @@
   {
    "model": "house-teal-big",
    "x": 329,
-   "y": 246
+   "y": 246,
+   "id": "hydrogene-famille"
   },
   {
    "model": "house-teal",
    "x": 315,
-   "y": 238
+   "y": 238,
+   "id": "hydrogene-jardin"
   },
   {
    "model": "house-teal",
    "x": 310,
-   "y": 250
+   "y": 250,
+   "id": "hydrogene-enfance"
   },
   {
    "model": "pokecenter",
@@ -2042,17 +2045,20 @@
   {
    "model": "tower-a",
    "x": 354,
-   "y": 272
+   "y": 272,
+   "id": "atome-sud-tour"
   },
   {
    "model": "house-blue-big",
    "x": 376,
-   "y": 269
+   "y": 269,
+   "id": "atome-sud-villa"
   },
   {
    "model": "tower-b",
    "x": 349,
-   "y": 271
+   "y": 271,
+   "id": "atome-sud-residence"
   },
   {
    "model": "pokecenter",
@@ -2075,12 +2081,14 @@
   {
    "model": "house-blue",
    "x": 275,
-   "y": 286
+   "y": 286,
+   "id": "alluvial-marin"
   },
   {
    "model": "house-blue",
    "x": 283,
-   "y": 285
+   "y": 285,
+   "id": "alluvial-filets"
   },
   {
    "model": "pokecenter",
@@ -2103,12 +2111,14 @@
   {
    "model": "house-teal",
    "x": 176,
-   "y": 269
+   "y": 269,
+   "id": "cristallin-planeur"
   },
   {
    "model": "house-blue",
    "x": 199,
-   "y": 263
+   "y": 263,
+   "id": "cristallin-forge"
   },
   {
    "model": "pokecenter",
@@ -2125,17 +2135,20 @@
   {
    "model": "house-teal-big",
    "x": 184,
-   "y": 169
+   "y": 169,
+   "id": "covalence-pension"
   },
   {
    "model": "house-teal",
    "x": 201,
-   "y": 170
+   "y": 170,
+   "id": "covalence-potier"
   },
   {
    "model": "house-blue",
    "x": 179,
-   "y": 170
+   "y": 170,
+   "id": "covalence-jumelles"
   },
   {
    "model": "pokecenter",
@@ -2158,7 +2171,8 @@
   {
    "model": "house-blue",
    "x": 89,
-   "y": 175
+   "y": 175,
+   "id": "salins-pilotis"
   },
   {
    "model": "pokecenter",
@@ -2187,7 +2201,8 @@
   {
    "model": "house-teal",
    "x": 422,
-   "y": 275
+   "y": 275,
+   "id": "gorges-fouilles"
   },
   {
    "model": "pokecenter",
@@ -2204,17 +2219,20 @@
   {
    "model": "house-blue-big",
    "x": 409,
-   "y": 144
+   "y": 144,
+   "id": "valence-manoir"
   },
   {
    "model": "house-blue",
    "x": 399,
-   "y": 152
+   "y": 152,
+   "id": "valence-etudiants"
   },
   {
    "model": "house-teal",
    "x": 427,
-   "y": 150
+   "y": 150,
+   "id": "valence-inventeur"
   },
   {
    "model": "pokecenter",
@@ -2237,12 +2255,14 @@
   {
    "model": "house-blue",
    "x": 522,
-   "y": 167
+   "y": 167,
+   "id": "calcaires-verger"
   },
   {
    "model": "house-blue",
    "x": 512,
-   "y": 179
+   "y": 179,
+   "id": "calcaires-dojo"
   },
   {
    "model": "pokecenter",
@@ -2265,7 +2285,8 @@
   {
    "model": "house-teal",
    "x": 448,
-   "y": 99
+   "y": 99,
+   "id": "alcalins-thermes"
   },
   {
    "model": "pokecenter",
@@ -2288,7 +2309,8 @@
   {
    "model": "tower-a",
    "x": 326,
-   "y": 84
+   "y": 84,
+   "id": "metallique-mineurs"
   },
   {
    "model": "pokecenter",
@@ -2311,7 +2333,8 @@
   {
    "model": "house-blue",
    "x": 166,
-   "y": 103
+   "y": 103,
+   "id": "aurore-enfance"
   },
   {
    "model": "grotte",
@@ -2358,32 +2381,38 @@
   {
    "model": "musee",
    "x": 297,
-   "y": 153
+   "y": 153,
+   "id": "metropole-musee"
   },
   {
    "model": "television",
    "x": 304,
-   "y": 152
+   "y": 152,
+   "id": "metropole-television"
   },
   {
    "model": "tour-atomique",
    "x": 318,
-   "y": 154
+   "y": 154,
+   "id": "metropole-atomique"
   },
   {
    "model": "immeuble-bleu",
    "x": 330,
-   "y": 156
+   "y": 156,
+   "id": "metropole-bleu"
   },
   {
    "model": "gratte-ciel",
    "x": 337,
-   "y": 154
+   "y": 154,
+   "id": "metropole-gratte-ciel"
   },
   {
    "model": "hotel",
    "x": 300,
-   "y": 169
+   "y": 169,
+   "id": "metropole-hotel"
   },
   {
    "model": "mart",
@@ -2394,27 +2423,32 @@
   {
    "model": "grand-magasin",
    "x": 322,
-   "y": 168
+   "y": 168,
+   "id": "metropole-magasin"
   },
   {
    "model": "immeuble-vert",
    "x": 328,
-   "y": 168
+   "y": 168,
+   "id": "metropole-vert"
   },
   {
    "model": "immeuble-solaire",
    "x": 338,
-   "y": 169
+   "y": 169,
+   "id": "metropole-solaire"
   },
   {
    "model": "immeuble-beige",
    "x": 307,
-   "y": 180
+   "y": 180,
+   "id": "metropole-beige"
   },
   {
    "model": "tower-a",
    "x": 338,
-   "y": 180
+   "y": 180,
+   "id": "metropole-tour"
   },
   {
    "model": "fontaine",
@@ -2424,22 +2458,26 @@
   {
    "model": "house-blue-big",
    "x": 298,
-   "y": 187
+   "y": 187,
+   "id": "metropole-villa"
   },
   {
    "model": "ecole",
    "x": 304,
-   "y": 192
+   "y": 192,
+   "id": "metropole-ecole"
   },
   {
    "model": "stade",
    "x": 319,
-   "y": 187
+   "y": 187,
+   "id": "metropole-stade"
   },
   {
    "model": "immeuble-brun",
    "x": 338,
-   "y": 192
+   "y": 192,
+   "id": "metropole-brun"
   },
   {
    "model": "fontaine",
@@ -2589,7 +2627,8 @@
   {
    "model": "observatoire",
    "x": 334,
-   "y": 134
+   "y": 134,
+   "id": "dorsale-observatoire"
   },
   {
    "model": "banc",

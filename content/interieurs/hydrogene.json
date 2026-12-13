@@ -1,0 +1,114 @@
+{
+  "hydrogene-famille": {
+    "name": "Maison Dupré",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "creme",
+        "rows": [
+          "=f==tt=h==f=",
+          "KKFvv.XX..UU",
+          "..........UU",
+          ".RRRR.rr....",
+          ".RRRR.....I.",
+          "...1....2...",
+          "I...........",
+          "....E......."
+        ],
+        "people": [
+          {"char":"pl11","dir":"down","say":["Tu es tout mince ! Assieds-toi, la soupe est presque prête.","Mon aînée est montée à Métropole pour travailler. Elle dit que là-bas, on ne voit plus les étoiles."]},
+          {"pokemon":"growlithe","dir":"left","say":["Caninos : Ouaf !","Il monte la garde devant la télé. Rien ne passe. Sauf la météo."]}
+        ],
+        "looks": {
+          "F": ["Du Lait Meumeu, un citron et un mot : « Ne touche pas au gâteau ! »","Il n’y a plus de gâteau."]
+        }
+      },
+      "1": {
+        "floor": "parquet-clair",
+        "floor2": "moquette-bleue",
+        "wall": "bleu",
+        "rows": [
+          "=q=f===TT=f=",
+          "WW,LL,BB,ll,",
+          "WW,LL,,,,ll,",
+          ",,,,,,OO,,,I",
+          ",,,1,,,,,2,,"
+        ],
+        "people": [
+          {"duel":"hydrogene-gabin","dir":"down","say":["Chut ! Je m’entraîne en secret. Enfin, c’était secret."],"ask":"On fait un combat dans ma chambre ?","no":"D’accord. Mais ne dis à personne que je m’entraîne."},
+          {"find":"pokeball","count":3}
+        ],
+        "looks": {
+          "O": ["Un dossier « Plans secrets ». Dedans : le dessin d’une cabane pour Caninos."],
+          "B": [{"if":{"flag":"objet.hydrogene-famille.livre"},"then":[{"say":"Il ne reste que des miettes derrière les livres."}],"else":[{"say":"Derrière les livres, quelqu’un a caché son goûter."},{"set":"objet.hydrogene-famille.livre"},{"find":"oranberry","count":2}]}]
+        }
+      }
+    }
+  },
+  "hydrogene-jardin": {
+    "name": "La serre habitée",
+    "floors": {
+      "0": {
+        "floor": "parquet-clair",
+        "wall": "vert",
+        "rows": [
+          "=f==tt=f=f=",
+          "IiI.BB.iyIi",
+          "i.........I",
+          "I..MM..i..i",
+          "...MM..1...",
+          "i......rr.I",
+          "Ii.2......i",
+          ".....E....."
+        ],
+        "people": [
+          {"char":"pl53","dir":"down","say":["Ne marche pas sur les semis ! ... Non, là non plus.","Je parle à mes plantes. Elles m’ont dit du bien de toi. Prends cette graine, elle porte chance."],"gift":{"item":"miracleseed"},"after":["La plante du fond fleurit quand quelqu’un de triste entre ici. Elle n’a pas fleuri pour toi, c’est bon signe."]},
+          {"pokemon":"oddish","dir":"right","say":["Mystherbe dort debout, planté dans un pot. Personne n’ose le lui dire."]}
+        ]
+      }
+    }
+  },
+  "hydrogene-enfance": {
+    "name": "Maison du grand-père",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "bois",
+        "rows": [
+          "=f=h=qtt=f=",
+          "KKFvv.BB.UU",
+          ".........UU",
+          ".MM...1..I.",
+          ".MM..rr....",
+          "...........",
+          "y....E....b"
+        ],
+        "people": [
+          {"char":"pl14","dir":"down","say":["Hydrogène, c’est le premier élément. Le plus petit, le plus simple. Et pourtant, les étoiles ne brûlent que ça.","Ne te moque jamais des petits commencements."]}
+        ],
+        "looks": {
+          "q": ["La photo d’un jeune Dresseur devant un lac. Au dos : « Avant la Tour. »"],
+          "b": [{"say":"Entre deux romans, une feuille très ancienne :"},{"say":"« Jour 1. Les anciens ont creusé sous la montagne et trouvé une lumière. Elle est tiède comme un Pokémon endormi. »"},{"if":{"flag":"cahier.1"},"then":[],"else":[{"set":"cahier.1"},{"say":"{joueur} recopie la page. (Cahier d’Isotopia, page 1 sur 5)"}]}]
+        }
+      },
+      "1": {
+        "floor": "parquet-sombre",
+        "wall": "bois",
+        "rows": [
+          "=f==tt=q=f=",
+          "WW.LL...CC.",
+          "WW.LL.J...1",
+          "....rr.....",
+          ".I.....OO.."
+        ],
+        "people": [
+          {"find":"potion","count":2}
+        ],
+        "looks": {
+          "O": ["Le vieil ordinateur affiche encore la date d’il y a vingt ans.","« Message non lu : Papi, quand est-ce que tu viens voir ma Tour ? »"],
+          "J": [{"if":{"flag":"objet.hydrogene-enfance.chevet"},"then":[{"say":"Le rond laissé par le caillou dans la poussière."}],"else":[{"say":"Sous la lampe, un caillou tout lisse. Le grand-père a écrit dessus : « Reste comme tu es. »"},{"set":"objet.hydrogene-enfance.chevet"},{"find":"everstone"}]}]
+        }
+      }
+    }
+  }
+}

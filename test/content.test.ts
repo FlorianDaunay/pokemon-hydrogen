@@ -4,15 +4,15 @@ import itemsJson from '../content/items.json';
 import questsJson from '../content/quests.json';
 import trainersJson from '../content/trainers.json';
 import { dex } from '../src/game/mons.ts';
-import { KINDS, MAPS } from '../src/game/places.ts';
+import { doorOf, KINDS, MAPS } from '../src/game/places.ts';
 import { advanceQuests, check, runScript } from '../src/game/quests.ts';
 import { scriptFor } from '../src/game/trainers.ts';
 import type { Command, Condition, Quest, Save, Trainer } from '../src/game/types.ts';
 import { DELTA, reachable, World } from '../src/world/map.ts';
 
-const quests = questsJson as Quest[], trainers = trainersJson as Trainer[], npcs = Object.values(MAPS).flatMap(m => m.npcs);
+const quests = questsJson as Quest[], trainers = trainersJson as Trainer[], npcs = Object.values(MAPS).flatMap(m => m.npcs), things = Object.values(MAPS).flatMap(m => m.props.flatMap(p => p.script ?? []));
 const of = (id: string) => trainers.find(t => t.id === id)!;
-const flat = (list: Command[]): Command[] => list.flatMap(c => [c, ...'if' in c ? [...flat(c.then), ...flat(c.else ?? [])] : 'battle' in c ? flat(c.win ?? []) : []]);
+const flat = (list: Command[]): Command[] => list.flatMap(c => [c, ...'if' in c ? [...flat(c.then), ...flat(c.else ?? [])] : 'ask' in c ? c.options.flatMap(o => flat(o.then)) : 'battle' in c ? flat(c.win ?? []) : []]);
 const script = (n: typeof npcs[number]) => n.script ?? scriptFor(of(n.trainer!));
 const conditions = (c: Condition): Condition[] => [c, ...'all' in c ? c.all.flatMap(conditions) : 'any' in c ? c.any.flatMap(conditions) : 'not' in c ? conditions(c.not) : []];
 
@@ -21,12 +21,15 @@ async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
   const save = { name: 'Flo', badges: Array(badges).fill('x'), flags: {}, quests: {}, bag: { antidote: 1 }, money: 0 } as unknown as Save, gifts: string[] = [];
   const map = MAPS.atomia, w = new World(map, KINDS), guards = new Set(map.npcs.filter(n => n.id.startsWith('garde-') && check(n.when!, save)).map(n => `${n.x},${n.y}`));
   const seen = reachable(w, map.spawns[0].x, map.spawns[0].y, (x, y) => guards.has(`${x},${y}`));
-  const people = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));
+  const near = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));
+  // Les maisons dont la porte s'atteint : leurs habitants, et les meubles qui font quelque chose.
+  const homes = Object.values(MAPS).filter(m => { const d = m.house && doorOf(m.id); return d && seen[d.y * map.width + d.x]; });
+  const people = [...near, ...homes.flatMap(m => m.npcs)].map(n => ({ when: n.when, script: script(n) })).concat(homes.flatMap(m => m.props.flatMap(p => p.script && !KINDS[p.model].lift ? [{ when: undefined, script: p.script }] : [])));
   for (let before = ''; before !== JSON.stringify(save);) {
     before = JSON.stringify(save);
     for (const n of people) {
       if (n.when && !check(n.when, save)) continue;
-      await runScript(script(n), { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); } });
+      await runScript(n.script, { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); } });
       advanceQuests(quests, save);
     }
   }
@@ -38,7 +41,7 @@ describe('contenu', () => {
   it('toutes les quêtes commencées sans badge se finissent sans badge', async () => {
     const { save } = await play(0);
     expect(done(save)).toEqual(Object.keys(save.quests).sort());
-    expect(done(save)).toEqual(['camp', 'colis', 'fossile', 'reaction', 'remede', 'reperage', 'reportage']);
+    expect(done(save)).toEqual(['cahier', 'camp', 'colis', 'fossile', 'peluche', 'reaction', 'remede', 'reperage', 'reportage']);
     expect(save.bag.antidote).toBeUndefined();
   });
   it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
@@ -47,18 +50,20 @@ describe('contenu', () => {
     expect(gifts.sort()).toEqual(['archen', 'eevee']);
   });
   it('chaque drapeau attendu est posé quelque part', () => {
-    const all = npcs.flatMap(n => flat(script(n))), set = new Set([...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
+    const all = [...npcs.flatMap(n => flat(script(n))), ...flat(things)], set = new Set([...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
     const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
     for (const c of wanted) if ('flag' in c) expect(set.has(c.flag), c.flag).toBe(true); else if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
     for (const c of all) {
-      const item = 'give' in c ? c.give : 'take' in c ? c.take : null;
+      const item = 'give' in c ? c.give : 'take' in c ? c.take : 'find' in c ? c.find : null;
       if (item) expect(item in itemsJson || dex.items.get(item).exists, item).toBe(true);
       if ('mon' in c) expect(dex.species.get(c.mon).exists, c.mon).toBe(true);
+      if ('battle' in c) expect(of(c.battle), c.battle).toBeTruthy();
+      if ('go' in c) expect(MAPS[c.go]?.house, c.go).toBeTruthy();
       if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
     }
   });
   it('identifiants uniques, équipes valides et niveaux croissants', () => {
-    expect(new Set(MAPS.atomia.npcs.map(n => n.id)).size).toBe(MAPS.atomia.npcs.length);
+    for (const m of Object.values(MAPS)) expect(new Set(m.npcs.map(n => n.id)).size, m.id).toBe(m.npcs.length);
     expect(new Set(trainers.map(t => t.id)).size).toBe(trainers.length);
     for (const t of trainers) {
       let last = 0;

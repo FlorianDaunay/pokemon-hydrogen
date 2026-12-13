@@ -1,0 +1,48 @@
+{
+  "gorges-fouilles": {
+    "name": "Maison des fouilles",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "pierre",
+        "rows": [
+          "=f=cc===f=h",
+          "BB.....KKUU",
+          ".........UU",
+          "k..GGG..1..",
+          "...GGG.....",
+          "I..2.E....I"
+        ],
+        "people": [
+          {"duel":"maison-ada","dir":"left","say":["Attention où tu marches ! Ce caillou a quarante millions d’années. Celui-là aussi. Celui-là, c’est le goûter."],"ask":"Mes fossiles manquent d’exercice. Un combat ?","no":"Les fossiles ont appris la patience. Moi aussi."},
+          {"find":"superrepel"}
+        ],
+        "looks": {
+          "B": [{"say":"Des carnets de fouilles. Dans le plus vieux, une page pliée en quatre :"},{"say":"« Dernier jour. Nous l’avons recouverte de toute la montagne. Si tu lis ceci, laisse-la dormir. Et garde une couverture pour les autres. »"},{"if":{"flag":"cahier.5"},"then":[],"else":[{"set":"cahier.5"},{"say":"{joueur} recopie la page. (Cahier d’Isotopia, page 5 sur 5)"}]}],
+          "G": ["Un squelette presque complet. Il lui manque un os. Au Ponchiot du voisin, il ne manque rien."]
+        }
+      },
+      "1": {
+        "floor": "pierre",
+        "wall": "pierre",
+        "rows": [
+          "=f==TT==f=",
+          "WW.rrr..b.",
+          "WW.rrr...I",
+          "......1...",
+          "I..LL.....",
+          "...LL...J."
+        ],
+        "keys": {
+          "r": "roche"
+        },
+        "people": [
+          {"char":"pl28","dir":"left","say":["Je dors à côté de mes cailloux. C’est la seule façon de les entendre bouger.","Celui-ci a bougé pour toi. Je te le confie."],"gift":{"item":"rarebone"},"after":["Les Gorges gardent tout : les os, les empreintes, les secrets. Il suffit de creuser poliment."]}
+        ],
+        "looks": {
+          "r": ["Une empreinte à trois doigts. Elle est tiède. Sans doute le soleil."]
+        }
+      }
+    }
+  }
+}

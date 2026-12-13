@@ -24,7 +24,7 @@ export const BIOMES: Record<string, string> = {
 const RANK = Object.keys(BIOMES);
 
 /** x, y = coin haut gauche de l'emprise, en cases. */
-export interface Prop { model: string; x: number; y: number; /** Ville du batiment : relie sa porte a son interieur. */ id?: string }
+export interface Prop { model: string; x: number; y: number; /** Ville du batiment, ou nom de la maison : relie sa porte a son interieur. */ id?: string; /** Ce qu'il se passe en l'examinant. */ script?: Command[]; /** Decalage du modele, en unites, a la place de celui de son genre. */ shift?: [number, number, number]; /** Pose sur un autre meuble : ni obstacle, ni a examiner. */ top?: boolean }
 export interface Npc {
   id: string; char: string; x: number; y: number; dir: Dir; when?: Condition;
   script?: Command[];
@@ -64,6 +64,8 @@ export interface GameMap {
   /** Piece d'origine de Platine (interieur/<nom> dans le pack) et ses meubles : [modele, x, y, z]. Remplace le terrain. */
   room?: string;
   furniture?: [number, number, number, number][];
+  /** Piece dessinee par le jeu (voir game/rooms.ts) : sols, mur, et plan (`=` mur, `.` et `,` sols). */
+  house?: { floor: string; floor2: string; wall: string; rows: string[] };
   /** Rochers a pousser et courants d'air (voir puzzle.ts). */
   boulders?: { x: number; y: number }[];
   winds?: Wind[];
@@ -130,6 +132,8 @@ export interface PropKind {
   low?: boolean;
   /** Porte, modele separe : numero puis decalage x, y, z. */
   door?: number[];
+  /** Meuble : decalage du modele en unites, pose a plat, accroche au mur, escalier (1 monte, -1 descend), ascenseur, repliques quand on l'examine. */
+  shift?: [number, number, number]; flat?: boolean; wall?: boolean; /** Meuble uni : faces assombries selon leur orientation. */ shaded?: boolean; stairs?: 1 | -1; lift?: boolean; say?: string[];
 }
 
 export const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -162,7 +166,7 @@ export class World {
     for (const p of map.props) {
       const k = kinds[p.model];
       if (!k) throw new Error(`Décor inconnu : ${p.model}`);
-      block(p.x, p.y, k.w, k.h);
+      if (!k.flat && !p.top) block(p.x, p.y, k.w, k.h);
     }
     map.cover.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] !== '.') { const size = 'b#'.includes(row[x]) ? 1 : 2; block(x, y, size, size); } });
   }
@@ -252,7 +256,7 @@ export class World {
 
   /** Batiment sur une case. */
   propAt(x: number, y: number): Prop | null {
-    return this.map.props.find(q => { const k = this.kinds[q.model]; return x >= q.x && y >= q.y && x < q.x + k.w && y < q.y + k.h; }) ?? null;
+    return this.map.props.find(q => { const k = this.kinds[q.model]; return !k.flat && !q.top && x >= q.x && y >= q.y && x < q.x + k.w && y < q.y + k.h; }) ?? null;
   }
 
   area(x: number, y: number): string { return this.map.areaNames[this.map.areas[y]?.[x]] ?? this.map.name; }

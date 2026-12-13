@@ -10,7 +10,7 @@ Statut : première version faite, retour de Florian attendu | Modèle : opus | D
 
 ## Reste
 - Champion à dessiner et à nommer (`char: template`, nom « ??? »). Idem sbire de la Team Atomic.
-- 7 autres arènes, maisons, étage du Centre, QG Team Atomic derrière l'antichambre.
+- Étage du Centre (arènes : tâche 023, maisons : tâche 025), QG Team Atomic derrière l'antichambre.
 - Sub-Atoma : vraie ville (Centre, quêtes).
 - Équilibrage des équipes non joué de bout en bout.
 

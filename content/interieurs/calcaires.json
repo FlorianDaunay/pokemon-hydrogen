@@ -1,0 +1,47 @@
+{
+  "calcaires-dojo": {
+    "name": "Dojo des Collines",
+    "floors": {
+      "0": {
+        "floor": "tatami",
+        "wall": "bois",
+        "rows": [
+          "=d=f=tt=f=d=",
+          "Y..........Y",
+          "............",
+          "..s.s.s.s...",
+          "......1.....",
+          "..2.........",
+          "I.....E....I"
+        ],
+        "people": [
+          {"duel":"maison-kenzo","dir":"down","say":["Enlève tes chaussures. Enlève tes doutes. Garde tes chaussettes, il fait frais."],"ask":"Veux-tu éprouver ton équipe ?","no":"Savoir refuser est aussi un art. Le plus difficile, dit-on."},
+          {"char":"ss140","dir":"right","say":["Le maître est resté un an assis sur ce coussin. À la fin, il a dit : « J’ai mal au dos. » Nous méditons encore cette phrase."]}
+        ]
+      }
+    }
+  },
+  "calcaires-verger": {
+    "name": "Maison du verger",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "creme",
+        "rows": [
+          "=f==tt=f=h=",
+          "KKFvv..CC.I",
+          "...........",
+          ".RRRR..1...",
+          ".RRRR....2.",
+          "....3......",
+          "I....E....i"
+        ],
+        "people": [
+          {"char":"pl40","dir":"down","say":["Goûte-moi ça ! Non, pas toi. Ton Pokémon. Toi, tu auras de la tarte.","Les arbres donnent trop cette année. Sers-toi."],"gift":{"item":"sitrusberry","count":5},"after":["Le secret, c’est de chanter faux. Les Baies poussent pour s’éloigner."]},
+          {"char":"pl0","dir":"left","say":["Y a un Apitrini dans mon chapeau. Chut. Il dort."]},
+          {"pokemon":"combee","dir":"up","say":["Apitrini tourne autour du pot de confiture. Il a l’air d’avoir un plan."]}
+        ]
+      }
+    }
+  }
+}

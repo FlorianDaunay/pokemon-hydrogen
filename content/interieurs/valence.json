@@ -1,0 +1,117 @@
+{
+  "valence-etudiants": {
+    "name": "Colocation d’étudiants",
+    "floors": {
+      "0": {
+        "floor": "moquette-grise",
+        "wall": "bleu",
+        "rows": [
+          "=f==NNN=f==",
+          "KKF.XX...UU",
+          ".........UU",
+          ".SS.mm.....",
+          "P....1.....",
+          ".....E....P"
+        ],
+        "people": [
+          {"char":"bl47","dir":"up","say":["J’ai un examen demain. Sujet : « L’énergie, jusqu’où ? » Je crois que la réponse attendue est « loin »."]}
+        ],
+        "looks": {
+          "N": ["« TOUR DE VAISSELLE : Max, Max, Max. » Signé : pas Max."],
+          "P": ["Des boîtes de nouilles, en strates. Un géologue pourrait dater la colocation."]
+        }
+      },
+      "1": {
+        "floor": "moquette-grise",
+        "wall": "bleu",
+        "rows": [
+          "=f==q==f==",
+          "WW.LL.LL..",
+          "WW.LL.LL..",
+          "....1.....",
+          "OO......gI"
+        ],
+        "people": [
+          {"duel":"valence-max","dir":"down","say":["Tu viens pour la vaisselle ? Non ? Ouf."],"ask":"Un combat pour repousser les révisions ?","no":"Bon. Alors il va falloir que je révise. Merci bien."}
+        ],
+        "looks": {
+          "g": [{"if":{"flag":"objet.valence-etudiants.arcade"},"then":[{"say":"Meilleur score : Max. Deuxième : Max. Troisième : « la vaisselle »."}],"else":[{"say":"La borne est débranchée, mais il reste une pile derrière."},{"set":"objet.valence-etudiants.arcade"},{"find":"cellbattery"}]}]
+        }
+      }
+    }
+  },
+  "valence-manoir": {
+    "name": "Manoir de Valence",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "wall": "rose",
+        "rows": [
+          "=f=TT=h=TT=f=",
+          "Y.ZZZ.HHvv.UU",
+          "..ZZZ......UU",
+          ".............",
+          "I.....1.rr..I",
+          "..GGG........",
+          "..GGG...2....",
+          ".....E......."
+        ],
+        "people": [
+          {"char":"bl160","dir":"down","say":["Le manoir appartient à ma famille depuis neuf générations. Les fuites du toit, depuis dix."]},
+          {"pokemon":"purugly","dir":"left","say":["Chaffreux refuse de te regarder. C’est une marque d’estime."]}
+        ],
+        "looks": {
+          "Z": ["Plink, plonk... Quelqu’un, à l’étage, applaudit poliment."],
+          "H": [{"if":{"flag":"objet.valence-manoir.buffet"},"then":[{"say":"Le mot est toujours là. « Pour qui ose ouvrir les tiroirs des autres. » Gênant."}],"else":[{"say":"Le tiroir s’ouvre sur une perle et un mot : « Pour qui ose ouvrir les tiroirs des autres. »"},{"set":"objet.valence-manoir.buffet"},{"find":"bigpearl"}]}]
+        }
+      },
+      "1": {
+        "floor": "moquette-rouge",
+        "wall": "rose",
+        "rows": [
+          "=f=TT==f==q=",
+          "WW.LLL.BB.bI",
+          "WW.LLL......",
+          "...LLL.1....",
+          "I.......CC.J"
+        ],
+        "keys": {
+          "L": "lit-baldaquin"
+        },
+        "people": [
+          {"duel":"valence-capucine","dir":"down","say":["Père croit que je fais mes gammes. J’ai posé un Mime Jr. au piano."],"ask":"M’accorderez-vous ce combat ?","no":"Quel ennui. Je retourne compter les fuites."}
+        ],
+        "looks": {
+          "B": ["« Histoire de Valence », volumes un à quarante.","Volume sept : « Pendant l’hiver des grands froids, la ville ouvrit ses portes aux gens du nord. Une fillette resta un an. Elle démontait toutes les lampes pour comprendre. »"]
+        }
+      }
+    }
+  },
+  "valence-inventeur": {
+    "name": "Maison de l’inventeuse",
+    "floors": {
+      "0": {
+        "floor": "metal",
+        "wall": "acier",
+        "rows": [
+          "=f=ee==ee=f=",
+          "OO.ssaaa...I",
+          "............",
+          ".mm...1...oo",
+          ".mm.........",
+          "j....E....OO"
+        ],
+        "keys": {
+          "m": "machine-bleue",
+          "s": "serveur"
+        },
+        "people": [
+          {"duel":"valence-zelie","dir":"left","say":["Ne touche à rien ! Surtout pas au bouton rouge. Ni au vert. Ni à la poignée de la porte."],"ask":"Mes machines ont besoin d’un cobaye. Un combat ?","no":"Sage décision. Le dernier cobaye clignote encore."}
+        ],
+        "looks": {
+          "m": ["Une étiquette : « Grille-pain, version 43. Toujours trop de grille, pas assez de pain. »"]
+        }
+      }
+    }
+  }
+}

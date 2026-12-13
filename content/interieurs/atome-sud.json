@@ -1,0 +1,141 @@
+{
+  "atome-sud-villa": {
+    "name": "Villa des laborantins",
+    "floors": {
+      "0": {
+        "floor": "marbre",
+        "floor2": "moquette-bleue",
+        "wall": "blanc",
+        "rows": [
+          "=f=VVV=ee=f=",
+          "KKF...HH..UU",
+          "..........UU",
+          ".GGG...,,,,.",
+          ".GGG..1,rr,.",
+          ".......,,,,I",
+          "I....E......"
+        ],
+        "people": [
+          {"char":"pl27","dir":"right","say":["Ma femme travaille le jour, moi la nuit. Nous nous parlons par petits mots sur le frigo.","Le dernier dit : « Ton Magnéti a encore avalé les cuillères. »"]}
+        ],
+        "looks": {
+          "F": ["« Pense à acheter du pain. » « Pense à dormir. » « Pense à moi. »"]
+        }
+      },
+      "1": {
+        "floor": "parquet-clair",
+        "wall": "bleu",
+        "rows": [
+          "=f=q=cc==f=",
+          "WW.BB..LL.I",
+          "WW.....LL.J",
+          ".....1.....",
+          "I.OO....SS."
+        ],
+        "people": [
+          {"pokemon":"magnemite","dir":"down","say":["Magnéti : Bzzt.","Une petite cuillère tourne lentement autour de lui."]}
+        ],
+        "looks": {
+          "O": ["« Relevé du 12 : la consommation de la Tour a triplé. Personne ne répond quand je demande pourquoi. »"],
+          "B": [{"if":{"flag":"objet.atome-sud-villa.livre"},"then":[{"say":"Des livres de physique, tous cornés à la même page."}],"else":[{"say":"Un aimant sert de serre-livres. Les livres sont tombés depuis longtemps."},{"set":"objet.atome-sud-villa.livre"},{"find":"magnet"}]}]
+        }
+      }
+    }
+  },
+  "atome-sud-tour": {
+    "name": "Résidence Atome",
+    "floors": {
+      "0": {
+        "floor": "damier",
+        "wall": "bleu",
+        "rows": [
+          "=AA==f==cc=",
+          "...oP...I..",
+          ".......1...",
+          ".SS........",
+          "I....E...D."
+        ],
+        "people": [
+          {"char":"pl16","dir":"down","say":["Je suis le gardien. Le premier étage fait trop de bruit, et le second n’en fait pas assez."]}
+        ],
+        "looks": {
+          "o": ["Les boîtes aux lettres. Une seule déborde : « Second étage, porte du fond »."],
+          "D": [{"if":{"flag":"objet.atome-sud-tour.distributeur"},"then":[{"say":"Plus rien ne tombe. Le distributeur a donné tout ce qu’il avait."}],"else":[{"say":"Clong ! Une bouteille tombe toute seule."},{"set":"objet.atome-sud-tour.distributeur"},{"find":"sodapop"}]}]
+        }
+      },
+      "1": {
+        "floor": "parquet",
+        "floor2": "moquette-rouge",
+        "wall": "rose",
+        "rows": [
+          "=AA=f=tt=f=",
+          "...FKK.vv.I",
+          ".......1...",
+          ".MM.,,,,.LL",
+          ".MM.,rr,.LL",
+          "..2.,,,,..."
+        ],
+        "people": [
+          {"char":"ss125","dir":"down","say":["Six enfants ! Enfin, sept. Non, six. Le septième est un Mime Jr."]},
+          {"duel":"atome-sud-lilou","dir":"up","say":["Maman a dit : pas de combat dans la cuisine. Elle n’a rien dit pour le salon."],"ask":"Un combat, vite, avant qu’elle se retourne ?","no":"Pfff. Tu es pareil que les grands."}
+        ]
+      },
+      "2": {
+        "floor": "parquet-sombre",
+        "wall": "nuit",
+        "rows": [
+          "=AA=f==TT=f=",
+          "....OO.BB..I",
+          "...........1",
+          ".LL....GGG..",
+          ".LL.J..GGG..",
+          "...2........"
+        ],
+        "people": [
+          {"find":"superpotion"},
+          {"char":"pl57","dir":"down","say":["Oh. Quelqu’un a frappé ? Je n’entends plus rien quand j’écris.","Je raconte l’histoire d’une ville où il ne fait jamais nuit. Au chapitre sept, les habitants regrettent le noir.","Tiens. Ça garde les idées fraîches."],"gift":{"item":"nevermeltice"},"after":["Chapitre huit. Les Pokémon s’endorment les uns après les autres. Je ne sais pas d’où me vient cette idée."]}
+        ],
+        "looks": {
+          "O": ["« Chapitre 7. La lumière entrait même par les paupières... »"]
+        }
+      }
+    }
+  },
+  "atome-sud-residence": {
+    "name": "Petite résidence",
+    "floors": {
+      "0": {
+        "floor": "carrelage",
+        "wall": "creme",
+        "rows": [
+          "=f==h=AA=",
+          "P.o......",
+          "....1..I.",
+          ".SS......",
+          "...E...I."
+        ],
+        "people": [
+          {"char":"pl29","dir":"down","say":["J’ai travaillé à la première centrale, celle du Lac. On connaissait tous les Pokémon par leur nom.","Aujourd’hui, ils les appellent « rendement »."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "vert",
+        "rows": [
+          "=f=q==AA=",
+          "KKF......",
+          ".....MM.I",
+          ".LL..MM..",
+          ".LL.1...2"
+        ],
+        "people": [
+          {"pokemon":"meowth","dir":"down","say":["Miaouss te regarde, puis regarde le frigo, puis te regarde."]},
+          {"find":"greatball","count":2}
+        ],
+        "looks": {
+          "q": ["La photo d’une équipe en blouse. L’un des visages a été découpé avec soin."]
+        }
+      }
+    }
+  }
+}

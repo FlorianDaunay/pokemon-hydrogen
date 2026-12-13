@@ -16,11 +16,14 @@ import boutique from '../../content/maps/boutique.json';
 import centre from '../../content/maps/centre.json';
 import fonds from '../../content/maps/fonds.json';
 import souterrain from '../../content/maps/souterrain.json';
-import type { Dive, GameMap, Prop, PropKind } from '../world/map.ts';
+import type { Dive, GameMap, Prop, PropKind, World } from '../world/map.ts';
+import { build, floorId, FURNITURE, landing, type Building } from './rooms.ts';
 import type { Position } from './types.ts';
 
-export const KINDS = kindsJson as unknown as Record<string, PropKind>;
-export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene, salins, alluvial, gorges, calcaires, alcalins, metallique, aurore].map(m => [m.id, m as unknown as GameMap]));
+export const KINDS: Record<string, PropKind> = { ...kindsJson as unknown as Record<string, PropKind>, ...FURNITURE };
+/** Maisons et immeubles, par nom. */
+export const BUILDINGS: Record<string, Building> = Object.assign({}, ...Object.values(import.meta.glob<Record<string, Building>>('../../content/interieurs/*.json', { eager: true, import: 'default' })));
+export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene, salins, alluvial, gorges, calcaires, alcalins, metallique, aurore, ...Object.entries(BUILDINGS).flatMap(([id, b]) => build(id, b))].map(m => [m.id, m as unknown as GameMap]));
 
 /** Map d'apres son nom, ou null si elle n'existe pas (ou plus). */
 export function openMap(id: string): GameMap | null {
@@ -33,6 +36,7 @@ export function openMap(id: string): GameMap | null {
 export function interiorOf(p: Prop): string | null {
   const kind = KINDS[p.model].interior;
   if (!kind || !p.id) return null;
+  if (kind === 'maison') return p.id in BUILDINGS ? p.id : null;
   if (kind !== 'arene') return `${kind}@${p.id}`;
   return `arene-${p.id}` in MAPS ? `arene-${p.id}` : null;
 }
@@ -43,6 +47,25 @@ export function passageOf(from: string, p: Prop): Position | null {
   for (const m of Object.values(MAPS)) if (m.id !== from) for (const q of m.props)
     if (q.id === p.id && KINDS[q.model].passage) return { map: m.id, x: q.x + KINDS[q.model].entry![0], y: q.y + KINDS[q.model].h, dir: 'down' };
   return null;
+}
+
+/** Arrivee a l'autre bout d'un escalier. */
+export function stairsOf(from: string, p: Prop): Position | null {
+  const way = KINDS[p.model].stairs, [id, level = '0'] = from.split('/');
+  if (!way) return null;
+  const to = MAPS[floorId(id, +level + way)], end = to?.props.find(q => KINDS[q.model].stairs === -way);
+  return end ? { map: to.id, ...landing(end) } : null;
+}
+/** Arrivee par l'ascenseur. */
+export function liftOf(map: string): Position | null {
+  const p = MAPS[map]?.props.find(q => KINDS[q.model].lift);
+  return p ? { map, ...landing(p) } : null;
+}
+
+/** Lieu ou l'on se trouve : dans une maison, celui de la rue. */
+export function areaAt(world: World, x: number, y: number): string {
+  const out = world.map.house && doorOf(world.map.id), m = out ? openMap(out.map) : null;
+  return out && m ? m.areaNames[m.areas[out.y][out.x]] ?? m.name : world.area(x, y);
 }
 
 /** Autre bout d'une plongee : la meme case, au fond ou a la surface. */
@@ -67,7 +90,8 @@ export function refuge(home: Position): Position {
 
 /** Case exterieure devant la porte d'un interieur. */
 export function doorOf(id: string): Position | null {
+  const base = id.split('/')[0];
   for (const m of Object.values(MAPS)) if (!m.exits) for (const p of m.props)
-    if (interiorOf(p) === id) return { map: m.id, x: p.x + KINDS[p.model].entry![0], y: p.y + KINDS[p.model].h, dir: 'down' };
+    if (interiorOf(p) === base) return { map: m.id, x: p.x + KINDS[p.model].entry![0], y: p.y + KINDS[p.model].h, dir: 'down' };
   return null;
 }

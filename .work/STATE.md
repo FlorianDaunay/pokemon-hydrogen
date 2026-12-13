@@ -25,10 +25,11 @@
 | [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour les 8 champions | opus |
 | [023 Les huit arènes](tasks/023-arenes.md) | **les 8 sont faites**, les 4 de l'est à jouer par Florian | opus |
 | [024 Interface PC et téléphone](tasks/024-telephone.md) | **faite**, à essayer sur un vrai téléphone | opus |
+| [025 Maisons et immeubles](tasks/025-maisons.md) | **faite en première version** : 39 bâtiments, 84 pièces, 2 quêtes, à jouer par Florian | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 116 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 120 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -36,6 +37,7 @@
 - `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les quatre onglets, « Jouer ici », partie créée puis importée, rechargement du jeu (remet `content/` en état).
 
 - `test/e2e/gyms.ts` : un passage clé de chaque mécanisme au clavier dans les sept arènes de `tools/arenes.ts`, puis le badge. Les salles entières sont résolues par `npm test`, pas au clavier.
+- `test/e2e/houses.ts` : maisons et immeubles au clavier (escaliers, ascenseur, objets, combat refusé ou accepté). `test/e2e/rooms.ts` : photos des 84 pièces.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.
@@ -55,5 +57,5 @@
 
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
-- Absents : combats doubles, CT, bruitages et cris, intérieurs des maisons.
+- Absents : combats doubles, CT, bruitages et cris.
 - vitest échoue en entier (« reading 'config' ») si le dossier courant est `c:` en minuscule : lancer depuis `C:`.

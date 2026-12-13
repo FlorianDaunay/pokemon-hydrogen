@@ -1,0 +1,27 @@
+{
+  "salins-pilotis": {
+    "name": "Maison sur pilotis",
+    "floors": {
+      "0": {
+        "floor": "parquet-sombre",
+        "wall": "vert",
+        "rows": [
+          "=f==d=tt=f=",
+          "KKvv...BB.j",
+          ".........jj",
+          ".MM...1....",
+          ".MM....rr.2",
+          "I....E....."
+        ],
+        "people": [
+          {"duel":"maison-mado","dir":"down","say":["Tu sens ? C’est le marais. On s’habitue au bout de dix ans. Quinze, peut-être."],"ask":"Un petit combat, pour chasser les moustiques ?","no":"Alors prends au moins un citron. Non ? Tant pis."},
+          {"pokemon":"croagunk","dir":"left","say":["Cradopaud gonfle les joues. Ici, c’est une politesse."]}
+        ],
+        "looks": {
+          "B": [{"say":"Un livre de cuisine du marais, gondolé par l’humidité. La recette du flan est écrite au dos d’une page d’un autre temps :"},{"say":"« Jour 130. La lumière s’allonge vers nous. Quand un Pokémon passe, elle se penche. Elle a faim. »"},{"if":{"flag":"cahier.4"},"then":[],"else":[{"set":"cahier.4"},{"say":"{joueur} recopie la page. (Cahier d’Isotopia, page 4 sur 5)"}]}],
+          "j": [{"if":{"flag":"objet.salins.baril"},"then":[{"say":"Le baril colle encore. Tu t’essuies discrètement sur le rideau."}],"else":[{"say":"Le baril colle aux doigts. Quelque chose de précieux flotte au fond. Enfin, précieux pour un type Poison."},{"set":"objet.salins.baril"},{"find":"blacksludge"}]}]
+        }
+      }
+    }
+  }
+}

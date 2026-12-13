@@ -83,6 +83,12 @@ export type Command =
   | { shop: true }
   | { badge: string }
   | { battle: string; win?: Command[] }
+  /** Question : la suite depend de la reponse. */
+  | { ask: string; options: { text: string; then: Command[] }[] }
+  /** Donne un objet et l'annonce. */
+  | { find: string; count?: number }
+  /** Emmene a un autre etage, devant l'ascenseur. */
+  | { go: string }
   | { if: Condition; then: Command[]; else?: Command[] };
 
 export interface Quest {

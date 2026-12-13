@@ -1,0 +1,120 @@
+{
+  "covalence-jumelles": {
+    "name": "Maison des jumelles",
+    "floors": {
+      "0": {
+        "floor": "parquet-clair",
+        "wall": "rose",
+        "rows": [
+          "=f=TT=q==f=",
+          "KKF..XX..UU",
+          ".........UU",
+          ".MM..rr..I.",
+          ".MM.1.2....",
+          "I....E....i"
+        ],
+        "people": [
+          {"duel":"covalence-lila","dir":"right","say":["Moi, c’est Lila. Elle, c’est Line. Ou l’inverse."],"ask":"On se bat ? Tu dois d’abord deviner qui je suis. Non, je plaisante.","no":"Line aurait accepté, elle. Enfin, Lila."},
+          {"char":"ss118","dir":"left","say":["Moi, c’est Line. Si tu bats ma sœur, c’est un peu comme si tu me battais. Alors ne la bats pas."]}
+        ]
+      },
+      "1": {
+        "floor": "moquette-rouge",
+        "wall": "rose",
+        "rows": [
+          "=f===q=q=f=",
+          "WW.LL.J.LL.",
+          "WW.LL...LL.",
+          "...........",
+          "I.p.1.o...I"
+        ],
+        "keys": {
+          "p": "peluche-mucuscule",
+          "o": "peluche-pikachu"
+        },
+        "people": [
+          {"find":"silkscarf"}
+        ],
+        "looks": {
+          "L": ["Deux lits identiques. Une ligne à la craie sépare la chambre en deux, au millimètre."],
+          "q": ["Deux fillettes sur la photo. Non, une seule, devant un miroir. Non, deux."],
+          "o": ["Une peluche Pikachu. Une étiquette : « À LINE. PAS À LILA. »"]
+        }
+      }
+    }
+  },
+  "covalence-pension": {
+    "name": "Pension de Covalence",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "floor2": "moquette-verte",
+        "wall": "bois",
+        "rows": [
+          "=f=tt==h==f==",
+          "KKFvv...BB.UU",
+          "...........UU",
+          ".RRRR..,,,,..",
+          ".RRRR..,rr,2.",
+          "....1..,,,,..",
+          "I.........3.I",
+          ".....E......."
+        ],
+        "people": [
+          {"char":"pl17","dir":"down","say":["Covalence, ça veut dire mettre en commun. Ici, on partage la soupe, la salle de bain et les mauvaises nouvelles."]},
+          {"pokemon":"snubbull","dir":"left","say":["Snubbull grogne, puis pose sa tête sur ton pied."]},
+          {"pokemon":"wooper","dir":"down","say":["Axoloto : Ouh-pah !","Il a laissé une flaque exactement à sa taille."]}
+        ],
+        "looks": {
+          "B": [{"say":"Le livre d’or de la pension. Une feuille bien plus ancienne sert de marque-page :"},{"say":"« Jour 112. Les Pokémon dorment beaucoup. Mon Axoloto ne joue plus. Les anciens disent que c’est la chaleur. »"},{"if":{"flag":"cahier.3"},"then":[],"else":[{"set":"cahier.3"},{"say":"{joueur} recopie la page. (Cahier d’Isotopia, page 3 sur 5)"}]}]
+        }
+      },
+      "1": {
+        "name": "Chambres de la pension",
+        "floor": "parquet",
+        "wall": "vert",
+        "rows": [
+          "=q==f==f==f==",
+          "WW.LL.J.LL.I.",
+          "WW.LL...LL...",
+          "....1......2.",
+          "CC...rr.....I"
+        ],
+        "people": [
+          {"char":"bl43","dir":"down","say":["Je fais le tour de la région à vélo. Je suis arrivé ici il y a trois ans. La soupe est vraiment très bonne."]},
+          {"find":"superpotion","count":2}
+        ],
+        "looks": {
+          "C": [{"if":{"flag":"objet.covalence-pension.armoire"},"then":[{"say":"Trois parapluies et un chapeau, jamais réclamés."}],"else":[{"say":"Au fond de l’armoire, un sachet de sable : « Souvenir de la plage, chambre 2, jamais réclamé »."},{"set":"objet.covalence-pension.armoire"},{"find":"softsand"}]}]
+        }
+      }
+    }
+  },
+  "covalence-potier": {
+    "name": "Maison du potier",
+    "floors": {
+      "0": {
+        "floor": "pierre",
+        "wall": "bois",
+        "rows": [
+          "=f==TT==f=",
+          "ppp...b.bI",
+          "ppp.......",
+          "....GGG.1.",
+          "....GGG...",
+          "jj........",
+          "....E....y"
+        ],
+        "keys": {
+          "p": "poele"
+        },
+        "people": [
+          {"char":"ss128","dir":"left","say":["Le four ne s’éteint jamais. Mon Magmar dort dedans, il est frileux.","Prends ce charbon. Il lui sert d’oreiller, mais il en change tous les soirs."],"gift":{"item":"charcoal"},"after":["Un pot raté reste un pot. Il tient juste moins bien la soupe."]}
+        ],
+        "looks": {
+          "p": ["Deux yeux brillent dans les braises. « Magmar... » Et ils se referment."]
+        }
+      }
+    }
+  }
+}

@@ -90,5 +90,21 @@
       {"text":"Battre les deux skieurs de la Route 15.","done":{"all":[{"flag":"battu.route15-axel"},{"flag":"battu.route15-flora"}]}},
       {"text":"Retourner voir le moniteur aux Cimes d’Aurore.","done":{"flag":"descente.fin"}}
     ]
+  },
+  {
+    "id": "cahier",
+    "title": "Le cahier d’Isotopia",
+    "steps": [
+      {"text":"Retrouver les cinq pages dans des bibliothèques : Bourg Hydrogène, Plateau Cristallin, Covalence, Marais Salins et Gorges Anciennes.","done":{"all":[{"flag":"cahier.1"},{"flag":"cahier.2"},{"flag":"cahier.3"},{"flag":"cahier.4"},{"flag":"cahier.5"}]}},
+      {"text":"Rapporter les pages au Musée de Métropole, à l’étage.","done":{"flag":"cahier.fin"}}
+    ]
+  },
+  {
+    "id": "peluche",
+    "title": "Pikachu a découché",
+    "steps": [
+      {"text":"Retrouver la peluche de Timéo, oubliée en haut de l’Hôtel de Métropole.","done":{"flag":"peluche.trouvee"}},
+      {"text":"La rendre à Timéo, à la Résidence Céladon.","done":{"flag":"peluche.fin"}}
+    ]
   }
 ]

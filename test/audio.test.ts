@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import table from '../content/music.json';
 import { allTracks, eventTrack, placeTrack, type Moment } from '../src/audio/soundtrack.ts';
 import { decodeWave, Player, type Region, type Song } from '../src/audio/synth.ts';
-import { MAPS } from '../src/game/places.ts';
+import { areaAt, KINDS, MAPS } from '../src/game/places.ts';
+import { World } from '../src/world/map.ts';
 
 const SR = 32000;
 const square: Region = { low: 0, high: 127, kind: 'pulse', wave: 3, base: 60, adsr: [127, 127, 127, 127], pan: 64 };
@@ -66,7 +67,7 @@ describe('choix des musiques', () => {
     expect(Object.keys(table.places).filter(n => !named.has(n))).toEqual([]);
   });
   it('chaque intérieur aussi', () => {
-    for (const m of Object.values(MAPS)) if (m.exits) expect(placeTrack(table, at({ map: m.id, area: '' })), m.id).not.toBeNull();
+    for (const m of Object.values(MAPS)) if (m.exits) expect(placeTrack(table, at({ map: m.id, area: m.house ? areaAt(new World(m, KINDS), 0, 0) : '' })), m.id).not.toBeNull();
     expect(placeTrack(table, at({ map: 'centre@salins' }))).toBe('pl.PC_01');
   });
   it('jour et nuit, puis combat, puis victoire', () => {

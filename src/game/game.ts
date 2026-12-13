@@ -16,11 +16,11 @@ import { able, hasRod, remember, repels, useItem, type Prompt, type UseResult } 
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
 import { basePp, createMon, dex, heal, learnable, maxHp } from './mons.ts';
-import { atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
+import { areaAt, atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, liftOf, passageOf, refuge, stairsOf } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
 import { beaten, isLeader, rematch, residents, turnAt } from './champions.ts';
 import { scriptFor, teamFor } from './trainers.ts';
-import type { Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
+import type { Command, Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
 import { Roam, type Roamer } from '../world/roam.ts';
 import { RATE, WATER_RATE, wildMon } from './wild.ts';
@@ -53,7 +53,7 @@ interface Figure { def: Npc; actor: Actor; glance: number }
 interface Duel { id: string; partner: string; name: string; flat: boolean; seed: number[]; team: Mon[] }
 
 /** Une proposition faite au joueur, avec l'objet ou le Pokemon a montrer devant. */
-export interface Choice { label: string; item?: string; mon?: Pick<Mon, 'species' | 'shiny' | 'gender'>; run: () => void }
+export interface Choice { label: string; /** Simple reponse a une question, sans image. */ plain?: boolean; item?: string; mon?: Pick<Mon, 'species' | 'shiny' | 'gender'>; run: () => void }
 
 export class Game {
   readonly scene: Scene;
@@ -481,7 +481,7 @@ export class Game {
   moment(): Moment {
     const b = this.battle, { x, y } = this.save.pos;
     return {
-      map: this.world.map.id, area: this.world.area(x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, won: this.won,
+      map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, won: this.won,
       battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : isLeader(this.facing) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
@@ -714,6 +714,11 @@ export class Game {
       const out = doorOf(this.world.map.id);
       if (out) return void this.travel(out);
     }
+    const ahead = this.world.map.house && this.world.propAt(x + DELTA[dir][0], y + DELTA[dir][1]);
+    if (ahead && KINDS[ahead.model].stairs && dir === (KINDS[ahead.model].stairs === 1 ? 'right' : 'left')) {
+      const to = stairsOf(this.world.map.id, ahead);
+      if (to) return void this.travel(to);
+    }
     const door = dir === 'up' ? this.world.propAt(x, y - 1) : null;
     if (door && atDoor(door, x, y - 1)) {
       const far = passageOf(this.world.map.id, door);
@@ -849,7 +854,8 @@ export class Game {
   }
 
   choose(i: number): void {
-    const c = this.choice?.[i];
+    // Echap refuse : le dernier choix d'une question de personnage est toujours le refus.
+    const c = this.choice?.[i] ?? (this.choice?.at(-1)?.plain ? this.choice.at(-1) : undefined);
     this.choice = null;
     this.question = '';
     this.emit();
@@ -946,11 +952,13 @@ export class Game {
     if (this.engaged || (this.up && this.world.deck(...this.front()))) return;
     const x = this.me.x + DELTA[this.me.dir][0], y = this.me.y + DELTA[this.me.dir][1];
     // Par-dessus un comptoir.
-    const far = this.world.map.room && !this.world.open(x, y) ? DELTA[this.me.dir] : [0, 0];
+    const far = (this.world.map.room || this.world.map.house) && !this.world.open(x, y) ? DELTA[this.me.dir] : [0, 0];
     const npc = this.npcs.find(n => !n.actor.hidden && ((n.actor.x === x && n.actor.y === y) || (n.actor.x === x + far[0] && n.actor.y === y + far[1])));
     if (npc) return void this.talk(npc.def, npc.actor);
     const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
     if (other) { this.meeting = other[0]; this.emit(); return; }
+    const thing = this.world.map.house && this.world.propAt(x, y), look = thing && (thing.script ?? KINDS[thing.model].say?.map(say => ({ say })));
+    if (look) return void this.perform(look);
     const before = this.puzzle.solved.size, used = this.puzzle.use(x, y, this.me);
     if (used) {
       this.scene.refresh();
@@ -970,11 +978,16 @@ export class Game {
   }
 
   private async talk(def: Npc, actor: Actor, script = def.script): Promise<void> {
-    this.busy = true;
     actor.dir = OPPOSITE[this.me.dir];
     if (def.trainer && !this.save.flags[`battu.${def.trainer}`]) this.facing = TRAINERS.get(def.trainer) ?? null;
+    try { await this.perform(script ?? scriptFor(TRAINERS.get(def.trainer!)!)); }
+    finally { actor.dir = def.dir; }
+  }
+
+  private async perform(script: Command[]): Promise<void> {
+    this.busy = true;
     try {
-      await runScript(script ?? scriptFor(TRAINERS.get(def.trainer!)!), {
+      await runScript(script, {
         save: this.save,
         say: text => new Promise(ok => { this.dialog = text; this.next = ok; this.emit(); }),
         heal: () => this.healParty(),
@@ -983,10 +996,12 @@ export class Game {
         changed: () => this.progressed(),
         receive: (species, level) => this.receive(species, level),
         got: what => this.jingle(what),
+        found: (item, n) => new Promise(ok => { this.dialog = `${this.save.name} obtient : ${itemName(item)}${n > 1 ? ` × ${n}` : ''} !`; this.next = ok; this.emit(); }),
+        ask: (question, answers) => new Promise(ok => { this.dialog = null; this.question = question; this.choice = answers.map((label, i) => ({ label, plain: true, run: () => ok(i) })); this.emit(); }),
+        go: async id => { this.dialog = null; const to = liftOf(id); if (to) await this.travel(to); },
       });
     } finally {
       this.facing = null;
-      actor.dir = def.dir;
       this.busy = false;
       this.dialog = null;
       this.emit();

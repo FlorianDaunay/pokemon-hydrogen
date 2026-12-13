@@ -6669,5 +6669,2401 @@
     ]
    }
   ]
+ },
+ {
+  "id": "hydrogene-gabin",
+  "name": "Gabin",
+  "class": "Gamin",
+  "char": "ss116",
+  "money": 16,
+  "lines": {
+   "intro": "Technique secrète numéro un : foncer !",
+   "lose": "Technique secrète numéro deux : pleurer.",
+   "after": "J’invente la technique numéro trois. Elle sera secrète aussi."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "rattata",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "hoothoot",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "raticate",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "raticate",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "raticate",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "arcanine",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atome-sud-lilou",
+  "name": "Lilou",
+  "class": "Fillette",
+  "char": "ss118",
+  "money": 16,
+  "lines": {
+   "intro": "Chut ! Elle fait la vaisselle, on a deux minutes !",
+   "lose": "Elle a fini la vaisselle...",
+   "after": "Maman sait. Maman sait toujours."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "pichu",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "cleffa",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "pikachu",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "clefairy",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "raichu",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "clefairy",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "raichu",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "clefable",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "wigglytuff",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-rosalie",
+  "name": "Rosalie",
+  "class": "Dame Parasol",
+  "char": "bl89",
+  "money": 40,
+  "lines": {
+   "intro": "Marée haute, accroche-toi !",
+   "lose": "Marée basse...",
+   "after": "Mon mari a encore rapporté une botte. Elle est à sa taille, cette fois."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "krabby",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "wingull",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "krabby",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "wingull",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "shellos",
+      "level": 24,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "kingler",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "kingler",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gastrodon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-odilon",
+  "name": "Odilon",
+  "class": "Ornithologue",
+  "char": "pl9",
+  "money": 32,
+  "lines": {
+   "intro": "Regarde comme ils planent ! Enfin, regarde vite.",
+   "lose": "Atterrissage forcé.",
+   "after": "Les Étourmi sont passés pendant notre combat. Je ne regrette rien."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "starly",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "pidgey",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "staravia",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "pidgeotto",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "staraptor",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "pidgeotto",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "staraptor",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "pidgeot",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "swellow",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "covalence-lila",
+  "name": "Lila",
+  "class": "Fillette",
+  "char": "ss118",
+  "money": 20,
+  "lines": {
+   "intro": "On est deux contre toi ! Enfin, Line regarde.",
+   "lose": "C’est parce que tu ne savais pas laquelle regarder.",
+   "after": "La prochaine fois, c’est Line qui perdra."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "plusle",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "minun",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "plusle",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "minun",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "plusle",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "minun",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "plusle",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "minun",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "togekiss",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-mado",
+  "name": "Mado",
+  "class": "Dame Parasol",
+  "char": "bl89",
+  "money": 40,
+  "lines": {
+   "intro": "Attention à la marche. Elle est sous l’eau.",
+   "lose": "J’ai glissé.",
+   "after": "Les moustiques sont partis. Ils sont chez toi, maintenant."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "wooper",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "quagsire",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "toxicroak",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "quagsire",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "toxicroak",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "quagsire",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "swalot",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-ada",
+  "name": "Ada",
+  "class": "Exploratrice",
+  "char": "ss212",
+  "money": 40,
+  "lines": {
+   "intro": "Admire ces spécimens ! Ils bougent encore !",
+   "lose": "Retour à la vitrine.",
+   "after": "J’ai noté ta victoire dans la roche. Quelqu’un la lira dans un million d’années."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "geodude",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "omanyte",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "graveler",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "omanyte",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "graveler",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "omastar",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "cranidos",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "golem",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "omastar",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rampardos",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-ines",
+  "name": "Inès",
+  "class": "Mademoiselle",
+  "char": "pl12",
+  "money": 40,
+  "lines": {
+   "intro": "Je prends des notes ! Vas-y !",
+   "lose": "J’ai tout noté. Surtout la fin.",
+   "after": "J’ai rempli un carnet entier. La moitié, ce sont des dessins de ton Pokémon."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "budew",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "roselia",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "roselia",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "kirlia",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "roserade",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "kirlia",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "roserade",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gardevoir",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "leafeon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-vigile",
+  "name": "Bastien",
+  "class": "Costaud",
+  "char": "bl88",
+  "money": 48,
+  "lines": {
+   "intro": "Article neuf, alinéa un : pas de quartier !",
+   "lose": "Article neuf, alinéa deux : j’ai perdu.",
+   "after": "Entre nous : le trentième étage, même moi, je n’y suis jamais monté. La boss y reste tard. Toujours seule."
+  },
+  "win": [
+   {
+    "find": "fullheal"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "electrike",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "arcanine",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "arcanine",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-ysee",
+  "name": "Ysée",
+  "class": "Scientifique",
+  "char": "bl79",
+  "money": 48,
+  "lines": {
+   "intro": "Protocole de combat, essai numéro un.",
+   "lose": "Résultat non conforme.",
+   "after": "Je ne dors plus très bien. Les sources, elles, dorment tout le temps."
+  },
+  "win": [
+   {
+    "find": "hyperpotion"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "elekid",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "electabuzz",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "electabuzz",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "porygon2",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-nova",
+  "name": "Nova",
+  "class": "Artiste",
+  "char": "bl61",
+  "money": 60,
+  "lines": {
+   "intro": "Trois, deux, un... Lumière !",
+   "lose": "On la refait ? Non ? C’était en direct ?",
+   "after": "L’audience a doublé ! Vingt-quatre personnes !"
+  },
+  "win": [
+   {
+    "find": "ultraball"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "chingling",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "buneary",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "chatot",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "lopunny",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "chatot",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "lopunny",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "altaria",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "chimecho",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "lopunny",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "altaria",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "roserade",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-achille",
+  "name": "Achille",
+  "class": "Gentleman",
+  "char": "pl145",
+  "money": 60,
+  "lines": {
+   "intro": "Cavalier en F3.",
+   "lose": "Échec et mat. Pour moi, hélas.",
+   "after": "J’ai reçu une carte postale ! Il propose un match nul."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "ponyta",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "bronzor",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "bronzor",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gallade",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-octave",
+  "name": "Octave",
+  "class": "Gentleman",
+  "char": "ss137",
+  "money": 80,
+  "lines": {
+   "intro": "Enfin quelqu’un !",
+   "lose": "Je n’avais pas perdu depuis longtemps. Je n’avais pas joué non plus.",
+   "after": "Reviens quand tu veux. Le code de l’ascenseur, c’est 1234. Personne ne l’a jamais essayé."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "persian",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "skitty",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "persian",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "delcatty",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "persian",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "delcatty",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "persian",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "delcatty",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-celestin",
+  "name": "Célestin",
+  "class": "Campeur",
+  "char": "pl50",
+  "money": 32,
+  "lines": {
+   "intro": "JE SUIS FATIGUÉ !",
+   "lose": "Je crois... que je vais pouvoir dormir...",
+   "after": "Zzz... article... numéro... zzz..."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "slakoth",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "hoothoot",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "vigoroth",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "vigoroth",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "snorlax",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "slaking",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "noctowl",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "snorlax",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-hector",
+  "name": "Hector",
+  "class": "Ouvrier",
+  "char": "pl38",
+  "money": 32,
+  "lines": {
+   "intro": "Chaud devant !",
+   "lose": "Encore six mois de retard.",
+   "after": "On a fini l’escalator. Il descend. On cherche comment le faire monter."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "machop",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "timburr",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "machoke",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "timburr",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "machoke",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "gurdurr",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "machamp",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "conkeldurr",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-carmen",
+  "name": "Carmen",
+  "class": "Danseuse",
+  "char": "ss180",
+  "money": 40,
+  "lines": {
+   "intro": "En piste !",
+   "lose": "Tu m’as marché sur les pieds. Avec grâce.",
+   "after": "Les voisins ont applaudi. Ou tapé au mur. C’est le même rythme."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "lotad",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "ralts",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "lombre",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "kirlia",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lombre",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "kirlia",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "bellossom",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "ludicolo",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gardevoir",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "bellossom",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-edgar",
+  "name": "Edgar",
+  "class": "Gentleman",
+  "char": "ss225",
+  "money": 48,
+  "lines": {
+   "intro": "L’interrogatoire commence !",
+   "lose": "Tu es innocent. Ou très fort.",
+   "after": "Nouvelle piste : la confiture. Ne pose pas de questions."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "poochyena",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "natu",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "natu",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "xatu",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "xatu",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "dusknoir",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ecole-eugenie",
+  "name": "Eugénie",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 48,
+  "lines": {
+   "intro": "Sortez une feuille. Et un Pokémon.",
+   "lose": "Vingt sur vingt. C’est rare, je ne sais plus comment ça s’écrit.",
+   "after": "Le secret d’un bon Dresseur, c’est de relire sa copie. Et de soigner son équipe."
+  },
+  "win": [
+   {
+    "find": "expshare"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "lillipup",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "psyduck",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "herdier",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "herdier",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "girafarig",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "stoutland",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "girafarig",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stade-rufus",
+  "name": "Rufus",
+  "class": "Gamin",
+  "char": "pl2",
+  "money": 24,
+  "lines": {
+   "intro": "Échauffement ! Un, deux !",
+   "lose": "C’était court, pour un échauffement.",
+   "after": "Ma mère a tout filmé. Elle dit que je cligne des yeux à la défaite."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "zigzagoon",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "machop",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "linoone",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "machoke",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "linoone",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "machoke",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "primeape",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "linoone",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "machamp",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "primeape",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stade-ingrid",
+  "name": "Ingrid",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 48,
+  "lines": {
+   "intro": "...",
+   "lose": "Hm. Bien.",
+   "after": "J’ai presque souri. Ne le répète pas."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "houndour",
+      "level": 13,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 26,
+      "moves": []
+     },
+     {
+      "species": "houndour",
+      "level": 27,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 39,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "absol",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stade-leonce",
+  "name": "Léonce",
+  "class": "Topdresseur",
+  "char": "bl35",
+  "money": 60,
+  "lines": {
+   "intro": "Pour le public ! Et pour mes genoux !",
+   "lose": "Aïe. Les deux. Les genoux et la défaite.",
+   "after": "Trente et une saisons, finalement. Je signe pour une de plus."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "heracross",
+      "level": 13,
+      "moves": []
+     },
+     {
+      "species": "staravia",
+      "level": 14,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "heracross",
+      "level": 27,
+      "moves": []
+     },
+     {
+      "species": "staravia",
+      "level": 28,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "heracross",
+      "level": 39,
+      "moves": []
+     },
+     {
+      "species": "staraptor",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "lucario",
+      "level": 39,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "heracross",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "staraptor",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "lucario",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "tyranitar",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-pixel",
+  "name": "Pixel",
+  "class": "Gamin",
+  "char": "bl147",
+  "money": 24,
+  "lines": {
+   "intro": "Insère une pièce !",
+   "lose": "FIN DE PARTIE.",
+   "after": "Encore une partie ? Non ? Continuer ? 10... 9... 8..."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "voltorb",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "porygon",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "electrode",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "porygon",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "electrode",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "porygon2",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "electrode",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rotom",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metropole-gaspard",
+  "name": "Gaspard",
+  "class": "Gentleman",
+  "char": "bl111",
+  "money": 80,
+  "lines": {
+   "intro": "Ordre du jour : vous, moi, et c’est tout.",
+   "lose": "Je propose qu’on ne mette pas ça au compte rendu.",
+   "after": "Excellente réunion. La première de ma carrière."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "meowth",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "murkrow",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "persian",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "murkrow",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "persian",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "persian",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "empoleon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valence-max",
+  "name": "Max",
+  "class": "Campeur",
+  "char": "ss161",
+  "money": 32,
+  "lines": {
+   "intro": "Si je gagne, tu fais la vaisselle !",
+   "lose": "Bon. Je fais la vaisselle.",
+   "after": "La vaisselle ? Quelle vaisselle ?"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "stunky",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "trubbish",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "stunky",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "trubbish",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "skuntank",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "skuntank",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "muk",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valence-capucine",
+  "name": "Capucine",
+  "class": "Mademoiselle",
+  "char": "bl144",
+  "money": 80,
+  "lines": {
+   "intro": "Parquet ciré. Attention à vos appuis.",
+   "lose": "Voilà qui change des gammes.",
+   "after": "Père a découvert le Mime Jr. Il le trouve meilleur que moi."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "skitty",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "ralts",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "delcatty",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "kirlia",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "delcatty",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "gardevoir",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "delcatty",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gardevoir",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gallade",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valence-zelie",
+  "name": "Zélie",
+  "class": "Scientifique",
+  "char": "bl79",
+  "money": 48,
+  "lines": {
+   "intro": "Démarrage... Ne me demande pas de quoi.",
+   "lose": "Ça fume. C’est normal. Non, ça, non.",
+   "after": "J’ai réparé le grille-pain. Il fait du café."
+  },
+  "win": [
+   {
+    "find": "ultraball"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "klink",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "klink",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "klang",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "rotom",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "klinklang",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rotom",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-kenzo",
+  "name": "Kenzo",
+  "class": "Karatéka",
+  "char": "bl51",
+  "money": 48,
+  "lines": {
+   "intro": "Respire. Salue. Frappe.",
+   "lose": "Je salue plus bas que toi.",
+   "after": "La prochaine leçon s’appelle « le dos droit ». Je la suis aussi."
+  },
+  "win": [
+   {
+    "find": "focusband"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "makuhita",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "riolu",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "hariyama",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "riolu",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "hariyama",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "lucario",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "hariyama",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "lucario",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "mienshao",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-basile",
+  "name": "Basile",
+  "class": "Costaud",
+  "char": "bl30",
+  "money": 36,
+  "lines": {
+   "intro": "ÇA CHAUFFE !",
+   "lose": "Ah... ça va mieux. Merci.",
+   "after": "Je suis calme. Je suis un lac. Un lac bouillant."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "numel",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "slugma",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "numel",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "magcargo",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "camerupt",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "magcargo",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "camerupt",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "magcargo",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "darmanitan",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maison-brune",
+  "name": "Brune",
+  "class": "Ouvrière",
+  "char": "bl100",
+  "money": 36,
+  "lines": {
+   "intro": "Fais vite, je me lève dans quatre heures !",
+   "lose": "Trois heures et demie...",
+   "after": "Je dors les yeux ouverts. Là, par exemple."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "drilbur",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "geodude",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "drilbur",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "graveler",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "excadrill",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "graveler",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "excadrill",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "golem",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "steelix",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

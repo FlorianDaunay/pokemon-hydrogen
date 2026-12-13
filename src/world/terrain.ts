@@ -81,6 +81,28 @@ export function sky(w: World): Builder {
   return b;
 }
 
+/** Piece d'une maison : sols, et mur partout ou le plan en met un au nord d'un sol. */
+export function chamber(w: World): Builder {
+  const b = new Builder(), { floor, floor2, wall, rows } = w.map.house!, at = (x: number, y: number) => rows[y]?.[x] ?? ' ', ground = (x: number, y: number) => '.,'.includes(at(x, y));
+  for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
+    const X = x * CELL, Z = y * CELL, c = at(x, y);
+    if ((c === '=' || c === 'A') && at(x, y + 1) !== '=') {
+      // Une cloison entre deux pieces est plus basse que le mur du fond.
+      const z = Z + CELL, between = ground(x, y - 1), top = between ? 20 : 34;
+      // Les portes de l'ascenseur tiennent sur deux cases.
+      const u = c === 'A' ? at(x - 1, y) === 'A' ? CELL : 0 : X;
+      b.quad(c === 'A' ? 'mur-ascenseur' : `mur-${wall}`, [[X, top, z], [X, 0, z], [X + CELL, 0, z], [X + CELL, top, z]], [[u, 34 - top], [u, 34], [u + CELL, 34], [u + CELL, 34 - top]]);
+      b.quad('mur-bord', [[X, top, Z + (between ? 0 : 12)], [X, top, z], [X + CELL, top, z], [X + CELL, top, Z + (between ? 0 : 12)]], [[0, 0], [0, 8], [8, 8], [8, 0]]);
+    }
+    if (!ground(x, y)) continue;
+    flat(b, `piece-${c === ',' ? floor2 : floor}`, x, 0, y);
+    // Lisere sombre le long des murs lateraux et du bas.
+    for (const [dx, a, e] of [[-1, 0, 1.5], [1, CELL - 1.5, CELL]]) if (!ground(x + dx, y)) b.quad('mur-bord', [[X + a, 0.2, Z], [X + a, 0.2, Z + CELL], [X + e, 0.2, Z + CELL], [X + e, 0.2, Z]], [[0, 0], [0, 8], [8, 8], [8, 0]]);
+    if (!ground(x, y + 1)) b.quad('mur-bord', [[X, 0.2, Z + CELL - 1.5], [X, 0.2, Z + CELL], [X + CELL, 0.2, Z + CELL], [X + CELL, 0.2, Z + CELL - 1.5]], [[0, 0], [0, 8], [8, 8], [8, 0]]);
+  }
+  return b;
+}
+
 type Same = (dx: number, dy: number) => boolean;
 
 function cell(b: Builder, w: World, x: number, y: number): void {

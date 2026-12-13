@@ -1,0 +1,66 @@
+{
+  "alluvial-marin": {
+    "name": "Maison du marin",
+    "floors": {
+      "0": {
+        "floor": "parquet-sombre",
+        "wall": "bleu",
+        "rows": [
+          "=f==cc=h=f=",
+          "KKvv..jj.UU",
+          ".........UU",
+          ".MM..1...j.",
+          ".MM.....rr.",
+          "I....E....."
+        ],
+        "people": [
+          {"char":"pl54","dir":"down","say":["J’ai fait trois fois le tour d’Atomia. La première pour l’argent, la deuxième pour la gloire, la troisième parce que j’avais oublié mes clés.","Cette goutte ne sèche jamais. Je l’ai ramassée au large du Cap des Embruns."],"gift":{"item":"mysticwater"},"after":["La mer n’est pas méchante. Elle est seulement très grande, et nous très pressés."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet",
+        "wall": "bleu",
+        "rows": [
+          "=f=TT==f===",
+          "WW..LL.BB.I",
+          "WW..LL....J",
+          ".......1...",
+          "...k....i.."
+        ],
+        "people": [
+          {"find":"diveball","count":2}
+        ],
+        "looks": {
+          "B": ["Un journal de bord.","« Nuit 41. Une lueur bleue au-dessus du Cratère. L’équipage chante pour ne pas la regarder. »"],
+          "k": [{"if":{"flag":"objet.alluvial-marin.gueridon"},"then":[{"say":"Une huître, vide cette fois."}],"else":[{"say":"Une huître sert de presse-papiers. Elle n’était pas vide."},{"set":"objet.alluvial-marin.gueridon"},{"find":"pearl"}]}]
+        }
+      }
+    }
+  },
+  "alluvial-filets": {
+    "name": "Maison des filets",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "creme",
+        "rows": [
+          "=f=ttq===f=",
+          "KKvv..HH.jj",
+          "..........j",
+          "..MM.......",
+          "..MM...1...",
+          ".2.........",
+          "I....E....j"
+        ],
+        "people": [
+          {"duel":"maison-rosalie","dir":"left","say":["Mon mari pêche, moi je gagne les combats. On mange mieux les jours où c’est moi qui sors."],"ask":"Tu me fais une petite place sur ton tableau de chasse ?","no":"Reviens après la marée, alors."},
+          {"char":"pl0","dir":"down","say":["Glou glou glou !","Il joue au Magicarpe. Il est très convaincant."]}
+        ],
+        "looks": {
+          "j": ["Un baril de poissons. Il te regarde. Ils te regardent tous."],
+          "q": ["Le plus gros poisson jamais pêché à Port Alluvial. La photo est floue, évidemment."]
+        }
+      }
+    }
+  }
+}

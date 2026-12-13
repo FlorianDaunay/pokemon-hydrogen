@@ -56,3 +56,6 @@
 | 52 | Une énigme différente par arène, tirée de ses deux types | Demande de Florian : des designs originaux |
 | 53 | Décors des arènes dessinés par le code (`src/world/tiles.ts`), hors du pack | Originaux, donc publiables, et aucun pack à réimporter |
 | 54 | Chaque nouvelle énigme commence par une salle sans risque qui montre la règle, et la règle tient en une phrase | Florian a buté sur la première salle du manoir |
+| 55 | Pièces des maisons écrites en lettres dans `content/interieurs/`, meubles de Platine, murs et sols dessinés par le code | Une pièce se lit et se corrige à la main, sans réimporter le pack |
+| 56 | Dans les maisons, un combat est toujours proposé, jamais imposé | Demande de Florian |
+| 57 | L’enfance de la boss se lit sur les meubles de sa maison, sans que personne la nomme | Garde la surprise pour la suite du scénario |

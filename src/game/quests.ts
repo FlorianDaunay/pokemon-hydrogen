@@ -32,6 +32,11 @@ export interface ScriptHost {
   /** Renvoie vrai si le joueur gagne. */
   battle(trainerId: string): Promise<boolean>;
   changed(): void;
+  /** Numero de la reponse choisie. */
+  ask?(question: string, answers: string[]): Promise<number>;
+  /** Annonce un objet recu. */
+  found?(item: string, count: number): Promise<void>;
+  go?(map: string): Promise<void>;
   /** Pokemon offert. */
   receive?(species: string, level: number): void;
   /** Le joueur vient de recevoir quelque chose. */
@@ -51,6 +56,16 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
       continue;
     }
     if ('shop' in c) { await host.shop(); continue; }
+    if ('ask' in c) { const n = await host.ask?.(c.ask.replaceAll('{joueur}', s.name), c.options.map(o => o.text)) ?? 0; await runScript(c.options[n]?.then ?? [], host); continue; }
+    if ('go' in c) { await host.go?.(c.go); continue; }
+    if ('find' in c) {
+      const n = c.count ?? 1;
+      s.bag[c.find] = (s.bag[c.find] ?? 0) + n;
+      host.got?.('item');
+      host.changed();
+      await host.found?.(c.find, n);
+      continue;
+    }
     if ('set' in c) s.flags[c.set] = c.value ?? 1;
     else if ('give' in c) { s.bag[c.give] = (s.bag[c.give] ?? 0) + (c.count ?? 1); host.got?.('item'); }
     else if ('take' in c) { const left = (s.bag[c.take] ?? 0) - (c.count ?? 1); if (left > 0) s.bag[c.take] = left; else delete s.bag[c.take]; }

@@ -1,0 +1,56 @@
+{
+  "aurore-enfance": {
+    "name": "La maison aux volets clos",
+    "floors": {
+      "0": {
+        "floor": "parquet-sombre",
+        "wall": "bois",
+        "rows": [
+          "=f=q=tt=h=f=",
+          "ppp..BB...UU",
+          "ppp.......UU",
+          "............",
+          ".MM..1......",
+          ".MM.......2.",
+          "I....E.....b"
+        ],
+        "keys": {
+          "p": "poele"
+        },
+        "people": [
+          {"char":"pl17","dir":"down","say":["Entre, entre, et ferme vite ! Je garde la maison en attendant que la petite revienne. Elle a quitté Aurore il y a bien longtemps.","C’était l’hiver des grands froids. Trois semaines sans chauffage, et la neige jusqu’au toit. Elle avait onze ans. Son petit frère, quatre.","Je rallume le poêle tous les soirs. On ne sait jamais."]},
+          {"pokemon":"snover","dir":"left","say":["Blizzi : Bliii...","Il se tient aussi loin du poêle que possible."]}
+        ],
+        "looks": {
+          "p": ["Le poêle ronfle. C’est le seul de la maison. On a du mal à imaginer qu’il ait un jour suffi."],
+          "q": ["Deux enfants dans la neige. La grande a donné son manteau au petit. Elle sourit, les lèvres bleues."],
+          "b": ["Des marques au crayon sur le montant. Deux prénoms, effacés par le temps.","L’une monte jusqu’à onze ans. L’autre s’arrête à quatre."]
+        }
+      },
+      "1": {
+        "floor": "parquet-sombre",
+        "wall": "bleu",
+        "rows": [
+          "=f==q==f===",
+          "WW.ll..ll.J",
+          "WW.ll..ll..",
+          ".....1.....",
+          "mm........I",
+          "...rr..o..."
+        ],
+        "keys": {
+          "o": "peluche-mucuscule"
+        },
+        "people": [
+          {"find":"icestone"}
+        ],
+        "looks": {
+          "l": ["Deux petits lits. Les couvertures de l’un sont toutes sur l’autre."],
+          "m": ["Un cahier d’école, ouvert à la dernière page.","« Quand je serai grande, je fabriquerai une lumière qui ne s’éteint jamais. Plus personne n’aura froid. Jamais. »"],
+          "o": ["Une peluche toute ronde, rapiécée cent fois. Personne n’a eu le cœur de la ranger."],
+          "J": ["Une lampe démontée, puis remontée. Elle marche encore."]
+        }
+      }
+    }
+  }
+}

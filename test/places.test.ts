@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import trainersJson from '../content/trainers.json';
 import { dex } from '../src/game/mons.ts';
-import { atDoor, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from '../src/game/places.ts';
+import { atDoor, BUILDINGS, doorOf, interiorOf, KINDS, liftOf, MAPS, openMap, passageOf, refuge, stairsOf } from '../src/game/places.ts';
+import { landing } from '../src/game/rooms.ts';
 import type { Trainer } from '../src/game/types.ts';
 import { DELTA, DIRS, OPPOSITE, reachable, validateMap, within, World, type GameMap } from '../src/world/map.ts';
 import { Puzzle, type Boulder } from '../src/world/puzzle.ts';
@@ -36,6 +37,7 @@ describe('portes', () => {
     const s = MAPS.atomia.spawns[0];
     expect(refuge({ map: 'atomia', x: s.x, y: s.y, dir: 'down' }).map).toBe('centre@hydrogene');
     expect(refuge({ map: 'boutique@cristallin', x: 3, y: 7, dir: 'up' }).map).toBe('centre@cristallin');
+    expect(refuge({ map: 'metropole-hotel/2', x: 2, y: 3, dir: 'up' }).map).toBe('centre@metropole');
     expect(refuge({ map: 'disparue', x: 0, y: 0, dir: 'up' }).map).toMatch(/^centre@/);
     const m = openMap(here.map)!, w = new World(m, KINDS);
     expect(w.open(here.x, here.y)).toBe(true);
@@ -121,6 +123,58 @@ function explore(map: GameMap, room: Room): { goals: boolean[]; stuck: number; s
   for (let i = todo.pop(); i !== undefined; i = todo.pop()) for (const j of back[i]) if (!ok[j]) { ok[j] = 1; todo.push(j); }
   return { goals, stuck: ok.filter(v => !v).length, states: keys.length };
 }
+
+describe('maisons et immeubles', () => {
+  const rooms = Object.values(MAPS).filter(m => m.house), TALL = new Set(['plante', 'plante-fleurie', 'distributeur', 'rayon', 'statue', 'borne', 'armoire', 'bibliotheque', 'etagere', 'buffet', 'vaisselier', 'frigo', 'machine-bleue', 'appareil', 'serveur', 'chevet', 'colonne', 'arcade']);
+  it('chaque bâtiment a une porte dans Atomia, et chaque porte un bâtiment', () => {
+    const doors = MAPS.atomia.props.filter(p => KINDS[p.model].interior === 'maison').map(p => p.id);
+    expect(new Set(doors).size).toBe(doors.length);
+    expect([...doors].sort()).toEqual(Object.keys(BUILDINGS).sort());
+    expect(rooms.length).toBeGreaterThan(doors.length);
+  });
+  it('on peut parler à chacun, ramasser chaque objet, examiner chaque meuble et emprunter chaque escalier', () => {
+    const hidden: string[] = [];
+    for (const m of rooms) {
+      const w = new World(m, KINDS), busy = new Set(m.npcs.map(n => `${n.x},${n.y}`)), s = m.spawns[0], seen = reachable(w, s.x, s.y, (x, y) => busy.has(`${x},${y}`));
+      const at = (x: number, y: number) => !!seen[y * m.width + x], near = (x: number, y: number) => DIRS.some(d => at(x + DELTA[d][0], y + DELTA[d][1]));
+      expect(busy.size, m.id).toBe(m.npcs.length);
+      if (!w.open(s.x, s.y) || busy.has(`${s.x},${s.y}`)) { hidden.push(`${m.id} : entrée`); continue; }
+      for (const n of m.npcs) if (!w.open(n.x, n.y) || !near(n.x, n.y)) hidden.push(n.id);
+      for (const p of m.props) {
+        const k = KINDS[p.model], cells = Array.from({ length: k.w * k.h }, (_, i) => [p.x + i % k.w, p.y + Math.floor(i / k.w)] as const);
+        if (p.script && !k.flat && !cells.some(c => near(...c))) hidden.push(`${m.id} : ${k.name}`);
+        if (!k.stairs && !k.lift) continue;
+        const l = landing(p);
+        if (!at(l.x, l.y) || busy.has(`${l.x},${l.y}`)) hidden.push(`${m.id} : ${k.name}`);
+        if (k.lift) { expect(liftOf(m.id)).toMatchObject(l); continue; }
+        const there = stairsOf(m.id, p)!;
+        expect(there, `${m.id} : ${k.name} sans étage`).toBeTruthy();
+        const back = MAPS[there.map].props.find(q => KINDS[q.model].stairs === -k.stairs!)!;
+        expect(stairsOf(there.map, back)).toMatchObject({ map: m.id, ...l });
+      }
+      for (const e of m.exits!) expect(at(e.x, e.y)).toBe(true);
+      // Un meuble haut cacherait la personne ou l'objet juste derriere lui.
+      for (const n of m.npcs) { const p = w.propAt(n.x, n.y + 1); if (p && TALL.has(p.model)) hidden.push(`${n.id} derrière ${KINDS[p.model].name}`); }
+      expect(doorOf(m.id), m.id).toEqual(doorOf(m.id.split('/')[0]));
+    }
+    expect(hidden).toEqual([]);
+  });
+  it('tous les étages se rejoignent depuis la porte', () => {
+    for (const id of Object.keys(BUILDINGS)) {
+      const seen = new Set([id]), open = rooms.filter(m => m.id.split('/')[0] === id).map(m => m.id);
+      for (const here of seen) for (const p of MAPS[here].props) {
+        const to = stairsOf(here, p);
+        if (to) seen.add(to.map);
+        const ask = KINDS[p.model].lift && p.script?.[0];
+        if (ask && 'ask' in ask) { expect(ask.options.length, here).toBeGreaterThan(1); for (const g of JSON.stringify(ask).matchAll(/"go":"([^"]+)"/g)) seen.add(g[1]); }
+      }
+      expect([...seen].sort()).toEqual(open.sort());
+    }
+  });
+  it('textures et décors existent', () => {
+    for (const m of rooms) for (const name of [`piece-${m.house!.floor}`, `piece-${m.house!.floor2}`, `mur-${m.house!.wall}`]) expect(name in TILES, `${m.id} ${name}`).toBe(true);
+  });
+});
 
 describe('arènes', () => {
   // Salle par salle : les explorer ensemble multiplierait les etats pour rien.

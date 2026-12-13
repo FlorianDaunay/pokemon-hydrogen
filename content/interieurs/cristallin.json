@@ -1,0 +1,69 @@
+{
+  "cristallin-forge": {
+    "name": "Atelier du tailleur de cristal",
+    "floors": {
+      "0": {
+        "floor": "pierre",
+        "wall": "pierre",
+        "rows": [
+          "=f==d==f=h=",
+          "cc...b.bKKF",
+          "cc.........",
+          "...GGG..1..",
+          "...GGG.....",
+          "rr.........",
+          ".....E....I"
+        ],
+        "keys": {
+          "c": "cristal-bleu"
+        },
+        "people": [
+          {"char":"ss150","dir":"left","say":["Un cristal, ça ne se taille pas. Ça se convainc.","J’en ai raté un hier. Il est devenu très dur avec moi. Prends-le, il t’aimera mieux."],"gift":{"item":"hardstone"},"after":["Pose l’oreille dessus. Tu entends ? C’est un do dièse. Le plus beau du Plateau."]}
+        ],
+        "looks": {
+          "c": ["Le cristal vibre. Toute la maison est accordée dessus."],
+          "G": ["Des éclats bleus partout. La table brille plus que le plafond."]
+        }
+      }
+    }
+  },
+  "cristallin-planeur": {
+    "name": "Maison de l’ornithologue",
+    "floors": {
+      "0": {
+        "floor": "parquet",
+        "wall": "vert",
+        "rows": [
+          "=f=tt==f=q=",
+          "KKF..BB..UU",
+          ".........UU",
+          ".MM...1..I.",
+          ".MM........",
+          "i....E....2"
+        ],
+        "people": [
+          {"duel":"maison-odilon","dir":"down","say":["Le vent souffle du nord. Les Étourmi arriveront dans huit minutes. Ça nous laisse le temps."],"ask":"Un combat, en attendant les Étourmi ?","no":"Alors assieds-toi et regarde le ciel. C’est bien aussi."},
+          {"pokemon":"starly","dir":"left","say":["Étourmi : Piou !","Celui-là a huit minutes d’avance."]}
+        ]
+      },
+      "1": {
+        "floor": "parquet-clair",
+        "wall": "nuit",
+        "rows": [
+          "=f=VVV=cc==",
+          "WW.LL..bb.I",
+          "WW.LL......",
+          "......1....",
+          "I..OO.....J"
+        ],
+        "people": [
+          {"find":"sharpbeak"}
+        ],
+        "looks": {
+          "b": [{"say":"Un herbier de plumes. Entre deux pages, une feuille qui n’a rien à faire là :"},{"say":"« Jour 40. Plus de feu dans les maisons, plus de froid. On danse dans les rues, même la nuit. D’ailleurs, il n’y a plus de nuit. »"},{"if":{"flag":"cahier.2"},"then":[],"else":[{"set":"cahier.2"},{"say":"{joueur} recopie la page. (Cahier d’Isotopia, page 2 sur 5)"}]}],
+          "V": ["On voit tout le Plateau. Et, très loin, une lueur qui n’est pas un cristal."]
+        }
+      }
+    }
+  }
+}
