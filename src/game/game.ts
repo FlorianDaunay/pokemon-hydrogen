@@ -51,6 +51,9 @@ export interface Invite { from: string; name: string; id: string; what: Meeting;
 interface Figure { def: Npc; actor: Actor; glance: number }
 interface Duel { id: string; partner: string; name: string; flat: boolean; seed: number[]; team: Mon[] }
 
+/** Une proposition faite au joueur, avec l'objet ou le Pokemon a montrer devant. */
+export interface Choice { label: string; item?: string; mon?: Pick<Mon, 'species' | 'shiny' | 'gender'>; run: () => void }
+
 export class Game {
   readonly scene: Scene;
   world: World;
@@ -93,7 +96,7 @@ export class Game {
   /** Sur un pont suspendu. */
   private up = false;
   /** Actions possibles devant l'eau, au choix du joueur. */
-  choice: { label: string; run: () => void }[] | null = null;
+  choice: Choice[] | null = null;
   /** Question posee au-dessus du choix, s'il en faut une. */
   question = '';
   private lastRepel = '';
@@ -741,7 +744,7 @@ export class Game {
     if (!left.length) return this.say(text);
     this.held = [];
     this.question = `${text} En utiliser un autre ?`;
-    this.choice = [...left.map(id => ({ label: `${itemName(id)} (× ${this.save.bag[id]})`, run: () => this.say(this.use(id).text) })), { label: 'Non merci', run: () => undefined }];
+    this.choice = [...left.map(id => ({ label: `${itemName(id)} (× ${this.save.bag[id]})`, item: id, run: () => this.say(this.use(id).text) })), { label: 'Non merci', run: () => undefined }];
     this.emit();
   }
 
@@ -777,14 +780,14 @@ export class Game {
 
   /** Surfer, pecher, plonger ou remonter, selon l'endroit et ce que le joueur possede. */
   private shore(): void {
-    const { world, save } = this, { x, y, dir } = this.me, [nx, ny] = this.front(), list: { label: string; run: () => void }[] = [];
+    const { world, save } = this, { x, y, dir } = this.me, [nx, ny] = this.front(), list: Choice[] = [];
     const spot = this.riding ? world.dive(x, y) : undefined, to = spot && diveOf(world.map.id, spot, x, y);
-    if (to && world.map.sea) list.push({ label: 'Remonter à la surface', run: () => void this.travel(to) });
-    else if (to && able(save, 'dive')) list.push({ label: 'Plonger', run: () => { remember(save); void this.travel(to); } });
+    if (to && world.map.sea) list.push({ label: 'Remonter à la surface', item: 'cs06', run: () => void this.travel(to) });
+    else if (to && able(save, 'dive')) list.push({ label: 'Plonger', item: 'cs06', run: () => { remember(save); void this.travel(to); } });
     if (to && !list.length) this.say(`L’eau est très profonde ici. Avec ${itemName('cs06')}, tu pourrais descendre.`);
     const wet = world.wet(nx, ny), rod = wet ? hasRod(save) : 0;
-    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, run: () => { remember(save); this.go(nx, ny, dir, JUMP); } });
-    if (rod) list.push({ label: `Pêcher avec la ${itemName(['oldrod', 'goodrod', 'superrod'][rod - 1])}`, run: () => void this.cast(rod) });
+    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, mon: this.mount() ?? { species: 'lapras', shiny: false, gender: 'N' }, run: () => { remember(save); this.go(nx, ny, dir, JUMP); } });
+    if (rod) list.push({ label: `Pêcher avec la ${itemName(['oldrod', 'goodrod', 'superrod'][rod - 1])}`, item: ['oldrod', 'goodrod', 'superrod'][rod - 1], run: () => void this.cast(rod) });
     if (!list.length) {
       if (wet && !this.riding) this.say(this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon qui connaît Surf pour la traverser, ou une canne pour pêcher.');
       return;

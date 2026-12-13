@@ -82,6 +82,25 @@ export function decompress(b: Buffer): Buffer {
   return out;
 }
 
+/** Programme principal d'une ROM, decompresse si besoin (compression « a rebours » de Nintendo). */
+export function program(rom: NdsRom): Buffer {
+  const at = rom.data.readUInt32LE(0x20), raw = rom.data.subarray(at, at + rom.data.readUInt32LE(0x2c));
+  const size = raw.length, extra = raw.readUInt32LE(size - 4), packed = raw.readUIntLE(size - 8, 3);
+  if (!extra || packed > size) return raw;
+  const out = Buffer.alloc(size + extra), end = size - packed;
+  raw.copy(out);
+  let s = size - raw[size - 5], o = out.length;
+  while (s > end) {
+    let flags = out[--s];
+    for (let i = 0; i < 8 && s > end; i++, flags <<= 1) {
+      if (!(flags & 0x80)) { out[--o] = out[--s]; continue; }
+      const v = out[--s] << 8 | out[--s], back = (v & 0xfff) + 3;
+      for (let n = (v >> 12) + 3; n > 0 && o > 0; n--) { o--; out[o] = out[o + back]; }
+    }
+  }
+  return out;
+}
+
 /** Ouvre toutes les ROMs du dossier, identifiees par leur code interne (le nom du fichier est libre). */
 export function openRoms(dir: string): Map<GameId, NdsRom> {
   const roms = new Map<GameId, NdsRom>();

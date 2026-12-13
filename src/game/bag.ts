@@ -15,6 +15,18 @@ export const stock = (badges: number) => (shopJson as { badges: number; items: s
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
 export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone || i.rod || i.teach); };
 
+export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'cles';
+/** Poche du sac ou se range un objet. */
+export function pocket(id: string): Pocket {
+  const i = ITEMS[id];
+  if (!i) return dex.items.get(id).isBerry ? 'baies' : 'tenus';
+  if (i.ball) return 'balls';
+  if (i.heal || i.cure || i.revive || i.pp) return 'soins';
+  if (i.boost || i.focus) return 'combat';
+  if (i.rod || i.teach) return 'cles';
+  return i.held ? 'tenus' : i.sell ? 'tresors' : 'outils';
+}
+
 /** Meilleure canne du sac, de 1 a 3, ou 0. */
 export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).filter(id => s.bag[id] > 0).map(id => ITEMS[id]?.rod ?? 0));
 

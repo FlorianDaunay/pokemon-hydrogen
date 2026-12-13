@@ -5,9 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { openRoms } from './nds.ts';
+import { openRoms, program } from './nds.ts';
 import { Image } from './image.ts';
-import { backdrop, platform, readTextures, gen4Battle, gen5Battle, readPalette, type TextureSet } from './sprites.ts';
+import { backdrop, platform, readTextures, gen4Battle, gen5Battle, readPalette, tiled, type TextureSet } from './sprites.ts';
 import { biomeTextures } from './biomes.ts';
 import { allTracks } from '../../src/audio/soundtrack.ts';
 import { decodeWave, Player } from '../../src/audio/synth.ts';
@@ -203,6 +203,27 @@ function battlers(): void {
   files.set('battle/pads.json', Buffer.from(JSON.stringify(pads)));
 }
 
+/** Petites icones des menus : Pokemon (deux poses, l'une sous l'autre) et objets, rangees par numero. */
+function icons(): void {
+  // Ou chaque jeu range la palette des icones de Pokemon, et les images des objets.
+  const MONS_PT = 985096, MONS_WH = 631820, ITEMS = 986444;
+  const code = program(pt), code5 = program(wh);
+  const g4 = pt.narc('poketool/icongra/pl_poke_icon.narc'), g5 = wh.narc('a/0/0/7'), pal4 = readPalette(g4[0]), pal5 = readPalette(g5[0]);
+  for (let id = 1; id <= 649; id++) {
+    const old = id <= 493, p = (old ? code[MONS_PT + id] : code5[MONS_WH + id] & 15) * 16;
+    if (p > 32) throw new Error(`Palette d'icone ${id}`);
+    files.set(`icone/mon/${id}.png`, tiled(old ? g4[7 + id] : g5[7 + id * 2], (old ? pal4 : pal5).slice(p, p + 16), 4).png());
+  }
+  const art = pt.narc('itemtool/itemdata/item_icon.narc');
+  for (let num = 1; num <= 467; num++) {
+    const at = ITEMS + num * 8, image = code.readUInt16LE(at + 2), palette = code.readUInt16LE(at + 4);
+    // Le dessin occupe le coin de 24x24 d'un bloc de 32.
+    const icon = new Image(24, 24);
+    icon.blit(tiled(art[image], readPalette(art[palette]), 4), 0, 0);
+    files.set(`icone/objet/${num}.png`, icon.png());
+  }
+}
+
 /** Decors et plateformes de combat : [image, premiere palette], puis jour, soir, nuit. */
 function arenas(): void {
   const bg = pt.narc('battle/graphic/pl_batt_bg.narc'), obj = pt.narc('resource/fra/battle_graphic/pl_batt_obj.narc');
@@ -238,7 +259,7 @@ function names(): void {
   files.set('data/names-fr.json', fs.readFileSync(f));
 }
 
-for (const step of [names, terrain, rooms, buildings, characters, battlers, arenas, music]) {
+for (const step of [names, terrain, rooms, buildings, characters, battlers, icons, arenas, music]) {
   const before = files.size;
   step();
   console.log(`${step.name} : ${files.size - before} fichiers`);

@@ -50,6 +50,7 @@ await page.evaluate(() => { const g = (window as any).game; g.save.bag.masterbal
 await until('pl.BA_POKE');
 for (let i = 0; i < 100 && !(await page.locator('.actions.main').isVisible()); i++) { await page.locator('.say').click(); await page.waitForTimeout(60); }
 await page.getByRole('button', { name: 'Sac' }).click();
+await page.getByRole('button', { name: /^Balls/ }).click();
 await page.getByRole('button', { name: /Master Ball/ }).click();
 await page.waitForFunction(() => (window as any).music.current === 'pl.WINPOKE', undefined, { timeout: 20_000 });
 for (let i = 0; i < 200 && await page.locator('.battle').isVisible(); i++) { await page.locator('.say').click({ timeout: 200 }).catch(() => undefined); await page.waitForTimeout(60); }

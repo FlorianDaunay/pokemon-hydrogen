@@ -15,7 +15,7 @@ await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 await page.evaluate(() => (window as any).game.travel({ map: 'atomia', x: 335, y: 232, dir: 'down' }));
 await page.waitForFunction(() => (window as any).game.roam.list.length > 0);
-assert.match(await page.locator('.almanac').innerText(), /12 h Jour\s+Été\s+Pluie/);
+assert.match(await page.locator('.almanac').innerText(), /12 h\s+Jour\s+Été\s+Pluie/);
 
 // Repousse epuise : le jeu propose d'en reprendre un, le dernier utilise d'abord.
 const repel = () => page.evaluate(() => { const g = (window as any).game; return [g.save.flags.repousse ?? 0, g.save.bag.repel ?? 0, g.save.bag.superrepel ?? 0]; });

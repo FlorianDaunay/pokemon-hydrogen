@@ -61,6 +61,7 @@ await set("s.bag.masterball = 1; s.party[0].hp = 99; g.meetWild();");
 await menu();
 await page.getByRole('button', { name: 'Sac' }).click();
 await shot('3-sac');
+await page.getByRole('button', { name: /^Balls/ }).click();
 await page.getByRole('button', { name: /Master Ball/ }).click();
 await page.waitForTimeout(2600);
 await shot('4-ball');
@@ -103,6 +104,7 @@ await set("s.money = 5000; return g.travel({ map: 'boutique@hydrogene', x: 2, y:
 await page.keyboard.press('Enter');
 await page.locator('.dialog').click();
 await page.locator('.shop').waitFor();
+await page.getByRole('button', { name: /^Balls/ }).click();
 await page.locator('.goods article').first().getByRole('button', { name: '10' }).click();
 await shot('9-boutique');
 await page.getByRole('button', { name: 'Quitter' }).click();

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Game } from '../game/game.ts';
+import { Icon } from './icons.tsx';
 import type { Position } from '../game/types.ts';
 import { KINDS, MAPS } from '../game/places.ts';
 import { World, type PlaceName } from '../world/map.ts';
@@ -93,11 +94,11 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
   const step = (by: number, at?: [number, number]) => change(ZOOMS[ZOOMS.indexOf(zoom) + by], at);
   const pin = (x: number, y: number) => ({ left: `${x / m.width * 100}%`, top: `${y / m.height * 100}%` });
 
-  return <div class="modal map"><div>
-    <header><h2>{under ? below.map.name : m.name}</h2><span>{game.world.area(game.save.pos.x, game.save.pos.y)}</span>
+  return <div class="modal map"><div class="window">
+    <header><Icon name="map" /><h2>{under ? below.map.name : m.name}</h2><span class="area"><Icon name="pin" size={16} />{game.world.area(game.save.pos.x, game.save.pos.y)}</span>
       {depths && <div class="tabs" role="group" aria-label="Niveau"><button aria-pressed={!under} onClick={() => setUnder(null)}>Surface</button>{(Object.keys(DEEP) as Deep[]).map(d => <button key={d} aria-pressed={under === d} onClick={() => setUnder(d)}>{DEEP[d]}</button>)}</div>}
-      <div class="tabs" role="group" aria-label="Zoom"><button aria-label="Dézoomer" disabled={zoom === 1} onClick={() => step(-1)}>−</button><output>×{zoom}</output><button aria-label="Zoomer" disabled={zoom === ZOOMS.at(-1)} onClick={() => step(1)}>+</button></div>
-      <button onClick={onClose}>Fermer</button></header>
+      <div class="tabs" role="group" aria-label="Zoom"><button aria-label="Dézoomer" disabled={zoom === 1} onClick={() => step(-1)}><Icon name="minus" size={16} /></button><output>×{zoom}</output><button aria-label="Zoomer" disabled={zoom === ZOOMS.at(-1)} onClick={() => step(1)}><Icon name="plus" size={16} /></button></div>
+      <button class="shut" aria-label="Fermer" onClick={onClose}><Icon name="close" size={18} /></button></header>
     <div class="mapview" ref={view} style={{ aspectRatio: `${m.width} / ${m.height}` }}
       onWheel={e => {
         e.preventDefault();
@@ -125,5 +126,6 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
         {here && <span class="place me" style={pin(here.x, here.y)} aria-label="Ta position" />}
       </div>
     </div>
+    <ul class="legend"><li class="place me">Toi</li>{game.remotes.size > 0 && <li class="place other">Autres joueurs</li>}<li class="place town">Ville ou lieu</li>{!under && <><li class="place gym">Arène</li><li class="place gate">Poste de passage</li></>}</ul>
   </div></div>;
 }

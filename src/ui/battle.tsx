@@ -4,12 +4,15 @@ import type { Ev, Look, Who } from '../battle/log.ts';
 import { ITEMS, type Action, type BattleSession } from '../battle/session.ts';
 import type { Game } from '../game/game.ts';
 import { expRatio } from '../game/growth.ts';
-import { basePp, dex, maxHp } from '../game/mons.ts';
+import { pocket, type Pocket } from '../game/bag.ts';
+import { dex } from '../game/mons.ts';
 import type { Mon, StatusId } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
-import { Learn } from './bag.tsx';
-import { HpBar, MonImage } from './mon.tsx';
-import { itemName, monImage, monName, moveDescription, moveName, typeName } from './names.ts';
+import { Learn, openPocket, Pockets } from './bag.tsx';
+import { Icon, ItemIcon, Sex, Status, TYPE_COLORS, Types } from './icons.tsx';
+import { HpBar } from './mon.tsx';
+import { itemDescription, itemName, monImage, monName, moveDescription, moveName } from './names.ts';
+import { MonRow, MoveCard, moveStyle } from './party.tsx';
 
 interface Shown { look: Look; hp: number; max: number; status: StatusId; exp: number; gone: boolean }
 type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party';
@@ -22,10 +25,6 @@ const ARENAS: Record<string, [string, string]> = {
   recif: ['mer', 'sable'], varech: ['mer', 'marais'], abysses: ['grotte', 'eau'], fumeurs: ['grotte', 'roche'], glaces: ['neige', 'glace'], geode: ['grotte', 'glace'], vase: ['foret', 'marais'],
   glaciere: ['grotte', 'neige'], mine: ['grotte', 'terre'], magma: ['grotte', 'roche'], racines: ['foret', 'herbe'], bunker: ['salle', 'uni'],
 };
-export const TYPE_COLORS: Record<string, string> = {
-  Normal: '#8a8a6a', Fighting: '#a83028', Flying: '#7a6cc4', Poison: '#8a3a8a', Ground: '#a07a28', Rock: '#8a7a30', Bug: '#728214', Ghost: '#5f4a82', Steel: '#6f6f92', Fire: '#c8601c', Water: '#3f68c8', Grass: '#3f8f32', Electric: '#a88400', Psychic: '#c83c6a', Ice: '#3f8f8f', Dragon: '#5a30d8', Dark: '#5a4638',
-};
-const STATUS: Record<string, [string, string]> = { brn: ['BRÛ', '#c8601c'], par: ['PAR', '#a88400'], slp: ['SOM', '#6f6f92'], frz: ['GEL', '#3f8f8f'], psn: ['PSN', '#8a3a8a'], tox: ['PSN', '#6a1a6a'] };
 const BALLS: Record<string, string> = { greatball: '#3f68c8', ultraball: '#3a3a3a', masterball: '#7a3aa8', netball: '#2f8f9f', diveball: '#4f9fd8', nestball: '#5f9f3f', repeatball: '#c8601c', timerball: '#8a8a8a', luxuryball: '#222', premierball: '#f0f0f0', duskball: '#2f5f3f', healball: '#e07aa0', quickball: '#3f8fd8' };
 
 export function BattleView({ game, session, pack }: { game: Game; session: BattleSession; pack: Pack }) {
@@ -205,19 +204,15 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
       {learning ? <div class="actions"><Learn mon={learning.mon} move={learning.move} onChoose={learning.done} /></div>
         : v && panel !== 'play' && <div class={`actions ${panel}`}>
           {panel === 'main' && <>
-            <button onClick={() => { setError(''); setPanel('moves'); }}>Attaque</button>
-            <button disabled={session.kind === 'player'} onClick={() => { setError(''); setPanel('bag'); }}>Sac</button>
-            <button onClick={() => { setError(''); setPanel('party'); }}>Pokémon</button>
-            {session.kind === 'player' ? <button onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}>Abandonner</button>
-              : <button disabled={session.kind === 'trainer'} onClick={() => act({ run: true })}>Fuite</button>}
+            <button class="fight" onClick={() => { setError(''); setPanel('moves'); }}><Icon name="sword" size={30} />Attaque</button>
+            <button class="sack" disabled={session.kind === 'player'} onClick={() => { setError(''); setPanel('bag'); }}><Icon name="bag" size={26} />Sac</button>
+            <button class="team" onClick={() => { setError(''); setPanel('party'); }}><Icon name="ball" size={26} />Pokémon</button>
+            {session.kind === 'player' ? <button class="flee" onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}><Icon name="flag" size={26} />Abandonner</button>
+              : <button class="flee" disabled={session.kind === 'trainer'} onClick={() => act({ run: true })}><Icon name="run" size={26} />Fuite</button>}
           </>}
-          {panel === 'moves' && <>{v.moves.map(m => {
-            const d = dex.moves.get(m.id);
-            return <button key={m.id} class="move" style={{ '--t': TYPE_COLORS[d.type] }} disabled={m.disabled || m.pp <= 0} title={moveDescription(m.id)} onClick={() => act({ move: m.id })}>
-              <b>{moveName(m.id)}</b><small>{typeName(d.type)}{d.basePower > 0 && `, ${d.basePower}`}<span>PP {m.pp}/{basePp(m.id)}</span></small></button>;
-          })}<button class="quiet" onClick={back}>Retour</button></>}
+          {panel === 'moves' && <>{v.moves.map(m => <button key={m.id} class="move movecard" style={moveStyle(m.id)} disabled={m.disabled || m.pp <= 0} title={moveDescription(m.id)} onClick={() => act({ move: m.id })}><MoveCard move={m.id} pp={m.pp} /></button>)}<button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button></>}
           {panel === 'party' && <>{session.team.map(m => <button key={m.uid} class="pickmon" disabled={!v.switches.includes(m.uid)} onClick={() => act({ switch: m.uid })}><MonRow pack={pack} mon={m} now={m === v.active ? v.hp : m.hp} /></button>)}
-            {!v.forced && <button class="quiet" onClick={back}>Retour</button>}</>}
+            {!v.forced && <button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button>}</>}
           {panel === 'bag' && <BattleBag game={game} session={session} pack={pack} onUse={act} onBack={back} />}
           {panel === 'wait' && session.kind === 'player' && <button onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}>Abandonner</button>}
         </div>}
@@ -225,29 +220,24 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   </div>;
 }
 
-function MonRow({ pack, mon, now }: { pack: Pack; mon: Mon; now: number }) {
-  return <><MonImage pack={pack} mon={mon} size={44} /><span class="grow"><b>{monName(mon)}</b> N. {mon.level}{mon.status && now > 0 && <Status id={mon.status} />}<HpBar hp={now} max={maxHp(mon)} /></span><small>{now > 0 ? `${now}/${maxHp(mon)}` : 'K.O.'}</small></>;
-}
-
-function Status({ id }: { id: StatusId }) { const s = STATUS[id]; return s ? <span class="status" style={{ background: s[1] }}>{s[0]}</span> : null; }
-
 /** Cartouche de PV. L'adversaire ne montre qu'une jauge. */
 function Plate({ who, s, caught }: { who: Who; s: Shown; caught: boolean }) {
   return <div class={`plate ${who}`}>
-    <div><b>{s.look.name}</b>{s.look.gender !== 'N' && <span class={`sex ${s.look.gender}`} aria-label={s.look.gender === 'M' ? 'mâle' : 'femelle'}>{s.look.gender === 'M' ? '♂' : '♀'}</span>}
-      {s.look.shiny && <span title="Chromatique">★</span>}{caught && <span class="dot" title="Déjà attrapé" />}<span class="lv">N. {s.look.level}</span></div>
+    <div><b>{s.look.name}</b><Sex of={s.look.gender} />
+      {s.look.shiny && <span class="shiny" title="Chromatique">★</span>}<Types species={s.look.species} small />{caught && <span class="dot" title="Déjà attrapé" />}<span class="lv">N. {s.look.level}</span></div>
     <div class="bar"><Status id={s.status} /><HpBar hp={s.hp} max={s.max} /></div>
     {who === 'me' && <><div class="num">{s.hp} / {s.max}</div><div class="xp"><i style={{ width: `${s.exp * 100}%` }} /></div></>}
   </div>;
 }
 
 function BattleBag({ game, session, pack, onUse, onBack }: { game: Game; session: BattleSession; pack: Pack; onUse: (a: Action) => void; onBack: () => void }) {
-  const [item, setItem] = useState<string | null>(null), [target, setTarget] = useState<Mon | null>(null);
+  const [wanted, setPocket] = useState<Pocket | null>(null), [item, setItem] = useState<string | null>(null), [target, setTarget] = useState<Mon | null>(null);
   const bag = Object.entries(game.save.bag).filter(([id, n]) => { const i = ITEMS[id]; return n > 0 && i && !i.allParty && (i.ball || i.heal || i.cure || i.revive || i.pp || i.boost || i.focus); });
   const it = item ? ITEMS[item] : null;
-  if (item && it && target) return <>{target.moves.map(m => <button key={m.id} onClick={() => onUse({ item, target: target.uid, move: m.id })}>{moveName(m.id)}<small>PP {m.pp}/{basePp(m.id)}</small></button>)}<button class="quiet" onClick={() => setTarget(null)}>Retour</button></>;
-  if (item && it) return <>{session.team.map(m => <button key={m.uid} class="pickmon" onClick={() => it.pp && !it.allMoves ? setTarget(m) : onUse({ item, target: m.uid })}><MonRow pack={pack} mon={m} now={m.hp} /></button>)}<button class="quiet" onClick={() => setItem(null)}>Retour</button></>;
-  return <>{!bag.length && <p>Rien d'utile dans le sac.</p>}
-    {bag.map(([id, n]) => <button key={id} disabled={!!ITEMS[id].ball && session.kind !== 'wild'} onClick={() => ITEMS[id].ball || ITEMS[id].boost || ITEMS[id].focus ? onUse({ item: id }) : setItem(id)}>{itemName(id)}<small>× {n}</small></button>)}
-    <button class="quiet" onClick={onBack}>Retour</button></>;
+  if (item && it && target) return <>{target.moves.map(m => <button key={m.id} class="movecard" style={moveStyle(m.id)} onClick={() => onUse({ item, target: target.uid, move: m.id })}><MoveCard move={m.id} pp={m.pp} /></button>)}<button class="quiet" onClick={() => setTarget(null)}><Icon name="back" size={18} />Retour</button></>;
+  if (item && it) return <>{session.team.map(m => <button key={m.uid} class="pickmon" onClick={() => it.pp && !it.allMoves ? setTarget(m) : onUse({ item, target: m.uid })}><MonRow pack={pack} mon={m} /></button>)}<button class="quiet" onClick={() => setItem(null)}><Icon name="back" size={18} />Retour</button></>;
+  const ids = bag.map(([id]) => id), now = openPocket(ids, wanted);
+  return <><Pockets full={false} ids={ids} now={now} onPick={setPocket} />{!bag.length && <p>Rien d'utile dans le sac.</p>}
+    {bag.filter(([id]) => pocket(id) === now).map(([id, n]) => <button key={id} class="line" title={itemDescription(id)} disabled={!!ITEMS[id].ball && session.kind !== 'wild'} onClick={() => ITEMS[id].ball || ITEMS[id].boost || ITEMS[id].focus ? onUse({ item: id }) : setItem(id)}><ItemIcon pack={pack} id={id} size={36} /><span class="grow"><b>{itemName(id)}</b></span><span class="qty">× {n}</span></button>)}
+    <button class="quiet" onClick={onBack}><Icon name="back" size={18} />Retour</button></>;
 }

@@ -17,6 +17,13 @@ export function maxHp(m: Pick<Mon, 'species' | 'level' | 'ivs' | 'evs'>): number
   return Math.floor((2 * s.baseStats.hp + m.ivs.hp + Math.floor(m.evs.hp / 4)) * m.level / 100) + m.level + 10;
 }
 
+/** Les six caracteristiques au niveau actuel. */
+export function statsOf(m: Pick<Mon, 'species' | 'level' | 'ivs' | 'evs' | 'nature'>): Stats {
+  const base = dex.species.get(m.species).baseStats, n = dex.natures.get(m.nature);
+  return stats(k => k === 'hp' ? maxHp(m)
+    : Math.floor((Math.floor((2 * base[k] + m.ivs[k] + Math.floor(m.evs[k] / 4)) * m.level / 100) + 5) * (n.plus === n.minus ? 1 : n.plus === k ? 1.1 : n.minus === k ? 0.9 : 1)));
+}
+
 const levelMoves5 = (species: string) => Object.entries(dex.species.getLearnsetData(dex.species.get(species).id).learnset ?? {})
   .flatMap(([id, how]) => how.map(h => /^5L(\d+)$/.exec(h)).filter(m => m !== null).map(m => ({ id, at: Number(m[1]) })));
 
