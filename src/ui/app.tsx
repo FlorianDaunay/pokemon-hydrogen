@@ -1,7 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import { Music } from '../audio/music.ts';
-import { CHARS, Game, QUESTS, START_MAP, STARTERS } from '../game/game.ts';
+import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../game/champions.ts';
+import { CHARS, Game, QUESTS, START_MAP, STARTERS, TRAINERS } from '../game/game.ts';
 import { MAPS, openMap } from '../game/places.ts';
 import { createMon } from '../game/mons.ts';
 import { check } from '../game/quests.ts';
@@ -21,7 +22,7 @@ import { loadNames, monName, speciesName } from './names.ts';
 
 const room = () => new URLSearchParams(location.hash.slice(1)).get('salon') || 'hydrogen';
 const music = new Music();
-if (import.meta.env.DEV) Object.assign(window, { music, climate: force });
+if (import.meta.env.DEV) Object.assign(window, { music, climate: force, champions: forced });
 const date = (t: number) => new Date(t).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
 const playTime = (s: number) => `${Math.floor(s / 3600)} h ${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
 
@@ -207,7 +208,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {panel && panel !== 'map' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
         {panel === 'party' && <PartyPanel game={game} pack={pack} />}
         {panel === 'bag' && <BagPanel game={game} pack={pack} />}
-        {panel === 'quests' && <Quests save={save} />}
+        {panel === 'quests' && <Quests save={save} pack={pack} />}
         {panel === 'players' && <Players game={game} pack={pack} />}
         {panel === 'options' && <Options />}
         {panel === 'save' && <SavePanel save={save} game={game} pack={pack} />}
@@ -266,7 +267,18 @@ function Labels({ game }: { game: Game }) {
 /** Objectifs remplis d'une etape a plusieurs conditions. */
 const goals = (c: Condition, s: Save): boolean[] => 'all' in c ? c.all.map(x => check(x, s)) : [];
 
-function Quests({ save }: { save: Save }) {
+/** Champions battus : un indice sur l'endroit ou les retrouver. */
+function Rematches({ save, pack }: { save: Save; pack: Pack }) {
+  const list = beaten(save), now = Date.now(), turn = turnAt(now), left = Math.max(1, Math.round((turnEnd(now) - now) / 60_000));
+  if (!list.length) return null;
+  return <><h3>Revanches</h3>{list.map(c => {
+    const t = TRAINERS.get(c.id)!, rest = resting(c, save, turn), wins = winsOver(c, save);
+    return <article class="quest" key={c.id} data-rest={rest}><Sprite pack={pack} char={t.char} frame={4} scale={1.5} /><div class="grow"><b>{t.class} {t.name}</b><p>{rest ? 'Battu. Il aura changé d’endroit et d’équipe la prochaine fois.' : hauntOf(c, turn, save.badges.length).hint}</p>
+      <div class="steps"><small><Icon name="clock" size={14} />Change de place dans {left >= 60 ? `${Math.floor(left / 60)} h ${String(left % 60).padStart(2, '0')}` : `${left} min`}</small>{wins > 0 && <small><Icon name="star" size={14} />{wins} revanche{wins > 1 && 's'} gagnée{wins > 1 && 's'}</small>}</div></div></article>;
+  })}</>;
+}
+
+function Quests({ save, pack }: { save: Save; pack: Pack }) {
   const started = QUESTS.filter(q => q.id in save.quests);
   const open = started.filter(q => save.quests[q.id] < q.steps.length), closed = started.filter(q => !open.includes(q));
   const card = (q: Quest) => {
@@ -277,8 +289,9 @@ function Quests({ save }: { save: Save }) {
   };
   const group = (title: string, list: Quest[]) => list.length > 0 && <><h3>{title}</h3>{list.map(card)}</>;
   return <>
-    {!started.length && <p class="empty"><Icon name="quest" size={40} />Aucune quête pour l'instant. Parle aux habitants.</p>}
+    {!started.length && !beaten(save).length && <p class="empty"><Icon name="quest" size={40} />Aucune quête pour l'instant. Parle aux habitants.</p>}
     {group('Histoire', open.filter(q => q.main))}{group('Quêtes annexes', open.filter(q => !q.main))}
+    <Rematches save={save} pack={pack} />
     {closed.length > 0 && <><h3>Terminées ({closed.length})</h3><ul class="done">{closed.map(q => <li key={q.id}><Icon name="check" size={16} />{q.title}</li>)}</ul></>}</>;
 }
 

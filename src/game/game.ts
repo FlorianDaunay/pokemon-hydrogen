@@ -18,6 +18,7 @@ import { followerSheet } from './followers.ts';
 import { basePp, createMon, dex, heal, learnable } from './mons.ts';
 import { atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
+import { beaten, isLeader, rematch, residents, turnAt } from './champions.ts';
 import { scriptFor, teamFor } from './trainers.ts';
 import type { Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
@@ -26,7 +27,7 @@ import { RATE, WATER_RATE, wildMon } from './wild.ts';
 
 export const QUESTS = questsJson as Quest[];
 export const STARTERS = startersJson;
-const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
+export const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
 export const START_MAP = 'atomia';
 export const CHARS = { hero: 'pl417', heroine: 'pl418' };
 /** Planches du joueur assis sur sa monture, et avec sa canne. */
@@ -108,6 +109,7 @@ export class Game {
   private follower: Actor;
   private shownFollower = '';
   private npcs: Figure[] = [];
+  private roster = '';
   /** Sauvages qui se promenent, et leur personnage. */
   readonly roam = new Roam();
   private roamers = new Map<Roamer, Actor>();
@@ -222,10 +224,22 @@ export class Game {
     return a;
   }
 
+  /** Change quand un champion battu se deplace. */
+  private rosterNow(): string { return `${turnAt(Date.now())} ${this.save.badges.length} ${beaten(this.save).map(c => c.id)}`; }
+  /** Les champions ne bougent pas sous les yeux du joueur. */
+  private wanderers(): void {
+    if (this.roster === this.rosterNow() || this.engaged) return;
+    const near = (n: { x: number; y: number; id: string }) => Math.abs(n.x - this.me.x) + Math.abs(n.y - this.me.y) < 24, champion = (n: Npc) => n.id.startsWith('revanche.') || beaten(this.save).some(c => c.id === n.trainer);
+    if ([...this.npcs.map(n => n.def), ...residents(this.world.map.id, this.world.map.npcs, this.save, Date.now())].some(n => champion(n) && near(n))) return;
+    this.populate();
+    this.refreshNpcs();
+  }
+
   /** Personnages et rochers de la map en cours. */
   private populate(): void {
     for (const { actor } of [...this.npcs, ...this.rocks]) this.scene.remove(actor);
-    this.npcs = this.world.map.npcs.map(def => {
+    this.roster = this.rosterNow();
+    this.npcs = residents(this.world.map.id, this.world.map.npcs, this.save, Date.now()).map(def => {
       const actor = this.actor(def.char);
       actor.place(def.x, def.y, def.dir);
       return { def, actor, glance: 0 };
@@ -451,7 +465,7 @@ export class Game {
     const b = this.battle, { x, y } = this.save.pos;
     return {
       map: this.world.map.id, area: this.world.area(x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, won: this.won,
-      battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : this.facing?.win?.some(c => 'badge' in c) ? 'leader' : 'trainer',
+      battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : isLeader(this.facing) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
   }
@@ -477,7 +491,7 @@ export class Game {
   }
 
   private meetTrainer(id: string): Promise<boolean> {
-    const t = TRAINERS.get(id);
+    const t = TRAINERS.get(id) ?? rematch(id, this.save, Date.now());
     if (!t) { this.say(`Dresseur inconnu : ${id}`); return Promise.resolve(false); }
     this.facing = t;
     const { hour } = this.around(), foes = teamFor(t, this.save.badges.length).map(m => createMon(m, { id: t.id, name: t.name }));
@@ -665,6 +679,7 @@ export class Game {
     if (this.watched(dt)) return;
     if (this.arrived) {
       this.arrived = false;
+      this.wanderers();
       const rate = this.up ? 0 : this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.wet(this.me.x, this.me.y) ? WATER_RATE : this.world.map.wild ?? 0;
       if (rate && Math.random() < rate) return this.meetWild();
     }

@@ -394,7 +394,7 @@
   "lines": {
    "intro": "Tu as franchi le vide et le vent. Voyons si ton équipe tient aussi bien debout !",
    "lose": "Ni la roche ni le vent ne t’ont arrêté. Le Badge Métalloïde est à toi !",
-   "after": "Reviens quand tu veux admirer la vue. Le courant d’air, à droite, te ramène à l’entrée."
+   "after": "Je ne reste jamais longtemps enfermé : on se reverra dehors. Le courant d’air, à droite, te ramène à l’entrée."
   },
   "win": [
    {
@@ -406,6 +406,9 @@
    {
     "give": "hyperpotion",
     "count": 3
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
    }
   ],
   "tiers": [

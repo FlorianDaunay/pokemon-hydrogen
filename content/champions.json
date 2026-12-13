@@ -1,0 +1,37 @@
+{
+  "hours": 3,
+  "champions": [
+    {
+      "id": "cristallin",
+      "places": [
+        {"home":true,"map":"arene-cristallin","x":0,"y":0,"dir":"down","hint":"Rentré chez lui : on entend rouler des rochers au sommet de l’arène du Plateau Cristallin."},
+        {"map":"atomia","x":364,"y":202,"dir":"down","hint":"Des oiseaux tournent autour de quelqu’un, sur la crête, là où nichent les rapaces."},
+        {"map":"atomia","x":255,"y":134,"dir":"down","hint":"Une silhouette se tient au point le plus haut de la région, face au vent."},
+        {"map":"atomia","x":107,"y":139,"dir":"left","hint":"Quelqu’un regarde le soleil se coucher, tout à l’ouest de la Dorsale."},
+        {"map":"atomia","x":474,"y":278,"dir":"right","hint":"Un promeneur défie les rafales au bout du cap, là où la crête plonge dans la mer."},
+        {"map":"atomia","badges":4,"x":485,"y":215,"dir":"down","hint":"Quelqu’un cherche des os de Pokémon anciens parmi de vieilles ruines."},
+        {"map":"souterrain","badges":4,"x":142,"y":54,"dir":"down","hint":"Des coups de pioche résonnent dans une mine que tout le monde croyait vide."}
+      ],
+      "lines": {
+        "intro": "Tiens, {joueur} ! L’air est bon, la roche est solide… et mon équipe a changé. Une revanche ?",
+        "lose": "Encore raté ! Tu montes plus vite que le vent.",
+        "after": "Je vais profiter de la vue encore un peu. La prochaine fois, je serai ailleurs, avec d’autres Pokémon."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"hyperpotion","count":3},{"give":"duskball","count":5},{"give":"starpiece"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "ace": {"species":"archeops","ability":"defeatist","item":"flyinggem","moves":["acrobatics","stoneedge","earthquake","uturn"]},
+      "pool": [
+        {"species":"tyranitar","ability":"sandstream","item":"leftovers","moves":["stoneedge","crunch","earthquake","dragondance"]},
+        {"species":"gigalith","ability":"sturdy","moves":["stoneedge","earthquake","stealthrock","explosion"]},
+        {"species":"aerodactyl","moves":["stoneedge","aerialace","earthquake","icefang"]},
+        {"species":"skarmory","ability":"sturdy","item":"sitrusberry","moves":["bravebird","steelwing","spikes","roost"]},
+        {"species":"staraptor","ability":"intimidate","moves":["bravebird","closecombat","uturn","quickattack"]},
+        {"species":"gyarados","ability":"intimidate","moves":["waterfall","stoneedge","earthquake","dragondance"]},
+        {"species":"togekiss","ability":"serenegrace","moves":["airslash","aurasphere","thunderwave","roost"]},
+        {"species":"rhyperior","ability":"solidrock","moves":["stoneedge","earthquake","megahorn","icepunch"]},
+        {"species":"crustle","ability":"sturdy","moves":["stoneedge","xscissor","earthquake","shellsmash"]},
+        {"species":"salamence","ability":"intimidate","moves":["dragonclaw","fly","earthquake","dragondance"]},
+        {"species":"gliscor","ability":"hypercutter","moves":["earthquake","acrobatics","uturn","swordsdance"]}
+      ]
+    }
+  ]
+}

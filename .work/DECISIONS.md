@@ -44,3 +44,9 @@
 | 40 | Sauvages visibles tirés dans la table du terrain et qui n'en sortent pas | Un Rattatac marchait sur l'eau |
 | 41 | Entrées du souterrain creusées dans une paroi, ou dans un bâtiment en ville | Refus de Florian : pas de trou au milieu du terrain |
 | 42 | Personnages de Blanche regroupés à la Métropole et dans l'est | Style un peu différent : le regroupement le rend voulu |
+| 43 | Un biome par zone sous l'eau et sous terre, avec ses Pokémon et son décor de combat | Demande de Florian |
+| 44 | Carte non agrandie : la Métropole et la Dorsale avaient la place | Garde les retouches faites à la main et les sauvegardes |
+| 45 | Les crêtes sont ouvertes à tous, les descentes vers l'est restent gardées jusqu'à 4 badges | Les ponts ne doivent pas contourner les postes |
+| 46 | Menus dessinés au trait, objets et Pokémon avec les icônes des jeux | Lisible, et dans le style Platine |
+| 47 | Revanches : le lieu dépend de l'heure, pas du joueur | Entre amis, on peut se dire où chercher |
+| 48 | Une victoire par période de 3 h, équipe un peu plus forte à chaque fois | Pas de source d'argent infinie |

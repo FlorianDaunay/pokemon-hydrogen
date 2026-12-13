@@ -41,7 +41,7 @@ export function phase(hour: number): 'Aube' | 'Jour' | 'Crépuscule' | 'Nuit' {
 export const seasonAt = (now: number): Season => force.season ?? SEASONS[Math.floor((now / 3_600_000 + CLIMATE.seasonShiftHours) / CLIMATE.seasonHours) % 4];
 
 /** Tirage reproductible entre 0 et 1. */
-function roll(n: number, text: string): number {
+export function roll(n: number, text: string): number {
   let h = n | 0;
   for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 0x5bd1e995) ^ h >>> 13;
   h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d);

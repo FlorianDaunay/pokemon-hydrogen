@@ -4,7 +4,7 @@
 |---|---|---|
 | [001 Socle jouable](tasks/001-socle.md) | **faite** | opus |
 | [002 Textes français](tasks/002-textes-fr.md) | **faite** | sonnet |
-| [003 Pack de graphismes](tasks/003-pack.md) | en cours : restent les portes animées et les icônes | sonnet / opus |
+| [003 Pack de graphismes](tasks/003-pack.md) | en cours : restent les portes animées | sonnet / opus |
 | [004 Écran de combat](tasks/004-combat-ui.md) | **faite** (combats simples) | opus |
 | [005 Échanges et combats entre joueurs](tasks/005-echange-combat-joueurs.md) | **faite** | opus |
 | [006 Éditeur d'équipes](tasks/006-editeur-equipes.md) | **faite** | sonnet |
@@ -20,10 +20,13 @@
 | [017 Éditeur de partie](tasks/017-editeur-partie.md) | **faite** | opus |
 | [018 Surf, pêche, cascades, plongée](tasks/018-surf-peche.md) | **faite**, à jouer par Florian | opus |
 | [019 Personnages SS et Blanche, entrées du souterrain](tasks/019-personnages-entrees.md) | **faite**, à jouer par Florian | opus |
+| [020 Biomes des profondeurs, Métropole, Dorsale](tasks/020-biomes-metropole-dorsale.md) | **faite**, à jouer par Florian | opus |
+| [021 Interfaces en icônes](tasks/021-interfaces.md) | **faite**, avis de Florian attendu | opus |
+| [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour le champion existant | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 99 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 107 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -31,11 +34,11 @@
 - `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les quatre onglets, « Jouer ici », partie créée puis importée, rechargement du jeu (remet `content/` en état).
 
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
+- `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
-- Apprentissage d'une 5e attaque dans le navigateur (testé seulement hors interface).
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.
 - Connexion entre deux réseaux différents. Sans serveur TURN, certaines box ou réseaux 4G peuvent empêcher deux joueurs de se voir (le jeu reste alors en solo).
