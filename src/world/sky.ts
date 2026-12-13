@@ -35,6 +35,8 @@ const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
   braises: { count: 40, speed: [6, -30], size: [2, 2], color: 0xff9040, alpha: 0.9, sway: 9, haze: [0xb03818, 0.16], dim: 0.95 },
   spores: { count: 24, speed: [4, -5], size: [2, 2], color: 0xbaffc8, alpha: 0.95, sway: 13, blink: true, haze: [0x2c6048, 0.16] },
   eclats: { count: 14, speed: [1, -3], size: [2, 2], color: 0xe8e0ff, alpha: 0.95, sway: 8, blink: true },
+  vapeurs: { count: 30, speed: [3, -16], size: [2, 2], color: 0xd9b0ff, alpha: 0.7, sway: 7, haze: [0x9a62d0, 0.12] },
+  follets: { count: 18, speed: [5, -6], size: [2, 2], color: 0xa8f0ff, alpha: 1, sway: 16, blink: true, haze: [0x2a1a50, 0.14] },
   lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
 };
 const MAX = 2600, LIGHTS = 10;
@@ -90,15 +92,15 @@ export class Sky {
     this.drops.frustumCulled = false;
     this.drops.renderOrder = 90;
     this.tint = overlay(91, {
-      uniforms: { light: { value: new THREE.Vector3(1, 1, 1) }, dark: { value: 0 }, lights: { value: this.lights }, size: { value: this.size } },
+      uniforms: { light: { value: new THREE.Vector3(1, 1, 1) }, dark: { value: 0 }, lamp: { value: 0.5 }, lights: { value: this.lights }, size: { value: this.size } },
       fragmentShader: /* glsl */`
-        uniform vec3 light; uniform float dark; uniform vec3 lights[${LIGHTS}]; uniform vec2 size; varying vec2 at;
+        uniform vec3 light; uniform float dark, lamp; uniform vec3 lights[${LIGHTS}]; uniform vec2 size; varying vec2 at;
         void main() {
           vec2 p = floor(at * size); float glow = 0.0;
           for (int i = 0; i < ${LIGHTS}; i++) if (lights[i].z > 0.0) { float d = length((p - lights[i].xy) * vec2(1.0, 1.35)) / lights[i].z; glow = max(glow, 1.0 - d * d); }
           // Paliers nets, comme un halo dessine.
           glow = floor(clamp(glow, 0.0, 1.0) * 8.0) / 8.0;
-          gl_FragColor = vec4(mix(light, vec3(1.0, 0.84, 0.6), glow * dark * 0.5), 1.0);
+          gl_FragColor = vec4(mix(light, vec3(1.0, 0.84, 0.6), glow * dark * lamp), 1.0);
         }`,
       blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, premultipliedAlpha: false,
     });
@@ -130,7 +132,7 @@ export class Sky {
    * `size` : ecran en pixels de sprite. `scroll` : position du point de vue. `weather` nul : a l'abri.
    * `now` : sans transition, apres un changement de lieu.
    */
-  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; weather: Weather | null; ambient: Ambient | null }, now = false): void {
+  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; /** Force des halos, de 0 a 1. */ lamp: number; weather: Weather | null; ambient: Ambient | null }, now = false): void {
     this.size.set(o.width, o.height);
     this.time += dt;
     this.wanted = o.weather === 'clair' || !o.weather ? o.ambient : o.weather;
@@ -159,6 +161,7 @@ export class Sky {
 
     const dim = 1 - (1 - (f?.dim ?? 1)) * this.level, [r, g, b] = o.light ?? [1, 1, 1];
     t.light.value.set(r * dim, g * dim, b * Math.min(1, dim * 1.04));
+    t.lamp.value = o.lamp;
     t.dark.value = o.light ? Math.min(1, Math.max(0, (1 - g * dim) * 2.2)) : 0;
     this.tint.visible = !!o.light && (dim < 1 || g < 1);
   }

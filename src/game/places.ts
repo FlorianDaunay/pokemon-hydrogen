@@ -3,7 +3,14 @@
  * Deux joueurs dans deux Centres differents ne se voient donc pas, et l'on ressort toujours au bon endroit.
  */
 import kindsJson from '../../content/props.json';
+import alcalins from '../../content/maps/arene-alcalins.json';
+import alluvial from '../../content/maps/arene-alluvial.json';
 import arene from '../../content/maps/arene-cristallin.json';
+import aurore from '../../content/maps/arene-aurore.json';
+import calcaires from '../../content/maps/arene-calcaires.json';
+import gorges from '../../content/maps/arene-gorges.json';
+import metallique from '../../content/maps/arene-metallique.json';
+import salins from '../../content/maps/arene-salins.json';
 import atomia from '../../content/maps/atomia.json';
 import boutique from '../../content/maps/boutique.json';
 import centre from '../../content/maps/centre.json';
@@ -13,7 +20,7 @@ import type { Dive, GameMap, Prop, PropKind } from '../world/map.ts';
 import type { Position } from './types.ts';
 
 export const KINDS = kindsJson as unknown as Record<string, PropKind>;
-export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene].map(m => [m.id, m as unknown as GameMap]));
+export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene, salins, alluvial, gorges, calcaires, alcalins, metallique, aurore].map(m => [m.id, m as unknown as GameMap]));
 
 /** Map d'apres son nom, ou null si elle n'existe pas (ou plus). */
 export function openMap(id: string): GameMap | null {

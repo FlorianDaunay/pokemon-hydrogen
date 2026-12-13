@@ -17,6 +17,8 @@ export const BIOMES: Record<string, string> = {
   w: 'souterrain-roc', E: 'egouts-roc', K: 'cristal-roc', H: 'glaciere-roc', X: 'mine-roc', L: 'magma-roc', T: 'racines-roc', B: 'bunker-roc',
   u: 'souterrain', e: 'egouts', h: 'glaciere', x: 'mine', i: 'magma', t: 'racines', b: 'bunker',
   q: 'fonds-roc', R: 'recif-roc', V: 'varech-roc', A: 'abysses-roc', F: 'fumeurs-roc', G: 'glaces-roc', D: 'geode-roc', M: 'vase-roc',
+  1: 'arene-dojo-roc', 2: 'arene-dojo', 3: 'arene-centrale-roc', 4: 'arene-centrale', 5: 'arene-aimants', 6: 'arene-glaciale-roc', 7: 'arene-glaciale',
+  U: 'arene-serre-roc', P: 'arene-maree', Y: 'arene-serre', O: 'arene-reflets',
   p: 'fonds', j: 'recif', y: 'varech', z: 'abysses', f: 'fumeurs', N: 'glaces', J: 'geode', S: 'vase',
 };
 const RANK = Object.keys(BIOMES);
@@ -64,7 +66,35 @@ export interface GameMap {
   furniture?: [number, number, number, number][];
   /** Rochers a pousser et courants d'air (voir puzzle.ts). */
   boulders?: { x: number; y: number }[];
-  winds?: { x: number; y: number; dir: Dir; length: number }[];
+  winds?: Wind[];
+  /** Vannes qui font monter et descendre l'eau : radeaux a flot a maree haute, bancs de sel decouverts a maree basse. */
+  tide?: { levers: Spot[]; rafts: Area[]; banks: Area[] };
+  /** Vase toxique : on y passe, mais chaque pas abime l'equipe. */
+  toxic?: Area[];
+  /** Parterres a faire fleurir en un seul passage. */
+  beds?: { id: string; cells: Spot[] }[];
+  /** Reflets du joueur. `flip` : axe inverse. Les deux dalles enfoncees ensemble resolvent la salle. */
+  twins?: { id: string; zone: Area; x: number; y: number; flip: 'x' | 'y'; mine: Spot; its: Spot }[];
+  /** Cloisons que l'on brise en arrivant dessus apres `run` pas en ligne droite. */
+  screens?: { x: number; y: number; run: number }[];
+  /** Generateurs : un arc part dans `dir`, tourne sur les bobines et barre la route. Il resout l'enigme du recepteur qu'il touche. */
+  arcs?: { x: number; y: number; dir: Dir }[];
+  coils?: { x: number; y: number; tilt: '/' | '\\' }[];
+  sinks?: { x: number; y: number; id: string }[];
+  /** Rails magnetiques au-dessus du vide, `dir` vers l'aimant : il attire l'autre couleur et repousse la sienne. */
+  lanes?: { x: number; y: number; dir: Dir; length: number; pole: Pole }[];
+  /** Portails jumeaux : ils changent la polarite du joueur. */
+  portals?: [Spot, Spot][];
+  /** Glace, ou l'on glisse jusqu'a un obstacle. */
+  ice?: Area[];
+  /** Dragons de pierre qu'on oriente : leur souffle fait fondre la glace devant eux, et l'on s'y arrete. */
+  dragons?: { x: number; y: number; dirs: Dir[] }[];
+  /** Grilles, levees quand l'enigme du meme nom est resolue. */
+  gates?: { x: number; y: number; id: string }[];
+  /** Salle obscure : seules ces lampes et les abords du joueur sont eclaires. Rayon en pixels. */
+  lamps?: { x: number; y: number; r: number }[];
+  /** Dalles et objets dessines par src/world/tiles.ts. `solid` : debout, et infranchissable. */
+  decor?: { x: number; y: number; tile: string; solid?: boolean }[];
   /** Courants marins : rectangles d'eau infranchissables sans ce nombre de badges. */
   currents?: { x: number; y: number; w: number; h: number; badges: number }[];
   /** Eaux profondes : on plonge vers le rectangle du meme nom, sur une autre map. */
@@ -72,6 +102,14 @@ export interface GameMap {
   /** Fonds marins : tout s'y fait sur le dos d'un Pokemon. */
   sea?: boolean;
 }
+export type Pole = 'rouge' | 'bleu';
+export interface Spot { x: number; y: number }
+export interface Area { x: number; y: number; w: number; h: number }
+/** `until` : s'arrete quand l'enigme de ce nom est resolue. `sand` : coulee de sable, au lieu d'un courant d'air. */
+export interface Wind { x: number; y: number; dir: Dir; length: number; until?: string; sand?: boolean; pole?: Pole }
+export const within = (a: Area, x: number, y: number): boolean => x >= a.x && y >= a.y && x < a.x + a.w && y < a.y + a.h;
+/** Salle a mecanismes : rien n'en est sauvegarde, on la reprend toujours a l'entree. */
+export const isPuzzle = (m: GameMap): boolean => !!(m.boulders || m.tide || m.beds || m.twins || m.screens || m.arcs || m.lanes || m.ice);
 export interface Dive { id: string; x: number; y: number; w: number; h: number }
 /** Ce que sait faire celui qui nage. */
 export interface Swim { badges: number; /** Sait remonter les cascades. */ climb?: boolean; /** Deja sur l'eau : passe sous les ponts au lieu de monter dessus. */ afloat?: boolean }
@@ -105,6 +143,12 @@ export class World {
   private kinds: Record<string, PropKind>;
   /** Vides combles par un rocher. */
   readonly filled = new Set<number>();
+  /** Etat des mecanismes d'arene, tenu par Puzzle : terrains changes, cases fermees, dessins. */
+  readonly over = new Map<number, Terrain>();
+  readonly shut = new Set<number>();
+  readonly decor = new Map<number, { tile: string; up: boolean }>();
+  /** Profondeur de l'eau sous le sol, en unites. */
+  drop = 6;
   /** Saison : certains biomes changent d'apparence. Nulle a l'abri. */
   season: Season | null = null;
 
@@ -126,7 +170,7 @@ export class World {
   inside(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.map.width && y < this.map.height; }
   terrain(x: number, y: number): Terrain | null {
     if (!this.inside(x, y)) return null;
-    const t = TERRAINS[this.map.terrain[y][x]] ?? 'ground';
+    const t = this.over.get(y * this.map.width + x) ?? TERRAINS[this.map.terrain[y][x]] ?? 'ground';
     return t === 'void' && this.filled.has(y * this.map.width + x) ? 'ground' : t;
   }
   level(x: number, y: number): number { return this.inside(x, y) ? parseInt(this.map.heights[y][x], 36) : 0; }
@@ -143,7 +187,7 @@ export class World {
 
   open(x: number, y: number): boolean {
     const t = this.terrain(x, y);
-    return t !== null && t !== 'water' && t !== 'lava' && t !== 'void' && !this.solid[y * this.map.width + x];
+    return t !== null && t !== 'water' && t !== 'lava' && t !== 'void' && !this.solid[y * this.map.width + x] && !this.shut.has(y * this.map.width + x);
   }
   /** Case d'eau libre, ou l'on peut surfer. */
   wet(x: number, y: number): boolean { return this.terrain(x, y) === 'water' && !this.solid[y * this.map.width + x]; }

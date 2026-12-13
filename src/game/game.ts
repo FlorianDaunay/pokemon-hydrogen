@@ -8,14 +8,14 @@ import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
 import type { Pack } from '../world/assets.ts';
-import { DELTA, nearest, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
+import { DELTA, isPuzzle, nearest, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
 import { itemName, monName, speciesName } from '../ui/names.ts';
 import { able, hasRod, remember, repels, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
-import { basePp, createMon, dex, heal, learnable } from './mons.ts';
+import { basePp, createMon, dex, heal, learnable, maxHp } from './mons.ts';
 import { atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
 import { beaten, isLeader, rematch, residents, turnAt } from './champions.ts';
@@ -113,6 +113,10 @@ export class Game {
   /** Sauvages qui se promenent, et leur personnage. */
   readonly roam = new Roam();
   private roamers = new Map<Roamer, Actor>();
+  /** Reflets du joueur, dans l'ordre de puzzle.twins. */
+  private twins: Actor[] = [];
+  /** Sortie du portail ou le joueur vient d'entrer. */
+  private leap: { x: number; y: number } | null = null;
   private rocks: { boulder: Boulder; actor: Actor }[] = [];
   private shopDone: (() => void) | null = null;
   private held: Dir[] = [];
@@ -136,8 +140,8 @@ export class Game {
     this.puzzle = new Puzzle(this.world);
     // La map a pu changer depuis la derniere partie : on ne laisse jamais le joueur coince dans un mur.
     // Les rochers d'une enigme ne sont pas sauvegardes : on reprend a l'entree de la salle.
-    if (save.pos.map !== map.id || !(this.world.open(save.pos.x, save.pos.y) || (this.canSurf && this.world.wet(save.pos.x, save.pos.y))) || map.boulders) {
-      const s = map.spawns[0], old = save.pos, near = save.pos.map === map.id && !map.boulders ? nearest(this.world, old.x, old.y, save.badges.length) : null;
+    if (save.pos.map !== map.id || !(this.world.open(save.pos.x, save.pos.y) || (this.canSurf && this.world.wet(save.pos.x, save.pos.y))) || isPuzzle(map)) {
+      const s = map.spawns[0], old = save.pos, near = save.pos.map === map.id && !isPuzzle(map) ? nearest(this.world, old.x, old.y, save.badges.length) : null;
       save.pos = near ? { ...old, ...near } : { map: map.id, x: s.x, y: s.y, dir: s.dir };
     }
     this.scene = new Scene(canvas, pack, KINDS);
@@ -238,6 +242,16 @@ export class Game {
   /** Personnages et rochers de la map en cours. */
   private populate(): void {
     for (const { actor } of [...this.npcs, ...this.rocks]) this.scene.remove(actor);
+    for (const a of this.twins) this.scene.remove(a);
+    this.twins = this.puzzle.twins.map(t => {
+      const a = this.actor(CHARS[this.save.look]);
+      a.shade(0x9a7dff);
+      a.glow = 40;
+      a.place(t.x, t.y, t.dir);
+      return a;
+    });
+    this.leap = null;
+    this.polarize();
     this.roster = this.rosterNow();
     this.npcs = residents(this.world.map.id, this.world.map.npcs, this.save, Date.now()).map(def => {
       const actor = this.actor(def.char);
@@ -251,6 +265,9 @@ export class Game {
     });
   }
 
+  /** Couleur du joueur dans l'arene des aimants. */
+  private polarize(): void { this.me.tint(...(!this.world.map.lanes ? [1, 1, 1] : this.puzzle.pole === 'rouge' ? [1.8, 0.55, 0.5] : [0.12, 1.1, 8]) as [number, number, number]); }
+
   /** Change de lieu, derriere un fondu au noir. */
   async travel(to: Position): Promise<void> {
     const map = openMap(to.map);
@@ -260,7 +277,7 @@ export class Game {
     this.emit();
     await new Promise(ok => setTimeout(ok, 220));
     try {
-      if (map.id !== this.world.map.id || map.boulders) {
+      if (map.id !== this.world.map.id || isPuzzle(map)) {
         this.world = new World(map, KINDS);
         this.puzzle = new Puzzle(this.world);
         for (const a of this.scene.actors) a.world = this.world;
@@ -674,6 +691,14 @@ export class Game {
     const people = (nx: number, ny: number) => this.npcs.some(n => !n.actor.hidden && n.actor.x === nx && n.actor.y === ny);
     const busy = (nx: number, ny: number) => people(nx, ny) || !!this.roam.at(nx, ny);
     if (this.wander(dt, people)) return;
+    if (this.leap) {
+      const to = this.leap;
+      this.leap = null;
+      this.settle(to.x, to.y, this.me.dir);
+      this.polarize();
+      this.dirty = true;
+      return this.say(this.puzzle.pole === 'rouge' ? 'Te voilà rouge : les aimants bleus t’attirent.' : 'Te voilà bleu : les aimants rouges t’attirent.');
+    }
     const gust = this.puzzle.carry(this.me.x, this.me.y, busy);
     if (gust) return this.go(gust.x, gust.y, this.me.dir, FLY);
     if (this.watched(dt)) return;
@@ -720,10 +745,22 @@ export class Game {
       if (rock.boulder.sunk) setTimeout(() => { rock.actor.hidden = true; this.scene.refresh(); }, WALK * 1000);
       this.scene.gusts();
     }
+    if (step.changed) { this.scene.refresh(); this.scene.gusts(); }
     const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : step.kind === 'fall' ? FALL : step.kind === 'climb' ? CLIMB : this.running && !rock ? RUN : this.riding ? SURF : WALK;
     this.go(step.x, step.y, dir, t);
+    if (step.warp) this.leap = step.warp;
+    if (this.world.map.screens && this.puzzle.run.n === 3 && !step.changed) this.say('Tu as pris ton élan : fonce !');
+    this.puzzle.twins.forEach((w, i) => { const a = this.twins[i]; if (Math.abs(a.x - w.x) + Math.abs(a.y - w.y) > 1) a.place(w.x, w.y, w.dir); else a.walk(w.x, w.y, w.dir, t); });
+    if (this.puzzle.toxic(step.x, step.y)) this.burn();
     if (this.save.flags.repousse > 0 && --this.save.flags.repousse === 0) this.worn();
     if (Math.random() < 1 / 128) for (const m of this.save.party) befriend(m, 1);
+  }
+
+  /** Pas dans la vase toxique : toute l'equipe perd un peu de PV, sans jamais tomber K.O. */
+  private burn(): void {
+    for (const m of this.save.party) if (m.hp > 1) m.hp = Math.max(1, m.hp - Math.max(1, Math.floor(maxHp(m) / 16)));
+    if (!this.notice) this.say('La vase ronge ton équipe à chaque pas !');
+    this.emit();
   }
 
   /** Fait bouger les sauvages. Renvoie vrai si l'un d'eux vient de toucher le joueur. */
@@ -914,6 +951,14 @@ export class Game {
     if (npc) return void this.talk(npc.def, npc.actor);
     const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
     if (other) { this.meeting = other[0]; this.emit(); return; }
+    const before = this.puzzle.solved.size, used = this.puzzle.use(x, y, this.me);
+    if (used) {
+      this.scene.refresh();
+      return this.say(used === 'danger' ? 'Trop dangereux : l’arc te traverserait. Essaie depuis un autre côté.' : used === 'dragon' ? 'Le dragon tourne la tête. Son souffle fait fondre la glace.'
+        : used === 'bobine' ? (this.puzzle.solved.size > before ? 'Le foyer s’embrase : la grille se lève !' : 'La bobine pivote, l’arc change de route.')
+        : this.puzzle.high ? 'L’eau remonte : les nénuphars affleurent.' : 'L’eau se retire : les bancs de sel apparaissent.');
+    }
+    if (isPuzzle(this.world.map)) { if (this.world.wet(x, y)) this.say('Cette eau est toxique : aucun Pokémon ne voudrait y nager.'); return; }
     this.shore();
   }
 

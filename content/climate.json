@@ -18,7 +18,9 @@
  },
  "depths": {
   "fonds": "fonds", "recif": "recif", "varech": "varech", "abysses": "abysses", "fumeurs": "fumeurs", "glaces": "glaces", "geode": "geode", "vase": "vase",
-  "glaciere": "givre", "mine": "poussiere", "magma": "braises", "racines": "spores", "cristal": "eclats"
+  "glaciere": "givre", "mine": "poussiere", "magma": "braises", "racines": "spores", "cristal": "eclats",
+  "arene-maree": "vapeurs", "arene-serre": "petales", "arene-serre-roc": "petales", "arene-reflets": "follets",
+  "arene-dojo": "poussiere", "arene-dojo-roc": "poussiere", "arene-centrale": "braises", "arene-centrale-roc": "braises", "arene-aimants": "eclats", "arene-glaciale": "givre", "arene-glaciale-roc": "givre"
  },
  "zones": {
   "prairie": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },

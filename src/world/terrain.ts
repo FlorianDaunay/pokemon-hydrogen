@@ -1,6 +1,7 @@
 /** Geometrie du terrain : sols, bords automatiques, eau, falaises, escaliers, arbres. Une case = 16 unites. */
 import type { Dir } from '../game/types.ts';
 import type { Deck, World } from './map.ts';
+import { TILES } from './tiles.ts';
 
 export const CELL = 16;
 export const WATER_DROP = 6;
@@ -24,6 +25,7 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
   const b = new Builder();
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     cell(b, w, x, y);
+    ornament(b, w, x, y);
     const d = w.deck(x, y);
     if (d) deck(b, w, d, x, y);
     const c = w.map.cover[y][x];
@@ -31,6 +33,17 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
   }
   return b;
 }
+
+/** Dalle posee au sol ou a la surface de l'eau, ou objet dresse. */
+function ornament(b: Builder, w: World, x: number, y: number): void {
+  const d = w.decor.get(y * w.map.width + x);
+  if (!d) return;
+  if (d.up) { const { h } = TILES[d.tile]; cover(b, d.tile, x, y, w.level(x, y), [[0, 16, 1, 15, h * 0.8, 15 - h * 0.7, 0, 16, h, 0]]); }
+  else flat(b, d.tile, x, w.level(x, y) * CELL - (w.terrain(x, y) === 'water' ? w.drop : 0) + LAYER * 4, y);
+}
+
+/** Eau et vide propres a une arene. */
+const WATERS: Record<string, string> = { 'arene-maree': 'toxique' }, VOIDS: Record<string, string> = { 'arene-reflets': 'abime', 'arene-aimants': 'ether', 'arene-glaciale': 'aurore' };
 
 /** Pont suspendu : planches qui pendent un peu, cordes et poteaux de chaque cote. */
 function deck(b: Builder, w: World, d: Deck, x: number, y: number): void {
@@ -55,10 +68,16 @@ export function mouth(b: Builder, w: World, x: number, y: number, texture?: stri
   b.quad(tex, [[X, Y + tall, Z], [X, Y, Z], [X + CELL * 2, Y, Z], [X + CELL * 2, Y + tall, Z]], [[0, 0], [0, 28], [64, 28], [64, 0]]);
 }
 
-/** Ciel sous une arene : une seule grande nappe qui deborde de la map. */
+/** Ciel, eau ou terre autour d'une arene : une seule grande nappe qui deborde de la map. */
 export function sky(w: World): Builder {
-  const b = new Builder(), far = 40 * CELL, Y = w.level(0, 0) * CELL - VOID_DROP, x = w.map.width * CELL + far, z = w.map.height * CELL + far;
-  if (w.map.terrain[0][0] === 'o') b.quad('ciel', [[-far, Y, -far], [-far, Y, z], [x, Y, z], [x, Y, -far]], [[-far, -far], [-far, z], [x, z], [x, -far]]);
+  const hot = !!w.map.exits && w.terrain(0, 0) === 'lava', wet = hot || (!!w.map.exits && w.terrain(0, 0) === 'water'), name = w.biome(0, 0);
+  const b = new Builder(), far = 40 * CELL, Y = w.level(0, 0) * CELL - (wet ? w.drop + 0.5 : VOID_DROP), x = w.map.width * CELL + far, z = w.map.height * CELL + far;
+  if (wet || w.map.terrain[0][0] === 'o') b.quad(hot ? 'lave' : wet ? WATERS[name] ?? 'eau' : VOIDS[name] ?? 'ciel', [[-far, Y, -far], [-far, Y, z], [x, Y, z], [x, Y, -far]], [[-far, -far], [-far, z], [x, z], [x, -far]]);
+  // Terre autour d'une salle creusee : quatre bandes a la hauteur des parois.
+  if (w.map.exits && name.startsWith('arene-') && name.endsWith('-roc')) {
+    const W = w.map.width * CELL, H = w.map.height * CELL, top = (x0: number, z0: number, x1: number, z1: number) => { const h = w.level(0, w.map.height - 1) * CELL; b.quad(`${name}-sol`, [[x0, h, z0], [x0, h, z1], [x1, h, z1], [x1, h, z0]], [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]); };
+    top(-far, -far, x, 0); top(-far, H, x, z); top(-far, 0, 0, H); top(W, 0, x, H);
+  }
   return b;
 }
 
@@ -77,10 +96,11 @@ function cell(b: Builder, w: World, x: number, y: number): void {
   const like = (kinds: string[]): Same => (dx, dy) => !near(dx, dy) || kinds.includes(w.terrain(x + dx, y + dy)!) || (w.stairs(x + dx, y + dy) !== null && kinds.includes('path'));
 
   if (t === 'void') return;
+  const sea = WATERS[biome] ?? 'eau';
   if (t === 'water' || t === 'lava') {
-    const top = Y - WATER_DROP;
+    const top = Y - w.drop;
     if (t === 'lava') flat(b, 'lave', x, top, y);
-    else tile(b, 'eau', 'eau-bord', x, top, y, (dx, dy) => {
+    else tile(b, sea, `${sea}-bord`, x, top, y, (dx, dy) => {
       const n = w.terrain(x + dx, y + dy);
       return n === null || n === 'water' || n === 'bridge';
     });
@@ -91,9 +111,10 @@ function cell(b: Builder, w: World, x: number, y: number): void {
   }
   if (t === 'bridge') {
     const levels = AROUND.filter(([dx, dy]) => w.terrain(x + dx, y + dy) === 'water').map(([dx, dy]) => w.level(x + dx, y + dy));
-    if (levels.length) flat(b, 'eau', x, Math.min(...levels) * CELL - WATER_DROP, y);
+    if (levels.length) flat(b, sea, x, Math.min(...levels) * CELL - w.drop, y);
     else flat(b, `${biome}-sol`, x, Y, y);
-    flat(b, 'pont', x, Y + LAYER, y);
+    // Un radeau d'arene a son propre dessin.
+    if (!w.over.has(y * w.map.width + x)) flat(b, 'pont', x, Y + LAYER, y);
     if (!levels.length) walls(b, w, x, y, Y, () => [`${biome}-falaise`, `${biome}-paroi`], true);
     return;
   }
@@ -150,7 +171,7 @@ function corner(b: Builder, base: string, edge: string, X: number, Y: number, Z:
 function surface(w: World, x: number, y: number): number | null {
   const t = w.terrain(x, y);
   if (t === null) return null;
-  const drop = t === 'water' || t === 'lava' ? WATER_DROP : t === 'void' ? VOID_DROP : 0;
+  const drop = t === 'water' || t === 'lava' ? w.drop : t === 'void' ? VOID_DROP : 0;
   return w.level(x, y) * CELL - drop;
 }
 

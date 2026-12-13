@@ -1,5 +1,5 @@
 # 022 Revanches des champions
-Statut : **faite** pour le seul champion existant | Modèle : opus
+Statut : **faite** pour les 8 champions | Modèle : opus
 
 - `content/champions.json` : pour chaque champion, ses lieux (avec indice), ses répliques, ses récompenses, son as et sa réserve (8 à 14 Pokémon en comptant l'as). `hours` : durée entre deux déplacements (3 h réelles).
 - `src/game/champions.ts` : lieu et équipe tirés selon l'heure. Un champion battu n'est qu'à un endroit à la fois, son arène comprise. Une victoire possible par période.
@@ -8,5 +8,5 @@ Statut : **faite** pour le seul champion existant | Modèle : opus
 - Essais : `window.champions.turn = n` en développement. Tests : `test/champions.test.ts`, `test/e2e/rematch.ts`.
 
 ## Reste
-- Une entrée par nouveau champion, quand ses types et son histoire seront choisis.
+- Une entrée pour chacun des 4 champions de l'est.
 - Pas encore modifiable dans l'éditeur.

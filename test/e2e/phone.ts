@@ -22,7 +22,7 @@ for (const [width, height, touch] of [[390, 844, true], [360, 640, true], [844, 
   const page = await (await b.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: touch ? 2 : 1 })).newPage(), where = `${width}x${height}`;
   page.on('pageerror', e => { throw e; });
   const check = async (what: string) => { await page.waitForTimeout(120); if (shots) await page.screenshot({ path: `${shots}/tel-${where}-${what}.png` }); assert.deepEqual(await spill(page), [], `${where} ${what}`); };
-  await page.goto(`http://localhost:5173/#salon=tel-${Date.now()}`);
+  await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=tel-${Date.now()}`);
   await page.getByRole('button', { name: 'Nouvelle partie' }).click();
   await check('creer');
   await page.getByLabel('Ton nom').fill('Solo');

@@ -53,3 +53,6 @@
 | 49 | Types des huit arènes validés par Florian : liste dans `tasks/023-arenes.md` | Chaque type une seule fois, sauf Insecte |
 | 50 | Jouable sur PC et sur téléphone, toute interface est contrôlée aux 8 tailles de `phone.ts` | Demande de Florian |
 | 51 | L'équipe adverse montre le nombre, les PV et le statut des Pokémon déjà vus, pas l'espèce des autres | Demande de Florian, sans gâcher la surprise |
+| 52 | Une énigme différente par arène, tirée de ses deux types | Demande de Florian : des designs originaux |
+| 53 | Décors des arènes dessinés par le code (`src/world/tiles.ts`), hors du pack | Originaux, donc publiables, et aucun pack à réimporter |
+| 54 | Chaque nouvelle énigme commence par une salle sans risque qui montre la règle, et la règle tient en une phrase | Florian a buté sur la première salle du manoir |

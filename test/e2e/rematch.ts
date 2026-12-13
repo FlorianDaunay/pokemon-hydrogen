@@ -7,7 +7,7 @@ const page = await (await b.newContext({ viewport: { width: 1280, height: 800 } 
 page.on('pageerror', e => { throw e; });
 // deno-lint-ignore no-explicit-any
 const run = <T>(f: (g: any) => T): Promise<T> => page.evaluate(`(${f})(window.game)`) as Promise<T>;
-await page.goto(`http://localhost:5173/#salon=revanche-${Date.now()}`);
+await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=revanche-${Date.now()}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Solo');
 await page.getByRole('button', { name: /Commencer/ }).click();

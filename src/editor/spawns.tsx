@@ -13,7 +13,7 @@ import { Bar, Find, load, Num, plain, SPECIES, useDoc } from './kit.tsx';
 export const KINDS = kindsJson as unknown as Record<string, PropKind>;
 export const BIOME_NAMES: Record<string, string> = {
   prairie: 'Prairie', automne: 'Forêt d’automne', calcaire: 'Collines calcaires', marais: 'Marais', gorge: 'Gorges', dorsale: 'Dorsale', cristal: 'Plateau cristallin', canyon: 'Canyon', volcan: 'Volcan', neige: 'Neige', ville: 'Ville',
-  souterrain: 'Souterrain', egouts: 'Égouts', fonds: 'Fonds marins', 'fonds-roc': 'Roche des fonds', 'souterrain-roc': 'Roche du souterrain', 'arene-roche': 'Arène, roche', 'arene-ciel': 'Arène, ciel',
+  souterrain: 'Souterrain', egouts: 'Égouts', fonds: 'Fonds marins', 'fonds-roc': 'Roche des fonds', 'souterrain-roc': 'Roche du souterrain', 'arene-roche': 'Arène, roche', 'arene-ciel': 'Arène, ciel', 'arene-maree': 'Arène des marées', 'arene-serre': 'Arène, serre', 'arene-serre-roc': 'Arène, terre de la serre', 'arene-reflets': 'Arène des reflets', 'arene-dojo': 'Arène, dojo', 'arene-centrale': 'Arène, centrale', 'arene-aimants': 'Arène des aimants', 'arene-glaciale': 'Arène glaciale',
   recif: 'Récif de corail', varech: 'Forêt de varech', abysses: 'Abysses', fumeurs: 'Fumeurs volcaniques', glaces: 'Glaces englouties', geode: 'Géode engloutie', vase: 'Vasière',
   glaciere: 'Grotte de glace', mine: 'Mine', magma: 'Galerie de magma', racines: 'Racines et champignons', bunker: 'Bunker',
 };

@@ -7,6 +7,7 @@ import { CLIMATE, ambientAt, hourAt, lightAt, seasonAt, weatherAt } from './clim
 import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
+import { drawn } from './tiles.ts';
 import { buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
 
 const CHUNK = 32;
@@ -18,9 +19,14 @@ const REACH = 36;
 const BACKGROUND: Record<string, number> = {
   prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
   recif: 0x184c64, varech: 0x0c2c2c, abysses: 0x090b23, fumeurs: 0x191622, glaces: 0x305b8b, geode: 0x221b4a, vase: 0x212a26, glaciere: 0x253655, mine: 0x291d1c, magma: 0x201216, racines: 0x1c201e, bunker: 0x20222e,
+  'arene-maree': 0x7549b0, 'arene-serre': 0x553826, 'arene-serre-roc': 0x553826, 'arene-reflets': 0x1d1537, 'arene-dojo': 0x4a2f24, 'arene-dojo-roc': 0x4a2f24, 'arene-centrale': 0xd8501c, 'arene-aimants': 0x2a1f4e, 'arene-glaciale': 0x142a4e,
 };
 const FOV = 24;
 const AIR = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false });
+const PULL = { rouge: new THREE.MeshBasicMaterial({ color: 0xff8a7a, transparent: true, opacity: 0.95, depthWrite: false }), bleu: new THREE.MeshBasicMaterial({ color: 0x8ac4ff, transparent: true, opacity: 0.95, depthWrite: false }) };
+const DUST = new THREE.MeshBasicMaterial({ color: 0xfff0c4, transparent: true, opacity: 0.9, depthWrite: false });
+/** Salle obscure : lumiere ambiante, et halo de la lanterne de chaque joueur en pixels. */
+const GLOOM: [number, number, number] = [0.24, 0.2, 0.42], LANTERN = 66;
 let starMap: THREE.Texture | null = null;
 /** Petite etoile a quatre branches. */
 function star(): THREE.Texture {
@@ -63,6 +69,8 @@ export class Actor {
   /** Pose tenue (peche), au lieu de la marche. */
   pose: number | null = null;
   private wanted = '';
+  /** Halo dans une salle obscure, en pixels. */
+  glow = 0;
   world: World;
   /** Absent de la scene : autre map, condition non remplie. */
   hidden = false;
@@ -105,6 +113,12 @@ export class Actor {
     this.ready = true;
     this.update(0);
   }
+
+  /** Teinte legere, pour montrer la polarite. */
+  /** Multiplie les couleurs du personnage. Au-dela de 1, la teinte les eclaircit. */
+  tint(r: number, g: number, b: number): void { this.mesh.material.color.setRGB(r, g, b); }
+  /** Reflet : silhouette teintee et translucide. */
+  shade(color: number): void { Object.assign(this.mesh.material, { transparent: true, opacity: 0.8 }); this.mesh.material.color.set(color); }
 
   private shine(on: boolean): void {
     for (const s of this.stars) { s.removeFromParent(); s.material.dispose(); s.geometry.dispose(); }
@@ -248,7 +262,8 @@ export class Scene {
     let m = this.mats.get(key);
     if (!m) {
       const mode = (i: 0 | 1) => !wrap[i] ? THREE.ClampToEdgeWrapping : flip[i] ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping;
-      const map = (await this.pack.texture(path)).clone();
+      const own = drawn(path.slice(4, -4)), map = own ? new THREE.CanvasTexture(own) : (await this.pack.texture(path)).clone();
+      if (own) { map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false; map.colorSpace = THREE.SRGBColorSpace; }
       map.wrapS = mode(0); map.wrapT = mode(1);
       m = new THREE.MeshBasicMaterial({ map, alphaTest: opacity < 1 ? 0.05 : 0.5, side: THREE.DoubleSide, transparent: opacity < 1, opacity, depthWrite: opacity === 1 });
       this.mats.set(key, m);
@@ -266,7 +281,7 @@ export class Scene {
   private async meshes(b: Builder, group: THREE.Group): Promise<void> {
     for (const [tex, { pos, uv }] of b.parts) {
       const mat = await this.material(`sol/${tex}.png`);
-      const img = mat.map!.image as HTMLImageElement;
+      const img = mat.map!.image as { width: number; height: number };
       group.add(new THREE.Mesh(Scene.geometry(pos, uv, img.width, img.height), mat));
     }
   }
@@ -317,12 +332,12 @@ export class Scene {
       this.scene.add(mesh);
       this.air.push({ mesh, length: 3, at: (x * 0.7 + y * 1.3) % 3, dir: y % 4 ? 'right' : 'left', x: y % 4 ? x : x + 2, y });
     }
-    for (const s of w.map.winds ?? []) {
+    for (const s of seen.flows) {
       const [dx, dy] = DELTA[s.dir];
       let length = 0;
       while (length < s.length && seen.wind(s.x + dx * length, s.y + dy * length) === s.dir) length++;
       for (let i = 0; i < length * 2; i++) {
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(dx ? 13 : 1.4, dy ? 13 : 1.4).rotateX(-Math.PI / 2), AIR);
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(dx ? 13 : 1.4, dy ? 13 : 1.4).rotateX(-Math.PI / 2), s.pole ? PULL[s.pole] : s.sand ? DUST : AIR);
         this.scene.add(mesh);
         this.air.push({ mesh, length, at: (i * 0.5 + (i * 0.37) % 0.5) % length, dir: s.dir, x: s.x, y: s.y });
       }
@@ -400,7 +415,9 @@ export class Scene {
     const w = this.world!, t = this.target!, now = Date.now(), zoom = view.zoom.value, width = view.size.value.x / zoom, height = view.size.value.y / zoom, out = w.outdoors;
     if (out && w.season !== seasonAt(now)) { w.season = seasonAt(now); this.refresh(); }
     const p = t.mesh.position, biome = w.biome(t.x, t.y), v = new THREE.Vector3();
-    const near = this.lamps.filter(l => Math.abs(l.x - p.x) < width * 0.7 + 60 && Math.abs(l.z - p.z) < height + 60).sort((a, b) => Math.abs(a.x - p.x) + Math.abs(a.z - p.z) - Math.abs(b.x - p.x) - Math.abs(b.z - p.z));
+    const dark = w.map.lamps, at = (a: Actor) => ({ x: a.mesh.position.x, y: a.mesh.position.y + 8, z: a.mesh.position.z, r: a.glow || LANTERN });
+    const lamps = !dark ? this.lamps : [...[...this.actors].filter(a => !a.hidden && (a.label || a.glow)).map(at), ...dark.map(l => ({ x: (l.x + 0.5) * CELL, y: w.level(l.x, l.y) * CELL, z: (l.y + 0.5) * CELL, r: l.r }))];
+    const near = lamps.filter(l => Math.abs(l.x - p.x) < width * 0.7 + 60 && Math.abs(l.z - p.z) < height + 60).sort((a, b) => Math.abs(a.x - p.x) + Math.abs(a.z - p.z) - Math.abs(b.x - p.x) - Math.abs(b.z - p.z));
     this.sky.lights.forEach((l, i) => {
       const n = near[i];
       if (!n) return void l.set(0, 0, 0);
@@ -408,7 +425,7 @@ export class Scene {
       l.set((v.x + 1) / 2 * width, (v.y + 1) / 2 * height, n.r);
     });
     this.sky.update(dt, {
-      width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : null,
+      width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : dark ? GLOOM : null, lamp: dark ? 0.95 : 0.5,
       weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : CLIMATE.depths[biome] ?? null,
     }, this.jumped);
     this.jumped = false;

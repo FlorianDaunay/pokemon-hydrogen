@@ -1,0 +1,437 @@
+{
+ "id": "arene-gorges",
+ "name": "Arène des Gorges Anciennes",
+ "width": 23,
+ "height": 35,
+ "arena": "arene-spectre-tenebres",
+ "terrain": [
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooo.........ooooooo",
+  "ooooooo.........ooooooo",
+  "ooooooo.........ooooooo",
+  "ooooooo.........ooooooo",
+  "ooooooo..........oooooo",
+  "ooooooooooooooo..oooooo",
+  "ooooooooooooooo..oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooooooooooo..oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooo..........oooooo",
+  "ooooooo.......o..oooooo",
+  "ooooooo.......ooooooooo",
+  "oooooooooo.oooooooooooo",
+  "ooooo...........ooooooo",
+  "ooooo............oooooo",
+  "oooooooo.oooooooooooooo",
+  "ooooooo...o...ooooooooo",
+  "ooooooo...o...ooooooooo",
+  "ooooooo...o...ooooooooo",
+  "ooooooo...o...ooooooooo",
+  "ooooooo...o...ooooooooo",
+  "oooooooo.oooooooooooooo",
+  "ooooo.............ooooo",
+  "ooooo.............ooooo",
+  "ooooo.............ooooo",
+  "ooooo.............ooooo",
+  "ooooooooooo.ooooooooooo",
+  "ooooooooooooooooooooooo",
+  "ooooooooooooooooooooooo"
+ ],
+ "heights": [
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555",
+  "55555555555555555555555"
+ ],
+ "biomes": [
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOOO"
+ ],
+ "cover": [
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......b...............",
+  ".......................",
+  ".............b.........",
+  "........bb.............",
+  ".......................",
+  ".......bb..............",
+  ".......................",
+  ".......b...............",
+  ".........b.............",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "...........b...........",
+  "........b..............",
+  "...........b...........",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "......................."
+ ],
+ "areas": [
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  ".......................",
+  "......................."
+ ],
+ "areaNames": {},
+ "places": [],
+ "props": [],
+ "spawns": [
+  {
+   "id": "entree",
+   "name": "Entrée",
+   "description": "",
+   "x": 11,
+   "y": 32,
+   "dir": "up"
+  }
+ ],
+ "exits": [
+  {
+   "x": 11,
+   "y": 32
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guide",
+   "char": "pl14",
+   "x": 13,
+   "y": 30,
+   "dir": "left",
+   "script": [
+    {
+     "if": {
+      "badge": "gorges"
+     },
+     "then": [
+      {
+       "say": "Ton reflet a l’air fier de toi, {joueur}. Bravo !"
+      }
+     ],
+     "else": [
+      {
+       "say": "Ici, les Pokémon sont de type Spectre ou Ténèbres. Garde ta lanterne près de toi."
+      },
+      {
+       "say": "Au-delà du vide, ton reflet t’attend. Il refait tous tes pas, mais à l’envers. Un miroir le bloque ? Toi, tu continues d’avancer."
+      },
+      {
+       "say": "La grille se lève quand tu es sur la lune pendant que ton reflet est sur l’œil. Pour tout reprendre, sors de la salle et reviens."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vesper",
+   "char": "ss171",
+   "x": 5,
+   "y": 30,
+   "dir": "right",
+   "trainer": "gorges-vesper",
+   "sight": {
+    "range": 5
+   }
+  },
+  {
+   "id": "edwige",
+   "char": "ss83",
+   "x": 12,
+   "y": 20,
+   "dir": "left",
+   "trainer": "gorges-edwige",
+   "sight": {
+    "range": 5,
+    "turns": [
+     "left",
+     "up"
+    ]
+   }
+  },
+  {
+   "id": "morgane",
+   "char": "ss180",
+   "x": 16,
+   "y": 8,
+   "dir": "down",
+   "trainer": "gorges-morgane",
+   "sight": {
+    "range": 4,
+    "turns": [
+     "left",
+     "down"
+    ]
+   }
+  },
+  {
+   "id": "champion",
+   "char": "template",
+   "x": 11,
+   "y": 3,
+   "dir": "down",
+   "trainer": "gorges"
+  }
+ ],
+ "twins": [
+  {
+   "id": "rez",
+   "zone": {
+    "x": 7,
+    "y": 22,
+    "w": 3,
+    "h": 5
+   },
+   "x": 12,
+   "y": 26,
+   "flip": "x",
+   "mine": {
+    "x": 8,
+    "y": 23
+   },
+   "its": {
+    "x": 12,
+    "y": 22
+   }
+  },
+  {
+   "id": "etage",
+   "zone": {
+    "x": 7,
+    "y": 14,
+    "w": 7,
+    "h": 4
+   },
+   "x": 10,
+   "y": 9,
+   "flip": "y",
+   "mine": {
+    "x": 8,
+    "y": 16
+   },
+   "its": {
+    "x": 9,
+    "y": 9
+   }
+  }
+ ],
+ "gates": [
+  {
+   "x": 8,
+   "y": 21,
+   "id": "rez"
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "id": "etage"
+  }
+ ],
+ "decor": [
+  {
+   "x": 7,
+   "y": 2,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 5,
+   "y": 20,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 5,
+   "y": 31,
+   "tile": "cierge",
+   "solid": true
+  },
+  {
+   "x": 17,
+   "y": 31,
+   "tile": "cierge",
+   "solid": true
+  }
+ ],
+ "lamps": [
+  {
+   "x": 7,
+   "y": 2,
+   "r": 62
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "r": 62
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "r": 62
+  },
+  {
+   "x": 5,
+   "y": 20,
+   "r": 62
+  },
+  {
+   "x": 16,
+   "y": 20,
+   "r": 62
+  },
+  {
+   "x": 5,
+   "y": 31,
+   "r": 62
+  },
+  {
+   "x": 17,
+   "y": 31,
+   "r": 62
+  },
+  {
+   "x": 10,
+   "y": 24,
+   "r": 84
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "r": 104
+  }
+ ]
+}

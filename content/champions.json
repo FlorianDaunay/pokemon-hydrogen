@@ -32,6 +32,231 @@
         {"species":"salamence","ability":"intimidate","moves":["dragonclaw","fly","earthquake","dragondance"]},
         {"species":"gliscor","ability":"hypercutter","moves":["earthquake","acrobatics","uturn","swordsdance"]}
       ]
+    },
+    {
+      "id": "salins",
+      "places": [
+        {"home":true,"map":"arene-salins","x":0,"y":0,"dir":"down","hint":"Rentré chez lui : à l’arène des Marais Salins, les vannes tournent toutes seules."},
+        {"map":"atomia","x":91,"y":167,"dir":"down","hint":"Quelqu’un prélève de l’eau dans les mares, au nord-ouest des Marais Salins."},
+        {"map":"atomia","x":267,"y":175,"dir":"up","hint":"Une silhouette compte les bulles au bord du Lac Central."},
+        {"map":"atomia","x":206,"y":139,"dir":"down","hint":"Là-haut, au Lac du Sommet, quelqu’un cherche la source la plus pure de la région."},
+        {"map":"atomia","x":296,"y":283,"dir":"down","hint":"Au Port Alluvial, on raconte que quelqu’un goûte l’eau du fleuve. Et grimace."},
+        {"map":"atomia","x":157,"y":264,"dir":"left","hint":"Des fioles vides traînent au bord d’un étang, le long de la Route 11."},
+        {"map":"atomia","badges":4,"x":423,"y":108,"dir":"down","hint":"Quelqu’un mesure les bassins fumants des Sources d’Alkali."}
+      ],
+      "lines": {
+        "intro": "Tiens, {joueur} ! Je cherchais justement de quoi troubler l’eau. Une revanche ?",
+        "lose": "Dilué jusqu’à la dernière goutte...",
+        "after": "Je continue mes prélèvements. La marée m’emmènera ailleurs."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"fullheal","count":3},{"give":"netball","count":5},{"give":"waterstone"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "ace": {"species":"tentacruel","ability":"liquidooze","item":"blacksludge","moves":["surf","sludgebomb","icebeam","gigadrain"]},
+      "pool": [
+        {"species":"toxicroak","ability":"dryskin","moves":["poisonjab","suckerpunch","drainpunch","swordsdance"]},
+        {"species":"qwilfish","ability":"poisonpoint","moves":["waterfall","poisonjab","spikes","thunderwave"]},
+        {"species":"milotic","ability":"marvelscale","moves":["surf","icebeam","recover","toxic"]},
+        {"species":"crobat","ability":"innerfocus","moves":["crosspoison","bravebird","uturn","confuseray"]},
+        {"species":"drapion","ability":"sniper","moves":["crosspoison","crunch","earthquake","swordsdance"]},
+        {"species":"swampert","ability":"torrent","moves":["waterfall","earthquake","icepunch","stoneedge"]},
+        {"species":"starmie","ability":"naturalcure","moves":["surf","thunderbolt","icebeam","psychic"]},
+        {"species":"nidoking","ability":"poisonpoint","moves":["earthpower","sludgebomb","icebeam","thunderbolt"]},
+        {"species":"weezing","ability":"levitate","moves":["sludgebomb","flamethrower","willowisp","painsplit"]},
+        {"species":"quagsire","ability":"waterabsorb","moves":["waterfall","earthquake","recover","toxic"]},
+        {"species":"vaporeon","ability":"waterabsorb","item":"leftovers","moves":["surf","icebeam","wish","toxic"]}
+      ]
+    },
+    {
+      "id": "alluvial",
+      "places": [
+        {"home":true,"map":"arene-alluvial","x":0,"y":0,"dir":"down","hint":"Rentré chez lui : ça sent la terre mouillée devant l’arène de Port Alluvial."},
+        {"map":"atomia","x":310,"y":282,"dir":"down","hint":"Les fleurs de la Route 2 ont été arrosées. Pas par la pluie."},
+        {"map":"atomia","x":237,"y":189,"dir":"down","hint":"Quelqu’un parle aux arbres, le long de la Route 7."},
+        {"map":"atomia","x":161,"y":142,"dir":"down","hint":"Un jardinier s’est assis dans les fleurs de l’Alpage des Crêtes, tout en haut."},
+        {"map":"atomia","x":334,"y":234,"dir":"left","hint":"On a vu quelqu’un semer des graines à la volée sur la Route 1."},
+        {"map":"atomia","x":215,"y":287,"dir":"right","hint":"Des traces de bottes pleines de boue s’enfoncent dans les herbes de la Route 9."},
+        {"map":"atomia","badges":4,"x":497,"y":164,"dir":"down","hint":"Quelqu’un étudie la terre blanche des Collines Calcaires, une pelle sur l’épaule."}
+      ],
+      "lines": {
+        "intro": "Oh, {joueur} ! Regarde comme ils ont grandi depuis la dernière fois. Une revanche ?",
+        "lose": "Fauché en pleine floraison !",
+        "after": "Je vais planter encore quelques graines par ici, puis je changerai de jardin."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"lemonade","count":5},{"give":"nestball","count":5},{"give":"leafstone"},{"give":"maxrevive"},{"give":"balmmushroom"}],
+      "ace": {"species":"torterra","ability":"overgrow","item":"leftovers","moves":["woodhammer","earthquake","stoneedge","synthesis"]},
+      "pool": [
+        {"species":"lilligant","ability":"chlorophyll","moves":["energyball","sleeppowder","quiverdance","synthesis"]},
+        {"species":"hippowdon","ability":"sandstream","moves":["earthquake","crunch","slackoff","stealthrock"]},
+        {"species":"ludicolo","ability":"swiftswim","moves":["surf","gigadrain","icebeam","leechseed"]},
+        {"species":"krookodile","ability":"intimidate","moves":["earthquake","crunch","stoneedge","outrage"]},
+        {"species":"roserade","ability":"naturalcure","moves":["energyball","sludgebomb","sleeppowder","synthesis"]},
+        {"species":"excadrill","ability":"sandrush","moves":["earthquake","rockslide","xscissor","swordsdance"]},
+        {"species":"breloom","ability":"effectspore","moves":["seedbomb","machpunch","spore","stoneedge"]},
+        {"species":"whiscash","ability":"oblivious","moves":["earthquake","waterfall","zenheadbutt","stoneedge"]},
+        {"species":"mamoswine","ability":"snowcloak","moves":["earthquake","iciclespear","iceshard","stoneedge"]},
+        {"species":"tangrowth","ability":"chlorophyll","moves":["powerwhip","earthquake","sleeppowder","synthesis"]},
+        {"species":"leafeon","ability":"leafguard","moves":["leafblade","swordsdance","xscissor","synthesis"]}
+      ]
+    },
+    {
+      "id": "gorges",
+      "places": [
+        {"home":true,"map":"arene-gorges","x":0,"y":0,"dir":"down","hint":"De retour au manoir : une lueur passe de fenêtre en fenêtre à l’arène des Gorges Anciennes."},
+        {"map":"atomia","x":425,"y":289,"dir":"down","hint":"Une lanterne se balance entre les rochers, au sud des Gorges Anciennes."},
+        {"map":"atomia","x":411,"y":249,"dir":"down","hint":"Les Ruines du Guetteur ont de nouveau un guetteur."},
+        {"map":"atomia","x":161,"y":185,"dir":"down","hint":"Sur la Route 6, quelqu’un raconte des histoires de fantômes… à personne."},
+        {"map":"atomia","x":335,"y":145,"dir":"up","hint":"Près de l’Observatoire de la Dorsale, quelqu’un préfère regarder le noir entre les étoiles."},
+        {"map":"atomia","x":402,"y":291,"dir":"left","hint":"Une ombre de trop suit les voyageurs de la Route 10."},
+        {"map":"atomia","badges":4,"x":469,"y":219,"dir":"down","hint":"Des bougies brûlent la nuit parmi les Ruines d’Isotopia."}
+      ],
+      "lines": {
+        "intro": "Je savais que tu viendrais, {joueur}. Mon reflet me l’a dit. Une revanche ?",
+        "lose": "La flamme vacille… mais elle ne s’éteint pas.",
+        "after": "Continue ta route. Si ton ombre s’arrête, c’est que je ne suis pas loin."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"duskball","count":5},{"give":"hyperpotion","count":3},{"give":"duskstone"},{"give":"maxrevive"},{"give":"cometshard"}],
+      "ace": {"species":"chandelure","ability":"flashfire","item":"leftovers","moves":["fireblast","shadowball","energyball","calmmind"]},
+      "pool": [
+        {"species":"spiritomb","ability":"pressure","moves":["shadowball","darkpulse","willowisp","painsplit"]},
+        {"species":"gengar","ability":"levitate","moves":["shadowball","sludgebomb","thunderbolt","hypnosis"]},
+        {"species":"weavile","ability":"pressure","moves":["nightslash","icepunch","brickbreak","swordsdance"]},
+        {"species":"honchkrow","ability":"insomnia","moves":["bravebird","nightslash","suckerpunch","heatwave"]},
+        {"species":"golurk","ability":"ironfist","moves":["shadowpunch","earthquake","stoneedge","dynamicpunch"]},
+        {"species":"jellicent","ability":"waterabsorb","moves":["surf","shadowball","recover","willowisp"]},
+        {"species":"absol","ability":"superluck","moves":["nightslash","suckerpunch","psychocut","swordsdance"]},
+        {"species":"sableye","ability":"keeneye","moves":["foulplay","shadowclaw","willowisp","recover"]},
+        {"species":"houndoom","ability":"flashfire","moves":["flamethrower","darkpulse","nastyplot","willowisp"]},
+        {"species":"mismagius","ability":"levitate","moves":["shadowball","thunderbolt","calmmind","willowisp"]},
+        {"species":"dusknoir","ability":"pressure","moves":["shadowpunch","icepunch","earthquake","willowisp"]},
+        {"species":"zoroark","ability":"illusion","moves":["darkpulse","flamethrower","nastyplot","uturn"]}
+      ]
+    },
+    {
+      "id": "calcaires",
+      "places": [
+        {"home":true,"map":"arene-calcaires","x":0,"y":0,"dir":"down","hint":"Rentré chez lui : ça cogne de nouveau derrière les cloisons de l’arène des Collines Calcaires."},
+        {"map":"atomia","x":221,"y":249,"dir":"down","hint":"Quelqu’un court en ligne droite le long de la Route 4. Toujours la même ligne."},
+        {"map":"atomia","x":239,"y":285,"dir":"down","hint":"Sur la Route 9, des rochers ont été fendus à mains nues."},
+        {"map":"atomia","x":355,"y":254,"dir":"down","hint":"Une silhouette fait des pompes au bord de la Route 3. Les promeneurs comptent à voix haute."},
+        {"map":"atomia","x":137,"y":140,"dir":"down","hint":"Quelqu’un monte et redescend le Sentier des Crêtes. Pour s’échauffer, paraît-il."},
+        {"map":"atomia","x":287,"y":168,"dir":"down","hint":"À la Métropole, on cherche qui a traversé une palissade sans ralentir."},
+        {"map":"atomia","badges":4,"x":489,"y":179,"dir":"down","hint":"La craie de la Route 12 garde la trace d’une longue foulée."}
+      ],
+      "lines": {
+        "intro": "Pile dans ma ligne droite, {joueur} ! Une revanche ?",
+        "lose": "Arrêté net, en plein élan !",
+        "after": "Je reprends mon souffle, puis je reprends la route. Tout droit, évidemment."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"hyperpotion","count":3},{"give":"ultraball","count":5},{"give":"blackbelt"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "ace": {"species":"conkeldurr","ability":"guts","item":"leftovers","moves":["drainpunch","machpunch","stoneedge","bulkup"]},
+      "pool": [
+        {"species":"snorlax","ability":"thickfat","moves":["bodyslam","crunch","earthquake","rest"]},
+        {"species":"heracross","ability":"guts","moves":["closecombat","megahorn","stoneedge","swordsdance"]},
+        {"species":"staraptor","ability":"intimidate","moves":["bravebird","closecombat","doubleedge","uturn"]},
+        {"species":"porygonz","ability":"adaptability","moves":["triattack","darkpulse","thunderbolt","nastyplot"]},
+        {"species":"lucario","ability":"innerfocus","moves":["aurasphere","flashcannon","darkpulse","calmmind"]},
+        {"species":"mienshao","ability":"innerfocus","moves":["highjumpkick","uturn","stoneedge","fakeout"]},
+        {"species":"medicham","ability":"purepower","moves":["highjumpkick","zenheadbutt","icepunch","thunderpunch"]},
+        {"species":"machamp","ability":"noguard","moves":["dynamicpunch","stoneedge","payback","bulletpunch"]},
+        {"species":"kangaskhan","ability":"scrappy","moves":["return","earthquake","crunch","fakeout"]},
+        {"species":"ursaring","ability":"guts","moves":["facade","closecombat","crunch","swordsdance"]},
+        {"species":"scrafty","ability":"shedskin","moves":["highjumpkick","crunch","icepunch","dragondance"]}
+      ]
+    },
+    {
+      "id": "alcalins",
+      "places": [
+        {"home":true,"map":"arene-alcalins","x":0,"y":0,"dir":"down","hint":"De retour à la centrale : les foyers de l’arène des Sources d’Alkali brûlent tous à la fois."},
+        {"map":"atomia","x":185,"y":225,"dir":"down","hint":"Le long de la Route 5, toutes les boussoles sont devenues folles."},
+        {"map":"atomia","x":438,"y":279,"dir":"down","hint":"Un feu de camp brûle sans bois dans les Gorges Anciennes."},
+        {"map":"atomia","x":346,"y":190,"dir":"down","hint":"Les lampadaires de la Métropole clignotent au passage d’une silhouette."},
+        {"map":"atomia","x":110,"y":207,"dir":"down","hint":"Sur la Route 11, quelqu’un attend l’orage avec impatience."},
+        {"map":"atomia","x":347,"y":217,"dir":"down","hint":"L’herbe est roussie par endroits, sur la Route 1. En forme d’éclair."},
+        {"map":"atomia","badges":4,"x":429,"y":205,"dir":"down","hint":"Quelqu’un se réchauffe les mains au Cratère de l’Atome."}
+      ],
+      "lines": {
+        "intro": "Ah, {joueur} ! L’air crépite dès que tu approches. Une revanche ?",
+        "lose": "Les plombs ont sauté !",
+        "after": "Je recharge mes batteries ici, puis je file. À la vitesse de la lumière, ou presque."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"thunderstone"},{"give":"firestone"},{"give":"quickball","count":5},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "ace": {"species":"ampharos","ability":"static","item":"leftovers","moves":["thunderbolt","focusblast","powergem","cottonguard"]},
+      "pool": [
+        {"species":"arcanine","ability":"intimidate","moves":["flareblitz","extremespeed","wildcharge","crunch"]},
+        {"species":"magnezone","ability":"sturdy","moves":["thunderbolt","flashcannon","thunderwave","triattack"]},
+        {"species":"infernape","ability":"blaze","moves":["flareblitz","closecombat","thunderpunch","uturn"]},
+        {"species":"electivire","ability":"motordrive","moves":["wildcharge","icepunch","earthquake","crosschop"]},
+        {"species":"volcarona","ability":"flamebody","moves":["fireblast","bugbuzz","gigadrain","quiverdance"]},
+        {"species":"eelektross","ability":"levitate","moves":["thunderbolt","flamethrower","gigadrain","crunch"]},
+        {"species":"rapidash","ability":"flashfire","moves":["flareblitz","megahorn","wildcharge","willowisp"]},
+        {"species":"camerupt","ability":"solidrock","moves":["earthpower","lavaplume","rockslide","willowisp"]},
+        {"species":"jolteon","ability":"voltabsorb","moves":["thunderbolt","shadowball","signalbeam","thunderwave"]},
+        {"species":"luxray","ability":"intimidate","moves":["wildcharge","crunch","icefang","superpower"]},
+        {"species":"typhlosion","ability":"blaze","moves":["eruption","flamethrower","focusblast","extrasensory"]}
+      ]
+    },
+    {
+      "id": "metallique",
+      "places": [
+        {"home":true,"map":"arene-metallique","x":0,"y":0,"dir":"down","hint":"Rentré chez lui : les aimants de l’arène des Monts Métalliques vibrent à l’unisson."},
+        {"map":"atomia","x":277,"y":272,"dir":"down","hint":"Sur la Route 2, des cuillères tordues jonchent les fleurs."},
+        {"map":"atomia","x":287,"y":190,"dir":"down","hint":"Quelqu’un médite au bord de la Route 8. À vingt centimètres du sol."},
+        {"map":"atomia","x":147,"y":275,"dir":"down","hint":"Sur la Route 11, les pièces de monnaie s’échappent des poches. Toutes dans la même direction."},
+        {"map":"atomia","x":396,"y":249,"dir":"down","hint":"Près des Ruines du Guetteur, des cailloux flottent en cercle autour de quelqu’un."},
+        {"map":"atomia","x":369,"y":229,"dir":"down","hint":"Les panneaux du Sentier des Crêtes penchent tous du même côté."},
+        {"map":"atomia","badges":4,"x":331,"y":75,"dir":"down","hint":"Un tintement régulier résonne dans les Monts Métalliques."}
+      ],
+      "lines": {
+        "intro": "Tu vois, {joueur} ? Nos chemins s’attirent. Une revanche ?",
+        "lose": "Ma force s’est inversée...",
+        "after": "Je laisse l’aiguille choisir ma prochaine étape. Elle penche déjà."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"metalcoat"},{"give":"heavyball","count":5},{"give":"twistedspoon"},{"give":"maxrevive"},{"give":"cometshard"}],
+      "ace": {"species":"metagross","ability":"clearbody","item":"leftovers","moves":["meteormash","zenheadbutt","earthquake","bulletpunch"]},
+      "pool": [
+        {"species":"skarmory","ability":"sturdy","moves":["bravebird","steelwing","spikes","roost"]},
+        {"species":"gallade","ability":"steadfast","moves":["psychocut","closecombat","leafblade","swordsdance"]},
+        {"species":"empoleon","ability":"torrent","moves":["surf","flashcannon","icebeam","grassknot"]},
+        {"species":"reuniclus","ability":"magicguard","moves":["psyshock","shadowball","focusblast","recover"]},
+        {"species":"scizor","ability":"technician","moves":["bulletpunch","xscissor","superpower","swordsdance"]},
+        {"species":"alakazam","ability":"synchronize","moves":["psychic","shadowball","focusblast","calmmind"]},
+        {"species":"slowking","ability":"owntempo","moves":["surf","psychic","icebeam","slackoff"]},
+        {"species":"steelix","ability":"sturdy","moves":["irontail","earthquake","stoneedge","crunch"]},
+        {"species":"bronzong","ability":"levitate","moves":["gyroball","extrasensory","hypnosis","earthquake"]},
+        {"species":"aggron","ability":"sturdy","moves":["ironhead","stoneedge","earthquake","thunderwave"]},
+        {"species":"espeon","ability":"synchronize","moves":["psychic","shadowball","signalbeam","calmmind"]}
+      ]
+    },
+    {
+      "id": "aurore",
+      "places": [
+        {"home":true,"map":"arene-aurore","x":0,"y":0,"dir":"down","hint":"De retour sous l’aurore : les dragons de pierre de l’arène des Cimes soufflent tous ensemble."},
+        {"map":"atomia","x":222,"y":137,"dir":"down","hint":"Au Lac du Sommet, quelqu’un patine même quand il n’y a pas de glace."},
+        {"map":"atomia","x":257,"y":185,"dir":"down","hint":"Du givre en plein été, sur la Route 7. Et quelqu’un au milieu."},
+        {"map":"atomia","x":121,"y":187,"dir":"down","hint":"Une mare des Marais Salins a gelé en une nuit."},
+        {"map":"atomia","x":332,"y":263,"dir":"down","hint":"Un bonhomme de neige est apparu au Bourg Hydrogène. Il n’a pourtant pas neigé."},
+        {"map":"atomia","x":144,"y":203,"dir":"down","hint":"Une grande ombre ailée s’est posée près de la Route 6."},
+        {"map":"atomia","badges":4,"x":193,"y":95,"dir":"down","hint":"Quelqu’un contemple le ciel, seul dans la neige des Cimes d’Aurore."}
+      ],
+      "lines": {
+        "intro": "Tu es là, {joueur}. Je m’en doutais : l’air s’est réchauffé. Une revanche ?",
+        "lose": "La glace a fini par céder.",
+        "after": "Je pars quand le vent tourne. Couvre-toi bien."
+      },
+      "rewards": [{"give":"rarecandy"},{"give":"nevermeltice"},{"give":"dragonfang"},{"give":"ultraball","count":5},{"give":"maxrevive"},{"give":"cometshard"}],
+      "ace": {"species":"dragonite","ability":"innerfocus","item":"leftovers","moves":["dragonclaw","extremespeed","firepunch","dragondance"]},
+      "pool": [
+        {"species":"cloyster","ability":"skilllink","moves":["iciclespear","rockblast","surf","shellsmash"]},
+        {"species":"mamoswine","ability":"snowcloak","moves":["earthquake","iciclespear","iceshard","stoneedge"]},
+        {"species":"haxorus","ability":"moldbreaker","moves":["dragonclaw","earthquake","xscissor","dragondance"]},
+        {"species":"kingdra","ability":"swiftswim","moves":["surf","dragonpulse","icebeam","dragondance"]},
+        {"species":"garchomp","ability":"sandveil","moves":["dragonclaw","earthquake","stoneedge","swordsdance"]},
+        {"species":"salamence","ability":"intimidate","moves":["dragonclaw","earthquake","fireblast","dragondance"]},
+        {"species":"flygon","ability":"levitate","moves":["dragonclaw","earthquake","uturn","rockslide"]},
+        {"species":"froslass","ability":"snowcloak","moves":["icebeam","shadowball","thunderbolt","confuseray"]},
+        {"species":"lapras","ability":"waterabsorb","moves":["surf","icebeam","thunderbolt","confuseray"]},
+        {"species":"abomasnow","ability":"snowwarning","moves":["blizzard","woodhammer","iceshard","earthquake"]},
+        {"species":"glaceon","ability":"snowcloak","moves":["icebeam","shadowball","iceshard","barrier"]}
+      ]
     }
   ]
 }

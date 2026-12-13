@@ -666,6 +666,3681 @@
   ]
  },
  {
+  "id": "salins-corail",
+  "name": "Corail",
+  "class": "Nageuse",
+  "char": "pl45",
+  "money": 28,
+  "lines": {
+   "intro": "Une impasse ? Pas du tout : c’est mon transat ! Et tu me fais de l’ombre.",
+   "lose": "Plouf...",
+   "after": "Les nénuphars ne mènent pas tous quelque part. Regarde plutôt du côté du sel."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "tentacool",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "marill",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "goldeen",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "marill",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "azumarill",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "quagsire",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "azumarill",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "quagsire",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salins-brice",
+  "name": "Brice",
+  "class": "Voleur",
+  "char": "ss171",
+  "money": 36,
+  "lines": {
+   "intro": "Par ici, tout ce qui brille est à moi. Même tes Pokémon !",
+   "lose": "Raté, encore raté.",
+   "after": "Je surveille le quai, puis l’eau. Tu pouvais passer dans mon dos."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "zubat",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "grimer",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "golbat",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "grimer",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "grimer",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "muk",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salins-iris",
+  "name": "Iris",
+  "class": "Scientifique",
+  "char": "bl79",
+  "money": 40,
+  "lines": {
+   "intro": "Échantillon numéro douze : un jeune Dresseur trop curieux.",
+   "lose": "Réaction imprévue...",
+   "after": "Cette vanne commande toute la station. Pense à la marée qu’il te faudra au quai suivant."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "ekans",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "koffing",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "gulpin",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "koffing",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "weezing",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "swalot",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "weezing",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "swalot",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "seviper",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salins-ondin",
+  "name": "Ondin",
+  "class": "Nageur",
+  "char": "pl44",
+  "money": 28,
+  "lines": {
+   "intro": "L’eau est toxique ? Bah ! Moi, j’y fais mes longueurs.",
+   "lose": "Je bois la tasse !",
+   "after": "Finalement, ça pique un peu..."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "psyduck",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "buizel",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "toxicroak",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salins",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Rien ne vit dans cette eau, paraît-il. Mes Pokémon, eux, l’adorent. Tu veux goûter ?",
+   "lose": "Tu as su lire la marée… et mes attaques. Le Badge Halogène est à toi !",
+   "after": "L’eau finira par redevenir claire, j’y veille. En attendant, évite de boire la tasse."
+  },
+  "win": [
+   {
+    "badge": "salins"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Halogène ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "fullheal",
+    "count": 3
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 12,
+      "moves": [
+       "poisonsting",
+       "mudslap",
+       "taunt"
+      ]
+     },
+     {
+      "species": "marill",
+      "level": 12,
+      "moves": [
+       "watergun",
+       "tackle",
+       "tailwhip"
+      ]
+     },
+     {
+      "species": "tentacool",
+      "level": 14,
+      "moves": [
+       "acid",
+       "constrict",
+       "supersonic",
+       "wrap"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "croagunk",
+      "level": 25,
+      "moves": [
+       "poisonjab",
+       "suckerpunch",
+       "revenge",
+       "feintattack"
+      ]
+     },
+     {
+      "species": "marshtomp",
+      "level": 25,
+      "moves": [
+       "waterpulse",
+       "mudshot",
+       "rocktomb",
+       "protect"
+      ]
+     },
+     {
+      "species": "qwilfish",
+      "level": 25,
+      "moves": [
+       "waterpulse",
+       "poisonjab",
+       "spikes",
+       "minimize"
+      ]
+     },
+     {
+      "species": "tentacool",
+      "level": 27,
+      "moves": [
+       "bubblebeam",
+       "acid",
+       "toxicspikes",
+       "wrap"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "swalot",
+      "level": 36,
+      "moves": [
+       "sludgebomb",
+       "yawn",
+       "bodyslam",
+       "gigadrain"
+      ]
+     },
+     {
+      "species": "qwilfish",
+      "level": 36,
+      "moves": [
+       "waterfall",
+       "poisonjab",
+       "spikes",
+       "revenge"
+      ]
+     },
+     {
+      "species": "milotic",
+      "level": 37,
+      "moves": [
+       "surf",
+       "icebeam",
+       "recover",
+       "hypnosis"
+      ]
+     },
+     {
+      "species": "tentacruel",
+      "level": 38,
+      "moves": [
+       "surf",
+       "sludgebomb",
+       "toxicspikes",
+       "gigadrain"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 46,
+      "moves": [
+       "crosspoison",
+       "fly",
+       "uturn",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "toxicroak",
+      "level": 46,
+      "moves": [
+       "poisonjab",
+       "suckerpunch",
+       "drainpunch",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "milotic",
+      "level": 47,
+      "moves": [
+       "surf",
+       "icebeam",
+       "recover",
+       "toxic"
+      ]
+     },
+     {
+      "species": "drapion",
+      "level": 47,
+      "moves": [
+       "crosspoison",
+       "crunch",
+       "earthquake",
+       "toxicspikes"
+      ]
+     },
+     {
+      "species": "tentacruel",
+      "level": 48,
+      "moves": [
+       "surf",
+       "sludgebomb",
+       "icebeam",
+       "gigadrain"
+      ],
+      "item": "blacksludge"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 58,
+      "moves": [
+       "crosspoison",
+       "bravebird",
+       "uturn",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "starmie",
+      "level": 58,
+      "moves": [
+       "surf",
+       "thunderbolt",
+       "icebeam",
+       "psychic"
+      ]
+     },
+     {
+      "species": "drapion",
+      "level": 58,
+      "moves": [
+       "crosspoison",
+       "crunch",
+       "earthquake",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "swampert",
+      "level": 58,
+      "moves": [
+       "waterfall",
+       "earthquake",
+       "icepunch",
+       "stoneedge"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "toxicroak",
+      "level": 59,
+      "moves": [
+       "poisonjab",
+       "suckerpunch",
+       "drainpunch",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "tentacruel",
+      "level": 60,
+      "moves": [
+       "surf",
+       "sludgebomb",
+       "icebeam",
+       "gigadrain"
+      ],
+      "item": "blacksludge"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alluvial-basile",
+  "name": "Basile",
+  "class": "Fermier",
+  "char": "pl39",
+  "money": 24,
+  "lines": {
+   "intro": "Hé là ! On ne piétine pas mes semis !",
+   "lose": "Mauvaise récolte...",
+   "after": "Un parterre se fait d’un seul trait, comme un sillon. C’est le métier qui rentre."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "diglett",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "bellsprout",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "diglett",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "weepinbell",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "dugtrio",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "victreebel",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "dugtrio",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "victreebel",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "donphan",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alluvial-garance",
+  "name": "Garance",
+  "class": "Vachère",
+  "char": "pl40",
+  "money": 28,
+  "lines": {
+   "intro": "Doucement, l’ami ! Par ici, c’est moi qui garde le troupeau.",
+   "lose": "Ils se sont échappés !",
+   "after": "Les racines boivent, le sable s’arrête. C’est aussi simple que ça."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "phanpy",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "hoppip",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "phanpy",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "skiploom",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "donphan",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "jumpluff",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "donphan",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "jumpluff",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "camerupt",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alluvial-silas",
+  "name": "Silas",
+  "class": "Ouvrier",
+  "char": "pl38",
+  "money": 32,
+  "lines": {
+   "intro": "Cette galerie, je l’ai creusée à la main. Enfin, avec ses griffes à lui.",
+   "lose": "Effondrement !",
+   "after": "Ce parterre-là, j’y ai passé trois jours. Commence par les coins."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sandshrew",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "drilbur",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "sandshrew",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "drilbur",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sandslash",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "excadrill",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "sandslash",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "excadrill",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gliscor",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alluvial",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "On dit que cette terre est pauvre. Regarde bien ce que mes Pokémon en font pousser !",
+   "lose": "Même déraciné, je souris : tu as la main verte. Le Badge Métaux Pauvres est à toi !",
+   "after": "Le fleuve apporte la terre, la terre porte les fleurs. Et toi, qu’est-ce que tu feras pousser ?"
+  },
+  "win": [
+   {
+    "badge": "alluvial"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Métaux Pauvres ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "lemonade",
+    "count": 4
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sandshrew",
+      "level": 12,
+      "moves": [
+       "scratch",
+       "sandattack",
+       "poisonsting"
+      ]
+     },
+     {
+      "species": "oddish",
+      "level": 12,
+      "moves": [
+       "absorb",
+       "acid",
+       "sweetscent"
+      ]
+     },
+     {
+      "species": "turtwig",
+      "level": 14,
+      "moves": [
+       "razorleaf",
+       "tackle",
+       "withdraw"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "marshtomp",
+      "level": 25,
+      "moves": [
+       "mudshot",
+       "waterpulse",
+       "rocktomb",
+       "protect"
+      ]
+     },
+     {
+      "species": "roselia",
+      "level": 25,
+      "moves": [
+       "magicalleaf",
+       "leechseed",
+       "poisonsting",
+       "stunspore"
+      ]
+     },
+     {
+      "species": "dugtrio",
+      "level": 26,
+      "moves": [
+       "dig",
+       "slash",
+       "suckerpunch",
+       "mudslap"
+      ]
+     },
+     {
+      "species": "grotle",
+      "level": 27,
+      "moves": [
+       "razorleaf",
+       "bite",
+       "megadrain",
+       "curse"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "whiscash",
+      "level": 36,
+      "moves": [
+       "earthquake",
+       "waterfall",
+       "zenheadbutt",
+       "rest"
+      ]
+     },
+     {
+      "species": "lilligant",
+      "level": 36,
+      "moves": [
+       "energyball",
+       "sleeppowder",
+       "quiverdance",
+       "leechseed"
+      ]
+     },
+     {
+      "species": "nidoqueen",
+      "level": 37,
+      "moves": [
+       "earthquake",
+       "poisonjab",
+       "icebeam",
+       "rockslide"
+      ]
+     },
+     {
+      "species": "torterra",
+      "level": 38,
+      "moves": [
+       "seedbomb",
+       "earthquake",
+       "crunch",
+       "leechseed"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "lilligant",
+      "level": 46,
+      "moves": [
+       "energyball",
+       "sleeppowder",
+       "quiverdance",
+       "hiddenpower"
+      ]
+     },
+     {
+      "species": "hippowdon",
+      "level": 46,
+      "moves": [
+       "earthquake",
+       "crunch",
+       "slackoff",
+       "stealthrock"
+      ]
+     },
+     {
+      "species": "ludicolo",
+      "level": 47,
+      "moves": [
+       "surf",
+       "gigadrain",
+       "icebeam",
+       "leechseed"
+      ]
+     },
+     {
+      "species": "krookodile",
+      "level": 47,
+      "moves": [
+       "earthquake",
+       "crunch",
+       "stoneedge",
+       "outrage"
+      ]
+     },
+     {
+      "species": "torterra",
+      "level": 48,
+      "moves": [
+       "woodhammer",
+       "earthquake",
+       "stoneedge",
+       "synthesis"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "hippowdon",
+      "level": 58,
+      "moves": [
+       "earthquake",
+       "crunch",
+       "slackoff",
+       "stealthrock"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "roserade",
+      "level": 58,
+      "moves": [
+       "energyball",
+       "sludgebomb",
+       "sleeppowder",
+       "synthesis"
+      ]
+     },
+     {
+      "species": "excadrill",
+      "level": 58,
+      "moves": [
+       "earthquake",
+       "rockslide",
+       "xscissor",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "breloom",
+      "level": 58,
+      "moves": [
+       "seedbomb",
+       "machpunch",
+       "spore",
+       "stoneedge"
+      ]
+     },
+     {
+      "species": "garchomp",
+      "level": 59,
+      "moves": [
+       "earthquake",
+       "dragonclaw",
+       "stoneedge",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "torterra",
+      "level": 60,
+      "moves": [
+       "woodhammer",
+       "earthquake",
+       "stoneedge",
+       "synthesis"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gorges-vesper",
+  "name": "Vesper",
+  "class": "Voleur",
+  "char": "ss171",
+  "money": 36,
+  "lines": {
+   "intro": "Chut ! Dans le noir, on entend mieux battre les cœurs. Le tien va vite.",
+   "lose": "Je me suis fait avoir en pleine lumière...",
+   "after": "Je guette toujours la même ligne. Il suffisait de la contourner."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "murkrow",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "poochyena",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "murkrow",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "mightyena",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "honchkrow",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "liepard",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "honchkrow",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "mightyena",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "liepard",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gorges-edwige",
+  "name": "Edwige",
+  "class": "Médium",
+  "char": "ss83",
+  "money": 32,
+  "lines": {
+   "intro": "Quelqu’un marche derrière toi. Non… c’est toi qui marches devant.",
+   "lose": "Les esprits se sont tus.",
+   "after": "Ton reflet n’est pas méchant. Il voudrait seulement arriver en même temps que toi."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "shuppet",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "duskull",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "shuppet",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "duskull",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "misdreavus",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "duskull",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "banette",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "dusknoir",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "cofagrigus",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gorges-morgane",
+  "name": "Morgane",
+  "class": "Danseuse",
+  "char": "ss180",
+  "money": 48,
+  "lines": {
+   "intro": "Encore un pas, et la danse commence. Tu mènes, ou je mène ?",
+   "lose": "Faux pas !",
+   "after": "À l’étage, le haut devient le bas. Le salon est juste derrière moi."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "misdreavus",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "misdreavus",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "mismagius",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "weavile",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "mismagius",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "froslass",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gorges",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Les terres rares brillent quand tout s’éteint. Voyons quelle lueur il y a en toi.",
+   "lose": "Quelle lumière ! Elle éclaire tout le manoir. Le Badge Lanthanide est à toi !",
+   "after": "Ne crains pas le noir : c’est là qu’on voit le mieux les étoiles. Et les yeux."
+  },
+  "win": [
+   {
+    "badge": "gorges"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Lanthanide ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "duskball",
+    "count": 5
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "purrloin",
+      "level": 12,
+      "moves": [
+       "pursuit",
+       "scratch",
+       "sandattack"
+      ]
+     },
+     {
+      "species": "misdreavus",
+      "level": 12,
+      "moves": [
+       "astonish",
+       "psywave",
+       "growl"
+      ]
+     },
+     {
+      "species": "litwick",
+      "level": 14,
+      "moves": [
+       "ember",
+       "smog",
+       "nightshade"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "sableye",
+      "level": 25,
+      "moves": [
+       "shadowclaw",
+       "feintattack",
+       "fakeout",
+       "detect"
+      ]
+     },
+     {
+      "species": "houndour",
+      "level": 24,
+      "moves": [
+       "bite",
+       "ember",
+       "smog",
+       "roar"
+      ]
+     },
+     {
+      "species": "haunter",
+      "level": 26,
+      "moves": [
+       "shadowball",
+       "hypnosis",
+       "nightshade",
+       "suckerpunch"
+      ]
+     },
+     {
+      "species": "litwick",
+      "level": 27,
+      "moves": [
+       "flameburst",
+       "hex",
+       "willowisp",
+       "confuseray"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sableye",
+      "level": 36,
+      "moves": [
+       "shadowclaw",
+       "foulplay",
+       "willowisp",
+       "recover"
+      ]
+     },
+     {
+      "species": "houndoom",
+      "level": 36,
+      "moves": [
+       "flamethrower",
+       "crunch",
+       "smog",
+       "roar"
+      ]
+     },
+     {
+      "species": "gengar",
+      "level": 37,
+      "moves": [
+       "shadowball",
+       "sludgebomb",
+       "hypnosis",
+       "suckerpunch"
+      ]
+     },
+     {
+      "species": "chandelure",
+      "level": 38,
+      "moves": [
+       "flamethrower",
+       "shadowball",
+       "willowisp",
+       "confuseray"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "spiritomb",
+      "level": 46,
+      "moves": [
+       "shadowball",
+       "darkpulse",
+       "willowisp",
+       "painsplit"
+      ]
+     },
+     {
+      "species": "weavile",
+      "level": 46,
+      "moves": [
+       "nightslash",
+       "icepunch",
+       "brickbreak",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "jellicent",
+      "level": 47,
+      "moves": [
+       "surf",
+       "shadowball",
+       "recover",
+       "willowisp"
+      ]
+     },
+     {
+      "species": "absol",
+      "level": 47,
+      "moves": [
+       "nightslash",
+       "suckerpunch",
+       "psychocut",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "chandelure",
+      "level": 48,
+      "moves": [
+       "flamethrower",
+       "shadowball",
+       "energyball",
+       "calmmind"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "spiritomb",
+      "level": 58,
+      "moves": [
+       "shadowball",
+       "darkpulse",
+       "willowisp",
+       "painsplit"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "gengar",
+      "level": 58,
+      "moves": [
+       "shadowball",
+       "sludgebomb",
+       "thunderbolt",
+       "hypnosis"
+      ]
+     },
+     {
+      "species": "honchkrow",
+      "level": 58,
+      "moves": [
+       "bravebird",
+       "nightslash",
+       "suckerpunch",
+       "heatwave"
+      ]
+     },
+     {
+      "species": "golurk",
+      "level": 58,
+      "moves": [
+       "shadowpunch",
+       "earthquake",
+       "stoneedge",
+       "dynamicpunch"
+      ]
+     },
+     {
+      "species": "tyranitar",
+      "level": 59,
+      "moves": [
+       "crunch",
+       "stoneedge",
+       "earthquake",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "chandelure",
+      "level": 60,
+      "moves": [
+       "fireblast",
+       "shadowball",
+       "energyball",
+       "calmmind"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "calcaires-marcel",
+  "name": "Marcel",
+  "class": "Costaud",
+  "char": "bl30",
+  "money": 36,
+  "lines": {
+   "intro": "Les portes, c’est pour ceux qui ont peur de se cogner. Toi, tu as la tête dure ?",
+   "lose": "Ouille ! Plus dure que la mienne.",
+   "after": "Regarde par terre, à gauche : les empreintes montrent d’où on prend son élan."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "zigzagoon",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "mankey",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "linoone",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "mankey",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "linoone",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "primeape",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "zangoose",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "primeape",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "machoke",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "calcaires-judith",
+  "name": "Judith",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 48,
+  "lines": {
+   "intro": "On ne court pas dans l’antichambre ! Sauf pour venir se battre.",
+   "lose": "Belle foulée, vraiment.",
+   "after": "Avant de courir, regarde où tu vas t’arrêter. Les mannequins ne bougent pas, eux."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "buneary",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "meditite",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "bibarel",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "meditite",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lopunny",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "meditite",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "lopunny",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "medicham",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "hariyama",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "calcaires-anton",
+  "name": "Anton",
+  "class": "Karatéka",
+  "char": "ss140",
+  "money": 32,
+  "lines": {
+   "intro": "Cinq pas, cinq coups, cinq secondes. Voilà tout mon art.",
+   "lose": "Il me manquait un pas...",
+   "after": "La grande salle a brisé plus d’un élan. Casse d’abord ce qui gêne, cours ensuite."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "makuhita",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "tyrogue",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "makuhita",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "scraggy",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "hariyama",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "scraggy",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "hariyama",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "scrafty",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "hitmontop",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "calcaires",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Tu as traversé mes murs. Reste le plus solide de tous : moi.",
+   "lose": "Fissuré, puis brisé, et d’un seul élan ! Le Badge Alcalino-Terreux est à toi !",
+   "after": "Je rebâtirai ces murs un peu plus épais. Reviens les casser quand tu veux."
+  },
+  "win": [
+   {
+    "badge": "calcaires"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Alcalino-Terreux ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "blackbelt"
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "lillipup",
+      "level": 12,
+      "moves": [
+       "tackle",
+       "bite",
+       "leer"
+      ]
+     },
+     {
+      "species": "machop",
+      "level": 12,
+      "moves": [
+       "lowkick",
+       "leer",
+       "focusenergy"
+      ]
+     },
+     {
+      "species": "timburr",
+      "level": 14,
+      "moves": [
+       "lowkick",
+       "rockthrow",
+       "leer",
+       "bide"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "loudred",
+      "level": 25,
+      "moves": [
+       "stomp",
+       "bite",
+       "astonish",
+       "howl"
+      ]
+     },
+     {
+      "species": "hariyama",
+      "level": 25,
+      "moves": [
+       "armthrust",
+       "fakeout",
+       "knockoff",
+       "vitalthrow"
+      ]
+     },
+     {
+      "species": "stantler",
+      "level": 25,
+      "moves": [
+       "stomp",
+       "hypnosis",
+       "confuseray",
+       "takedown"
+      ]
+     },
+     {
+      "species": "gurdurr",
+      "level": 27,
+      "moves": [
+       "wakeupslap",
+       "rockslide",
+       "bulkup",
+       "lowkick"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "kangaskhan",
+      "level": 36,
+      "moves": [
+       "dizzypunch",
+       "crunch",
+       "fakeout",
+       "brickbreak"
+      ]
+     },
+     {
+      "species": "medicham",
+      "level": 37,
+      "moves": [
+       "highjumpkick",
+       "zenheadbutt",
+       "fakeout",
+       "icepunch"
+      ]
+     },
+     {
+      "species": "stoutland",
+      "level": 37,
+      "moves": [
+       "crunch",
+       "return",
+       "firefang",
+       "roar"
+      ]
+     },
+     {
+      "species": "gurdurr",
+      "level": 38,
+      "moves": [
+       "drainpunch",
+       "rockslide",
+       "machpunch",
+       "bulkup"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "snorlax",
+      "level": 46,
+      "moves": [
+       "bodyslam",
+       "crunch",
+       "earthquake",
+       "rest"
+      ]
+     },
+     {
+      "species": "heracross",
+      "level": 46,
+      "moves": [
+       "closecombat",
+       "megahorn",
+       "stoneedge",
+       "nightslash"
+      ]
+     },
+     {
+      "species": "staraptor",
+      "level": 47,
+      "moves": [
+       "bravebird",
+       "closecombat",
+       "doubleedge",
+       "uturn"
+      ]
+     },
+     {
+      "species": "machamp",
+      "level": 47,
+      "moves": [
+       "dynamicpunch",
+       "stoneedge",
+       "payback",
+       "bulletpunch"
+      ]
+     },
+     {
+      "species": "conkeldurr",
+      "level": 48,
+      "moves": [
+       "drainpunch",
+       "machpunch",
+       "stoneedge",
+       "bulkup"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "snorlax",
+      "level": 58,
+      "moves": [
+       "bodyslam",
+       "crunch",
+       "earthquake",
+       "rest"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "heracross",
+      "level": 58,
+      "moves": [
+       "closecombat",
+       "megahorn",
+       "stoneedge",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "staraptor",
+      "level": 58,
+      "moves": [
+       "bravebird",
+       "closecombat",
+       "doubleedge",
+       "uturn"
+      ]
+     },
+     {
+      "species": "porygonz",
+      "level": 58,
+      "moves": [
+       "triattack",
+       "darkpulse",
+       "thunderbolt",
+       "nastyplot"
+      ]
+     },
+     {
+      "species": "lucario",
+      "level": 59,
+      "moves": [
+       "aurasphere",
+       "flashcannon",
+       "darkpulse",
+       "calmmind"
+      ]
+     },
+     {
+      "species": "conkeldurr",
+      "level": 60,
+      "moves": [
+       "hammerarm",
+       "machpunch",
+       "stoneedge",
+       "bulkup"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alcalins-enzo",
+  "name": "Enzo",
+  "class": "Cycliste",
+  "char": "bl43",
+  "money": 32,
+  "lines": {
+   "intro": "Ma dynamo tourne à fond ! Branche-toi, si tu l’oses !",
+   "lose": "Court-circuit !",
+   "after": "Pour rallumer un foyer, pas besoin de briquet. Il suffit de tourner une bobine."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "voltorb",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "electrike",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "growlithe",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rapidash",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alcalins-ambre",
+  "name": "Ambre",
+  "class": "Scientifique",
+  "char": "bl79",
+  "money": 40,
+  "lines": {
+   "intro": "Conductivité des Dresseurs, essai numéro un. Ne bouge plus !",
+   "lose": "Résultat choquant.",
+   "after": "Un arc s’arrête au premier obstacle, mais il se moque bien de la lave."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "slugma",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "slugma",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "slugma",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "magcargo",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rotom",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alcalins-firmin",
+  "name": "Firmin",
+  "class": "Ouvrier",
+  "char": "pl38",
+  "money": 32,
+  "lines": {
+   "intro": "Attention, sol brûlant ! Et Pokémon aussi.",
+   "lose": "Je remballe mes outils.",
+   "after": "Suis l’arc des yeux, du générateur au foyer. Puis demande-toi quelle bobine le trahit."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "numel",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "shinx",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "numel",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "luxio",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "camerupt",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "luxray",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "camerupt",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "luxray",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "electabuzz",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alcalins",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Un métal qui dort sous l’huile, une goutte d’eau, et tout explose. Tu es la goutte d’eau.",
+   "lose": "Quelle réaction ! J’en ai encore les cheveux dressés. Le Badge Alcalin est à toi !",
+   "after": "La centrale tourne de nouveau à plein régime. C’est un peu grâce à toi."
+  },
+  "win": [
+   {
+    "badge": "alcalins"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Alcalin ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "thunderstone"
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "vulpix",
+      "level": 12,
+      "moves": [
+       "ember",
+       "quickattack",
+       "tailwhip"
+      ]
+     },
+     {
+      "species": "electrike",
+      "level": 12,
+      "moves": [
+       "tackle",
+       "thunderwave",
+       "leer"
+      ]
+     },
+     {
+      "species": "mareep",
+      "level": 14,
+      "moves": [
+       "thundershock",
+       "thunderwave",
+       "growl",
+       "tackle"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "growlithe",
+      "level": 25,
+      "moves": [
+       "flamewheel",
+       "bite",
+       "leer",
+       "helpinghand"
+      ]
+     },
+     {
+      "species": "luxio",
+      "level": 25,
+      "moves": [
+       "spark",
+       "bite",
+       "roar",
+       "charge"
+      ]
+     },
+     {
+      "species": "monferno",
+      "level": 25,
+      "moves": [
+       "flamewheel",
+       "machpunch",
+       "taunt",
+       "furyswipes"
+      ]
+     },
+     {
+      "species": "flaaffy",
+      "level": 27,
+      "moves": [
+       "electroball",
+       "thunderwave",
+       "cottonspore",
+       "takedown"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "arcanine",
+      "level": 36,
+      "moves": [
+       "flamethrower",
+       "crunch",
+       "wildcharge",
+       "roar"
+      ]
+     },
+     {
+      "species": "manectric",
+      "level": 36,
+      "moves": [
+       "discharge",
+       "bite",
+       "flamethrower",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "camerupt",
+      "level": 37,
+      "moves": [
+       "earthpower",
+       "lavaplume",
+       "rockslide",
+       "amnesia"
+      ]
+     },
+     {
+      "species": "ampharos",
+      "level": 38,
+      "moves": [
+       "thunderbolt",
+       "signalbeam",
+       "thunderwave",
+       "confuseray"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "rapidash",
+      "level": 46,
+      "moves": [
+       "flareblitz",
+       "megahorn",
+       "wildcharge",
+       "willowisp"
+      ]
+     },
+     {
+      "species": "eelektross",
+      "level": 46,
+      "moves": [
+       "thunderbolt",
+       "flamethrower",
+       "gigadrain",
+       "crunch"
+      ]
+     },
+     {
+      "species": "magnezone",
+      "level": 47,
+      "moves": [
+       "thunderbolt",
+       "flashcannon",
+       "thunderwave",
+       "triattack"
+      ]
+     },
+     {
+      "species": "infernape",
+      "level": 47,
+      "moves": [
+       "flareblitz",
+       "closecombat",
+       "thunderpunch",
+       "uturn"
+      ]
+     },
+     {
+      "species": "ampharos",
+      "level": 48,
+      "moves": [
+       "thunderbolt",
+       "focusblast",
+       "signalbeam",
+       "thunderwave"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "arcanine",
+      "level": 58,
+      "moves": [
+       "flareblitz",
+       "extremespeed",
+       "wildcharge",
+       "crunch"
+      ]
+     },
+     {
+      "species": "magnezone",
+      "level": 58,
+      "moves": [
+       "thunderbolt",
+       "flashcannon",
+       "thunderwave",
+       "triattack"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "infernape",
+      "level": 58,
+      "moves": [
+       "flareblitz",
+       "closecombat",
+       "thunderpunch",
+       "uturn"
+      ]
+     },
+     {
+      "species": "electivire",
+      "level": 58,
+      "moves": [
+       "wildcharge",
+       "icepunch",
+       "earthquake",
+       "crosschop"
+      ]
+     },
+     {
+      "species": "volcarona",
+      "level": 59,
+      "moves": [
+       "fireblast",
+       "bugbuzz",
+       "gigadrain",
+       "quiverdance"
+      ]
+     },
+     {
+      "species": "ampharos",
+      "level": 60,
+      "moves": [
+       "thunderbolt",
+       "focusblast",
+       "powergem",
+       "cottonguard"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metallique-alma",
+  "name": "Alma",
+  "class": "Médium",
+  "char": "ss83",
+  "money": 32,
+  "lines": {
+   "intro": "Je sens que tu viens de loin. Je sens aussi que tu vas perdre.",
+   "lose": "Cela, je ne l’avais pas senti.",
+   "after": "Nous sommes tous attirés par nos contraires. Ici, c’est simplement plus rapide."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "drowzee",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "bronzor",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "drowzee",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "bronzor",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "hypno",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "hypno",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "grumpig",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metallique-boris",
+  "name": "Boris",
+  "class": "Ouvrier",
+  "char": "pl38",
+  "money": 32,
+  "lines": {
+   "intro": "Pas de casque, pas de passage ! Enfin… sauf si tu gagnes.",
+   "lose": "Bon, bon, tu peux passer.",
+   "after": "Perdu ? Compte les portails : un sur deux te rend ta première couleur."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "aron",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "magnemite",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "aron",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "magnemite",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lairon",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "magneton",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "aggron",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "klang",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metallique-orion",
+  "name": "Orion",
+  "class": "Topdresseur",
+  "char": "bl35",
+  "money": 48,
+  "lines": {
+   "intro": "Rouge ou bleu ? Moi, je change de camp aussi souvent qu’il le faut.",
+   "lose": "Je me suis laissé retourner.",
+   "after": "Ces deux portails-là ne mènent nulle part. Mais la couleur, elle, reste."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "natu",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "klink",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "natu",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "klink",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "xatu",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "klink",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "xatu",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "klang",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "espeon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metallique",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Le fer, l’esprit : tout se plie, il suffit de trouver la bonne force. Quelle est la tienne ?",
+   "lose": "Tu m’as fait plier sans me rompre. Le Badge Métal de Transition est à toi !",
+   "after": "Les aimants ne se trompent jamais. Si tu es venu jusqu’ici, c’est que quelque chose t’attirait."
+  },
+  "win": [
+   {
+    "badge": "metallique"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Métal de Transition ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "metalcoat"
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "ralts",
+      "level": 12,
+      "moves": [
+       "confusion",
+       "growl"
+      ]
+     },
+     {
+      "species": "bronzor",
+      "level": 12,
+      "moves": [
+       "tackle",
+       "confusion",
+       "hypnosis"
+      ]
+     },
+     {
+      "species": "beldum",
+      "level": 14,
+      "moves": [
+       "takedown",
+       "irondefense"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "kadabra",
+      "level": 25,
+      "moves": [
+       "psybeam",
+       "disable",
+       "reflect",
+       "confusion"
+      ]
+     },
+     {
+      "species": "aron",
+      "level": 25,
+      "moves": [
+       "metalclaw",
+       "headbutt",
+       "rocktomb",
+       "roar"
+      ]
+     },
+     {
+      "species": "kirlia",
+      "level": 25,
+      "moves": [
+       "confusion",
+       "magicalleaf",
+       "hypnosis",
+       "calmmind"
+      ]
+     },
+     {
+      "species": "metang",
+      "level": 27,
+      "moves": [
+       "metalclaw",
+       "confusion",
+       "pursuit",
+       "scaryface"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "skarmory",
+      "level": 36,
+      "moves": [
+       "steelwing",
+       "drillpeck",
+       "spikes",
+       "roost"
+      ]
+     },
+     {
+      "species": "bronzong",
+      "level": 36,
+      "moves": [
+       "gyroball",
+       "extrasensory",
+       "hypnosis",
+       "payback"
+      ]
+     },
+     {
+      "species": "gardevoir",
+      "level": 37,
+      "moves": [
+       "psychic",
+       "thunderbolt",
+       "calmmind",
+       "hypnosis"
+      ]
+     },
+     {
+      "species": "metang",
+      "level": 38,
+      "moves": [
+       "zenheadbutt",
+       "ironhead",
+       "brickbreak",
+       "rockslide"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "steelix",
+      "level": 46,
+      "moves": [
+       "irontail",
+       "earthquake",
+       "stoneedge",
+       "crunch"
+      ]
+     },
+     {
+      "species": "alakazam",
+      "level": 46,
+      "moves": [
+       "psychic",
+       "shadowball",
+       "energyball",
+       "calmmind"
+      ]
+     },
+     {
+      "species": "slowking",
+      "level": 47,
+      "moves": [
+       "surf",
+       "psychic",
+       "icebeam",
+       "slackoff"
+      ]
+     },
+     {
+      "species": "scizor",
+      "level": 47,
+      "moves": [
+       "bulletpunch",
+       "xscissor",
+       "uturn",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "metagross",
+      "level": 48,
+      "moves": [
+       "meteormash",
+       "zenheadbutt",
+       "earthquake",
+       "bulletpunch"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "skarmory",
+      "level": 58,
+      "moves": [
+       "bravebird",
+       "steelwing",
+       "spikes",
+       "roost"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "gallade",
+      "level": 58,
+      "moves": [
+       "psychocut",
+       "closecombat",
+       "leafblade",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "empoleon",
+      "level": 58,
+      "moves": [
+       "surf",
+       "flashcannon",
+       "icebeam",
+       "grassknot"
+      ]
+     },
+     {
+      "species": "reuniclus",
+      "level": 58,
+      "moves": [
+       "psyshock",
+       "shadowball",
+       "focusblast",
+       "recover"
+      ]
+     },
+     {
+      "species": "scizor",
+      "level": 59,
+      "moves": [
+       "bulletpunch",
+       "xscissor",
+       "superpower",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "metagross",
+      "level": 60,
+      "moves": [
+       "meteormash",
+       "zenheadbutt",
+       "earthquake",
+       "bulletpunch"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aurore-astrid",
+  "name": "Astrid",
+  "class": "Skieuse",
+  "char": "pl31",
+  "money": 36,
+  "lines": {
+   "intro": "Tu glisses, je file ! On voit qui tombe en premier ?",
+   "lose": "La première chute est pour moi...",
+   "after": "Plante-toi devant un dragon et touche-le. Il tourne la tête, et la glace reprend derrière lui."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "snorunt",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "swinub",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "snorunt",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "swinub",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "snorunt",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "piloswine",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "glalie",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "mamoswine",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "froslass",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aurore-soren",
+  "name": "Soren",
+  "class": "Skieur",
+  "char": "pl30",
+  "money": 36,
+  "lines": {
+   "intro": "Halte ! Cette île est la seule où l’on tient debout. J’y reste.",
+   "lose": "Me voilà les quatre fers en l’air.",
+   "after": "Un conseil : commence par la fin. D’où faut-il partir pour glisser droit vers la sortie ?"
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "vanillite",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "cubchoo",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "vanillite",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "cubchoo",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "vanillish",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "cubchoo",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "vanillish",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "beartic",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "lapras",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aurore-freya",
+  "name": "Freya",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 48,
+  "lines": {
+   "intro": "Les dragons de pierre ne font que souffler. Les miens, eux, mordent.",
+   "lose": "Même un dragon finit par s’incliner.",
+   "after": "Le Champion n’est plus qu’à une patinoire d’ici. La plus traîtresse, bien sûr."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "bagon",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "axew",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "bagon",
+      "level": 24,
+      "moves": []
+     },
+     {
+      "species": "gabite",
+      "level": 25,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "shelgon",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "axew",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "shelgon",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "fraxure",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "altaria",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aurore",
+  "name": "???",
+  "class": "Champion",
+  "char": "template",
+  "money": 120,
+  "lines": {
+   "intro": "Les gaz nobles ne réagissent à rien. Moi non plus. Essaie donc de me surprendre.",
+   "lose": "Tiens… j’ai frissonné. Le Badge Gaz Noble est à toi !",
+   "after": "Regarde le ciel danser, là-haut. Il brille plus fort depuis ton passage."
+  },
+  "win": [
+   {
+    "badge": "aurore"
+   },
+   {
+    "say": "{joueur} reçoit le Badge Gaz Noble ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "nevermeltice"
+   },
+   {
+    "say": "Si tu me croises dehors, je te devrai une revanche, avec d’autres Pokémon. Tes Quêtes te diront où chercher."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "snorunt",
+      "level": 12,
+      "moves": [
+       "powdersnow",
+       "leer",
+       "doubleteam"
+      ]
+     },
+     {
+      "species": "swinub",
+      "level": 12,
+      "moves": [
+       "tackle",
+       "mudsport",
+       "powdersnow"
+      ]
+     },
+     {
+      "species": "dratini",
+      "level": 14,
+      "moves": [
+       "wrap",
+       "twister",
+       "thunderwave",
+       "leer"
+      ],
+      "item": "oranberry"
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "vanillite",
+      "level": 25,
+      "moves": [
+       "icywind",
+       "astonish",
+       "mist",
+       "taunt"
+      ]
+     },
+     {
+      "species": "sneasel",
+      "level": 25,
+      "moves": [
+       "iceshard",
+       "feintattack",
+       "quickattack",
+       "screech"
+      ]
+     },
+     {
+      "species": "gabite",
+      "level": 25,
+      "moves": [
+       "dragonrage",
+       "slash",
+       "sandtomb",
+       "takedown"
+      ]
+     },
+     {
+      "species": "dratini",
+      "level": 27,
+      "moves": [
+       "dragonbreath",
+       "slam",
+       "thunderwave",
+       "icywind"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lapras",
+      "level": 36,
+      "moves": [
+       "icebeam",
+       "surf",
+       "confuseray",
+       "bodyslam"
+      ]
+     },
+     {
+      "species": "dewgong",
+      "level": 36,
+      "moves": [
+       "icebeam",
+       "surf",
+       "signalbeam",
+       "rest"
+      ]
+     },
+     {
+      "species": "altaria",
+      "level": 37,
+      "moves": [
+       "dragonpulse",
+       "fly",
+       "sing",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "dragonair",
+      "level": 38,
+      "moves": [
+       "dragonpulse",
+       "aquatail",
+       "thunderwave",
+       "icebeam"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "mamoswine",
+      "level": 46,
+      "moves": [
+       "earthquake",
+       "iciclespear",
+       "iceshard",
+       "stoneedge"
+      ]
+     },
+     {
+      "species": "froslass",
+      "level": 46,
+      "moves": [
+       "icebeam",
+       "shadowball",
+       "thunderbolt",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "flygon",
+      "level": 47,
+      "moves": [
+       "dragonclaw",
+       "earthquake",
+       "uturn",
+       "rockslide"
+      ]
+     },
+     {
+      "species": "kingdra",
+      "level": 47,
+      "moves": [
+       "surf",
+       "dragonpulse",
+       "icebeam",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "dragonair",
+      "level": 48,
+      "moves": [
+       "outrage",
+       "aquatail",
+       "thunderwave",
+       "dragondance"
+      ],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "cloyster",
+      "level": 58,
+      "moves": [
+       "iciclespear",
+       "rockblast",
+       "surf",
+       "shellsmash"
+      ]
+     },
+     {
+      "species": "mamoswine",
+      "level": 58,
+      "moves": [
+       "earthquake",
+       "iciclespear",
+       "iceshard",
+       "stoneedge"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "haxorus",
+      "level": 58,
+      "moves": [
+       "dragonclaw",
+       "earthquake",
+       "xscissor",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "kingdra",
+      "level": 58,
+      "moves": [
+       "surf",
+       "dragonpulse",
+       "icebeam",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "garchomp",
+      "level": 59,
+      "moves": [
+       "dragonclaw",
+       "earthquake",
+       "stoneedge",
+       "swordsdance"
+      ]
+     },
+     {
+      "species": "dragonite",
+      "level": 60,
+      "moves": [
+       "dragonclaw",
+       "extremespeed",
+       "firepunch",
+       "dragondance"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "route1-ines",
   "name": "Inès",
   "class": "Fillette",

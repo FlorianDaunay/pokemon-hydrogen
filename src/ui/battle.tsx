@@ -22,7 +22,8 @@ type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party';
 /** Biome -> decor et plateforme. */
 const ARENAS: Record<string, [string, string]> = {
   prairie: ['prairie', 'herbe'], automne: ['foret', 'herbe'], calcaire: ['prairie', 'terre'], marais: ['foret', 'marais'], gorge: ['montagne', 'terre'], dorsale: ['montagne', 'roche'],
-  ville: ['ville', 'uni'], interieur: ['salle', 'uni'], souterrain: ['grotte', 'grotte'], 'arene-vol-roche': ['montagne', 'roche'],
+  ville: ['ville', 'uni'], interieur: ['salle', 'uni'], souterrain: ['grotte', 'grotte'], 'arene-vol-roche': ['montagne', 'roche'], 'arene-poison-eau': ['mer', 'marais'], 'arene-sol-plante': ['foret', 'terre'], 'arene-spectre-tenebres': ['grotte', 'uni'],
+  'arene-normal-combat': ['salle', 'uni'], 'arene-feu-electrik': ['montagne', 'roche'], 'arene-acier-psy': ['ville', 'uni'], 'arene-glace-dragon': ['neige', 'glace'],
   cristal: ['grotte', 'glace'], canyon: ['montagne', 'sable'], volcan: ['montagne', 'roche'], neige: ['neige', 'neige'], duel: ['salle', 'uni'], mer: ['mer', 'eau'], fonds: ['mer', 'eau'], egouts: ['grotte', 'uni'],
   recif: ['mer', 'sable'], varech: ['mer', 'marais'], abysses: ['grotte', 'eau'], fumeurs: ['grotte', 'roche'], glaces: ['neige', 'glace'], geode: ['grotte', 'glace'], vase: ['foret', 'marais'],
   glaciere: ['grotte', 'neige'], mine: ['grotte', 'terre'], magma: ['grotte', 'roche'], racines: ['foret', 'herbe'], bunker: ['salle', 'uni'],

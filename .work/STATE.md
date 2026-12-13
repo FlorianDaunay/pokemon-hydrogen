@@ -22,19 +22,20 @@
 | [019 Personnages SS et Blanche, entrées du souterrain](tasks/019-personnages-entrees.md) | **faite**, à jouer par Florian | opus |
 | [020 Biomes des profondeurs, Métropole, Dorsale](tasks/020-biomes-metropole-dorsale.md) | **faite**, à jouer par Florian | opus |
 | [021 Interfaces en icônes](tasks/021-interfaces.md) | **faite**, avis de Florian attendu | opus |
-| [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour le champion existant | opus |
-| [023 Les huit arènes](tasks/023-arenes.md) | types validés, 1 faite sur 8 | opus |
+| [022 Revanches des champions](tasks/022-revanches.md) | **faite** pour les 8 champions | opus |
+| [023 Les huit arènes](tasks/023-arenes.md) | **les 8 sont faites**, les 4 de l'est à jouer par Florian | opus |
 | [024 Interface PC et téléphone](tasks/024-telephone.md) | **faite**, à essayer sur un vrai téléphone | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 107 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 116 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
 - `test/e2e/solo.ts` : quête dans le désordre, saut de rebord au clavier. `test/e2e/published.ts` : site construit, import du pack, export/import de partie, double onglet refusé.
 - `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les quatre onglets, « Jouer ici », partie créée puis importée, rechargement du jeu (remet `content/` en état).
 
+- `test/e2e/gyms.ts` : un passage clé de chaque mécanisme au clavier dans les sept arènes de `tools/arenes.ts`, puis le badge. Les salles entières sont résolues par `npm test`, pas au clavier.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.
@@ -45,7 +46,7 @@
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.
 - Connexion entre deux réseaux différents. Sans serveur TURN, certaines box ou réseaux 4G peuvent empêcher deux joueurs de se voir (le jeu reste alors en solo).
-- Publication : `.github/workflows/pages.yml` contrôle chaque envoi (vert) et publie depuis `main`. La mise en ligne attend que Florian active Pages (Settings > Pages > Source : GitHub Actions), puis il faut relancer le workflow.
+- Publication : `.github/workflows/pages.yml` contrôle chaque envoi (vert) et publie depuis `main`. Le site répond depuis le 13/12/2026 : https://floriandaunay.github.io/pokemon-hydrogen/ (page vérifiée, jeu en ligne non testé).
 - Table des accents des textes 4G (`readGen4Messages`), non utilisée pour l'instant.
 - `two-players.ts` a échoué une fois le 12/12 à une étape « le joueur avance » (cause probable : un sauvage sur le chemin, désormais désactivé dans ce test). 4 réussites de suite avant cette correction.
 - Jeu sur un vrai téléphone (tactile simulé seulement, import du pack compris).
@@ -54,4 +55,5 @@
 
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
-- Absents : combats doubles, CT, bruitages et cris, intérieurs des maisons et des 7 autres arènes.
+- Absents : combats doubles, CT, bruitages et cris, intérieurs des maisons.
+- vitest échoue en entier (« reading 'config' ») si le dossier courant est `c:` en minuscule : lancer depuis `C:`.

@@ -2,6 +2,7 @@
 import { drawMap, GROUND } from '../ui/map.tsx';
 import type { Pack } from '../world/assets.ts';
 import { BIOMES, TERRAINS, World, type PropKind } from '../world/map.ts';
+import { drawn } from '../world/tiles.ts';
 import { BUSH, ROCK, TREE } from '../world/terrain.ts';
 import type { Clip, Layer, MapDoc, Picked } from './mapdoc.ts';
 
@@ -31,7 +32,9 @@ export class Painter {
   constructor(pack: Pack, kinds: Record<string, PropKind>, redraw: () => void) { this.pack = pack; this.kinds = kinds; this.redraw = redraw; }
 
   /** Image du pack, ou null tant qu'elle n'est pas chargee. */
-  private image(path: string): HTMLImageElement | null {
+  private image(path: string): HTMLImageElement | HTMLCanvasElement | null {
+    const own = drawn(path.slice(4, -4));
+    if (own) return own;
     const got = this.images.get(path);
     if (got !== undefined) return got?.complete ? got : null;
     if (!this.pack.has(path)) { this.images.set(path, null); return null; }
