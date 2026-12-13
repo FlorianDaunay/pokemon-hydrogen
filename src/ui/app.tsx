@@ -213,7 +213,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {game.trades.session && <TradeView game={game} pack={pack} />}
       {game.meeting && game.remotes.has(game.meeting) && <div class="modal"><div><p><b>{game.remotes.get(game.meeting)!.profile.name}</b></p><div class="row">
         <Meet game={game} id={game.meeting} /><button class="quiet" onClick={() => { game.meeting = null; refresh(); }}>Rien</button></div></div></div>}
-      {game.choice && <div class="modal"><div class="choice">{game.choice.map((c, i) => <button key={c.label} class={i ? '' : 'primary'} autofocus={!i} onClick={() => game.choose(i)}>{c.label}</button>)}</div></div>}
+      {game.choice && <div class="modal"><div class="choice">{game.question && <p>{game.question}</p>}{game.choice.map((c, i) => <button key={c.label} class={i ? '' : 'primary'} autofocus={!i} onClick={() => game.choose(i)}>{c.label}</button>)}</div></div>}
       {game.shop && <ShopView game={game} />}
       {!game.battle && !game.trades.session && game.prompts[0] && <PromptView game={game} pack={pack} prompt={game.prompts[0]} />}
       <div class="fade" data-on={game.fading} />

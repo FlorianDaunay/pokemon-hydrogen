@@ -12,7 +12,7 @@ import { DELTA, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
 import { itemName, monName, speciesName } from '../ui/names.ts';
-import { able, hasRod, remember, useItem, type Prompt, type UseResult } from './bag.ts';
+import { able, hasRod, remember, repels, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
 import { basePp, createMon, dex, heal, learnable } from './mons.ts';
@@ -92,6 +92,9 @@ export class Game {
   private afloat = false;
   /** Actions possibles devant l'eau, au choix du joueur. */
   choice: { label: string; run: () => void }[] | null = null;
+  /** Question posee au-dessus du choix, s'il en faut une. */
+  question = '';
+  private lastRepel = '';
   /** Ligne a l'eau : appelee quand le joueur ferre. */
   private hook: (() => void) | null = null;
   private fishing = false;
@@ -568,6 +571,7 @@ export class Game {
       void this.cast(rod);
       return { text: '' };
     }
+    if (ITEMS[id]?.repel) this.lastRepel = id;
     const r = useItem(this.save, id, this.save.party.find(m => m.uid === uid), move, this.around());
     for (const p of r.prompts ?? []) this.prompts.push(p);
     this.autoLearn();
@@ -689,7 +693,7 @@ export class Game {
     }
     const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : step.kind === 'fall' ? FALL : step.kind === 'climb' ? CLIMB : this.running && !rock ? RUN : this.riding ? SURF : WALK;
     this.go(step.x, step.y, dir, t);
-    if (this.save.flags.repousse > 0 && --this.save.flags.repousse === 0) this.say('Le Repousse ne fait plus effet.');
+    if (this.save.flags.repousse > 0 && --this.save.flags.repousse === 0) this.worn();
     if (Math.random() < 1 / 128) for (const m of this.save.party) befriend(m, 1);
   }
 
@@ -717,6 +721,16 @@ export class Game {
     this.roam.remove(r);
     this.showRoamers();
     this.meetWild(r.mon);
+  }
+
+  /** Le Repousse vient de s'epuiser : on propose d'en reprendre un, s'il en reste. */
+  private worn(): void {
+    const left = repels(this.save, this.lastRepel), text = 'Le Repousse ne fait plus effet.';
+    if (!left.length) return this.say(text);
+    this.held = [];
+    this.question = `${text} En utiliser un autre ?`;
+    this.choice = [...left.map(id => ({ label: `${itemName(id)} (× ${this.save.bag[id]})`, run: () => this.say(this.use(id).text) })), { label: 'Non merci', run: () => undefined }];
+    this.emit();
   }
 
   private go(nx: number, ny: number, dir: Dir, t: number): void {
@@ -767,6 +781,7 @@ export class Game {
   choose(i: number): void {
     const c = this.choice?.[i];
     this.choice = null;
+    this.question = '';
     this.emit();
     c?.run();
   }

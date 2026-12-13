@@ -18,6 +18,10 @@ export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.
 /** Meilleure canne du sac, de 1 a 3, ou 0. */
 export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).filter(id => s.bag[id] > 0).map(id => ITEMS[id]?.rod ?? 0));
 
+/** Repousses du sac, le dernier utilise en premier, puis du plus court au plus long. */
+export const repels = (s: Save, last = ''): string[] => Object.keys(ITEMS).filter(id => ITEMS[id].repel && s.bag[id] > 0)
+  .sort((a, b) => Number(b === last) - Number(a === last) || ITEMS[a].repel! - ITEMS[b].repel!);
+
 const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06' };
 export type Skill = keyof typeof CS;
 /** Sait surfer, remonter une cascade ou plonger : grace a la CS, ou a un Pokemon de l'equipe qui connait l'attaque. */

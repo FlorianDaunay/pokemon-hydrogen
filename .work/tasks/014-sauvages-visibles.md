@@ -7,3 +7,5 @@ Demande de Florian : certains sauvages se promènent autour de leur point d'appa
 `src/world/roam.ts` (règles, testées), affichage dans `game.ts`. 7 au maximum, 4 cases autour du point d'apparition, 2 cases hors des herbes. Propres à chaque joueur. Les rencontres au hasard dans les herbes restent. Suiveurs 494 à 649 fabriqués depuis les sprites de combat de Blanche. Test : `test/e2e/wild.ts`.
 
 Depuis 018 : 12 sauvages au plus, créés en priorité devant le joueur, ceux laissés derrière disparaissent. Chacun reste dans son élément (herbe ou eau).
+
+Repousse épuisé : le jeu propose d'en reprendre un, le dernier utilisé d'abord (`worn` dans `game.ts`).

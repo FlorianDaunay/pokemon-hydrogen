@@ -17,6 +17,28 @@ await page.evaluate(() => (window as any).game.travel({ map: 'atomia', x: 335, y
 await page.waitForFunction(() => (window as any).game.roam.list.length > 0);
 assert.match(await page.locator('.almanac').innerText(), /12 h Jour\s+Été\s+Pluie/);
 
+// Repousse epuise : le jeu propose d'en reprendre un, le dernier utilise d'abord.
+const repel = () => page.evaluate(() => { const g = (window as any).game; return [g.save.flags.repousse ?? 0, g.save.bag.repel ?? 0, g.save.bag.superrepel ?? 0]; });
+const wearOut = async () => { await page.evaluate(() => { (window as any).game.save.flags.repousse = 1; }); for (const k of ['ArrowRight', 'ArrowLeft']) if ((await repel())[0] === 1) await page.keyboard.press(k, { delay: 250 }); };
+await page.evaluate(() => { const g = (window as any).game; g.wander = () => false; Object.assign(g.save.bag, { repel: 1, superrepel: 2 }); g.use('superrepel'); });
+assert.deepEqual(await repel(), [200, 1, 1]);
+await wearOut();
+await page.getByText('En utiliser un autre ?').waitFor();
+await page.waitForTimeout(400);
+await page.screenshot({ path: `${shots}/v0-repousse.png` });
+assert.match(await page.locator('.choice button').first().innerText(), /Superepousse/);
+await page.locator('.choice button').first().click();
+assert.deepEqual(await repel(), [200, 1, 0]);
+await wearOut();
+await page.getByRole('button', { name: 'Non merci' }).click();
+assert.deepEqual(await repel(), [0, 1, 0]);
+await page.evaluate(() => { const g = (window as any).game; delete g.save.bag.repel; });
+await wearOut();
+await page.getByText('Le Repousse ne fait plus effet.').waitFor();
+assert.equal(await page.locator('.choice').count(), 0, 'rien à proposer');
+await page.evaluate(() => { delete (window as any).game.wander; });
+console.log('repousse : relance proposée');
+
 /** Se place a cote d'un sauvage, tourne vers lui. Renvoie son espece. */
 const meet = () => page.evaluate(() => {
   const g = (window as any).game, w = g.world;
