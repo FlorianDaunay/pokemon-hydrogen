@@ -454,11 +454,14 @@ export class Game {
     this.emit();
   }
 
+  /** Trop faible pour s'approcher tant qu'un Repousse fait effet. */
+  private repelled(foe: Mon): boolean { return this.save.flags.repousse > 0 && foe.level < (this.save.party.find(m => m.hp > 0)?.level ?? 0); }
+
   private meetWild(foe = this.wild(), sure = false): void {
     const { hour } = this.around();
     const lead = this.save.party.find(m => m.hp > 0);
     if (!lead) return void this.blackout();
-    if (!sure && this.save.flags.repousse > 0 && foe.level < lead.level) return;
+    if (!sure && this.repelled(foe)) return;
     this.fight(new BattleSession({ kind: 'wild', save: this.save, foes: [foe], hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
   }
 
@@ -703,8 +706,9 @@ export class Game {
     const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random });
     this.showRoamers();
     for (const r of moved) this.roamers.get(r)?.walk(r.x, r.y, r.dir, 0.4);
-    if (touch) this.bump(touch);
-    return !!touch;
+    if (!touch || this.repelled(touch.mon)) return false;
+    this.bump(touch);
+    return true;
   }
 
   private showRoamers(): void {
@@ -716,11 +720,11 @@ export class Game {
     }
   }
 
-  /** Contact avec un sauvage : il quitte la carte et le combat commence. Un Repousse fait fuir les plus faibles. */
+  /** Contact avec un sauvage : il quitte la carte et le combat commence. Avec un Repousse, les plus faibles ne viennent pas, mais le joueur peut toujours aller vers eux. */
   private bump(r: Roamer): void {
     this.roam.remove(r);
     this.showRoamers();
-    this.meetWild(r.mon);
+    this.meetWild(r.mon, true);
   }
 
   /** Le Repousse vient de s'epuiser : on propose d'en reprendre un, s'il en reste. */

@@ -9,3 +9,5 @@ Demande de Florian : certains sauvages se promènent autour de leur point d'appa
 Depuis 018 : 12 sauvages au plus, créés en priorité devant le joueur, ceux laissés derrière disparaissent. Chacun reste dans son élément (herbe ou eau).
 
 Repousse épuisé : le jeu propose d'en reprendre un, le dernier utilisé d'abord (`worn` dans `game.ts`).
+
+Repousse et sauvages visibles : les plus faibles ne viennent plus au contact, mais marcher sur l'un d'eux lance toujours le combat (avant, il disparaissait).

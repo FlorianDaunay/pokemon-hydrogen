@@ -60,7 +60,8 @@ const flee = async () => {
     await page.waitForTimeout(50);
   }
 };
-// 1. Le joueur marche sur un sauvage : c'est bien lui qu'on affronte, sous la pluie.
+// 1. Le joueur marche sur un sauvage : c'est bien lui qu'on affronte, sous la pluie, meme avec un Repousse et une equipe bien plus forte.
+await page.evaluate(() => { const g = (window as any).game; g.save.flags.repousse = 50; g.save.party[0].level = 90; });
 const { species, key } = await meet();
 await page.keyboard.down(key);
 await page.locator('.battle').waitFor({ timeout: 5000 });
@@ -72,7 +73,9 @@ await page.screenshot({ path: `${shots}/v1-combat.png` });
 await page.evaluate(() => { (window as any).game.save.party.forEach((m: any) => { m.hp = 99; }); });
 await flee();
 
-// 2. Le sauvage marche sur le joueur.
+// 2. Le sauvage marche sur le joueur, sauf s'il est tenu a distance par le Repousse.
+assert.equal(await page.evaluate(() => { const g = (window as any).game; return g.repelled({ level: 5 }) && !g.repelled({ level: 95 }); }), true);
+await page.evaluate(() => { delete (window as any).game.save.flags.repousse; });
 await page.evaluate(() => { const g = (window as any).game; g.save.party.forEach((m: any) => { m.hp = Math.max(1, m.hp); }); return g.travel({ map: 'atomia', x: 335, y: 232, dir: 'down' }); });
 await page.waitForFunction(() => (window as any).game.roam.list.length > 0);
 await meet();
