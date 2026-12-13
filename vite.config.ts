@@ -17,7 +17,7 @@ const localPack: Plugin = {
 };
 
 /** Fichiers que l'editeur peut lire et ecrire. */
-const EDITABLE = /^(trainers|encounters|maps\/[a-z0-9-]+)\.json$/;
+const EDITABLE = /^(trainers|encounters|characters|maps\/[a-z0-9-]+)\.json$/;
 const COPIES = 'packs/copies';
 const same = (f: string) => path.resolve(f).replaceAll('\\', '/').toLowerCase();
 const saved = new Map<string, number>();

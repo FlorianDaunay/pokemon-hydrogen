@@ -9,8 +9,8 @@
           "=f=q=tt=h=f=",
           "ppp..BB...UU",
           "ppp.......UU",
-          "............",
-          ".MM..1......",
+          "...3........",
+          ".MM..1...4..",
           ".MM.......2.",
           "I....E.....b"
         ],
@@ -18,13 +18,15 @@
           "p": "poele"
         },
         "people": [
-          {"char":"pl17","dir":"down","say":["Entre, entre, et ferme vite ! Je garde la maison en attendant que la petite revienne. Elle a quitté Aurore il y a bien longtemps.","C’était l’hiver des grands froids. Trois semaines sans chauffage, et la neige jusqu’au toit. Elle avait onze ans. Son petit frère, quatre.","Je rallume le poêle tous les soirs. On ne sait jamais."]},
-          {"pokemon":"snover","dir":"left","say":["Blizzi : Bliii...","Il se tient aussi loin du poêle que possible."]}
+          {"char":"pl17","dir":"down","script":[{"if":{"flag":"noyau.fin"},"then":[{"say":"Elle est rentrée hier soir, sans bagage. Elle a posé la main sur la porte, et elle est restée là une bonne minute."},{"say":"Les quatre autres sont arrivés derrière, avec beaucoup trop de bagages. La maison n’avait plus fait ce bruit depuis cet hiver-là."},{"say":"On a ouvert les volets. Il faisait moins froid que je croyais."}],"else":[{"say":"Entre, entre, et ferme vite ! Je garde la maison en attendant que les enfants reviennent. Ils ont quitté Aurore il y a bien longtemps."},{"say":"C’était l’hiver des grands froids. Trois semaines sans chauffage, et la neige jusqu’au toit. Ils étaient cinq. Celle du milieu avait onze ans. Le petit dernier, quatre."},{"say":"On a bien cru le perdre. Elle l’a gardé contre elle jusqu’au redoux. Au printemps, ils sont partis tous ensemble."},{"say":"Je rallume le poêle tous les soirs. On ne sait jamais."}]}]},
+          {"pokemon":"snover","dir":"left","say":["Blizzi : Bliii...","Il se tient aussi loin du poêle que possible."]},
+          {"char":"uranie","dir":"up","when":{"flag":"noyau.fin"},"script":[{"say":"Le poêle tire mal. Il a toujours mal tiré."},{"if":{"flag":"qg.larve"},"then":[{"say":"J’ai éteint la veilleuse, cette nuit. Juste une heure, pour voir."},{"say":"Il ne s’est rien passé. J’ai regardé la neige tomber."}],"else":[{"say":"Tu es parti si vite. Tiens. Elle a éclos en bas, la semaine où nous avons démarré. Garde-la au chaud."},{"set":"qg.larve"},{"mon":"larvesta","level":45}]}]},
+          {"char":"plutarque","dir":"left","when":{"flag":"noyau.fin"},"say":["{joueur} ! J’ai rendu mon uniforme. Enfin, je le porte encore, il est confortable.","Demain, je pars faire les Arènes. Je me suis demandé ce que tu ferais à ma place. Tu aurais déjà fait ton sac.","Alors j’ai fait mon sac. Les autres viennent m’accompagner jusqu’au bout du village. Rico pleure déjà."]}
         ],
         "looks": {
           "p": ["Le poêle ronfle. C’est le seul de la maison. On a du mal à imaginer qu’il ait un jour suffi."],
-          "q": ["Deux enfants dans la neige. La grande a donné son manteau au petit. Elle sourit, les lèvres bleues."],
-          "b": ["Des marques au crayon sur le montant. Deux prénoms, effacés par le temps.","L’une monte jusqu’à onze ans. L’autre s’arrête à quatre."]
+          "q": ["Cinq enfants dans la neige. Celle du milieu a donné son manteau au plus petit. Elle sourit, les lèvres bleues."],
+          "b": ["Des marques au crayon sur le montant. Cinq prénoms, effacés par le temps.","Elles s’arrêtent toutes le même hiver. La plus basse : quatre ans."]
         }
       },
       "1": {
@@ -45,7 +47,7 @@
           {"find":"icestone"}
         ],
         "looks": {
-          "l": ["Deux petits lits. Les couvertures de l’un sont toutes sur l’autre."],
+          "l": ["Deux lits pour cinq enfants. Toutes les couvertures sont du même côté, à la place du plus petit."],
           "m": ["Un cahier d’école, ouvert à la dernière page.","« Quand je serai grande, je fabriquerai une lumière qui ne s’éteint jamais. Plus personne n’aura froid. Jamais. »"],
           "o": ["Une peluche toute ronde, rapiécée cent fois. Personne n’a eu le cœur de la ranger."],
           "J": ["Une lampe démontée, puis remontée. Elle marche encore."]

@@ -103,3 +103,23 @@ body { background: #e9eee8; font-size: 15px; }
 .problems { margin: 0 0 1rem; padding: .6rem .8rem .6rem 1.8rem; background: #fff; border: 2px solid #d98000; border-radius: 6px; }
 .moncard.big header label { display: block; flex: 0 1 12rem; }
 .moncard.big header label input { width: 100%; }
+
+.person { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: .5rem 1.5rem; align-items: start; align-content: start; }
+.person > p { grid-column: 1 / -1; margin: 0; }
+.person > aside { position: sticky; top: 0; display: grid; gap: .6rem; }
+.person > aside > button { justify-content: center; text-align: center; }
+.stage { display: grid; justify-items: center; background: #cfe0cf; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
+.views { display: flex; gap: .2rem; }
+.views figure { margin: 0; text-align: center; font-size: .75rem; }
+.views .sprite { width: 56px; }
+.part { border-top: 1px solid var(--line); padding: .5rem 0 .7rem; }
+.part header { display: flex; align-items: center; gap: 1rem; margin-bottom: .3rem; }
+.part h3 { margin: 0; min-width: 9rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .3rem; }
+.editor .choices button { width: 6.2rem; padding: .2rem; display: flex; flex-direction: column; align-items: center; }
+.choices small { line-height: 1.15; }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.editor .swatches button { width: 2rem; height: 2rem; min-height: 0; padding: 0; }
+.editor .swatches button[aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.swatches label { display: flex; align-items: center; gap: .4rem; margin-left: .6rem; }
+.editor .swatches input { width: 3rem; height: 2rem; padding: 1px; }

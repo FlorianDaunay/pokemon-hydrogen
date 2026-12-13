@@ -127,7 +127,7 @@ function explore(map: GameMap, room: Room): { goals: boolean[]; stuck: number; s
 describe('maisons et immeubles', () => {
   const rooms = Object.values(MAPS).filter(m => m.house), TALL = new Set(['plante', 'plante-fleurie', 'distributeur', 'rayon', 'statue', 'borne', 'armoire', 'bibliotheque', 'etagere', 'buffet', 'vaisselier', 'frigo', 'machine-bleue', 'appareil', 'serveur', 'chevet', 'colonne', 'arcade']);
   it('chaque bâtiment a une porte dans Atomia, et chaque porte un bâtiment', () => {
-    const doors = MAPS.atomia.props.filter(p => KINDS[p.model].interior === 'maison').map(p => p.id);
+    const doors = outdoors.flatMap(m => m.props).filter(p => KINDS[p.model].interior === 'maison').map(p => p.id);
     expect(new Set(doors).size).toBe(doors.length);
     expect([...doors].sort()).toEqual(Object.keys(BUILDINGS).sort());
     expect(rooms.length).toBeGreaterThan(doors.length);
@@ -135,9 +135,9 @@ describe('maisons et immeubles', () => {
   it('on peut parler à chacun, ramasser chaque objet, examiner chaque meuble et emprunter chaque escalier', () => {
     const hidden: string[] = [];
     for (const m of rooms) {
-      const w = new World(m, KINDS), busy = new Set(m.npcs.map(n => `${n.x},${n.y}`)), s = m.spawns[0], seen = reachable(w, s.x, s.y, (x, y) => busy.has(`${x},${y}`));
+      const w = new World(m, KINDS), busy = new Set(m.npcs.filter(n => n.char !== 'porte').map(n => `${n.x},${n.y}`)), s = m.spawns[0], seen = reachable(w, s.x, s.y, (x, y) => busy.has(`${x},${y}`));
       const at = (x: number, y: number) => !!seen[y * m.width + x], near = (x: number, y: number) => DIRS.some(d => at(x + DELTA[d][0], y + DELTA[d][1]));
-      expect(busy.size, m.id).toBe(m.npcs.length);
+      expect(new Set(m.npcs.map(n => `${n.x},${n.y}`)).size, m.id).toBe(m.npcs.length);
       if (!w.open(s.x, s.y) || busy.has(`${s.x},${s.y}`)) { hidden.push(`${m.id} : entrée`); continue; }
       for (const n of m.npcs) if (!w.open(n.x, n.y) || !near(n.x, n.y)) hidden.push(n.id);
       for (const p of m.props) {
@@ -253,6 +253,13 @@ describe('arènes', () => {
     const boss = map.npcs.find(n => n.id === 'champion')!;
     expect(reachable(new World(map, KINDS), boss.x, boss.y + 1, (x, y) => y >= from[1])[(from[1] - 1) * map.width + from[0]]).toBeTruthy();
     expect(total).toBeGreaterThan(40);
+  }, 120_000);
+  it('quartier général : l’arc du laboratoire ouvre la grille, et on peut toujours ressortir', () => {
+    const lab = MAPS['qg/-2'], map = { ...lab, npcs: lab.npcs.map(n => ({ ...n, sight: undefined })) }, g = map.gates![0], s = map.spawns[0];
+    const { clean, stuck } = survey(map, [s.x, s.y], (x, y) => x === g.x && y === g.y);
+    expect(clean).toBeGreaterThan(15);
+    expect(clean).toBeLessThan(120);
+    expect(stuck).toBe(0);
   }, 120_000);
   it('alluvial : chaque parterre a une solution, et l’arène se finit sans combattre', () => {
     const map = MAPS['arene-alluvial'], w = new World(map, KINDS), p = new Puzzle(w), W = map.width, boss = map.npcs.find(n => n.id === 'champion')!, door = map.exits![0];

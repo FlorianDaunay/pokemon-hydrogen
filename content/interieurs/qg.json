@@ -1,0 +1,284 @@
+{
+  "qg": {
+    "name": "Quartier général",
+    "floors": {
+      "0": {
+        "name": "Quartier général, hall",
+        "floor": "metal",
+        "floor2": "moquette-grise",
+        "wall": "acier",
+        "rows": [
+          "====ee=AA=ee====",
+          "I....o....o....I",
+          "................",
+          "=======4========",
+          ".1,,,,,,,,,,,,..",
+          "..,,,,,,,,,,,,..",
+          ".5,,,,,,,,,,,,..",
+          "aaa..........SS.",
+          "..2.........3...",
+          "I......E.......I"
+        ],
+        "people": [
+          {"foe":"qg-cobalt","dir":"right","sight":{"range":8}},
+          {"foe":"qg-photon","dir":"right","sight":{"range":4}},
+          {"foe":"qg-neutrine","dir":"left","sight":{"range":4,"turns":["left","up"]}},
+          {"door":{"flag":"battu.qg-cobalt"},"say":["Porte blindée. « Accès sur ordre du capitaine Cobalt. Aucune exception. Même pour lui. »"]},
+          {"char":"atomic-sbire-f","dir":"down","say":["Atomic Énergie, bonjour. Vous avez rendez-vous avec la fin du froid ?","Je plaisante. Personne n’a jamais rendez-vous. Personne n’est jamais venu."]}
+        ],
+        "looks": {
+          "e": ["« Nouveaux arrivés : posez vos peurs au vestiaire. Gardez votre manteau, le chauffage est pour les autres. »"],
+          "o": ["« Température extérieure : 4 degrés. Foyers chauffés : 40 312. Sources disponibles : 61. »","Le dernier nombre vient de passer à 60."],
+          "S": ["Un canapé jamais utilisé. Il y a encore l’étiquette."]
+        }
+      },
+      "-1": {
+        "name": "Quartier général, dortoirs",
+        "floor": "beton",
+        "wall": "acier",
+        "rows": [
+          "=AA====h==q=====h===",
+          "....=ll.ll.ll.nn..CC",
+          "....=ll.ll.ll.nn....",
+          "....=...............",
+          ".......1.......2....",
+          "=..=====.===========",
+          "F.KK..=..........MM.",
+          "......=.mm.mm....MM.",
+          "...3........4.......",
+          "......=.mm.mm......5",
+          "I.P...=..........DD."
+        ],
+        "keys": {
+          "n": "lit-bleu"
+        },
+        "people": [
+          {"char":"atomic-sbire-f","dir":"down","say":["Je suis de repos. Alors je ne t’ai pas vu, et toi, tu n’as pas vu mon pyjama.","On nous avait promis un métier qui tient chaud aux gens. Au début, c’était vrai."]},
+          {"id":"qg.neo","char":"neo","dir":"down","script":[{"say":"Tu as réussi à entrer ! Viens là, tes Pokémon tiennent à peine debout."},{"heal":true},{"say":"Voilà. Reviens quand tu veux, je ne bouge pas."},{"if":{"flag":"qg.couverte"},"then":[{"say":"C’est vrai, alors ? Elle dort ? Je crois que je vais dormir aussi. Trois jours de suite."}],"else":[{"if":{"flag":"qg.couverture"},"then":[{"say":"Irida demande une couverture pour la machine. Toutes les semaines. Personne n’ose lui dire que les machines n’ont pas froid."},{"say":"Sauf que cette machine-là, moi, je l’ai vue trembler."}],"else":[{"say":"Le code du réacteur est coupé en deux. Pluto garde une moitié au laboratoire, Rico l’autre aux archives."},{"say":"Irida ne confie ça qu’à ses frères et sœurs. Eh oui, les quatre lieutenants ! Ça surprend tout le monde."},{"say":"Prends une couverture en descendant. Celle du dernier lit. Je ne sais pas te dire pourquoi."}]}]}]},
+          {"foe":"qg-iodie","dir":"right","sight":{"range":2}},
+          {"duel":"qg-kaon","dir":"left","say":["La cantine, c’est terrain neutre. Enfin, sauf si tu touches à mon dessert."],"ask":"Tu as touché à mon dessert ?","no":"C’est bien ce que je pensais. Bon appétit."},
+          {"foe":"qg-polona","dir":"left","sight":{"range":5}}
+        ],
+        "looks": {
+          "l": ["Un lit au carré. Sous l’oreiller, une lettre qui commence par « Maman, je ne peux pas te dire où je travaille »."],
+          "n": [{"if":{"flag":"qg.couverture"},"then":[{"say":"Le lit est nu. C’est la couverture la plus lourde du dortoir que tu portes."}],"else":[{"say":"Une couverture épaisse, pliée avec soin. Une étiquette : « Pour elle. 4e demande. »"},{"say":"{joueur} prend la couverture."},{"set":"qg.couverture"}]}],
+          "h": ["Elle est à l’heure. Cobalt la règle chaque matin."],
+          "q": ["La photo de l’équipe au complet. Au centre, une femme en manteau clair. C’est la seule qui ne sourit pas, et la seule qui regarde les autres.","Les quatre lieutenants l’entourent. Ils ont tous la même mèche bleue qu’elle."],
+          "F": ["Quarante boîtes de restes, étiquetées par ordre alphabétique. Iodie ne jette rien."],
+          "K": ["Une marmite énorme. « Soupe du jour : hier. »"],
+          "D": ["Deux distributeurs. Boissons chaudes uniquement."]
+        }
+      },
+      "-2": {
+        "name": "Quartier général, laboratoire",
+        "floor": "carrelage",
+        "floor2": "metal",
+        "wall": "acier",
+        "rows": [
+          "=AA==ee==NNN==ee==",
+          "..............2...",
+          "..................",
+          "..................",
+          ".........1........",
+          "..................",
+          "..................",
+          "=========.========",
+          "gg.........ss...gg",
+          "gg.......3.ss...gg",
+          "....4.........vv..",
+          "I.............vv.I"
+        ],
+        "keys": {
+          "g": "machine-bleue",
+          "s": "sphere",
+          "v": "appareil"
+        },
+        "people": [
+          {"foe":"qg-strontian","dir":"down","sight":{"range":2}},
+          {"foe":"qg-muon","dir":"left","sight":{"range":5,"turns":["left","down"]}},
+          {"foe":"qg-plutarque","dir":"up","sight":{"range":2},"when":{"not":{"flag":"noyau.fin"}}},
+          {"pokemon":"voltorb","dir":"down","say":["Voltorbe : ...","Voltorbe dort, un fil sur la tempe. Le fil n’est plus relié à rien. Quelqu’un l’a débranché en cachette."]}
+        ],
+        "works": {
+          "arcs": [
+            {
+              "x": 0,
+              "y": 5,
+              "dir": "right"
+            }
+          ],
+          "coils": [
+            {
+              "x": 6,
+              "y": 5,
+              "tilt": "\\"
+            },
+            {
+              "x": 6,
+              "y": 2,
+              "tilt": "\\"
+            },
+            {
+              "x": 12,
+              "y": 2,
+              "tilt": "/"
+            },
+            {
+              "x": 12,
+              "y": 5,
+              "tilt": "/"
+            }
+          ],
+          "sinks": [
+            {
+              "x": 17,
+              "y": 5,
+              "id": "labo"
+            }
+          ],
+          "gates": [
+            {
+              "x": 9,
+              "y": 7,
+              "id": "labo"
+            }
+          ]
+        },
+        "looks": {
+          "N": ["« Règle du labo : l’arc suit les miroirs. Amenez-le au récepteur, la grille se lève. »","« Ne jamais se tenir sur son chemin. Merci, Strontian. »"],
+          "e": ["« Essai 611. La source s’endort au bout de quarante minutes. Rendement : excellent. Réveil : aucun. »"],
+          "s": ["Une goutte de lumière, dans une sphère. Elle se colle au verre, du côté de ta main."],
+          "g": ["La machine vibre doucement. Elle est tiède comme un Pokémon endormi."],
+          "v": ["L’aiguille pointe vers le bas. Vers le réacteur."]
+        },
+        "needs": {
+          "flag": "battu.qg-polona"
+        },
+        "refuse": "L’ascenseur demande l’accord de la sécurité. La lieutenante Pola surveille la cantine, au premier sous-sol."
+      },
+      "-3": {
+        "name": "Quartier général, archives",
+        "floor": "moquette-grise",
+        "wall": "acier",
+        "rows": [
+          "=AA==ee=cc====ee==",
+          ".......2..........",
+          "..sssss.sssss.ss..",
+          "..................",
+          ".............3....",
+          "..ssss.ssssss.ss..",
+          ".................1",
+          "=============5====",
+          "BB.OO...OO......BB",
+          "..................",
+          "I............4...I"
+        ],
+        "keys": {
+          "s": "serveur"
+        },
+        "people": [
+          {"foe":"qg-beryl","dir":"left","sight":{"range":7}},
+          {"foe":"qg-boson","dir":"down","sight":{"range":4,"turns":["down","left","right"]}},
+          {"foe":"qg-lepton","dir":"left","sight":{"range":4,"turns":["left","down","right"]}},
+          {"foe":"qg-americo","dir":"up","sight":{"range":2}},
+          {"door":{"flag":"battu.qg-beryl"},"say":["Porte blindée. « Salle de direction. Demander à Béryl. Béryl dira non. »"]}
+        ],
+        "looks": {
+          "s": ["Le serveur ronronne. « Dossiers des sources : 2 204. Dossiers du personnel : 60. »"],
+          "O": ["Un enregistrement, sans date. « Ils étaient des centaines à Isotopia, et ils ont choisi d’avoir froid. Moi, je n’ai pas pu choisir. »"],
+          "c": ["Une carte du Cratère en coupe. Tout en bas, sous le réacteur, quelqu’un a écrit au crayon : « Elle est née ici. »"],
+          "B": ["« Rapports d’Isotopia, copie intégrale. » La dernière page manque. Une note : « Béryl, où est la dernière page ? — I. »","Dessous, une autre écriture : « Je ne l’ai jamais retrouvée, madame. » C’est faux : elle est pliée dans la couverture du dossier.","« Laisse-la dormir. Et garde une couverture pour les autres. »"]
+        },
+        "needs": {
+          "flag": "battu.qg-polona"
+        },
+        "refuse": "L’ascenseur demande l’accord de la sécurité. La lieutenante Pola surveille la cantine, au premier sous-sol."
+      },
+      "-4": {
+        "name": "Quartier général, réacteur",
+        "floor": "metal",
+        "wall": "nuit",
+        "rows": [
+          "====ee=====ee====",
+          "gg.............gg",
+          "gg.............gg",
+          ".....uu.1.uu.....",
+          ".....uu...uu.....",
+          "..ttt.......jj...",
+          "..ttt.......jj...",
+          "........2........",
+          ".................",
+          "    .............",
+          "=AA=====4========",
+          "............3....",
+          ".................",
+          "..oo............."
+        ],
+        "keys": {
+          "g": "machine-bleue",
+          "u": "cristal-ambre",
+          "t": "pupitre",
+          "j": "barils"
+        },
+        "needs": {
+          "all": [
+            {
+              "flag": "qg.code1"
+            },
+            {
+              "flag": "qg.code2"
+            }
+          ]
+        },
+        "refuse": "Niveau moins quatre : l’ascenseur demande un code en deux moitiés. L’une est au laboratoire, l’autre aux archives.",
+        "people": [
+          {"id":"qg.coeur","pokemon":"volcarona","dir":"down","script":[{"if":{"flag":"qg.couverte"},"then":[{"say":"Elle dort. Sous la couverture, la lumière est devenue toute petite. Bleue, presque."}],"else":[{"if":{"flag":"qg.fin"},"then":[{"if":{"flag":"qg.couverture"},"then":[{"say":"La lumière tremble. Ce n’est pas une machine. Ce n’est même pas une lumière."},{"say":"C’est quelqu’un qui a froid, depuis mille ans, et qui prend la chaleur où elle passe."},{"say":"{joueur} pose la couverture sur ses ailes."},{"say":"Pyrax : ..."},{"say":"Le ronflement du réacteur baisse. Puis s’arrête. Personne n’avait jamais entendu ce silence."},{"set":"qg.couverte"}],"else":[{"say":"La lumière tremble. Elle se penche vers toi, comme si tu étais un poêle."},{"say":"Il lui faudrait une couverture. Il y en avait au dortoir, au premier sous-sol."}]}],"else":[{"say":"Une chaleur immense. Tes Pokémon reculent d’un pas, puis avancent de deux."}]}]}]},
+          {"id":"qg.uranie","foe":"qg-uranie","dir":"down","sight":{"range":2},"when":{"not":{"flag":"noyau.fin"}},"script":[{"if":{"flag":"battu.qg-uranie"},"then":[{"if":{"flag":"qg.couverte"},"then":[{"if":{"flag":"qg.larve"},"then":[{"say":"Va prévenir les gens. Dis-leur que les radiateurs seront froids demain. Dis-leur que c’est moi."},{"say":"Et dis-leur de rester ensemble. Ça tient chaud. J’avais oublié."}],"else":[{"say":"Une couverture. Trois fois, je l’ai demandée. Je n’ai jamais osé la poser moi-même."},{"say":"J’aurais dû le savoir mieux que personne. Ce n’était pas la lumière qu’il fallait laisser allumée."},{"say":"Tiens. Elle a éclos ici, la semaine où nous avons démarré. Personne ne l’a branchée à rien, je te le jure. Garde-la au chaud."},{"set":"qg.larve"},{"mon":"larvesta","level":45}]}],"else":[{"say":"Éteins-la, si tu sais comment. Moi, j’ai essayé tous les boutons. Aucun ne dit « pardon »."},{"say":"Elle frissonne, regarde. Toutes les nuits à la même heure."}]}],"else":[{"say":"Dix ans que je n’avais pas vu quelqu’un arriver ici sans y être obligé."},{"say":"Tu viens éteindre. Alors réponds-moi : cette nuit, il va neiger sur Aurore. Quarante mille maisons. Laquelle tu éteins en premier ?"},{"say":"Moi, j’ai déjà connu une maison éteinte. Je ne laisserai personne recommencer."},{"battle":"qg-uranie","win":[{"say":"...Tu avais raison de ne pas répondre."},{"say":"Je voulais une lumière qui ne s’éteint jamais. Je n’ai pas voulu voir ce qu’elle mangeait."},{"set":"qg.fin"}]}]}]},
+          {"foe":"qg-thora","dir":"left","sight":{"range":6}},
+          {"door":{"flag":"battu.qg-thora"},"say":["Porte blindée. Elle est chaude au toucher. « RÉACTEUR. Manteau interdit au-delà de cette limite. »"]}
+        ],
+        "works": {
+          "lamps": [
+            {
+              "x": 8,
+              "y": 3,
+              "r": 150
+            },
+            {
+              "x": 1,
+              "y": 11,
+              "r": 60
+            },
+            {
+              "x": 8,
+              "y": 11,
+              "r": 70
+            },
+            {
+              "x": 2,
+              "y": 13,
+              "r": 45
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "r": 40
+            },
+            {
+              "x": 12,
+              "y": 0,
+              "r": 40
+            }
+          ]
+        },
+        "looks": {
+          "u": ["Le cristal est brûlant d’un côté, glacé de l’autre."],
+          "g": ["« Essai 1 : réussi. » La même étiquette, recopiée à la main sur chaque machine, d’une écriture d’écolière."],
+          "t": ["Cent boutons. Un seul est usé : « Plus. »","Un post-it, tout en bas : « La nuit, baisser un peu. Elle dort mal. »"],
+          "o": ["« Sources en cours : 0. » Tu clignes des yeux. Quelqu’un vient de toutes les débrancher."],
+          "j": ["Des barils vides. « Atomic Énergie, votre chaleur, notre métier. »"]
+        }
+      }
+    }
+  }
+}

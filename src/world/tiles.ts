@@ -256,6 +256,24 @@ export const TILES: Record<string, Tile> = {
   abime: tile(96, 96, abyss),
   'dalle-lune': seal(true, false), 'dalle-lune-prise': seal(true, true), 'dalle-nuit': seal(false, false), 'dalle-nuit-prise': seal(false, true),
   grille: art(IRON, ['.......b........', '......bBb.......', '.......b........', '.kkkkkkkkkkkkkk.', '.kmmmmmmmmmmmMk.', '.kkkkkkkkkkkkkk.', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kMk.kMk.kMk...', '.kkkkkkkkkkkkkk.', '.kmmmmbBbmmmmMk.', '.kkkkkkbkkkkkkk.', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kMk.kMk.kMk...', '..kMk.kMk.kMk...', '.kkkkkkkkkkkkkk.', '.kMMMMMMMMMMMMk.', '.kkkkkkkkkkkkkk.']),
+  // Porte blindee du quartier general : deux battants, une bande orange et un voyant rouge.
+  'porte-blindee': tile(16, 24, (x, y) => x === 0 || x === 15 || y === 0 || y === 23 ? 0x171a24 : y < 4 ? (x > 5 && x < 10 && y > 0 ? (y === 2 ? 0xff6a5a : 0xc8322e) : 0x4a5266) : x === 7 || x === 8 ? 0x1c202c : y === 4 || y === 22 ? 0x2c3242 : y > 11 && y < 16 ? ((x + y) % 6 < 3 ? 0xf08a2c : 0x262a38) : x === 1 || x === 9 ? 0xa5b0c6 : x === 6 || x === 14 ? 0x59637a : 0x7a86a0),
+  /** Entree du quartier general, creusee dans la roche : porte ronde, anneau orange et atome. */
+  'porte-qg': tile(64, 56, (x, y) => {
+    const dx = x - 31.5, dy = y - 31, d = Math.hypot(dx, dy);
+    if (d > 30.5 && y < 31) return null;
+    if (Math.abs(dx) > 30) return null;
+    const inside = y >= 31 ? Math.abs(dx) : d;
+    if (inside > 28) return 0x171a24;
+    if (inside > 22) return Math.floor((Math.atan2(dy, dx) + 4) * 5) % 2 ? 0x5a647c : 0x434b60;
+    if (inside > 20) return 0xf08a2c;
+    if (Math.abs(dx) < 1) return 0x171a24;
+    const a = [0, 1, 2].some(i => { const t = i * Math.PI / 3, u = dx * Math.cos(t) + (dy - 2) * Math.sin(t), v = -dx * Math.sin(t) + (dy - 2) * Math.cos(t), r = Math.hypot(u / 14, v / 5); return r > 0.84 && r < 1.08; });
+    if (Math.hypot(dx, dy - 2) < 2.6 || a) return 0xf6b45a;
+    return y % 12 === 0 ? 0x252a38 : y % 12 === 1 ? 0x8792aa : 0x6a7690;
+  }),
+  // Recepteur du laboratoire : eteint, puis allume.
+  recepteur: socket(false), 'recepteur-allume': socket(true),
   cierge: art(CANDLE, ['...f........f...', '..fF...ff...Ff..', '..FF..fFFf..FF..', '...F...FF...F...', '..ww...ww...ww..', '..wW...wW...wW..', '..wW...wW...wW..', '..kkk..wW..kkk..', '...mk..wW..km...', '...mmkkkkkkmm...', '....mmmmmmmm....', '.......mM.......', '.......mM.......', '.......mM.......', '.......mM.......', '.......mM.......', '.......mM.......', '.....kmmMMk.....', '....kkkkkkkk....']),
 };
 
@@ -273,6 +291,13 @@ function hearth(lit: boolean): Tile {
     const h = 11 - y, w = 5.5 - h * 0.45 + Math.sin(y * 1.3) * 0.8, d = Math.abs(x - 7.5 - Math.sin(y * 0.8));
     if (!lit) return h < 3 && d < 5 ? (rnd(x, y, 38) > 0.6 ? 0x4a4250 : 0x332c3a) : null;
     return d > w ? null : d < w * 0.35 ? 0xfff6b0 : d < w * 0.7 ? 0xffb938 : 0xf0541c;
+  });
+}
+/** Recepteur electrique : une boite et son voyant. */
+function socket(lit: boolean): Tile {
+  return tile(16, 20, (x, y) => {
+    if (y < 8) { const d = Math.hypot(x - 7.5, y - 5); return d < 2 ? (lit ? 0xf4fff0 : 0x5a3038) : d < 3.6 ? (lit ? 0x6ae08a : 0x8a3238) : d < 4.6 ? 0x1c202c : null; }
+    return x < 1 || x > 14 ? null : y === 8 || y > 18 || x === 1 || x === 14 ? 0x1c202c : y === 9 ? 0xb8c4d8 : y > 12 && y < 16 && x > 4 && x < 11 ? (lit ? 0x9af0b0 : 0x30364a) : x < 4 ? 0x95a2ba : 0x6a7690;
   });
 }
 /** Eclair qui se raccorde d'une case a l'autre. */

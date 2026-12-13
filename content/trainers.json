@@ -5254,9 +5254,9 @@
  },
  {
   "id": "atomic-route2",
-  "name": "???",
+  "name": "Quark",
   "class": "Sbire Atomic",
-  "char": "template",
+  "char": "atomic-sbire-h",
   "money": 36,
   "lines": {
    "intro": "Ce capteur ? Quel capteur ? Dégage, gamin !",
@@ -5312,9 +5312,9 @@
  },
  {
   "id": "atomic-route6",
-  "name": "???",
+  "name": "Pion",
   "class": "Sbire Atomic",
-  "char": "template",
+  "char": "atomic-sbire-h",
   "money": 36,
   "lines": {
    "intro": "Encore un curieux. La boss a dit : pas de témoins. Enfin, pas trop.",
@@ -5370,9 +5370,9 @@
  },
  {
   "id": "atomic-metropole",
-  "name": "???",
+  "name": "Gluonne",
   "class": "Sbire Atomic",
-  "char": "template",
+  "char": "atomic-sbire-f",
   "money": 36,
   "lines": {
    "intro": "L’énergie, c’est l’avenir. Et l’avenir nous appartient !",
@@ -5427,9 +5427,9 @@
  },
  {
   "id": "atomic-lieutenante",
-  "name": "???",
+  "name": "Thora",
   "class": "Lieutenante Atomic",
-  "char": "template",
+  "char": "thora",
   "money": 90,
   "lines": {
    "intro": "C’est toi qui fais pleurer mes sbires ? Tu sais au moins ce que tu protèges ? Des villes qui ont froid, des usines à l’arrêt. Nous, nous avons la solution.",
@@ -6129,9 +6129,9 @@
  },
  {
   "id": "atomic-isotopia",
-  "name": "???",
+  "name": "Césaire",
   "class": "Capitaine Atomic",
-  "char": "template",
+  "char": "cesaire",
   "money": 70,
   "lines": {
    "intro": "Ces ruines appartiennent à la Team Atomic. Les anciens savaient. Nous allons finir leur travail !",
@@ -6196,9 +6196,9 @@
  },
  {
   "id": "atomic-alkali",
-  "name": "???",
+  "name": "Rubidia",
   "class": "Capitaine Atomic",
-  "char": "template",
+  "char": "rubidia",
   "money": 70,
   "lines": {
    "intro": "Ces pompes refroidissent quelque chose que tu ne veux pas voir exploser. Alors, recule.",
@@ -6248,12 +6248,12 @@
       "moves": []
      },
      {
-      "species": "magmortar",
+      "species": "camerupt",
       "level": 50,
       "moves": []
      },
      {
-      "species": "camerupt",
+      "species": "magmortar",
       "level": 51,
       "moves": []
      }
@@ -9061,6 +9061,1160 @@
       "species": "steelix",
       "level": 45,
       "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-garde",
+  "name": "Baryon",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-h",
+  "money": 40,
+  "lines": {
+   "intro": "Cette carte... C’est celle de Néo ! Alors c’est vrai, il nous a lâchés. Et toi, tu ne passes pas !",
+   "lose": "J’ai ouvert la porte en tombant dessus. Ne le dis à personne.",
+   "after": "Je n’ai rien vu. Encore."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "muk",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "muk",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-photon",
+  "name": "Photon",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-h",
+  "money": 40,
+  "lines": {
+   "intro": "Intrus ! Je répète : intrus ! ... La radio est en panne, mais j’ai bien répété.",
+   "lose": "Je vais le signaler. À pied.",
+   "after": "La radio marche. C’est moi qui ne savais pas l’allumer."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "golbat",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "magneton",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-neutrine",
+  "name": "Neutrine",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-f",
+  "money": 40,
+  "lines": {
+   "intro": "Je traverse les murs, moi. Enfin, les portes. Enfin, quand elles sont ouvertes.",
+   "lose": "Je suis passée à côté de ce combat.",
+   "after": "Personne ne me remarque jamais. C’est mon talent."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "haunter",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "electabuzz",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "gengar",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-cobalt",
+  "name": "Cobalt",
+  "class": "Capitaine Atomic",
+  "char": "cobalt",
+  "money": 75,
+  "lines": {
+   "intro": "14 h 02. Intrusion dans le hall. 14 h 03 : intrusion terminée. J’aime quand le planning est respecté.",
+   "lose": "14 h 07. Le planning... n’est plus respecté.",
+   "after": "J’ai noté ta victoire. Colonne « imprévus ». Elle était vide."
+  },
+  "win": [
+   {
+    "find": "maxpotion",
+    "count": 2
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "bisharp",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "klinklang",
+      "level": 52,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "bisharp",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "ferrothorn",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "klinklang",
+      "level": 59,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-kaon",
+  "name": "Kaon",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-f",
+  "money": 40,
+  "lines": {
+   "intro": "Touche pas à mon dessert !",
+   "lose": "D’accord. On partage.",
+   "after": "Prends la part du milieu, c’est la meilleure."
+  },
+  "win": [
+   {
+    "find": "fullrestore"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "swalot",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "snorlax",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "swalot",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "snorlax",
+      "level": 57,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-iodie",
+  "name": "Iodie",
+  "class": "Capitaine Atomic",
+  "char": "iodie",
+  "money": 75,
+  "lines": {
+   "intro": "Pas de chaussures sales dans ma cuisine ! Ici, on recycle tout. Les restes, les bocaux, et les curieux.",
+   "lose": "Bon. Tu prendras bien un bol de soupe quand même ?",
+   "after": "Soixante personnes à nourrir, et pas une ne dit merci. Toi, tu as l’air de quelqu’un qui dit merci."
+  },
+  "win": [
+   {
+    "find": "leftovers"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "muk",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "swalot",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "amoonguss",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 52,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "muk",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "swalot",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "amoonguss",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "venusaur",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "garbodor",
+      "level": 59,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-polona",
+  "name": "Pola",
+  "class": "Lieutenante Atomic",
+  "char": "polona",
+  "money": 95,
+  "lines": {
+   "intro": "Je t’ai suivi depuis le hall. Tu marches fort. Tu respires fort. Tu vas tomber très doucement.",
+   "lose": "...Bien joué. J’ai prévenu l’ascenseur. Va. Je suis l’aînée, c’était à moi de lui dire d’arrêter. Je ne l’ai jamais fait.",
+   "after": "Chut. Écoute. Même d’ici, on l’entend trembler."
+  },
+  "win": [
+   {
+    "find": "blacksludge"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "ariados",
+      "level": 51,
+      "moves": []
+     },
+     {
+      "species": "toxicroak",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "scolipede",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "drapion",
+      "level": 54,
+      "moves": [],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "toxicroak",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "scolipede",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "nidoqueen",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "drapion",
+      "level": 61,
+      "moves": [],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-muon",
+  "name": "Muon",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-h",
+  "money": 40,
+  "lines": {
+   "intro": "Ne touche pas aux miroirs ! Il m’a fallu deux mois pour perdre ce réglage !",
+   "lose": "Bon. Touche aux miroirs.",
+   "after": "L’arc suit les miroirs. Je l’ai compris hier."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "raichu",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "lanturn",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "raichu",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "lanturn",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-strontian",
+  "name": "Strontian",
+  "class": "Capitaine Atomic",
+  "char": "strontian",
+  "money": 75,
+  "lines": {
+   "intro": "Le rouge des feux d’artifice, c’est moi ! Recule de trois pas. Non, quatre. Non, cours !",
+   "lose": "Pschit. Pétard mouillé. Ça m’arrive une fois sur deux.",
+   "after": "J’ai encore mes sourcils. C’est une bonne journée."
+  },
+  "win": [
+   {
+    "find": "lifeorb"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "magmar",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "golem",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 53,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "magmortar",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "golem",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "forretress",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 60,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-plutarque",
+  "name": "Pluto",
+  "class": "Lieutenant Atomic",
+  "char": "plutarque",
+  "money": 95,
+  "lines": {
+   "intro": "C’est toi ! Enfin, je veux dire... halte ! J’ai rangé mon équipe comme toi. Enfin, j’ai essayé. On peut se battre ? Pour de vrai ?",
+   "lose": "J’ai perdu, et c’était génial ! Tiens, ma moitié du code. Irida me l’a confiée parce que personne ne penserait à me la demander.",
+   "after": "Je suis content d’être avec eux, tu sais. Mais souvent, maintenant, je me demande ce que toi, tu ferais à ma place."
+  },
+  "win": [
+   {
+    "set": "qg.code1"
+   },
+   {
+    "find": "rarecandy",
+    "count": 2
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "claydol",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "dusknoir",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "cofagrigus",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "bronzong",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "golurk",
+      "level": 54,
+      "moves": [],
+      "item": "leftovers"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "claydol",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "dusknoir",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "cofagrigus",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "reuniclus",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "golurk",
+      "level": 61,
+      "moves": [],
+      "item": "leftovers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-boson",
+  "name": "Boson",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-h",
+  "money": 40,
+  "lines": {
+   "intro": "Je donne de la masse à cette équipe. Arrête de rire.",
+   "lose": "J’ai perdu du poids, là.",
+   "after": "Archives, rangée B. Comme Boson."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "graveler",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "lairon",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "hariyama",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "golem",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "aggron",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "hariyama",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-lepton",
+  "name": "Leptonne",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-f",
+  "money": 40,
+  "lines": {
+   "intro": "Aucun document ne sort d’ici ! Aucun curieux non plus !",
+   "lose": "Le document, passe encore. Mais toi...",
+   "after": "Chut. C’est une bibliothèque, au fond."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "porygon2",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "magneton",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "porygon2",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "rotom",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-beryl",
+  "name": "Béryl",
+  "class": "Capitaine Atomic",
+  "char": "beryl",
+  "money": 75,
+  "lines": {
+   "intro": "J’ai lu ton dossier. Tu as perdu ta toute première chaussette à six ans. Tu vas perdre autre chose aujourd’hui.",
+   "lose": "Erreur 404 : victoire introuvable.",
+   "after": "La dernière page d’Isotopia... Je ne la lui ai jamais montrée. J’avais peur qu’elle comprenne. Ou qu’elle ne comprenne pas."
+  },
+  "win": [
+   {
+    "find": "wiseglasses"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "rotom",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "electrode",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "alakazam",
+      "level": 51,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 53,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "rotom",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "magnezone",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "alakazam",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "claydol",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 60,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-americo",
+  "name": "Rico",
+  "class": "Lieutenant Atomic",
+  "char": "americo",
+  "money": 95,
+  "lines": {
+   "intro": "Ma petite sœur a dit : personne ne passe. Alors personne ne passe. Elle réfléchit, moi je cogne. Ça marche depuis toujours.",
+   "lose": "Tu cognes bien. Tiens, l’autre moitié du code. Promets-moi une chose : ne lui parle pas trop fort. Elle dort quatre heures par nuit.",
+   "after": "Je monte la garde devant sa porte depuis qu’on est petits. Au début, c’était pour l’empêcher de sortir donner son manteau."
+  },
+  "win": [
+   {
+    "set": "qg.code2"
+   },
+   {
+    "find": "rockyhelmet"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "conkeldurr",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "steelix",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "bouffalant",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "rhyperior",
+      "level": 54,
+      "moves": [],
+      "item": "sitrusberry"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "conkeldurr",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "steelix",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "bouffalant",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "rhyperior",
+      "level": 61,
+      "moves": [],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-thora",
+  "name": "Thora",
+  "class": "Lieutenante Atomic",
+  "char": "thora",
+  "money": 95,
+  "lines": {
+   "intro": "Encore toi ! Le lac, les capteurs, les capitaines... et mon petit frère qui ne parle plus que de toi ! Cette fois, je n’ai rien à te prendre. Juste à te retenir.",
+   "lose": "Va la voir. Moi, elle ne m’écoute plus. On n’écoute jamais les petites sœurs. Dis-lui... Non. Elle saura.",
+   "after": "L’aînée surveille, le grand cogne, le petit suit. Et moi, je crie. Il faut bien que quelqu’un crie."
+  },
+  "win": [
+   {
+    "find": "fullrestore",
+    "count": 3
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 53,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 53,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 53,
+      "moves": []
+     },
+     {
+      "species": "jolteon",
+      "level": 53,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 55,
+      "moves": [
+       "thunderpunch",
+       "icepunch",
+       "crosschop",
+       "quickattack"
+      ],
+      "item": "expertbelt"
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "jolteon",
+      "level": 60,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 62,
+      "moves": [
+       "thunderpunch",
+       "icepunch",
+       "crosschop",
+       "earthquake"
+      ],
+      "item": "expertbelt"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "qg-uranie",
+  "name": "Irida",
+  "class": "Boss Atomic",
+  "char": "uranie",
+  "money": 200,
+  "lines": {
+   "intro": "Tu viens éteindre la lumière.",
+   "lose": "J’aurais voulu qu’elle ne s’éteigne jamais.",
+   "after": "Elle frissonne, regarde."
+  },
+  "tiers": [
+   {
+    "badges": 7,
+    "team": [
+     {
+      "species": "lanturn",
+      "level": 54,
+      "moves": [
+       "surf",
+       "thunderbolt",
+       "icebeam",
+       "confuseray"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "ampharos",
+      "level": 54,
+      "moves": [
+       "thunderbolt",
+       "powergem",
+       "signalbeam",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "espeon",
+      "level": 55,
+      "moves": [
+       "psychic",
+       "shadowball",
+       "morningsun",
+       "signalbeam"
+      ]
+     },
+     {
+      "species": "chandelure",
+      "level": 55,
+      "moves": [
+       "shadowball",
+       "flamethrower",
+       "energyball",
+       "willowisp"
+      ]
+     },
+     {
+      "species": "volcarona",
+      "level": 57,
+      "moves": [
+       "quiverdance",
+       "fierydance",
+       "bugbuzz",
+       "gigadrain"
+      ],
+      "item": "sitrusberry",
+      "nature": "modest",
+      "ivs": {
+       "hp": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "lanturn",
+      "level": 60,
+      "moves": [
+       "surf",
+       "thunderbolt",
+       "icebeam",
+       "confuseray"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "ampharos",
+      "level": 60,
+      "moves": [
+       "thunderbolt",
+       "powergem",
+       "signalbeam",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "togekiss",
+      "level": 61,
+      "moves": [
+       "airslash",
+       "aurasphere",
+       "shadowball",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "espeon",
+      "level": 61,
+      "moves": [
+       "psychic",
+       "shadowball",
+       "morningsun",
+       "signalbeam"
+      ]
+     },
+     {
+      "species": "chandelure",
+      "level": 61,
+      "moves": [
+       "shadowball",
+       "flamethrower",
+       "energyball",
+       "willowisp"
+      ]
+     },
+     {
+      "species": "volcarona",
+      "level": 64,
+      "moves": [
+       "quiverdance",
+       "fierydance",
+       "bugbuzz",
+       "gigadrain"
+      ],
+      "item": "sitrusberry",
+      "nature": "modest",
+      "ivs": {
+       "hp": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
      }
     ]
    }

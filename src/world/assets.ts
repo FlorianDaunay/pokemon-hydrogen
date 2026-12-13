@@ -1,5 +1,6 @@
 /** Pack de graphismes : un index puis les fichiers bout a bout (voir tools/rom/build-pack.ts). */
 import * as THREE from 'three';
+import { cast } from './cast.ts';
 
 export interface BuildingMesh { texture: string; size: [number, number]; alpha: number; repeat: [boolean, boolean]; flip: [boolean, boolean]; pos: number[]; uv: number[]; color: number[] }
 export interface CharInfo { name: string; w: number; h: number; frames: number }
@@ -10,6 +11,8 @@ export class Pack {
   private textures = new Map<string, Promise<THREE.Texture>>();
   private urls = new Map<string, string>();
   chars: Record<string, CharInfo> = {};
+  /** Images dessinees par le jeu, absentes du fichier (voir cast.ts). Calculees au premier besoin. */
+  private made = new Map<string, () => string>();
   /** Pixels vides sous chaque sprite de combat. */
   pads: Record<string, number> = {};
   private data: ArrayBuffer;
@@ -28,13 +31,23 @@ export class Pack {
     const pack = new Pack(data);
     pack.chars = JSON.parse(new TextDecoder().decode(pack.bytes('char/index.json')));
     if (pack.has('battle/pads.json')) pack.pads = JSON.parse(new TextDecoder().decode(pack.bytes('battle/pads.json')));
+    cast(pack);
     return pack;
+  }
+
+  /** Ajoute ou remplace un personnage dessine par le jeu. */
+  put(char: string, info: CharInfo, draw: () => string): void {
+    const path = `char/${char}.png`;
+    this.chars[char] = info;
+    this.made.set(path, draw);
+    this.urls.delete(path);
+    this.textures.delete(path);
   }
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
   get outdated(): boolean { return !this.has('icone/mon/1.png'); }
 
-  has(path: string): boolean { return path in this.index; }
+  has(path: string): boolean { return this.made.has(path) || path in this.index; }
 
   bytes(path: string): Uint8Array<ArrayBuffer> {
     const e = this.index[path];
@@ -45,7 +58,7 @@ export class Pack {
   /** Adresse utilisable dans une balise img. */
   url(path: string): string {
     let u = this.urls.get(path);
-    if (!u) this.urls.set(path, u = URL.createObjectURL(new Blob([this.bytes(path)], { type: 'image/png' })));
+    if (!u) this.urls.set(path, u = this.made.get(path)?.() ?? URL.createObjectURL(new Blob([this.bytes(path)], { type: 'image/png' })));
     return u;
   }
 

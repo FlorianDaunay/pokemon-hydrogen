@@ -23,13 +23,13 @@ async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
   const seen = reachable(w, map.spawns[0].x, map.spawns[0].y, (x, y) => guards.has(`${x},${y}`));
   const near = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));
   // Les maisons dont la porte s'atteint : leurs habitants, et les meubles qui font quelque chose.
-  const homes = Object.values(MAPS).filter(m => { const d = m.house && doorOf(m.id); return d && seen[d.y * map.width + d.x]; });
-  const people = [...near, ...homes.flatMap(m => m.npcs)].map(n => ({ when: n.when, script: script(n) })).concat(homes.flatMap(m => m.props.flatMap(p => p.script && !KINDS[p.model].lift ? [{ when: undefined, script: p.script }] : [])));
+  const homes = Object.values(MAPS).filter(m => { const d = m.house && doorOf(m.id); return d && (d.map === 'souterrain' ? badges >= 7 : seen[d.y * map.width + d.x]); });
+  const people = [...near, ...badges >= 7 ? MAPS.souterrain.npcs : [], ...homes.flatMap(m => m.npcs)].map(n => ({ when: n.when, script: script(n) })).concat(homes.flatMap(m => m.props.flatMap(p => p.script && !KINDS[p.model].lift ? [{ when: undefined, script: p.script }] : [])));
   for (let before = ''; before !== JSON.stringify(save);) {
     before = JSON.stringify(save);
     for (const n of people) {
       if (n.when && !check(n.when, save)) continue;
-      await runScript(n.script, { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); } });
+      await runScript(n.script, { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); }, ask: async () => 0, go: async () => {} });
       advanceQuests(quests, save);
     }
   }
@@ -46,8 +46,14 @@ describe('contenu', () => {
   });
   it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
     const { save, gifts } = await play(4);
-    expect(done(save)).toEqual(quests.map(q => q.id).sort());
+    expect(done(save)).toEqual(quests.map(q => q.id).filter(id => id !== 'noyau').sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee']);
+  });
+  it('avec 7 badges, le quartier général s’ouvre et l’histoire se finit', async () => {
+    const { save, gifts } = await play(7);
+    expect(done(save)).toEqual(quests.map(q => q.id).sort());
+    expect(gifts.sort()).toEqual(['archen', 'eevee', 'larvesta']);
+    expect(save.bag.masterball).toBe(1);
   });
   it('chaque drapeau attendu est posé quelque part', () => {
     const all = [...npcs.flatMap(n => flat(script(n))), ...flat(things)], set = new Set([...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);

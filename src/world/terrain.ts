@@ -64,8 +64,8 @@ function deck(b: Builder, w: World, d: Deck, x: number, y: number): void {
 /** Bouche de grotte : une arche de deux cases de large posee contre la paroi, l'ouverture centree sur la case. */
 export function mouth(b: Builder, w: World, x: number, y: number, texture?: string): void {
   const X = (x - 0.5) * CELL, Y = w.level(x, y + 1) * CELL, Z = (y + 1) * CELL + 0.5, tall = 30;
-  const tex = w.outdoors ? texture ?? `${w.skin(x, y)}-grotte` : `${w.skin(x, y + 1)}-sortie`;
-  b.quad(tex, [[X, Y + tall, Z], [X, Y, Z], [X + CELL * 2, Y, Z], [X + CELL * 2, Y + tall, Z]], [[0, 0], [0, 28], [64, 28], [64, 0]]);
+  const tex = texture && texture in TILES ? texture : w.outdoors ? texture ?? `${w.skin(x, y)}-grotte` : `${w.skin(x, y + 1)}-sortie`;
+  b.quad(tex, [[X, Y + tall, Z], [X, Y, Z], [X + CELL * 2, Y, Z], [X + CELL * 2, Y + tall, Z]], [[0, 0], [0, TILES[tex]?.h ?? 28], [64, TILES[tex]?.h ?? 28], [64, 0]]);
 }
 
 /** Ciel, eau ou terre autour d'une arene : une seule grande nappe qui deborde de la map. */
@@ -94,6 +94,7 @@ export function chamber(w: World): Builder {
       b.quad(c === 'A' ? 'mur-ascenseur' : `mur-${wall}`, [[X, top, z], [X, 0, z], [X + CELL, 0, z], [X + CELL, top, z]], [[u, 34 - top], [u, 34], [u + CELL, 34], [u + CELL, 34 - top]]);
       b.quad('mur-bord', [[X, top, Z + (between ? 0 : 12)], [X, top, z], [X + CELL, top, z], [X + CELL, top, Z + (between ? 0 : 12)]], [[0, 0], [0, 8], [8, 8], [8, 0]]);
     }
+    ornament(b, w, x, y);
     if (!ground(x, y)) continue;
     flat(b, `piece-${c === ',' ? floor2 : floor}`, x, 0, y);
     // Lisere sombre le long des murs lateraux et du bas.

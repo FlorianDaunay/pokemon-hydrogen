@@ -81,7 +81,7 @@ export class Puzzle {
     for (const a of m.arcs ?? []) { put(a, 'generateur', true); w.shut.add(this.key(a.x, a.y)); }
     for (const s of m.sinks ?? []) w.shut.add(this.key(s.x, s.y));
     this.spark();
-    for (const s of m.sinks ?? []) put(s, this.solved.has(s.id) ? 'foyer-allume' : 'foyer', true);
+    for (const s of m.sinks ?? []) put(s, `${m.house ? 'recepteur' : 'foyer'}${this.solved.has(s.id) ? '-allume' : ''}`, true);
     for (const t of m.twins ?? []) { const on = this.solved.has(t.id) ? '-prise' : ''; put(t.mine, `dalle-lune${on}`); put(t.its, `dalle-nuit${on}`); }
     for (const g of m.gates ?? []) if (!this.solved.has(g.id)) { put(g, 'grille', true); w.shut.add(this.key(g.x, g.y)); }
     this.blow();

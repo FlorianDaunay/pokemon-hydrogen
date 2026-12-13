@@ -28,6 +28,19 @@
     ]
   },
   {
+    "id": "noyau",
+    "title": "Le cœur de l’atome",
+    "main": true,
+    "steps": [
+      {"text":"Retrouver le transfuge de la Team Atomic, au Cratère de l’Atome.","done":{"flag":"qg.carte"}},
+      {"text":"Entrer dans le quartier général par l’antichambre, dans les souterrains sous le Cratère.","done":{"flag":"battu.qg-garde"}},
+      {"text":"Réunir les deux moitiés du code du réacteur : au laboratoire et aux archives.","done":{"all":[{"flag":"qg.code1"},{"flag":"qg.code2"}]}},
+      {"text":"Arrêter Irida, la boss, au dernier sous-sol.","done":{"flag":"qg.fin"}},
+      {"text":"Trouver comment apaiser la lumière du réacteur.","done":{"flag":"qg.couverte"}},
+      {"text":"Tout raconter au chercheur de Valence.","done":{"flag":"noyau.fin"}}
+    ]
+  },
+  {
     "id": "colis",
     "title": "Fragile !",
     "steps": [

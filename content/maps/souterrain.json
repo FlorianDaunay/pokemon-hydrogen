@@ -1031,6 +1031,12 @@
    "x": 216,
    "y": 99,
    "id": "cratere"
+  },
+  {
+   "model": "porte-qg",
+   "x": 195,
+   "y": 104,
+   "id": "qg"
   }
  ],
  "npcs": [
@@ -1070,7 +1076,7 @@
   },
   {
    "id": "sbire",
-   "char": "template",
+   "char": "atomic-sbire-f",
    "x": 190,
    "y": 110,
    "dir": "down",
@@ -1101,6 +1107,46 @@
    "script": [
     {
      "say": "Ces cristaux vibrent depuis que la Team Atomic creuse à côté. Ça ne me dit rien qui vaille."
+    }
+   ]
+  },
+  {
+   "id": "garde-qg",
+   "char": "atomic-sbire-h",
+   "x": 195,
+   "y": 105,
+   "dir": "down",
+   "when": {
+    "not": {
+     "flag": "battu.qg-garde"
+    }
+   },
+   "script": [
+    {
+     "if": {
+      "flag": "qg.carte"
+     },
+     "then": [
+      {
+       "say": "Cette carte... C’est celle de Néo ! Alors c’est vrai, il nous a lâchés. Et toi, tu ne passes pas !"
+      },
+      {
+       "battle": "qg-garde",
+       "win": [
+        {
+         "say": "J’ai ouvert la porte en tombant dessus. Ne le dis à personne."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "Quartier général. Pas de carte, pas d’entrée."
+      },
+      {
+       "say": "Et arrête de regarder la porte comme ça, elle est timide."
+      }
+     ]
     }
    ]
   }

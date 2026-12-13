@@ -59,3 +59,4 @@
 | 55 | Pièces des maisons écrites en lettres dans `content/interieurs/`, meubles de Platine, murs et sols dessinés par le code | Une pièce se lit et se corrige à la main, sans réimporter le pack |
 | 56 | Dans les maisons, un combat est toujours proposé, jamais imposé | Demande de Florian |
 | 57 | L’enfance de la boss se lit sur les meubles de sa maison, sans que personne la nomme | Garde la surprise pour la suite du scénario |
+| 58 | Les quatre lieutenants sont les frères et sœurs de la boss : Pola (aînée, discrète), Rico (brute loyale), Irida (la boss, 3e), Thora (rivale récurrente), Pluto (le petit dernier, suit la bande et admire de plus en plus le joueur) | Demande de Florian. Tenues noir et orange, mèche et yeux bleus en commun. Identifiants internes inchangés (`qg-polona`, `qg-americo`, `qg-uranie`, `qg-plutarque`) pour ne pas toucher aux sauvegardes |

@@ -6,6 +6,7 @@
   "house-blue-big": {"interior":"maison","entry":[1],"name":"Grande maison (toit bleu)","w":5,"h":5,"building":25,"offsetY":0.5,"door":[68,-6.5,1,20.2]},
   "pokecenter": { "interior":"centre","entry":[2],"name":"Centre Pokémon","w":5,"h":4,"building":4},
   "mart": { "interior":"boutique","entry":[1,2],"name":"Boutique","w":4,"h":3,"building":5,"offsetY":0.5},
+  "porte-qg": {"name":"Entrée du quartier général","w":1,"h":1,"texture":"porte-qg","interior":"maison","entry":[0]},
   "grotte": {"name":"Entrée de grotte (contre une paroi)","w":1,"h":1,"passage":true,"entry":[0]},
   "aqueduc": {"name":"Arche en pierre (contre une paroi)","w":1,"h":1,"texture":"pierre-grotte","passage":true,"entry":[0]},
   "station": {"name":"Station des eaux","w":5,"h":4,"building":208,"passage":true,"entry":[2]},

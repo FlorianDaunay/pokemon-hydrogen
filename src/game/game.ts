@@ -963,7 +963,7 @@ export class Game {
     if (used) {
       this.scene.refresh();
       return this.say(used === 'danger' ? 'Trop dangereux : l’arc te traverserait. Essaie depuis un autre côté.' : used === 'dragon' ? 'Le dragon tourne la tête. Son souffle fait fondre la glace.'
-        : used === 'bobine' ? (this.puzzle.solved.size > before ? 'Le foyer s’embrase : la grille se lève !' : 'La bobine pivote, l’arc change de route.')
+        : used === 'bobine' ? (this.puzzle.solved.size > before ? this.world.map.house ? 'Le récepteur s’allume : la grille se lève !' : 'Le foyer s’embrase : la grille se lève !' : 'La bobine pivote, l’arc change de route.')
         : this.puzzle.high ? 'L’eau remonte : les nénuphars affleurent.' : 'L’eau se retire : les bancs de sel apparaissent.');
     }
     if (isPuzzle(this.world.map)) { if (this.world.wet(x, y)) this.say('Cette eau est toxique : aucun Pokémon ne voudrait y nager.'); return; }

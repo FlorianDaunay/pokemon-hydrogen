@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import characters from '../content/characters.json';
 import { MapDoc } from '../src/editor/mapdoc.ts';
 import { KINDS, MAPS } from '../src/game/places.ts';
+import { faults, PLAIN, shuffle, type Character } from '../src/world/look.ts';
 import { validateMap, type GameMap } from '../src/world/map.ts';
 
 const small = (): GameMap => ({
@@ -57,5 +59,18 @@ describe('éditeur de carte', () => {
     d.edit(() => { for (let y = 0; y < 6; y++) d.paint('terrain', 3, y, '~'); });
     expect(d.region('terrain', 0, 0)).toHaveLength(18);
     expect(d.region('terrain', 0, 0, 10)).toEqual([]);
+  });
+});
+
+describe('personnages dessinés', () => {
+  it('n’utilise que des choix et des couleurs qui existent', () => {
+    for (const [id, c] of Object.entries(characters as Record<string, Character>)) expect(faults(c.look), id).toEqual([]);
+  });
+  it('tire au sort des tenues valides sans toucher aux choix gardés', () => {
+    for (let i = 0; i < 200; i++) {
+      const l = shuffle({ ...PLAIN, hair: 'crete', top1: '#123456' }, new Set(['hair', 'top1']));
+      expect(faults(l)).toEqual([]);
+      expect([l.hair, l.top1]).toEqual(['crete', '#123456']);
+    }
   });
 });

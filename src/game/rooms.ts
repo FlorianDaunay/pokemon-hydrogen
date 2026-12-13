@@ -24,6 +24,10 @@ export interface Resident extends Partial<Omit<Npc, 'x' | 'y' | 'trainer'>> {
   duel?: string; ask?: string; no?: string;
   /** Objet ramasse une seule fois. */
   find?: string; count?: number;
+  /** Dresseur hostile : il attaque qui passe devant lui. Vue de 4 cases sans `sight`. */
+  foe?: string;
+  /** Porte blindee, ouverte quand la condition est remplie. `say` : ce qu'elle affiche avant. */
+  door?: Condition;
 }
 export interface Floor {
   name?: string; floor: string; floor2?: string; wall: string; rows: string[];
@@ -36,6 +40,8 @@ export interface Floor {
   extra?: [string, number, number, number][];
   /** Etage ferme a l'ascenseur tant que la condition n'est pas remplie. */
   needs?: Condition; refuse?: string;
+  /** Mecanismes d'arene dans la piece : voir world/puzzle.ts. */
+  works?: Partial<Pick<GameMap, 'arcs' | 'coils' | 'sinks' | 'gates' | 'lamps'>>;
 }
 export interface Building { name: string; floors: Record<string, Floor> }
 
@@ -45,11 +51,13 @@ export const floorId = (id: string, level: number): string => level ? `${id}/${l
 const label = (n: number) => n === 0 ? 'Rez-de-chaussée' : n < 0 ? n === -1 ? 'Sous-sol' : `Sous-sol ${-n}` : n === 1 ? '1er étage' : `${n}e étage`;
 
 function person(map: string, key: string, r: Resident, x: number, y: number): Npc {
-  const { say = [], gift, after, duel, ask, no, find, count, pokemon, ...rest } = r, base = { id: `${map}.${key}`, char: pokemon ? followerSheet({ species: pokemon, gender: 'M', shiny: false }) : 'pl14', dir: 'down' as Dir, ...rest, x, y };
+  const { say = [], gift, after, duel, ask, no, find, count, pokemon, foe, door, ...rest } = r, base = { id: `${map}.${key}`, char: pokemon ? followerSheet({ species: pokemon, gender: 'M', shiny: false }) : 'pl14', dir: 'down' as Dir, ...rest, x, y };
   if (find) {
     const flag = `objet.${map}.${find}`;
     return { ...base, char: 'pl85', when: { not: { flag } }, script: [{ set: flag }, { find, ...count ? { count } : {} }] };
   }
+  if (door) return { ...base, char: 'porte', when: { not: door }, script: lines(say) };
+  if (foe) return { ...base, char: r.char ?? (trainersJson as Trainer[]).find(t => t.id === foe)?.char ?? 'template', trainer: foe, sight: r.sight ?? { range: 4 } };
   if (duel) {
     const t = (trainersJson as Trainer[]).find(o => o.id === duel), after = { flag: `battu.${duel}` };
     if (!t) throw new Error(`${map} : dresseur inconnu ${duel}`);
@@ -92,6 +100,7 @@ export function build(id: string, b: Building): GameMap[] {
     const out: GameMap = {
       id: map, name: f.name ?? (levels.length > 1 && level ? `${b.name}, ${label(level).toLowerCase()}` : b.name), width, height, terrain: plan.map(r => r.map(c => isFloor(c) ? '.' : 'o').join('')), heights: same('0'), biomes: same('C'), cover: same('.'), areas: same('.'), areaNames: {}, places: [],
       props, npcs, exits, spawns: [{ id: 'entree', name: 'Entrée', description: '', ...start }], arena: 'interieur', house: { floor: f.floor, floor2: f.floor2 ?? f.floor, wall: f.wall, rows: plan.map(r => r.join('')) },
+      ...f.works,
     };
     // L'ascenseur dessert tous les etages qui en ont un.
     if (lift) {

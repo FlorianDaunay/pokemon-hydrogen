@@ -2988,7 +2988,7 @@
   },
   {
    "id": "atomic-route2",
-   "char": "template",
+   "char": "atomic-sbire-h",
    "dir": "up",
    "trainer": "atomic-route2",
    "sight": {
@@ -3004,7 +3004,7 @@
   },
   {
    "id": "atomic-route6",
-   "char": "template",
+   "char": "atomic-sbire-h",
    "dir": "right",
    "trainer": "atomic-route6",
    "sight": {
@@ -3020,7 +3020,7 @@
   },
   {
    "id": "atomic-metropole",
-   "char": "template",
+   "char": "atomic-sbire-f",
    "dir": "down",
    "trainer": "atomic-metropole",
    "when": {
@@ -3033,7 +3033,7 @@
   },
   {
    "id": "atomic-lieutenante",
-   "char": "template",
+   "char": "thora",
    "dir": "down",
    "trainer": "atomic-lieutenante",
    "when": {
@@ -3063,7 +3063,77 @@
      },
      "then": [
       {
-       "say": "Je travaille toujours sur l’entrée du quartier général. Continue à entraîner ton équipe !"
+       "if": {
+        "flag": "noyau.fin"
+       },
+       "then": [
+        {
+         "say": "Les radiateurs de Valence sont froids ce matin. Les voisins sont descendus chez les voisins. Je n’avais jamais vu autant de monde dans la cage d’escalier."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "noyau",
+          "step": 5
+         },
+         "then": [
+          {
+           "say": "Une couverture ?! Dix ans de recherches, et la réponse était... une couverture ?"
+          },
+          {
+           "say": "La lumière dort, les Pokémon se réveillent. Et le courant d’Atomia reviendra autrement. On trouvera. Ensemble, cette fois."
+          },
+          {
+           "say": "Garde ceci. Je la réservais pour la découverte de ma vie. Je crois que c’était la tienne."
+          },
+          {
+           "give": "masterball"
+          },
+          {
+           "set": "noyau.fin"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "quest": "noyau"
+           },
+           "then": [
+            {
+             "say": "Le transfuge du Cratère a une carte d’accès. L’entrée est sous lui, dans l’antichambre. Sois prudent : Irida n’a jamais perdu."
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "badges": 7
+             },
+             "then": [
+              {
+               "say": "{joueur} ! J’ai trouvé l’entrée du quartier général. Elle est dans les souterrains, juste sous le Cratère."
+              },
+              {
+               "say": "Il faut une carte d’accès. Ton transfuge en a forcément une."
+              },
+              {
+               "say": "Leur boss s’appelle Irida. Je l’ai connue étudiante. Elle était la meilleure d’entre nous, et elle dormait avec la lumière allumée."
+              },
+              {
+               "quest": "noyau"
+              }
+             ],
+             "else": [
+              {
+               "say": "Je travaille toujours sur l’entrée du quartier général. Reviens quand tu auras sept Badges : là-dessous, ils ne plaisantent plus."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ],
      "else": [
@@ -3126,7 +3196,7 @@
   },
   {
    "id": "atomic-isotopia",
-   "char": "template",
+   "char": "cesaire",
    "dir": "down",
    "trainer": "atomic-isotopia",
    "when": {
@@ -3139,7 +3209,7 @@
   },
   {
    "id": "atomic-alkali",
-   "char": "template",
+   "char": "rubidia",
    "dir": "down",
    "trainer": "atomic-alkali",
    "when": {
@@ -3152,45 +3222,71 @@
   },
   {
    "id": "transfuge",
-   "char": "template",
+   "char": "neo",
    "dir": "down",
    "script": [
     {
      "if": {
-      "all": [
-       {
-        "quest": "fission"
-       },
-       {
-        "not": {
-         "flag": "fission.cratere"
-        }
-       }
-      ]
+      "quest": "noyau"
      },
      "then": [
       {
-       "say": "Chut ! J’étais avec eux. Je n’en peux plus."
+       "say": "Encore toi ! Écoute, j’ai fini de me cacher. Je m’appelle Néo."
       },
       {
-       "say": "Sous nos pieds, la boss fait construire un réacteur. Il se nourrit de l’énergie des Pokémon. Elle dit que la région n’aura plus jamais froid..."
+       "say": "Le réacteur tourne depuis cent vingt-neuf jours. À Isotopia, tout s’est arrêté au cent trentième."
       },
       {
-       "say": "Elle y croit vraiment, c’est ça le pire. Répète-le à quelqu’un qui pourra l’arrêter."
+       "say": "Prends ma carte. L’entrée est juste en dessous, au fond de l’antichambre. Moi, je passe par les cuisines : je t’attends au dortoir."
       },
       {
-       "set": "fission.cratere"
+       "set": "qg.carte"
       }
      ],
      "else": [
       {
-       "say": "Cet endroit vibre jour et nuit. Je ne devrais pas être ici, et toi non plus."
+       "if": {
+        "all": [
+         {
+          "quest": "fission"
+         },
+         {
+          "not": {
+           "flag": "fission.cratere"
+          }
+         }
+        ]
+       },
+       "then": [
+        {
+         "say": "Chut ! J’étais avec eux. Je n’en peux plus."
+        },
+        {
+         "say": "Sous nos pieds, la boss fait construire un réacteur. Il se nourrit de l’énergie des Pokémon. Elle dit que la région n’aura plus jamais froid..."
+        },
+        {
+         "say": "Elle y croit vraiment, c’est ça le pire. Répète-le à quelqu’un qui pourra l’arrêter."
+        },
+        {
+         "set": "fission.cratere"
+        }
+       ],
+       "else": [
+        {
+         "say": "Cet endroit vibre jour et nuit. Je ne devrais pas être ici, et toi non plus."
+        }
+       ]
       }
      ]
     }
    ],
    "x": 425,
-   "y": 202
+   "y": 202,
+   "when": {
+    "not": {
+     "flag": "qg.carte"
+    }
+   }
   },
   {
    "id": "capitaine-port",
@@ -5154,6 +5250,91 @@
      "up"
     ]
    }
+  },
+  {
+   "id": "plutarque-lac",
+   "char": "plutarque",
+   "x": 265,
+   "y": 182,
+   "dir": "down",
+   "when": {
+    "all": [
+     {
+      "quest": "reaction",
+      "step": 1
+     },
+     {
+      "not": {
+       "flag": "reaction.fin"
+      }
+     }
+    ]
+   },
+   "script": [
+    {
+     "if": {
+      "flag": "reaction.lieutenante"
+     },
+     "then": [
+      {
+       "say": "Tu as battu Thora. Personne ne bat Thora ! Elle est partie bouder. Moi, je regarde encore l’endroit où c’est arrivé."
+      },
+      {
+       "say": "C’était... Bon. Je suis dans l’autre camp, alors je ne dis rien. Mais c’était beau."
+      }
+     ],
+     "else": [
+      {
+       "say": "Moi, c’est Pluto. Je ne me bats pas, j’accompagne. Elle, c’est ma sœur Thora. Elle crie, mais elle est gentille."
+      },
+      {
+       "say": "Il y a toujours quelqu’un à suivre, dans la famille. C’est bien, je ne me perds jamais."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plutarque-ruines",
+   "char": "plutarque",
+   "x": 479,
+   "y": 221,
+   "dir": "down",
+   "when": {
+    "all": [
+     {
+      "quest": "fission"
+     },
+     {
+      "not": {
+       "flag": "fission.fin"
+      }
+     }
+    ]
+   },
+   "script": [
+    {
+     "if": {
+      "flag": "fission.isotopia"
+     },
+     "then": [
+      {
+       "say": "Césaire aussi ?! Attends, je note. « Rester calme. Regarder son Pokémon, pas l’adversaire. » C’est bien ça que tu fais ?"
+      },
+      {
+       "say": "Ne dis pas à Thora que je prends des notes sur toi."
+      }
+     ],
+     "else": [
+      {
+       "say": "Oh, c’est toi, du lac ! Tu te souviens de moi ? Pluto, celui qui ne se bat pas."
+      },
+      {
+       "say": "J’ai commencé à m’entraîner. Un tout petit peu. À cause de toi. Enfin, grâce à toi."
+      }
+     ]
+    }
+   ]
   }
  ],
  "spawns": [
