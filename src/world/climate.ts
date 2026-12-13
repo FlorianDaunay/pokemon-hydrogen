@@ -7,7 +7,7 @@ import data from '../../content/climate.json' with { type: 'json' };
 
 export type Season = 'printemps' | 'ete' | 'automne' | 'hiver';
 export type Weather = keyof typeof data.weathers;
-export type Ambient = 'petales' | 'feuilles' | 'lucioles' | 'fonds';
+export type Ambient = 'petales' | 'feuilles' | 'lucioles' | 'fonds' | 'recif' | 'varech' | 'abysses' | 'fumeurs' | 'glaces' | 'geode' | 'vase' | 'givre' | 'poussiere' | 'braises' | 'spores' | 'eclats';
 interface Table {
   dayMinutes: number;
   seasonHours: number;
@@ -17,6 +17,8 @@ interface Table {
   /** Habillage d'un biome selon la saison : il emprunte les textures d'un autre. */
   skins: Record<string, Partial<Record<Season, string>>>;
   ambient: Record<string, Partial<Record<Season, Ambient>>>;
+  /** Sous terre et sous l'eau : ambiance permanente de chaque biome. */
+  depths: Record<string, Ambient>;
   /** Chances de chaque temps, par biome et par saison. */
   zones: Record<string, Record<Season, Partial<Record<Weather, number>>>>;
   /** `battle` : meteo du simulateur. `boost` : types plus ou moins frequents. */

@@ -114,7 +114,7 @@ export function evolution(m: Mon, when: Moment, at: Surroundings): string | null
   return null;
 }
 /** Evolutions liees a un lieu : champ magnetique, rochers de mousse et de glace. */
-const PLACES: Record<string, string[]> = { magnezone: ['dorsale', 'volcan'], probopass: ['dorsale', 'volcan'], leafeon: ['marais', 'automne'], glaceon: ['neige'] };
+const PLACES: Record<string, string[]> = { magnezone: ['dorsale', 'volcan', 'mine'], probopass: ['dorsale', 'volcan', 'mine'], leafeon: ['marais', 'automne', 'racines'], glaceon: ['neige', 'glaciere'] };
 const ONLY: Record<string, 'M' | 'F'> = { wormadam: 'F', mothim: 'M', vespiquen: 'F', froslass: 'F', gallade: 'M' };
 const sexOk = (id: string, m: Mon) => !ONLY[id] || ONLY[id] === m.gender;
 const PARTNERS: Record<string, string> = { escavalier: 'shelmet', accelgor: 'karrablast' };

@@ -31,6 +31,8 @@ function ramp(src: Image, dark: Rgb, light: Rgb, only: (c: Rgb) => boolean = () 
 }
 
 interface Biome {
+  /** Dessus des parois d'un lieu souterrain ou sous-marin : produit aussi `<biome>-roc`, du sombre au clair. */
+  roc?: [Rgb, Rgb];
   ground: (f: Fetch) => Image;
   /** Jeu fournissant falaises et berges, et recoloration eventuelle de la roche. */
   rockSet: number; rock?: [Rgb, Rgb];
@@ -43,13 +45,29 @@ interface Biome {
 
 const PINE = { tex: 'tree01', set: 6 }, ROUND = { tex: 'tree2_01', set: 6 };
 const ARENA = { rockSet: 6, trees: [PINE, PINE], boulder: 6 };
-const BIOMES: Record<string, Biome> = {
+const LIST: Record<string, Biome> = {
   'arene-roche': { ...ARENA, ground: f => ramp(f('gyml_base', 22), [172, 132, 92], [206, 168, 124]), rock: [[92, 62, 44], [206, 164, 118]], boulderColors: [[84, 58, 44], [218, 178, 134]] },
   souterrain: { ...ARENA, ground: f => ramp(f('dun_floor', 52), [96, 84, 88], [138, 122, 118]), rock: [[44, 36, 46], [134, 114, 112]], boulderColors: [[56, 46, 54], [176, 154, 146]] },
+  'cristal-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [36, 28, 62], [52, 42, 84]), rock: [[58, 46, 96], [176, 160, 220]] },
+  'egouts-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [20, 30, 30], [32, 44, 42]), rock: [[40, 50, 50], [126, 142, 134]] },
   'souterrain-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [34, 29, 40], [44, 38, 50]), rock: [[44, 36, 46], [134, 114, 112]] },
   egouts: { ...ARENA, ground: f => ramp(f('gyml_base', 22), [98, 110, 104], [136, 148, 138]), rock: [[40, 50, 50], [126, 142, 134]], boulderColors: [[52, 62, 60], [160, 176, 164]] },
   fonds: { ...ARENA, ground: f => ramp(f('beach', 6), [58, 112, 158], [104, 158, 192]), rock: [[18, 40, 74], [92, 138, 172]], trees: [{ ...ROUND, leaves: [[142, 44, 92], [255, 158, 170]] }, { ...ROUND, leaves: [[120, 70, 30], [250, 190, 96]] }], boulderColors: [[26, 52, 88], [128, 176, 204]], tall: [[14, 88, 84], [92, 206, 160]] },
   'fonds-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [12, 34, 60], [20, 48, 80]), rock: [[18, 40, 74], [92, 138, 172]] },
+  // Fonds marins.
+  recif: { ...ARENA, ground: f => ramp(f('beach', 6), [120, 186, 190], [186, 232, 214]), roc: [[18, 62, 84], [30, 84, 106]], rock: [[40, 84, 112], [226, 168, 160]], trees: [{ ...ROUND, leaves: [[186, 44, 84], [255, 168, 150]] }, { ...ROUND, leaves: [[190, 104, 20], [255, 224, 110]] }], boulderColors: [[120, 52, 92], [255, 190, 176]], tall: [[196, 62, 110], [255, 196, 170]] },
+  varech: { ...ARENA, ground: f => ramp(f('ngrass', 62), [42, 96, 88], [74, 136, 108]), roc: [[8, 36, 36], [16, 52, 48]], rock: [[14, 46, 50], [84, 132, 108]], trees: [{ ...PINE, leaves: [[16, 70, 40], [134, 190, 70]] }, { ...PINE, leaves: [[48, 62, 20], [186, 178, 70]] }], boulderColors: [[22, 56, 52], [116, 160, 126]], tall: [[12, 74, 44], [128, 200, 84]] },
+  abysses: { ...ARENA, ground: f => ramp(f('dun_floor', 52), [28, 30, 72], [56, 60, 112]), roc: [[6, 8, 28], [12, 14, 42]], rock: [[10, 12, 38], [70, 74, 138]], trees: [{ ...ROUND, leaves: [[28, 24, 84], [92, 232, 240]] }, { ...ROUND, leaves: [[50, 20, 92], [236, 120, 240]] }], boulderColors: [[16, 18, 52], [96, 104, 176]], tall: [[24, 40, 110], [104, 236, 232]] },
+  fumeurs: { ...ARENA, ground: f => ramp(f('criff', 17), [52, 48, 66], [98, 86, 98]), roc: [[18, 16, 30], [32, 26, 40]], rock: [[24, 20, 34], [128, 96, 92]], trees: [{ ...ROUND, leaves: [[60, 24, 30], [236, 108, 50]] }, { ...ROUND, leaves: [[44, 36, 48], [150, 124, 120]] }], boulderColors: [[34, 26, 34], [196, 120, 78]], tall: [[110, 30, 26], [250, 140, 62]] },
+  glaces: { ...ARENA, ground: f => ramp(f('beach', 6), [138, 186, 218], [206, 236, 246]), roc: [[38, 78, 124], [58, 104, 150]], rock: [[54, 100, 156], [210, 240, 252]], trees: [{ ...ROUND, leaves: [[92, 112, 196], [214, 220, 255]] }, { ...PINE, leaves: [[84, 140, 196], [226, 248, 255]] }], boulderColors: [[84, 140, 200], [236, 252, 255]], tall: [[92, 148, 204], [228, 248, 255]] },
+  geode: { ...ARENA, ground: f => ramp(f('beach', 6), [96, 92, 166], [152, 148, 212]), roc: [[26, 20, 62], [42, 34, 86]], rock: [[42, 32, 92], [170, 152, 232]], trees: [{ ...ROUND, leaves: [[70, 50, 160], [190, 200, 255]] }, { ...PINE, leaves: [[110, 50, 150], [246, 180, 250]] }], boulderColors: [[76, 70, 190], [224, 232, 255]], tall: [[72, 62, 170], [192, 200, 255]] },
+  vase: { ...ARENA, ground: f => ramp(f('beach', 6), [92, 98, 76], [134, 138, 102]), roc: [[26, 34, 32], [40, 48, 42]], rock: [[36, 44, 40], [128, 132, 104]], trees: [{ ...ROUND, leaves: [[54, 56, 34], [148, 152, 82]] }, { ...ROUND, leaves: [[66, 44, 40], [160, 116, 92]] }], boulderColors: [[48, 52, 42], [158, 160, 122]], tall: [[50, 62, 30], [150, 160, 72]] },
+  // Souterrain.
+  glaciere: { ...ARENA, ground: f => ramp(f('gyml_base', 22), [158, 200, 226], [218, 240, 250]), roc: [[30, 44, 74], [44, 62, 96]], rock: [[56, 92, 146], [206, 234, 250]], trees: [{ tex: 'tree2_01', set: 14 }, { tex: 'tree2_01', set: 14 }], boulderColors: [[84, 140, 200], [240, 252, 255]] },
+  mine: { ...ARENA, ground: f => ramp(f('criff', 6), [112, 82, 62], [156, 118, 84]), roc: [[34, 24, 24], [48, 34, 32]], rock: [[50, 34, 34], [176, 128, 86]], trees: [PINE, PINE], boulderColors: [[70, 62, 70], [226, 206, 170]] },
+  magma: { ...ARENA, ground: f => ramp(f('criff', 17), [66, 50, 52], [112, 84, 78]), roc: [[24, 14, 18], [40, 22, 24]], rock: [[36, 20, 24], [162, 84, 58]], trees: [PINE, PINE], boulderColors: [[42, 26, 28], [214, 104, 58]] },
+  racines: { ...ARENA, ground: f => ramp(f('ngrass', 62), [66, 84, 62], [104, 124, 80]), roc: [[22, 26, 26], [34, 38, 34]], rock: [[38, 32, 30], [142, 118, 82]], trees: [{ ...ROUND, leaves: [[128, 44, 70], [250, 176, 130]] }, { ...ROUND, leaves: [[40, 84, 110], [150, 240, 216]] }], boulderColors: [[58, 54, 44], [166, 158, 112]], tall: [[34, 84, 60], [140, 214, 130]] },
+  bunker: { ...ARENA, ground: f => ramp(f('gyml_base', 22), [108, 112, 130], [150, 156, 174]), roc: [[26, 28, 40], [38, 42, 56]], rock: [[40, 42, 60], [158, 164, 186]], trees: [PINE, PINE], boulderColors: [[52, 54, 74], [186, 192, 212]] },
   'arene-ciel': { ...ARENA, ground: f => ramp(f('gyml_base', 22), [196, 212, 230], [232, 242, 250]), rock: [[112, 124, 150], [236, 242, 250]], boulderColors: [[98, 110, 140], [236, 242, 250]] },
   prairie: { ground: f => f('ngrass', 6), rockSet: 6, trees: [PINE, ROUND], boulder: 6 },
   automne: {
@@ -76,6 +94,9 @@ const BIOMES: Record<string, Biome> = {
   volcan: { ground: f => f('criff', 17), rockSet: 17, trees: [{ tex: 'tree2_01', set: 6, leaves: [[42, 34, 36], [104, 86, 84]] }, PINE], boulder: 17, tall: [[90, 44, 28], [214, 106, 48]] },
   neige: { ground: f => f('ngrass', 14), rockSet: 14, trees: [{ tex: 'tree2_01', set: 14 }, { tex: 'tree2_01', set: 14 }], boulder: 14, tall: [[110, 148, 190], [214, 234, 250]] },
 };
+
+/** Chaque biome a `roc` gagne sa roche, en dessous de lui. */
+const BIOMES: Record<string, Biome> = Object.fromEntries(Object.entries(LIST).flatMap(([name, b]) => b.roc ? [[`${name}-roc`, { ...b, ground: f => ramp(f('dun_floor', 52), ...b.roc!) }], [name, b]] : [[name, b]]) as [string, Biome][]);
 
 /** Arche de 64 x 28, taillee dans la texture d'entree de grotte, avec l'interieur rempli : noir, ou lumiere du jour. */
 function mouth(src: Image, lit: boolean): Image {
@@ -150,7 +171,7 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     out.set(`${name}-berge`, stone(f('seaside3', own)));
     // Bouche de grotte de Platine : noire vue du dehors, claire vue du dedans.
     out.set(`${name}-grotte`, mouth(stone(f('dhole', 6)), false));
-    out.set(`${name}-sortie`, mouth(stone(f(name === 'egouts' ? 'dhole_05' : 'dhole', name === 'egouts' ? 10 : 6)), true));
+    out.set(`${name}-sortie`, mouth(stone(f(name.startsWith('egouts') ? 'dhole_05' : 'dhole', name.startsWith('egouts') ? 10 : 6)), true));
     b.trees.forEach((t, i) => {
       const img = f(t.tex, t.set);
       out.set(`${name}-${'AB'[i]}`, t.leaves ? ramp(img, t.leaves[0], t.leaves[1], c => isGreen(c) || (t.set === 62 && c[1] >= c[0])) : img);
@@ -162,7 +183,7 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     }
     out.set(`${name}-R`, b.boulderColors ? ramp(rock, b.boulderColors[0], b.boulderColors[1]) : rock);
     // Obstacle d'une case : buisson la ou il y a de la verdure, caillou ailleurs.
-    const stony = ['gorge', 'dorsale', 'canyon', 'volcan', 'neige', 'cristal', 'arene-roche', 'arene-ciel', 'souterrain', 'souterrain-roc', 'egouts', 'fonds', 'fonds-roc'].includes(name), small = new Image(16, 16);
+    const stony = ['gorge', 'dorsale', 'canyon', 'volcan', 'neige', 'cristal', 'arene-roche', 'arene-ciel', 'souterrain', 'souterrain-roc', 'egouts', 'fonds', 'fonds-roc'].includes(name) || !!b.roc, small = new Image(16, 16);
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
       const i = ((y + (stony ? 48 : 32)) * 64 + x + (stony ? 32 : 48)) * 4;
       if (imped.px[i + 3] > 100) small.set(x, y, [imped.px[i], imped.px[i + 1], imped.px[i + 2]]);

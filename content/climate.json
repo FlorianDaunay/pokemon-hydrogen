@@ -16,6 +16,10 @@
   "calcaire": { "printemps": "petales" },
   "marais": { "printemps": "lucioles", "ete": "lucioles" }
  },
+ "depths": {
+  "fonds": "fonds", "recif": "recif", "varech": "varech", "abysses": "abysses", "fumeurs": "fumeurs", "glaces": "glaces", "geode": "geode", "vase": "vase",
+  "glaciere": "givre", "mine": "poussiere", "magma": "braises", "racines": "spores", "cristal": "eclats"
+ },
  "zones": {
   "prairie": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },
   "automne": { "printemps": { "clair": 5, "pluie": 4, "brume": 1 }, "ete": { "clair": 7, "pluie": 2, "orage": 1 }, "automne": { "clair": 4, "pluie": 3, "brume": 3 }, "hiver": { "clair": 4, "neige": 4, "brume": 2 } },

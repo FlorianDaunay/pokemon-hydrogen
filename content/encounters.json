@@ -165,164 +165,326 @@
    {"species":"frillish","rate":12},
    {"species":"krabby","rate":10},
    {"species":"relicanth","rate":3}
+  ] },
+  "recif": { "levels": [12,17], "mons": [
+   {"species":"corsola","rate":18},
+   {"species":"luvdisc","rate":12},
+   {"species":"clamperl","rate":12},
+   {"species":"staryu","rate":12},
+   {"species":"mantyke","rate":8},
+   {"species":"qwilfish","rate":9},
+   {"species":"finneon","rate":12},
+   {"species":"krabby","rate":10},
+   {"species":"alomomola","rate":4},
+   {"species":"tirtouga","rate":2}
+  ] },
+  "varech": { "levels": [13,18], "mons": [
+   {"species":"horsea","rate":16},
+   {"species":"goldeen","rate":12},
+   {"species":"tentacool","rate":14},
+   {"species":"remoraid","rate":12},
+   {"species":"seel","rate":8},
+   {"species":"chinchou","rate":10},
+   {"species":"poliwhirl","rate":6},
+   {"species":"wailmer","rate":4},
+   {"species":"lotad","rate":8},
+   {"species":"dratini","rate":2}
+  ] },
+  "abysses": { "levels": [18,24], "mons": [
+   {"species":"chinchou","rate":18},
+   {"species":"frillish","rate":16},
+   {"species":"clamperl","rate":12},
+   {"species":"lanturn","rate":8},
+   {"species":"relicanth","rate":5},
+   {"species":"omanyte","rate":3},
+   {"species":"kabuto","rate":3},
+   {"species":"huntail","rate":4},
+   {"species":"gorebyss","rate":4},
+   {"species":"wailmer","rate":8},
+   {"species":"carvanha","rate":8}
+  ] },
+  "fumeurs": { "levels": [18,24], "mons": [
+   {"species":"carvanha","rate":16},
+   {"species":"shellder","rate":14},
+   {"species":"chinchou","rate":12},
+   {"species":"frillish","rate":10},
+   {"species":"tentacruel","rate":8},
+   {"species":"slugma","rate":10},
+   {"species":"torkoal","rate":6},
+   {"species":"dwebble","rate":8},
+   {"species":"sharpedo","rate":4},
+   {"species":"lanturn","rate":6}
+  ] },
+  "glaces": { "levels": [16,22], "mons": [
+   {"species":"seel","rate":16},
+   {"species":"spheal","rate":16},
+   {"species":"shellder","rate":14},
+   {"species":"wailmer","rate":8},
+   {"species":"piplup","rate":2},
+   {"species":"lapras","rate":2},
+   {"species":"dewgong","rate":5},
+   {"species":"frillish","rate":10},
+   {"species":"chinchou","rate":10},
+   {"species":"sealeo","rate":6}
+  ] },
+  "geode": { "levels": [15,20], "mons": [
+   {"species":"staryu","rate":18},
+   {"species":"clamperl","rate":14},
+   {"species":"frillish","rate":12},
+   {"species":"chinchou","rate":10},
+   {"species":"corsola","rate":8},
+   {"species":"starmie","rate":2},
+   {"species":"relicanth","rate":4},
+   {"species":"lunatone","rate":5},
+   {"species":"solrock","rate":5}
+  ] },
+  "vase": { "levels": [11,16], "mons": [
+   {"species":"wooper","rate":16},
+   {"species":"barboach","rate":18},
+   {"species":"tympole","rate":14},
+   {"species":"stunfisk","rate":12},
+   {"species":"shellos","rate":12},
+   {"species":"corphish","rate":12},
+   {"species":"grimer","rate":8},
+   {"species":"croagunk","rate":6},
+   {"species":"quagsire","rate":3}
+  ] },
+  "glaciere": { "levels": [12,18], "mons": [
+   {"species":"zubat","rate":14},
+   {"species":"swinub","rate":18},
+   {"species":"snorunt","rate":14},
+   {"species":"vanillite","rate":14},
+   {"species":"cubchoo","rate":12},
+   {"species":"woobat","rate":10},
+   {"species":"sneasel","rate":6},
+   {"species":"cryogonal","rate":3},
+   {"species":"smoochum","rate":4},
+   {"species":"delibird","rate":3}
+  ] },
+  "mine": { "levels": [12,18], "mons": [
+   {"species":"aron","rate":16},
+   {"species":"magnemite","rate":14},
+   {"species":"klink","rate":14},
+   {"species":"geodude","rate":14},
+   {"species":"drilbur","rate":12},
+   {"species":"nosepass","rate":8},
+   {"species":"mawile","rate":6},
+   {"species":"ferroseed","rate":8},
+   {"species":"pawniard","rate":4},
+   {"species":"beldum","rate":1},
+   {"species":"steelix","rate":1}
+  ] },
+  "magma": { "levels": [15,21], "mons": [
+   {"species":"slugma","rate":18},
+   {"species":"numel","rate":14},
+   {"species":"torkoal","rate":8},
+   {"species":"magby","rate":8},
+   {"species":"heatmor","rate":8},
+   {"species":"darumaka","rate":8},
+   {"species":"dwebble","rate":10},
+   {"species":"koffing","rate":10},
+   {"species":"litwick","rate":8},
+   {"species":"larvesta","rate":1}
+  ] },
+  "racines": { "levels": [12,18], "mons": [
+   {"species":"foongus","rate":16},
+   {"species":"paras","rate":16},
+   {"species":"shroomish","rate":12},
+   {"species":"oddish","rate":10},
+   {"species":"tangela","rate":5},
+   {"species":"venonat","rate":10},
+   {"species":"joltik","rate":10},
+   {"species":"cottonee","rate":6},
+   {"species":"petilil","rate":6},
+   {"species":"ferroseed","rate":8},
+   {"species":"zubat","rate":8}
+  ] },
+  "bunker": { "levels": [16,22], "mons": [
+   {"species":"porygon","rate":2},
+   {"species":"magnemite","rate":14},
+   {"species":"voltorb","rate":14},
+   {"species":"klink","rate":14},
+   {"species":"elgyem","rate":8},
+   {"species":"grimer","rate":8},
+   {"species":"koffing","rate":10},
+   {"species":"golett","rate":8},
+   {"species":"rotom","rate":1},
+   {"species":"bronzor","rate":10},
+   {"species":"magneton","rate":3}
   ] }
  },
  "places": {
-  "Fumeurs de l’Est": { "levels": [16,22], "mons": [
-   {"species":"chinchou","rate":16},
-   {"species":"carvanha","rate":14},
-   {"species":"shellder","rate":12},
-   {"species":"clamperl","rate":10},
-   {"species":"frillish","rate":10},
-   {"species":"lanturn","rate":5}
-  ] }
+
  },
- "surf": { "biomes": {
-  "prairie": { "levels": [6,12], "mons": [
-   {"species":"tentacool","rate":25},
-   {"species":"wingull","rate":18},
-   {"species":"shellos","rate":12},
-   {"species":"frillish","rate":10},
-   {"species":"buizel","rate":10},
-   {"species":"mantyke","rate":5},
-   {"species":"wailmer","rate":6},
-   {"species":"staryu","rate":8,"time":"nuit"},
-   {"species":"alomomola","rate":3},
-   {"species":"lapras","rate":1}
-  ] },
-  "automne": { "levels": [6,11], "mons": [
-   {"species":"psyduck","rate":18},
-   {"species":"marill","rate":18},
-   {"species":"ducklett","rate":15},
-   {"species":"lotad","rate":12},
-   {"species":"surskit","rate":10,"weathers":["pluie","orage"]},
-   {"species":"buizel","rate":10},
-   {"species":"goldeen","rate":12}
-  ] },
-  "marais": { "levels": [7,12], "mons": [
-   {"species":"wooper","rate":20},
-   {"species":"tympole","rate":18},
-   {"species":"lotad","rate":15},
-   {"species":"surskit","rate":10},
-   {"species":"barboach","rate":10},
-   {"species":"basculin","rate":8}
-  ] },
-  "gorge": { "levels": [10,15], "mons": [
-   {"species":"psyduck","rate":18},
-   {"species":"barboach","rate":15},
-   {"species":"basculin","rate":15},
-   {"species":"ducklett","rate":12},
-   {"species":"marill","rate":10},
-   {"species":"dratini","rate":2}
-  ] },
-  "cristal": { "levels": [8,13], "mons": [
-   {"species":"marill","rate":18},
-   {"species":"psyduck","rate":15},
-   {"species":"seel","rate":14},
-   {"species":"spheal","rate":14,"seasons":["hiver"]},
-   {"species":"shellos","rate":12},
-   {"species":"lapras","rate":2}
-  ] },
-  "volcan": { "levels": [14,19], "mons": [
-   {"species":"psyduck","rate":18},
-   {"species":"barboach","rate":18},
-   {"species":"tentacool","rate":12}
-  ] },
-  "souterrain": { "levels": [10,15], "mons": [
-   {"species":"psyduck","rate":15},
-   {"species":"barboach","rate":15},
-   {"species":"basculin","rate":12},
-   {"species":"tympole","rate":10}
-  ] },
-  "egouts": { "levels": [7,12], "mons": [
-   {"species":"grimer","rate":20},
-   {"species":"tentacool","rate":14},
-   {"species":"basculin","rate":12},
-   {"species":"tympole","rate":10}
-  ] }
+ "surf": {
+  "biomes": {
+   "prairie": { "levels": [6,12], "mons": [
+    {"species":"tentacool","rate":25},
+    {"species":"wingull","rate":18},
+    {"species":"shellos","rate":12},
+    {"species":"frillish","rate":10},
+    {"species":"buizel","rate":10},
+    {"species":"mantyke","rate":5},
+    {"species":"wailmer","rate":6},
+    {"species":"staryu","rate":8,"time":"nuit"},
+    {"species":"alomomola","rate":3},
+    {"species":"lapras","rate":1}
+   ] },
+   "automne": { "levels": [6,11], "mons": [
+    {"species":"psyduck","rate":18},
+    {"species":"marill","rate":18},
+    {"species":"ducklett","rate":15},
+    {"species":"lotad","rate":12},
+    {"species":"surskit","rate":10,"weathers":["pluie","orage"]},
+    {"species":"buizel","rate":10},
+    {"species":"goldeen","rate":12}
+   ] },
+   "marais": { "levels": [7,12], "mons": [
+    {"species":"wooper","rate":20},
+    {"species":"tympole","rate":18},
+    {"species":"lotad","rate":15},
+    {"species":"surskit","rate":10},
+    {"species":"barboach","rate":10},
+    {"species":"basculin","rate":8}
+   ] },
+   "gorge": { "levels": [10,15], "mons": [
+    {"species":"psyduck","rate":18},
+    {"species":"barboach","rate":15},
+    {"species":"basculin","rate":15},
+    {"species":"ducklett","rate":12},
+    {"species":"marill","rate":10},
+    {"species":"dratini","rate":2}
+   ] },
+   "cristal": { "levels": [8,13], "mons": [
+    {"species":"marill","rate":18},
+    {"species":"psyduck","rate":15},
+    {"species":"seel","rate":14},
+    {"species":"spheal","rate":14,"seasons":["hiver"]},
+    {"species":"shellos","rate":12},
+    {"species":"lapras","rate":2}
+   ] },
+   "volcan": { "levels": [14,19], "mons": [
+    {"species":"psyduck","rate":18},
+    {"species":"barboach","rate":18},
+    {"species":"tentacool","rate":12}
+   ] },
+   "souterrain": { "levels": [10,15], "mons": [
+    {"species":"psyduck","rate":15},
+    {"species":"barboach","rate":15},
+    {"species":"basculin","rate":12},
+    {"species":"tympole","rate":10}
+   ] },
+   "egouts": { "levels": [7,12], "mons": [
+    {"species":"grimer","rate":20},
+    {"species":"tentacool","rate":14},
+    {"species":"basculin","rate":12},
+    {"species":"tympole","rate":10}
+   ] },
+   "glaciere": { "levels": [12,17], "mons": [
+    {"species":"seel","rate":20},
+    {"species":"spheal","rate":16},
+    {"species":"psyduck","rate":14},
+    {"species":"shellder","rate":10},
+    {"species":"lapras","rate":1}
+   ] }
   },
-  "places": {} },
- "peche": { "biomes": {
-  "prairie": { "levels": [4,9], "mons": [
-   {"species":"magikarp","rate":40},
-   {"species":"tentacool","rate":14},
-   {"species":"krabby","rate":22,"rod":2},
-   {"species":"horsea","rate":20,"rod":2},
-   {"species":"remoraid","rate":14,"rod":2},
-   {"species":"chinchou","rate":14,"rod":2,"time":"nuit"},
-   {"species":"corsola","rate":8,"rod":2,"seasons":["ete","printemps"]},
-   {"species":"qwilfish","rate":8,"rod":2},
-   {"species":"luvdisc","rate":8,"rod":2,"seasons":["printemps"]},
-   {"species":"wailmer","rate":20,"rod":3},
-   {"species":"carvanha","rate":18,"rod":3},
-   {"species":"staryu","rate":16,"rod":3},
-   {"species":"clamperl","rate":14,"rod":3},
-   {"species":"gyarados","rate":8,"rod":3},
-   {"species":"relicanth","rate":2,"rod":3}
-  ] },
-  "automne": { "levels": [4,9], "mons": [
-   {"species":"magikarp","rate":40},
-   {"species":"goldeen","rate":20},
-   {"species":"poliwag","rate":14},
-   {"species":"barboach","rate":20,"rod":2},
-   {"species":"finneon","rate":16,"rod":2},
-   {"species":"basculin","rate":16,"rod":2},
-   {"species":"carvanha","rate":14,"rod":3},
-   {"species":"gyarados","rate":10,"rod":3},
-   {"species":"dratini","rate":6,"rod":3},
-   {"species":"feebas","rate":4,"rod":3}
-  ] },
-  "marais": { "levels": [5,10], "mons": [
-   {"species":"magikarp","rate":35},
-   {"species":"barboach","rate":20},
-   {"species":"poliwag","rate":15},
-   {"species":"corphish","rate":20,"rod":2},
-   {"species":"stunfisk","rate":16,"rod":2},
-   {"species":"basculin","rate":14,"rod":2},
-   {"species":"carvanha","rate":18,"rod":3},
-   {"species":"gyarados","rate":8,"rod":3},
-   {"species":"feebas","rate":6,"rod":3}
-  ] },
-  "gorge": { "levels": [8,13], "mons": [
-   {"species":"magikarp","rate":35},
-   {"species":"goldeen","rate":18},
-   {"species":"barboach","rate":20,"rod":2},
-   {"species":"corphish","rate":16,"rod":2},
-   {"species":"basculin","rate":14,"rod":2},
-   {"species":"gyarados","rate":12,"rod":3},
-   {"species":"dratini","rate":8,"rod":3}
-  ] },
-  "cristal": { "levels": [6,11], "mons": [
-   {"species":"magikarp","rate":35},
-   {"species":"goldeen","rate":18},
-   {"species":"shellder","rate":22,"rod":2},
-   {"species":"horsea","rate":14,"rod":2},
-   {"species":"seel","rate":12,"rod":2},
-   {"species":"dratini","rate":10,"rod":3},
-   {"species":"clamperl","rate":12,"rod":3},
-   {"species":"gyarados","rate":8,"rod":3}
-  ] },
-  "volcan": { "levels": [12,17], "mons": [
-   {"species":"magikarp","rate":40},
-   {"species":"barboach","rate":20},
-   {"species":"corphish","rate":18,"rod":2},
-   {"species":"qwilfish","rate":14,"rod":2},
-   {"species":"gyarados","rate":14,"rod":3}
-  ] },
-  "souterrain": { "levels": [8,13], "mons": [
-   {"species":"magikarp","rate":40},
-   {"species":"barboach","rate":22},
-   {"species":"basculin","rate":18,"rod":2},
-   {"species":"stunfisk","rate":14,"rod":2},
-   {"species":"feebas","rate":8,"rod":3}
-  ] },
-  "egouts": { "levels": [6,11], "mons": [
-   {"species":"magikarp","rate":40},
-   {"species":"tentacool","rate":20},
-   {"species":"grimer","rate":20,"rod":2},
-   {"species":"basculin","rate":14,"rod":2},
-   {"species":"tentacruel","rate":8,"rod":3}
-  ] }
+  "places": {
+
+  }
+ },
+ "peche": {
+  "biomes": {
+   "prairie": { "levels": [4,9], "mons": [
+    {"species":"magikarp","rate":40},
+    {"species":"tentacool","rate":14},
+    {"species":"krabby","rate":22,"rod":2},
+    {"species":"horsea","rate":20,"rod":2},
+    {"species":"remoraid","rate":14,"rod":2},
+    {"species":"chinchou","rate":14,"rod":2,"time":"nuit"},
+    {"species":"corsola","rate":8,"rod":2,"seasons":["ete","printemps"]},
+    {"species":"qwilfish","rate":8,"rod":2},
+    {"species":"luvdisc","rate":8,"rod":2,"seasons":["printemps"]},
+    {"species":"wailmer","rate":20,"rod":3},
+    {"species":"carvanha","rate":18,"rod":3},
+    {"species":"staryu","rate":16,"rod":3},
+    {"species":"clamperl","rate":14,"rod":3},
+    {"species":"gyarados","rate":8,"rod":3},
+    {"species":"relicanth","rate":2,"rod":3}
+   ] },
+   "automne": { "levels": [4,9], "mons": [
+    {"species":"magikarp","rate":40},
+    {"species":"goldeen","rate":20},
+    {"species":"poliwag","rate":14},
+    {"species":"barboach","rate":20,"rod":2},
+    {"species":"finneon","rate":16,"rod":2},
+    {"species":"basculin","rate":16,"rod":2},
+    {"species":"carvanha","rate":14,"rod":3},
+    {"species":"gyarados","rate":10,"rod":3},
+    {"species":"dratini","rate":6,"rod":3},
+    {"species":"feebas","rate":4,"rod":3}
+   ] },
+   "marais": { "levels": [5,10], "mons": [
+    {"species":"magikarp","rate":35},
+    {"species":"barboach","rate":20},
+    {"species":"poliwag","rate":15},
+    {"species":"corphish","rate":20,"rod":2},
+    {"species":"stunfisk","rate":16,"rod":2},
+    {"species":"basculin","rate":14,"rod":2},
+    {"species":"carvanha","rate":18,"rod":3},
+    {"species":"gyarados","rate":8,"rod":3},
+    {"species":"feebas","rate":6,"rod":3}
+   ] },
+   "gorge": { "levels": [8,13], "mons": [
+    {"species":"magikarp","rate":35},
+    {"species":"goldeen","rate":18},
+    {"species":"barboach","rate":20,"rod":2},
+    {"species":"corphish","rate":16,"rod":2},
+    {"species":"basculin","rate":14,"rod":2},
+    {"species":"gyarados","rate":12,"rod":3},
+    {"species":"dratini","rate":8,"rod":3}
+   ] },
+   "cristal": { "levels": [6,11], "mons": [
+    {"species":"magikarp","rate":35},
+    {"species":"goldeen","rate":18},
+    {"species":"shellder","rate":22,"rod":2},
+    {"species":"horsea","rate":14,"rod":2},
+    {"species":"seel","rate":12,"rod":2},
+    {"species":"dratini","rate":10,"rod":3},
+    {"species":"clamperl","rate":12,"rod":3},
+    {"species":"gyarados","rate":8,"rod":3}
+   ] },
+   "volcan": { "levels": [12,17], "mons": [
+    {"species":"magikarp","rate":40},
+    {"species":"barboach","rate":20},
+    {"species":"corphish","rate":18,"rod":2},
+    {"species":"qwilfish","rate":14,"rod":2},
+    {"species":"gyarados","rate":14,"rod":3}
+   ] },
+   "souterrain": { "levels": [8,13], "mons": [
+    {"species":"magikarp","rate":40},
+    {"species":"barboach","rate":22},
+    {"species":"basculin","rate":18,"rod":2},
+    {"species":"stunfisk","rate":14,"rod":2},
+    {"species":"feebas","rate":8,"rod":3}
+   ] },
+   "egouts": { "levels": [6,11], "mons": [
+    {"species":"magikarp","rate":40},
+    {"species":"tentacool","rate":20},
+    {"species":"grimer","rate":20,"rod":2},
+    {"species":"basculin","rate":14,"rod":2},
+    {"species":"tentacruel","rate":8,"rod":3}
+   ] },
+   "glaciere": { "levels": [10,15], "mons": [
+    {"species":"magikarp","rate":35},
+    {"species":"shellder","rate":18},
+    {"species":"seel","rate":16,"rod":2},
+    {"species":"spheal","rate":12,"rod":2},
+    {"species":"gyarados","rate":8,"rod":3},
+    {"species":"dratini","rate":5,"rod":3}
+   ] }
   },
-  "places": {} }
+  "places": {
+
+  }
+ }
 }

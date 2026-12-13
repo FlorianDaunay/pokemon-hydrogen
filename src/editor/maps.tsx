@@ -8,7 +8,7 @@ import { Bar, load, Num, savedAt, store, Text, typing, unsaved } from './kit.tsx
 import { MapDoc, type Clip, type Layer, type Picked, type ThingKind } from './mapdoc.ts';
 import { Painter, type View } from './paint.ts';
 import { Preview } from './preview.tsx';
-import { BIOME_NAMES, KINDS } from './spawns.tsx';
+import { biomeName, KINDS } from './spawns.tsx';
 import { slug } from './teams.tsx';
 
 const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', fonds: 'Fonds marins', 'arene-cristallin': 'Arène Cristalline' };
@@ -198,7 +198,7 @@ function Editor({ pack, doc, file, id, trainers, choose }: { pack: Pack; doc: Ma
   }, []);
 
   const areas = Object.entries(doc.things.areaNames), choices: [string, string][] = layer === 'terrain' ? Object.entries(TERRAIN_NAMES) : layer === 'cover' ? Object.entries(COVER_NAMES)
-    : layer === 'biomes' ? Object.entries(BIOMES).map(([k, b]) => [k, BIOME_NAMES[b] ?? b]) : layer === 'areas' ? areas : [['+', 'Monter d’un niveau'], ['-', 'Descendre d’un niveau'], ...Array.from({ length: 13 }, (_, i): [string, string] => [i.toString(36), `Niveau ${i}`])];
+    : layer === 'biomes' ? Object.entries(BIOMES).map(([k, b]) => [k, biomeName(b)]) : layer === 'areas' ? areas : [['+', 'Monter d’un niveau'], ['-', 'Descendre d’un niveau'], ...Array.from({ length: 13 }, (_, i): [string, string] => [i.toString(36), `Niveau ${i}`])];
   const painting = tool !== 'things' && tool !== 'select';
   const goto = [...doc.things.places.map(p => ({ name: p.name, x: p.x, y: p.y })), ...areas.filter(([, n]) => !doc.things.places.some(p => p.name === n)).flatMap(([c, name]) => {
     for (let y = 0, list: [number, number][] = []; y < doc.h; y++) { for (let x = 0; x < doc.w; x++) if (doc.get('areas', x, y) === c) list.push([x, y]); if (y === doc.h - 1 && list.length) { const [x, v] = list[list.length >> 1]; return [{ name, x, y: v }]; } }

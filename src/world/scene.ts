@@ -3,7 +3,7 @@ import type { Dir } from '../game/types.ts';
 import type { Pack } from './assets.ts';
 import { DELTA, type Prop, type PropKind, type World } from './map.ts';
 import type { Puzzle } from './puzzle.ts';
-import { ambientAt, hourAt, lightAt, seasonAt, weatherAt } from './climate.ts';
+import { CLIMATE, ambientAt, hourAt, lightAt, seasonAt, weatherAt } from './climate.ts';
 import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
@@ -17,6 +17,7 @@ const REACH = 36;
 /** Couleur du sol de chaque biome : fond de l'image, qui masque les jointures d'un pixel entre cases. */
 const BACKGROUND: Record<string, number> = {
   prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
+  recif: 0x184c64, varech: 0x0c2c2c, abysses: 0x090b23, fumeurs: 0x191622, glaces: 0x305b8b, geode: 0x221b4a, vase: 0x212a26, glaciere: 0x253655, mine: 0x291d1c, magma: 0x201216, racines: 0x1c201e, bunker: 0x20222e,
 };
 const FOV = 24;
 const AIR = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false });
@@ -399,7 +400,7 @@ export class Scene {
     });
     this.sky.update(dt, {
       width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : null,
-      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : w.map.sea ? 'fonds' : null,
+      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : CLIMATE.depths[biome] ?? null,
     }, this.jumped);
     this.jumped = false;
   }
@@ -428,7 +429,7 @@ export class Scene {
         this.camera.position.set(p.x, p.y + 12 + Math.sin(PITCH) * dist, p.z + Math.cos(PITCH) * dist);
         this.camera.lookAt(p.x, p.y + 12, p.z);
         if (this.world) {
-          this.background.set(this.world.map.room ? 0x000000 : BACKGROUND[this.world.map.wild ? 'souterrain' : this.world.skin(this.target.x, this.target.y)]);
+          this.background.set(this.world.map.room ? 0x000000 : (BACKGROUND[this.world.map.wild && this.world.biome(this.target.x, this.target.y) === 'cristal' ? 'souterrain' : this.world.skin(this.target.x, this.target.y)] ?? BACKGROUND.souterrain));
           this.camera.updateMatrixWorld();
           this.weather(dt);
           this.stream();

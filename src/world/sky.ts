@@ -23,6 +23,18 @@ const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
   petales: { count: 16, speed: [14, 20], size: [3, 2], color: 0xffb3d1, alpha: 0.9, sway: 14 },
   feuilles: { count: 16, speed: [18, 22], size: [3, 2], color: 0xd9772b, alpha: 0.95, sway: 16 },
   fonds: { count: 34, speed: [4, -26], size: [2, 2], color: 0xbfe8ff, alpha: 0.6, sway: 8, haze: [0x1a5fb0, 0.3], dim: 0.9 },
+  recif: { count: 26, speed: [5, -24], size: [2, 2], color: 0xe6fff6, alpha: 0.6, sway: 8, haze: [0x38b6c8, 0.2] },
+  varech: { count: 26, speed: [6, -14], size: [2, 2], color: 0xc2f0a0, alpha: 0.45, sway: 10, haze: [0x125a50, 0.36], dim: 0.88 },
+  abysses: { count: 30, speed: [2, -7], size: [2, 2], color: 0x78f4ff, alpha: 0.95, sway: 14, blink: true, haze: [0x0a0c38, 0.42], dim: 0.76 },
+  fumeurs: { count: 60, speed: [8, -46], size: [2, 2], color: 0xffa860, alpha: 0.7, sway: 7, haze: [0x3a1c30, 0.38], dim: 0.84 },
+  glaces: { count: 40, speed: [4, -16], size: [2, 2], color: 0xffffff, alpha: 0.75, sway: 9, haze: [0x9fd4f2, 0.22] },
+  geode: { count: 20, speed: [2, -8], size: [2, 2], color: 0xf0d8ff, alpha: 0.95, sway: 10, blink: true, haze: [0x3c34a0, 0.28], dim: 0.9 },
+  vase: { count: 44, speed: [9, 5], size: [2, 2], color: 0xb0aa78, alpha: 0.5, sway: 9, haze: [0x4a5a38, 0.42], dim: 0.86 },
+  givre: { count: 26, speed: [-6, 12], size: [2, 2], color: 0xffffff, alpha: 0.9, sway: 8, haze: [0xcfe8fa, 0.16] },
+  poussiere: { count: 18, speed: [5, 5], size: [1, 1], color: 0xe8c890, alpha: 0.6, sway: 8, haze: [0x8a6038, 0.12], dim: 0.94 },
+  braises: { count: 40, speed: [6, -30], size: [2, 2], color: 0xff9040, alpha: 0.9, sway: 9, haze: [0xb03818, 0.16], dim: 0.95 },
+  spores: { count: 24, speed: [4, -5], size: [2, 2], color: 0xbaffc8, alpha: 0.95, sway: 13, blink: true, haze: [0x2c6048, 0.16] },
+  eclats: { count: 14, speed: [1, -3], size: [2, 2], color: 0xe8e0ff, alpha: 0.95, sway: 8, blink: true },
   lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
 };
 const MAX = 2600, LIGHTS = 10;

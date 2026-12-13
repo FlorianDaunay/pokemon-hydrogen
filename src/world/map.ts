@@ -14,7 +14,10 @@ export const TERRAINS: Record<string, Terrain> = {
 /** L'ordre donne la priorite : un biome deborde sur ceux qui le precedent. Memes noms dans tools/rom/biomes.ts. */
 export const BIOMES: Record<string, string> = {
   g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', o: 'arene-roche', s: 'arene-ciel',
-  w: 'souterrain-roc', u: 'souterrain', e: 'egouts', q: 'fonds-roc', p: 'fonds',
+  w: 'souterrain-roc', E: 'egouts-roc', K: 'cristal-roc', H: 'glaciere-roc', X: 'mine-roc', L: 'magma-roc', T: 'racines-roc', B: 'bunker-roc',
+  u: 'souterrain', e: 'egouts', h: 'glaciere', x: 'mine', i: 'magma', t: 'racines', b: 'bunker',
+  q: 'fonds-roc', R: 'recif-roc', V: 'varech-roc', A: 'abysses-roc', F: 'fumeurs-roc', G: 'glaces-roc', D: 'geode-roc', M: 'vase-roc',
+  p: 'fonds', j: 'recif', y: 'varech', z: 'abysses', f: 'fumeurs', N: 'glaces', J: 'geode', S: 'vase',
 };
 const RANK = Object.keys(BIOMES);
 
