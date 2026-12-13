@@ -13,7 +13,7 @@ export const TERRAINS: Record<string, Terrain> = {
 };
 /** L'ordre donne la priorite : un biome deborde sur ceux qui le precedent. Memes noms dans tools/rom/biomes.ts. */
 export const BIOMES: Record<string, string> = {
-  g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', o: 'arene-roche', s: 'arene-ciel',
+  g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', C: 'ville', o: 'arene-roche', s: 'arene-ciel',
   w: 'souterrain-roc', E: 'egouts-roc', K: 'cristal-roc', H: 'glaciere-roc', X: 'mine-roc', L: 'magma-roc', T: 'racines-roc', B: 'bunker-roc',
   u: 'souterrain', e: 'egouts', h: 'glaciere', x: 'mine', i: 'magma', t: 'racines', b: 'bunker',
   q: 'fonds-roc', R: 'recif-roc', V: 'varech-roc', A: 'abysses-roc', F: 'fumeurs-roc', G: 'glaces-roc', D: 'geode-roc', M: 'vase-roc',
@@ -85,6 +85,8 @@ export interface PropKind {
   interior?: string; entry?: number[];
   /** Mene au passage du meme nom, sur l'autre map. */
   passage?: boolean;
+  /** Mobilier bas : ne cache personne. */
+  low?: boolean;
   /** Porte, modele separe : numero puis decalage x, y, z. */
   door?: number[];
 }
@@ -194,6 +196,17 @@ export class World {
   }
 
   area(x: number, y: number): string { return this.map.areaNames[this.map.areas[y]?.[x]] ?? this.map.name; }
+}
+
+/** Case libre la plus proche, reliee au reste de la map : quand un batiment a ete pose la ou le joueur s'etait arrete. */
+export function nearest(w: World, x: number, y: number, badges: number, far = 15): { x: number; y: number } | null {
+  const s = w.map.spawns[0], ok = reachable(w, s.x, s.y, undefined, false, { badges, climb: true });
+  let best: { x: number; y: number } | null = null, d = far * far + 1;
+  for (let b = y - far; b <= y + far; b++) for (let a = x - far; a <= x + far; a++) {
+    const n = (a - x) ** 2 + (b - y) ** 2;
+    if (n < d && w.inside(a, b) && ok[b * w.map.width + a] && w.open(a, b)) { d = n; best = { x: a, y: b }; }
+  }
+  return best;
 }
 
 /**

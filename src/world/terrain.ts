@@ -83,7 +83,7 @@ function cell(b: Builder, w: World, x: number, y: number): void {
     tile(b, `${biome}-sol`, `${biome}-bord`, x, Y + LAYER, y, (dx, dy) => !near(dx, dy) || w.biomeRank(x + dx, y + dy) >= rank);
   } else flat(b, `${biome}-sol`, x, Y, y);
 
-  if (t === 'path') tile(b, 'chemin', 'chemin-bord', x, Y + LAYER * 2, y, like(['path', 'bridge']));
+  if (t === 'path') tile(b, biome === 'ville' ? 'rue' : 'chemin', biome === 'ville' ? 'rue-bord' : 'chemin-bord', x, Y + LAYER * 2, y, like(['path', 'bridge']));
   else if (t === 'beach') tile(b, 'sable', 'sable-bord', x, Y + LAYER * 2, y, like(['beach', 'water', 'bridge']));
   else if (w.map.sea && w.dive(x, y)) tile(b, 'clarte', 'clarte-bord', x, Y + LAYER * 2, y, (dx, dy) => !!w.dive(x + dx, y + dy));
   else if (t === 'tall') flat(b, `${biome}-herbes`, x, Y + LAYER * 2, y);

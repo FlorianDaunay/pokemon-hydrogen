@@ -12,7 +12,7 @@ import { Bar, Find, load, Num, plain, SPECIES, useDoc } from './kit.tsx';
 
 export const KINDS = kindsJson as unknown as Record<string, PropKind>;
 export const BIOME_NAMES: Record<string, string> = {
-  prairie: 'Prairie', automne: 'Forêt d’automne', calcaire: 'Collines calcaires', marais: 'Marais', gorge: 'Gorges', dorsale: 'Dorsale', cristal: 'Plateau cristallin', canyon: 'Canyon', volcan: 'Volcan', neige: 'Neige',
+  prairie: 'Prairie', automne: 'Forêt d’automne', calcaire: 'Collines calcaires', marais: 'Marais', gorge: 'Gorges', dorsale: 'Dorsale', cristal: 'Plateau cristallin', canyon: 'Canyon', volcan: 'Volcan', neige: 'Neige', ville: 'Ville',
   souterrain: 'Souterrain', egouts: 'Égouts', fonds: 'Fonds marins', 'fonds-roc': 'Roche des fonds', 'souterrain-roc': 'Roche du souterrain', 'arene-roche': 'Arène, roche', 'arene-ciel': 'Arène, ciel',
   recif: 'Récif de corail', varech: 'Forêt de varech', abysses: 'Abysses', fumeurs: 'Fumeurs volcaniques', glaces: 'Glaces englouties', geode: 'Géode engloutie', vase: 'Vasière',
   glaciere: 'Grotte de glace', mine: 'Mine', magma: 'Galerie de magma', racines: 'Racines et champignons', bunker: 'Bunker',

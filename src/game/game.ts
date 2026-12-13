@@ -8,7 +8,7 @@ import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
 import type { Pack } from '../world/assets.ts';
-import { DELTA, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
+import { DELTA, nearest, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
 import { itemName, monName, speciesName } from '../ui/names.ts';
@@ -130,8 +130,8 @@ export class Game {
     // La map a pu changer depuis la derniere partie : on ne laisse jamais le joueur coince dans un mur.
     // Les rochers d'une enigme ne sont pas sauvegardes : on reprend a l'entree de la salle.
     if (save.pos.map !== map.id || !(this.world.open(save.pos.x, save.pos.y) || (this.canSurf && this.world.wet(save.pos.x, save.pos.y))) || map.boulders) {
-      const s = map.spawns[0];
-      save.pos = { map: map.id, x: s.x, y: s.y, dir: s.dir };
+      const s = map.spawns[0], old = save.pos, near = save.pos.map === map.id && !map.boulders ? nearest(this.world, old.x, old.y, save.badges.length) : null;
+      save.pos = near ? { ...old, ...near } : { map: map.id, x: s.x, y: s.y, dir: s.dir };
     }
     this.scene = new Scene(canvas, pack, KINDS);
     this.scene.badges = save.badges.length;

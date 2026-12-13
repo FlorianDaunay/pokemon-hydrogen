@@ -6,7 +6,7 @@ import { World, type PlaceName } from '../world/map.ts';
 
 export const GROUND: Record<string, number[]> = {
   prairie: [104, 200, 120], automne: [214, 140, 62], calcaire: [206, 218, 140], marais: [112, 150, 140], gorge: [186, 160, 120], dorsale: [128, 132, 146],
-  cristal: [200, 192, 228], canyon: [206, 148, 102], volcan: [98, 86, 84], neige: [238, 244, 252],
+  cristal: [200, 192, 228], canyon: [206, 148, 102], volcan: [98, 86, 84], neige: [238, 244, 252], ville: [176, 182, 206],
   souterrain: [196, 168, 140], egouts: [132, 176, 160], fonds: [92, 158, 196], 'fonds-roc': [22, 52, 88], 'souterrain-roc': [52, 46, 56],
   recif: [150, 214, 204], varech: [70, 140, 108], abysses: [62, 66, 132], fumeurs: [150, 84, 74], glaces: [190, 226, 244], geode: [146, 136, 214], vase: [124, 128, 90],
   glaciere: [196, 226, 246], mine: [172, 126, 84], magma: [176, 82, 58], racines: [116, 150, 88], bunker: [146, 152, 178],

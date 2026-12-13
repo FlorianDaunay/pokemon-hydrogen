@@ -57,7 +57,7 @@ describe('portes', () => {
     }
   });
   it('aucun habitant n’est caché derrière un bâtiment', () => {
-    const m = MAPS.atomia, hidden = m.npcs.filter(n => m.props.some(p => { const k = KINDS[p.model]; return k.building !== undefined && n.x >= p.x && n.x < p.x + k.w && n.y < p.y && n.y >= p.y - 3; }));
+    const m = MAPS.atomia, hidden = m.npcs.filter(n => m.props.some(p => { const k = KINDS[p.model]; return k.building !== undefined && !k.low && n.x >= p.x && n.x < p.x + k.w && n.y < p.y && n.y >= p.y - 3; }));
     expect(hidden.map(n => n.id)).toEqual([]);
   });
   it('refuse les lieux inconnus', () => {

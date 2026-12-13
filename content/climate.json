@@ -22,6 +22,7 @@
  },
  "zones": {
   "prairie": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },
+  "ville": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },
   "automne": { "printemps": { "clair": 5, "pluie": 4, "brume": 1 }, "ete": { "clair": 7, "pluie": 2, "orage": 1 }, "automne": { "clair": 4, "pluie": 3, "brume": 3 }, "hiver": { "clair": 4, "neige": 4, "brume": 2 } },
   "calcaire": { "printemps": { "clair": 7, "pluie": 3 }, "ete": { "clair": 4, "soleil": 6 }, "automne": { "clair": 7, "pluie": 3 }, "hiver": { "clair": 6, "neige": 3, "brume": 1 } },
   "marais": { "printemps": { "clair": 2, "pluie": 5, "brume": 3 }, "ete": { "clair": 4, "orage": 4, "brume": 2 }, "automne": { "clair": 1, "pluie": 4, "brume": 5 }, "hiver": { "clair": 3, "pluie": 3, "brume": 4 } },

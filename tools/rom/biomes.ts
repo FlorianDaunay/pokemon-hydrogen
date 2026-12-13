@@ -69,6 +69,7 @@ const LIST: Record<string, Biome> = {
   racines: { ...ARENA, ground: f => ramp(f('ngrass', 62), [66, 84, 62], [104, 124, 80]), roc: [[22, 26, 26], [34, 38, 34]], rock: [[38, 32, 30], [142, 118, 82]], trees: [{ ...ROUND, leaves: [[128, 44, 70], [250, 176, 130]] }, { ...ROUND, leaves: [[40, 84, 110], [150, 240, 216]] }], boulderColors: [[58, 54, 44], [166, 158, 112]], tall: [[34, 84, 60], [140, 214, 130]] },
   bunker: { ...ARENA, ground: f => ramp(f('gyml_base', 22), [108, 112, 130], [150, 156, 174]), roc: [[26, 28, 40], [38, 42, 56]], rock: [[40, 42, 60], [158, 164, 186]], trees: [PINE, PINE], boulderColors: [[52, 54, 74], [186, 192, 212]] },
   'arene-ciel': { ...ARENA, ground: f => ramp(f('gyml_base', 22), [196, 212, 230], [232, 242, 250]), rock: [[112, 124, 150], [236, 242, 250]], boulderColors: [[98, 110, 140], [236, 242, 250]] },
+  ville: { ground: f => f('c1_g1', 6), rockSet: 6, rock: [[92, 96, 110], [214, 218, 228]], trees: [ROUND, PINE], boulder: 6, boulderColors: [[86, 90, 104], [222, 226, 236]] },
   prairie: { ground: f => f('ngrass', 6), rockSet: 6, trees: [PINE, ROUND], boulder: 6 },
   automne: {
     ground: f => ramp(f('ngrass', 6), [158, 178, 74], [190, 204, 98]), rockSet: 6,
@@ -119,6 +120,14 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
   const cut = (src: Image) => map(src, c => isGreen(c) ? null : c);
   out.set('chemin', f('nsand', 6));
   out.set('chemin-bord', cut(pathEdge));
+  // Rue : asphalte borde d'un trottoir, sur la meme planche de bords que les chemins.
+  const road = f('c1_r1', 6), kerb = new Image(32, 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const i = ((y % road.h) * road.w + (x % road.w)) * 4, d = y >= 16 ? 31 - y : x >= 16 ? Math.max(x - 16, y) : Math.min(x, y) + (x + y < 3 ? -1 : 0);
+    if (d >= 0) kerb.set(x, y, d === 0 ? [142, 148, 166] : d === 1 ? [226, 230, 238] : d === 2 ? [66, 72, 84] : [road.px[i], road.px[i + 1], road.px[i + 2]]);
+  }
+  out.set('rue', road);
+  out.set('rue-bord', kerb);
   out.set('sable', f('beach', 6));
   out.set('sable-bord', cut(f('beachp', 6)));
   out.set('cascade', ramp(f('sea', 6), [96, 176, 240], [226, 246, 255]));
