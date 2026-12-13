@@ -31,6 +31,8 @@ export interface Npc {
   /** Defie le joueur qui passe devant lui. `turns` : il regarde tour a tour dans ces directions. */
   sight?: { range: number; turns?: Dir[] };
 }
+/** Pont suspendu au-dessus du terrain, dans le sens de sa longueur : on passe dessus ou dessous. `level` : niveau des deux bords qu'il relie. */
+export interface Deck { x: number; y: number; w: number; h: number; level: number }
 export interface Spawn { id: string; name: string; description: string; x: number; y: number; dir: Dir }
 export interface PlaceName { name: string; x: number; y: number; kind: 'town' | 'gym' | 'gate' | 'place' }
 export interface GameMap {
@@ -54,6 +56,7 @@ export interface GameMap {
   wake?: { npc: string; x: number; y: number; dir: Dir; script: Command[] };
   /** Decor de combat, si ce n'est pas celui du biome. */
   arena?: string;
+  decks?: Deck[];
   /** Chance de rencontre a chaque pas, hors des hautes herbes. */
   wild?: number;
   /** Piece d'origine de Platine (interieur/<nom> dans le pack) et ses meubles : [modele, x, y, z]. Remplace le terrain. */
@@ -163,13 +166,26 @@ export class World {
   /** Eau profonde d'une case. */
   dive(x: number, y: number): Dive | undefined { return this.map.dives?.find(d => x >= d.x && y >= d.y && x < d.x + d.w && y < d.y + d.h); }
 
+  /** Pont suspendu au-dessus d'une case. */
+  deck(x: number, y: number): Deck | undefined { return this.map.decks?.find(d => x >= d.x && y >= d.y && x < d.x + d.w && y < d.y + d.h); }
+  /** En passant de (x, y) a (nx, ny), se retrouve-t-on sur le pont suspendu ? `up` : on y est deja. */
+  raised(nx: number, ny: number, x: number, y: number, up: boolean): boolean {
+    const d = this.map.decks && this.deck(nx, ny);
+    return !!d && (up || (!this.deck(x, y) && this.level(x, y) === d.level && !this.stairs(x, y) && (d.w > d.h ? ny === y : nx === x)));
+  }
+  /** Hauteur du tablier, en niveaux : il pend un peu au milieu. `t` : place dans la case, de 0 a 1. */
+  span(d: Deck, x: number, y: number, t = 0.5): number { const k = d.w > d.h ? (x + t - d.x) / d.w : (y + t - d.y) / d.h; return d.level - 2 * k * (1 - k); }
+
   /**
    * Deplacement d'une case, ou null s'il est impossible. On peut sauter d'un rebord d'un niveau, jamais le remonter.
    * `busy` : cases occupees par les PNJ du joueur. Les autres joueurs ne bloquent jamais.
    * `swim` : sait surfer. L'eau s'aborde et se quitte de plain-pied ; on descend toujours une cascade, on ne la remonte qu'avec `climb`.
    */
-  move(x: number, y: number, dir: Dir, busy: (x: number, y: number) => boolean = () => false, swim?: Swim): Move | null {
+  move(x: number, y: number, dir: Dir, busy: (x: number, y: number) => boolean = () => false, swim?: Swim, up = false): Move | null {
     const [dx, dy] = DELTA[dir], nx = x + dx, ny = y + dy;
+    // Sur un pont suspendu, rien de ce qui est en dessous ne compte.
+    if (this.raised(nx, ny, x, y, up)) return 'walk';
+    if (up) return !busy(nx, ny) && this.open(nx, ny) && !this.stairs(nx, ny) && this.level(nx, ny) === this.deck(x, y)?.level ? 'walk' : null;
     if (busy(nx, ny) || ((this.map.sea || this.wet(nx, ny)) && this.current(nx, ny) > (swim?.badges ?? 0))) return null;
     if (swim && this.afloat(x, y, !!swim.afloat)) {
       const from = this.water(x, y)!, to = this.water(nx, ny);
@@ -214,39 +230,28 @@ export function nearest(w: World, x: number, y: number, badges: number, far = 15
  * `back` : a l'inverse, cases d'ou l'on peut rejoindre ce point.
  */
 export function reachable(w: World, x: number, y: number, busy?: (x: number, y: number) => boolean, back = false, swim?: Swim): Uint8Array {
-  if (swim) return afloat(w, x, y, swim, busy, back);
-  const W = w.map.width, seen = new Uint8Array(W * w.map.height), todo = [y * W + x];
-  seen[todo[0]] = 1;
-  for (let c = todo.pop(); c !== undefined; c = todo.pop()) {
-    const cx = c % W, cy = (c / W) | 0;
-    for (const dir of DIRS) {
-      const [dx, dy] = DELTA[dir], nx = back ? cx - dx : cx + dx, ny = back ? cy - dy : cy + dy, n = ny * W + nx;
-      if (!w.inside(nx, ny) || seen[n]) continue;
-      if (back ? w.open(nx, ny) && w.move(nx, ny, dir, busy) : w.move(cx, cy, dir, busy)) { seen[n] = 1; todo.push(n); }
-    }
-  }
-  return seen;
-}
-/** Comme `reachable`, en surfant. Une case de pont compte deux fois : dessus, et dessous. */
-function afloat(w: World, x: number, y: number, swim: Swim, busy: ((x: number, y: number) => boolean) | undefined, back: boolean): Uint8Array {
-  const W = w.map.width, N = W * w.map.height, seen = new Uint8Array(N * 2), todo = [y * W + x + (w.wet(x, y) ? N : 0)];
+  // Trois etages par case : au sol, sur l'eau (meme sous un pont), sur un pont suspendu.
+  const W = w.map.width, N = W * w.map.height, seen = new Uint8Array(N * 3), todo = [y * W + x + (swim && w.wet(x, y) ? N : 0)];
+  const steps = swim ? { on: { ...swim, afloat: true }, off: { ...swim, afloat: false } } : null;
+  const go = (ax: number, ay: number, layer: number, dir: Dir) => w.move(ax, ay, dir, busy, steps ? layer === 1 ? steps.on : steps.off : undefined, layer === 2);
+  const layerOf = (ax: number, ay: number, from: number, bx: number, by: number) => w.raised(bx, by, ax, ay, from === 2) ? 2 : steps && w.afloat(bx, by, from === 1) ? 1 : 0;
   seen[todo[0]] = 1;
   for (let s = todo.pop(); s !== undefined; s = todo.pop()) {
-    const c = s % N, on = s >= N, cx = c % W, cy = (c / W) | 0;
+    const c = s % N, layer = (s / N) | 0, cx = c % W, cy = (c / W) | 0;
     for (const dir of DIRS) {
       const [dx, dy] = DELTA[dir], nx = back ? cx - dx : cx + dx, ny = back ? cy - dy : cy + dy, n = ny * W + nx;
       if (!w.inside(nx, ny)) continue;
       if (!back) {
-        const to = n + (w.afloat(nx, ny, on) ? N : 0);
-        if (!seen[to] && w.move(cx, cy, dir, busy, { ...swim, afloat: on })) { seen[to] = 1; todo.push(to); }
-      } else for (const was of [false, true]) {
-        const from = n + (was ? N : 0);
-        if (seen[from] || (was ? w.water(nx, ny) === null : !w.open(nx, ny)) || w.afloat(cx, cy, was) !== on || !w.move(nx, ny, dir, busy, { ...swim, afloat: was })) continue;
+        const to = n + layerOf(cx, cy, layer, nx, ny) * N;
+        if (!seen[to] && go(cx, cy, layer, dir)) { seen[to] = 1; todo.push(to); }
+      } else for (const was of [0, 1, 2]) {
+        const from = n + was * N;
+        if (seen[from] || (was === 2 ? !w.deck(nx, ny) : was ? !steps || w.water(nx, ny) === null : !w.open(nx, ny)) || layerOf(nx, ny, was, cx, cy) !== layer || !go(nx, ny, was, dir)) continue;
         seen[from] = 1; todo.push(from);
       }
     }
   }
-  return seen.slice(0, N).map((v, i) => v || seen[N + i]);
+  return seen.slice(0, N).map((v, i) => v || seen[N + i] || seen[N * 2 + i]);
 }
 
 export function validateMap(map: GameMap, kinds: Record<string, PropKind>): string[] {
@@ -263,6 +268,7 @@ export function validateMap(map: GameMap, kinds: Record<string, PropKind>): stri
   if (unknown.length) return [...errors, ...unknown.map(p => `décor inconnu : ${p.model}`)];
   const w = new World(map, kinds);
   for (const s of map.spawns) if (!w.open(s.x, s.y)) errors.push(`départ ${s.id} sur une case bloquée`);
+  for (const d of map.decks ?? []) for (const [a, b] of d.w > d.h ? [[d.x - 1, d.y], [d.x + d.w, d.y]] : [[d.x, d.y - 1], [d.x, d.y + d.h]]) if (!w.open(a, b) || w.level(a, b) !== d.level) errors.push(`pont suspendu ${d.x},${d.y} : pas de rebord au niveau ${d.level} en ${a},${b}`);
   if (errors.length) return errors;
   const reach = map.spawns.map(s => reachable(w, s.x, s.y)), swum = map.spawns.map(s => reachable(w, s.x, s.y, undefined, false, { badges: 99, climb: true }));
   map.spawns.forEach((s, k) => {

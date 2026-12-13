@@ -314,7 +314,75 @@
   ] }
  },
  "places": {
-
+  "Alpage des Crêtes": { "levels": [11,16], "mons": [
+   {"species":"mareep","rate":18},
+   {"species":"ponyta","rate":14},
+   {"species":"hoppip","rate":12},
+   {"species":"cottonee","rate":10},
+   {"species":"tauros","rate":8},
+   {"species":"miltank","rate":8},
+   {"species":"bouffalant","rate":6},
+   {"species":"deerling","rate":12},
+   {"species":"shroomish","rate":8},
+   {"species":"eevee","rate":1}
+  ] },
+  "Lac du Sommet": { "levels": [12,17], "mons": [
+   {"species":"marill","rate":14},
+   {"species":"ducklett","rate":14},
+   {"species":"lotad","rate":12},
+   {"species":"wooper","rate":10},
+   {"species":"swablu","rate":14},
+   {"species":"surskit","rate":12},
+   {"species":"masquerain","rate":3},
+   {"species":"dratini","rate":2},
+   {"species":"bagon","rate":3}
+  ] },
+  "Cime d’Atomia": { "levels": [14,19], "mons": [
+   {"species":"swinub","rate":16},
+   {"species":"snorunt","rate":14},
+   {"species":"snover","rate":14},
+   {"species":"sneasel","rate":8},
+   {"species":"absol","rate":5},
+   {"species":"cryogonal","rate":4},
+   {"species":"swablu","rate":12},
+   {"species":"larvitar","rate":2},
+   {"species":"beldum","rate":2},
+   {"species":"cubchoo","rate":12}
+  ] },
+  "Nid des Rapaces": { "levels": [13,18], "mons": [
+   {"species":"rufflet","rate":14},
+   {"species":"vullaby","rate":14},
+   {"species":"murkrow","rate":12,"time":"nuit"},
+   {"species":"hoothoot","rate":14,"time":"nuit"},
+   {"species":"pidgeotto","rate":14},
+   {"species":"skarmory","rate":8},
+   {"species":"spearow","rate":16},
+   {"species":"natu","rate":10},
+   {"species":"gligar","rate":8},
+   {"species":"archen","rate":1}
+  ] },
+  "Ruines du Guetteur": { "levels": [13,18], "mons": [
+   {"species":"baltoy","rate":16},
+   {"species":"golett","rate":12},
+   {"species":"bronzor","rate":14},
+   {"species":"sigilyph","rate":8},
+   {"species":"yamask","rate":12},
+   {"species":"misdreavus","rate":10,"time":"nuit"},
+   {"species":"unown","rate":8},
+   {"species":"solrock","rate":6,"time":"jour"},
+   {"species":"lunatone","rate":6,"time":"nuit"},
+   {"species":"elgyem","rate":8}
+  ] },
+  "Cap des Embruns": { "levels": [13,18], "mons": [
+   {"species":"wingull","rate":20},
+   {"species":"pelipper","rate":5},
+   {"species":"krabby","rate":14},
+   {"species":"ponyta","rate":12},
+   {"species":"swablu","rate":12},
+   {"species":"skarmory","rate":6},
+   {"species":"dwebble","rate":14},
+   {"species":"bagon","rate":3}
+  ] }
  },
  "surf": {
   "biomes": {
@@ -389,7 +457,15 @@
    ] }
   },
   "places": {
-
+   "Lac du Sommet": { "levels": [12,17], "mons": [
+    {"species":"marill","rate":20},
+    {"species":"ducklett","rate":18},
+    {"species":"psyduck","rate":16},
+    {"species":"lotad","rate":14},
+    {"species":"surskit","rate":12},
+    {"species":"dratini","rate":5},
+    {"species":"feebas","rate":2}
+   ] }
   }
  },
  "peche": {
@@ -483,8 +559,6 @@
     {"species":"dratini","rate":5,"rod":3}
    ] }
   },
-  "places": {
-
-  }
+  "places": {}
  }
 }

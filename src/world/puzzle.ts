@@ -64,7 +64,7 @@ export class Puzzle {
   }
 
   /** Deplacement d'une case, ou null s'il est impossible. Deplace le rocher pousse. */
-  step(x: number, y: number, dir: Dir, busy: Busy = () => false, swim?: Swim): Step | null {
+  step(x: number, y: number, dir: Dir, busy: Busy = () => false, swim?: Swim, up = false): Step | null {
     const [dx, dy] = DELTA[dir], nx = x + dx, ny = y + dy, w = this.world, gust = this.wind(nx, ny);
     if (gust && (gust === OPPOSITE[dir] || (w.level(nx, ny) === w.level(x, y) && !busy(nx, ny) && !this.lands(nx, ny, busy)))) return null;
     const b = this.boulderAt(nx, ny);
@@ -78,7 +78,7 @@ export class Puzzle {
       return { kind: 'walk', x: nx, y: ny, boulder: b };
     }
     if (gust && w.terrain(nx, ny) === 'void') return w.level(nx, ny) === w.level(x, y) ? { kind: 'fly', x: nx, y: ny } : null;
-    const kind = w.move(x, y, dir, busy, swim);
+    const kind = w.move(x, y, dir, busy, swim, up);
     return kind && { kind, x: nx, y: ny };
   }
 

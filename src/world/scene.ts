@@ -51,6 +51,11 @@ export class Actor {
   private ha = 0; private hb = 0;
   /** Sur l'eau, meme sous un pont. */
   afloat = false;
+  /** Sur un pont suspendu, au lieu du terrain qu'il enjambe. */
+  up = false;
+  /** Le pas en cours part d'un pont ou y arrive : jamais un saut. */
+  private level = false;
+  private was = false;
   /** Assis sur une monture : hauteur en pixels. */
   lift = 0;
   /** Decalage du a la selle et au tangage : la camera n'en tient pas compte. */
@@ -130,6 +135,7 @@ export class Actor {
   place(x: number, y: number, dir: Dir): void {
     this.x = x; this.y = y; this.dir = dir; this.from = this.to = [x, y]; this.t = 1;
     this.ha = this.hb = this.height(x, y);
+    this.level = this.was = this.up;
     this.update(0);
   }
 
@@ -138,11 +144,14 @@ export class Actor {
     this.from = this.moving ? this.shown() : [this.x, this.y];
     this.ha = this.moving ? this.ha + (this.hb - this.ha) * this.t : this.hb;
     this.hb = this.height(x, y);
+    this.level = this.up || this.was; this.was = this.up;
     this.to = [x, y]; this.x = x; this.y = y; this.dir = dir; this.running = running;
     this.t = 0; this.duration = seconds; this.steps++;
   }
 
   private height(x: number, y: number): number {
+    const deck = this.up && this.world.deck(x, y);
+    if (deck) return this.world.span(deck, x, y) * CELL;
     const water = this.world.wet(x, y) || this.afloat ? this.world.water(x, y) : null;
     return water === null ? this.world.standing(x, y) * CELL : water * CELL - WATER_DROP;
   }
@@ -150,7 +159,7 @@ export class Actor {
   /** Rebord franchi : la marche devient un saut, y compris pour les suiveurs et les autres joueurs. */
   private get hop(): number {
     const [ax, ay] = this.from.map(Math.round), [bx, by] = this.to;
-    const drops = !this.world.wet(ax, ay) && !this.world.wet(bx, by) && !this.afloat && !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+    const drops = !this.level && !this.world.wet(ax, ay) && !this.world.wet(bx, by) && !this.afloat && !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
     return drops ? Math.sin(this.t * Math.PI) * 12 : 0;
   }
 

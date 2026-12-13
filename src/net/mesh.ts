@@ -9,7 +9,7 @@ import type { Mon } from '../game/types.ts';
 import type { TradeMsg } from './trade.ts';
 
 export type Profile = { playerId: string; name: string; look: string; follower: string };
-export type Place = { map: string; x: number; y: number; dir: Dir; run: boolean; /** Planche de la monture, sur l'eau. */ ride?: string; fish?: boolean };
+export type Place = { map: string; x: number; y: number; dir: Dir; run: boolean; /** Planche de la monture, sur l'eau. */ ride?: string; fish?: boolean; /** Sur un pont suspendu. */ up?: boolean };
 export type Direct =
   | { kind: 'trade'; msg: TradeMsg }
   | { kind: 'battle'; msg: BattleMsg }

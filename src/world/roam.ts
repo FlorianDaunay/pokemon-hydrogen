@@ -25,7 +25,7 @@ const FISH: Swim = { badges: Infinity };
 /** Case ou un sauvage peut se tenir : eau, herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
 export function roamable(w: World, x: number, y: number): boolean {
   if (w.wet(x, y)) return true;
-  if (!w.open(x, y)) return false;
+  if (!w.open(x, y) || w.deck(x, y)) return false;
   const t = w.terrain(x, y);
   if (t === 'tall') return true;
   if (t !== 'ground' && t !== 'flower' && t !== 'beach') return false;

@@ -67,7 +67,7 @@ export class Effects {
     const p = a.mesh.position, x = Math.floor(p.x / 16), y = Math.floor(p.z / 16), shown = a.mesh.visible, stepped = a.steps !== t.steps;
     t.steps = a.steps;
     // Le cavalier ne touche pas l'eau : seule sa monture eclabousse.
-    const wet = shown && !a.lift && !w.map.sea && w.wet(x, y), tall = shown && !a.lift && w.terrain(x, y) === 'tall';
+    const wet = shown && !a.lift && !a.up && !w.map.sea && w.wet(x, y), tall = shown && !a.lift && !a.up && w.terrain(x, y) === 'tall';
     t.cover.visible = tall;
     if (tall) {
       const skin = w.skin(x, y);

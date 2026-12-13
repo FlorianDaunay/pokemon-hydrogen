@@ -1,6 +1,6 @@
 /** Geometrie du terrain : sols, bords automatiques, eau, falaises, escaliers, arbres. Une case = 16 unites. */
 import type { Dir } from '../game/types.ts';
-import type { World } from './map.ts';
+import type { Deck, World } from './map.ts';
 
 export const CELL = 16;
 export const WATER_DROP = 6;
@@ -24,10 +24,28 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
   const b = new Builder();
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     cell(b, w, x, y);
+    const d = w.deck(x, y);
+    if (d) deck(b, w, d, x, y);
     const c = w.map.cover[y][x];
     if (c !== '.' && c !== '#') cover(b, `${w.skin(x, y)}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : TREE);
   }
   return b;
+}
+
+/** Pont suspendu : planches qui pendent un peu, cordes et poteaux de chaque cote. */
+function deck(b: Builder, w: World, d: Deck, x: number, y: number): void {
+  const X = x * CELL, Z = y * CELL, long = d.w > d.h, h0 = w.span(d, x, y, 0) * CELL, h1 = w.span(d, x, y, 1) * CELL, rope = 13;
+  const first = long ? x === d.x : y === d.y, last = long ? x === d.x + d.w - 1 : y === d.y + d.h - 1;
+  if (long) b.quad('tablier', [[X, h0, Z], [X, h0, Z + CELL], [X + CELL, h1, Z + CELL], [X + CELL, h1, Z]], [[0, 0], [16, 0], [16, 16], [0, 16]]);
+  else b.quad('tablier', [[X, h0, Z], [X, h1, Z + CELL], [X + CELL, h1, Z + CELL], [X + CELL, h0, Z]], [[0, 0], [0, 16], [16, 16], [16, 0]]);
+  const side = (a: number[], c: number[]) => b.quad('corde', [[a[0], h0 + rope, a[1]], [a[0], h0 - 3, a[1]], [c[0], h1 - 3, c[1]], [c[0], h1 + rope, c[1]]], [[0, 0], [0, 16], [16, 16], [16, 0]]);
+  const post = (px: number, pz: number, h: number) => b.quad('poteau', [[px - 3, h + 18, pz + 0.4], [px - 3, h - 6, pz + 0.4], [px + 3, h - 6, pz + 0.4], [px + 3, h + 18, pz + 0.4]], [[0, 0], [0, 24], [6, 24], [6, 0]]);
+  const edges = long ? [[y === d.y, 0], [y === d.y + d.h - 1, CELL]] as const : [[x === d.x, 0], [x === d.x + d.w - 1, CELL]] as const;
+  for (const [on, o] of edges) if (on) {
+    if (long) side([X, Z + o], [X + CELL, Z + o]); else side([X + o, Z], [X + o, Z + CELL]);
+    if (first) post(long ? X : X + o, long ? Z + o : Z, h0);
+    if (last) post(long ? X + CELL : X + o, long ? Z + o : Z + CELL, h1);
+  }
 }
 
 /** Bouche de grotte : une arche de deux cases de large posee contre la paroi, l'ouverture centree sur la case. */
@@ -49,7 +67,11 @@ type Same = (dx: number, dy: number) => boolean;
 function cell(b: Builder, w: World, x: number, y: number): void {
   const t = w.terrain(x, y)!, level = w.level(x, y), stairs = w.stairs(x, y), biome = w.skin(x, y);
   const Y = level * CELL;
-  if (stairs) return ramp(b, w, x, y, Y, stairs, biome);
+  if (stairs) {
+    ramp(b, w, x, y, Y, stairs, biome);
+    // La roche sous la volee, quand le terrain plonge a cote.
+    return walls(b, w, x, y, Y, () => [`${biome}-paroi`, `${biome}-paroi`], true);
+  }
   // Les couches ne debordent pas d'un niveau a l'autre : le bord d'une falaise reste net.
   const near = (dx: number, dy: number) => w.inside(x + dx, y + dy) && w.level(x + dx, y + dy) === level;
   const like = (kinds: string[]): Same => (dx, dy) => !near(dx, dy) || kinds.includes(w.terrain(x + dx, y + dy)!) || (w.stairs(x + dx, y + dy) !== null && kinds.includes('path'));

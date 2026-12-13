@@ -33,5 +33,10 @@
   "banc": {"low":true,"name":"Banc","w":1,"h":2,"building":191},
   "fleurs-longues": {"low":true,"name":"Massif de fleurs","w":3,"h":2,"building":433},
   "fleurs": {"low":true,"name":"Petit massif de fleurs","w":1,"h":1,"building":436},
-  "velos": {"low":true,"name":"Vélos garés","w":2,"h":1,"building":254}
+  "velos": {"low":true,"name":"Vélos garés","w":2,"h":1,"building":254},
+  "observatoire": {"name":"Observatoire","w":7,"h":5,"building":65,"offsetY":-1},
+  "grue": {"name":"Grue de port","w":8,"h":5,"building":228,"offsetY":0.2},
+  "longue-vue": {"low":true,"name":"Longue-vue","w":1,"h":1,"building":421},
+  "colonne": {"name":"Colonne ancienne","w":2,"h":2,"building":510},
+  "colonne-brisee": {"name":"Colonne brisée","w":2,"h":2,"building":512}
 }

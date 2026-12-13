@@ -90,6 +90,8 @@ export class Game {
   private arrived = false;
   /** Sur l'eau. Sans effet sur la sauvegarde : se deduit de la case. */
   private afloat = false;
+  /** Sur un pont suspendu. */
+  private up = false;
   /** Actions possibles devant l'eau, au choix du joueur. */
   choice: { label: string; run: () => void }[] | null = null;
   /** Question posee au-dessus du choix, s'il en faut une. */
@@ -136,6 +138,8 @@ export class Game {
     this.scene = new Scene(canvas, pack, KINDS);
     this.scene.badges = save.badges.length;
     this.afloat = this.world.wet(save.pos.x, save.pos.y);
+    // La position ne dit pas si l'on est dessus ou dessous : dessus, on ne franchit jamais un poste de garde.
+    this.up = !!this.world.deck(save.pos.x, save.pos.y);
     this.me = this.actor('', save.name);
     this.follower = this.actor('');
     this.me.place(save.pos.x, save.pos.y, save.pos.dir);
@@ -262,6 +266,7 @@ export class Game {
     for (let r = 0; r < 60; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !(this.world.open(x + dx, y + dy) || (this.canSurf && this.world.wet(x + dx, y + dy)))) continue;
       this.float(x + dx, y + dy, false);
+      this.up = this.me.up = this.follower.up = !!this.world.deck(x + dx, y + dy);
       this.me.place(x + dx, y + dy, dir);
       const [bx, by] = DELTA[OPPOSITE[dir]], behind = !this.riding && this.world.open(x + dx + bx, y + dy + by) && this.world.level(x + dx + bx, y + dy + by) === this.world.level(x + dx, y + dy);
       this.follower.place(x + dx + (behind ? bx : 0), y + dy + (behind ? by : 0), dir);
@@ -305,7 +310,7 @@ export class Game {
   private refreshNpcs(): void { for (const n of this.npcs) n.actor.hidden = !!n.def.when && !check(n.def.when, this.save); }
 
   private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: CHARS[this.save.look], follower: this.followerChar() }; }
-  private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {} }; }
+  private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {}, ...this.up ? { up: true } : {} }; }
 
   // --- Sauvegarde ---
 
@@ -378,6 +383,8 @@ export class Game {
     if (!here) { r.at = at; return; }
     const last = r.at;
     r.at = at;
+    r.trail.up = at.ride ? false : !!last?.up;
+    r.actor.up = !!at.up;
     this.dress(r);
     if (was && last?.map === at.map && Math.abs(r.actor.x - at.x) + Math.abs(r.actor.y - at.y) <= 1) {
       if (at.ride && last.ride) r.trail.walk(at.x, at.y, at.dir, t);
@@ -386,6 +393,7 @@ export class Game {
       r.actor.walk(at.x, at.y, at.dir, t, at.run);
     } else {
       const [dx, dy] = DELTA[OPPOSITE[at.dir]];
+      r.trail.up = !!at.up && !!this.world.deck(at.x + dx, at.y + dy);
       r.actor.place(at.x, at.y, at.dir);
       r.trail.place(at.x + (at.ride ? 0 : dx), at.y + (at.ride ? 0 : dy), at.dir);
     }
@@ -654,7 +662,7 @@ export class Game {
     if (this.watched(dt)) return;
     if (this.arrived) {
       this.arrived = false;
-      const rate = this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.wet(this.me.x, this.me.y) ? WATER_RATE : this.world.map.wild ?? 0;
+      const rate = this.up ? 0 : this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.wet(this.me.x, this.me.y) ? WATER_RATE : this.world.map.wild ?? 0;
       if (rate && Math.random() < rate) return this.meetWild();
     }
     if (!dir) return;
@@ -671,14 +679,14 @@ export class Game {
       if (to) return void this.travel({ map: id, x: to.x, y: to.y, dir: to.dir });
       if (this.me.dir !== dir || !this.notice) this.say('La porte est fermée pour l’instant.');
     }
-    const foe = this.roam.at(x + DELTA[dir][0], y + DELTA[dir][1]);
+    const foe = this.world.raised(x + DELTA[dir][0], y + DELTA[dir][1], x, y, this.up) ? undefined : this.roam.at(x + DELTA[dir][0], y + DELTA[dir][1]);
     const swim = this.riding ? this.swim() : undefined;
-    if (foe && this.world.move(x, y, dir, undefined, swim)) {
+    if (foe && this.world.move(x, y, dir, undefined, swim, this.up)) {
       this.me.dir = this.save.pos.dir = dir;
       this.mesh.move(this.place());
       return this.bump(foe);
     }
-    const step = this.puzzle.step(x, y, dir, busy, swim);
+    const step = this.puzzle.step(x, y, dir, busy, swim, this.up);
     if (!step) {
       if (swim) this.hint(x + DELTA[dir][0], y + DELTA[dir][1]);
       if (this.me.dir !== dir) {
@@ -703,7 +711,7 @@ export class Game {
   /** Fait bouger les sauvages. Renvoie vrai si l'un d'eux vient de toucher le joueur. */
   private wander(dt: number, busy: (x: number, y: number) => boolean): boolean {
     if (this.world.map.exits) return false;
-    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random });
+    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.up ? -99 : this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random });
     this.showRoamers();
     for (const r of moved) this.roamers.get(r)?.walk(r.x, r.y, r.dir, 0.4);
     if (!touch || this.repelled(touch.mon)) return false;
@@ -740,6 +748,9 @@ export class Game {
   private go(nx: number, ny: number, dir: Dir, t: number): void {
     const { x, y } = this.me, before = this.world.area(x, y), rode = this.riding;
     this.float(nx, ny, this.afloat);
+    // Le suiveur prend la place que le joueur quitte.
+    this.follower.up = this.up;
+    this.up = this.me.up = this.world.raised(nx, ny, x, y, this.up);
     // La monture avance avec le joueur ; au bord, elle laisse la place au suiveur.
     if (rode && this.riding) this.follower.walk(nx, ny, dir, t);
     else if (rode || this.riding) this.follower.place(nx, ny, dir);
@@ -823,6 +834,7 @@ export class Game {
 
   /** Dresseurs aux aguets : renvoie vrai si l'un d'eux vient de reperer le joueur. */
   private watched(dt: number): boolean {
+    if (this.up) return false;
     for (const n of this.npcs) {
       const { sight, trainer } = n.def;
       if (!sight || n.actor.hidden || (trainer && this.save.flags[`battu.${trainer}`])) continue;
@@ -869,7 +881,7 @@ export class Game {
       n();
       return;
     }
-    if (this.engaged) return;
+    if (this.engaged || (this.up && this.world.deck(...this.front()))) return;
     const x = this.me.x + DELTA[this.me.dir][0], y = this.me.y + DELTA[this.me.dir][1];
     // Par-dessus un comptoir.
     const far = this.world.map.room && !this.world.open(x, y) ? DELTA[this.me.dir] : [0, 0];

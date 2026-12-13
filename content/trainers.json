@@ -2754,5 +2754,242 @@
     ]
    }
   ]
+ },
+ {
+  "id": "crete-bruno",
+  "name": "Bruno",
+  "class": "Montagnard",
+  "char": "bl69",
+  "money": 34,
+  "lines": {
+   "intro": "L’alpage est à moi, au moins jusqu’au goûter !",
+   "lose": "Bon, partageons.",
+   "after": "Mes Pokémon broutent, je dors, et de temps en temps quelqu’un me bat."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "geodude",
+      "level": 13,
+      "moves": []
+     },
+     {
+      "species": "machop",
+      "level": 14,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "graveler",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "machoke",
+      "level": 26,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "golem",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "machamp",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "golem",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "machamp",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "probopass",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crete-salome",
+  "name": "Salomé",
+  "class": "Aviatrice",
+  "char": "pl12",
+  "money": 30,
+  "lines": {
+   "intro": "Pas un bruit, tu es dans leur nid !",
+   "lose": "Tu les as tous effrayés...",
+   "after": "Les rapaces choisissent le plus haut rocher. Moi aussi."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "rufflet",
+      "level": 14,
+      "moves": []
+     },
+     {
+      "species": "pidgey",
+      "level": 13,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "rufflet",
+      "level": 26,
+      "moves": []
+     },
+     {
+      "species": "pidgeotto",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "murkrow",
+      "level": 26,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "skarmory",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "pidgeot",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "skarmory",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "braviary",
+      "level": 54,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crete-igor",
+  "name": "Igor",
+  "class": "Topdresseur",
+  "char": "bl35",
+  "money": 60,
+  "lines": {
+   "intro": "Après les ponts, il reste la dernière épreuve : moi.",
+   "lose": "La chute est rude.",
+   "after": "Passe le dernier pont, la mer t’attend au bout."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "aron",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "gible",
+      "level": 14,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "lairon",
+      "level": 27,
+      "moves": []
+     },
+     {
+      "species": "gible",
+      "level": 26,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lairon",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "gabite",
+      "level": 38,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "aggron",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "garchomp",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

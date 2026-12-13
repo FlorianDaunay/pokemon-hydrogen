@@ -26,6 +26,30 @@ function explore(badges: number, can: { surf?: boolean; climb?: boolean; dive?: 
 const start = MAPS.atomia.spawns[0], home: [string, number, number] = ['atomia', start.x, start.y];
 const at = (s: Record<string, Uint8Array>, m: string, x: number, y: number) => !!s[m][y * MAPS[m].width + x];
 
+describe('ponts suspendus', () => {
+  const cols = '.'.repeat(7), mini = { ...MAPS.atomia, props: [], npcs: [], dives: [], currents: [], width: 7, height: 5, terrain: Array(5).fill(cols), biomes: Array(5).fill('d'.repeat(7)), cover: Array(5).fill(cols), areas: Array(5).fill(cols), heights: Array(5).fill('5522255'), decks: [{ x: 2, y: 2, w: 3, h: 1, level: 5 }] } as unknown as GameMap;
+  const w = new World(mini, KINDS), guard = (x: number, y: number) => x === 3 && y === 2;
+  it('on passe dessus sans voir ce qui est dessous, et inversement', () => {
+    expect([w.raised(2, 2, 1, 2, false), w.move(1, 2, 'right', guard)]).toEqual([true, 'walk']);
+    expect([w.move(2, 2, 'right', guard, undefined, true), w.move(3, 2, 'right', guard, undefined, true), w.move(4, 2, 'right', guard, undefined, true)]).toEqual(['walk', 'walk', 'walk']);
+    expect([w.move(3, 2, 'up', guard, undefined, true), w.move(3, 2, 'down', guard, undefined, true)]).toEqual([null, null]);
+    expect([w.raised(3, 2, 3, 1, false), w.move(3, 1, 'down', guard), w.move(3, 1, 'down')]).toEqual([false, null, 'walk']);
+    expect([w.raised(2, 2, 2, 1, false), w.move(2, 2, 'left')]).toEqual([false, null]);
+  });
+  it('le pont relie les deux bords, jamais le fond', () => {
+    const top = reachable(w, 0, 0), low = reachable(w, 3, 0), at = (r: Uint8Array, x: number, y: number) => r[y * 7 + x];
+    expect([at(top, 6, 4), at(top, 3, 2), at(top, 3, 1)]).toEqual([1, 1, 0]);
+    expect([at(low, 3, 4), at(low, 1, 2), at(low, 5, 2)]).toEqual([1, 0, 0]);
+    expect(at(reachable(w, 6, 0, undefined, true), 0, 0)).toBe(1);
+  });
+  it('la Dorsale se parcourt d’un bout à l’autre sans badge, sans ouvrir la partie 2', () => {
+    const m = MAPS.atomia, r = new World(m, KINDS), seen = reachable(r, m.spawns[0].x, m.spawns[0].y, busyFor(m, 0), false, { badges: 0 }), on = (x: number, y: number) => seen[y * m.width + x];
+    expect(m.decks).toHaveLength(3);
+    for (const name of ['Pointe du Couchant', 'Cime d’Atomia', 'Nid des Rapaces', 'Cap des Embruns']) { const p = m.places.find(q => q.name === name)!; expect([0, 1, 2].some(k => on(p.x + k, p.y)), name).toBe(true); }
+    for (const name of ['Valence', 'Monts Métalliques', 'Cimes d’Aurore', 'Sources d’Alkali']) { const p = m.places.find(q => q.name === name)!; expect([0, 1, 2, 3].some(k => on(p.x + k, p.y)), name).toBe(false); }
+  });
+});
+
 describe('eau', () => {
   const water = (rows: string[], levels: string[]): World => { const f = (c: string) => rows.map(r => c.repeat(r.length)); return new World({ ...MAPS.atomia, width: rows[0].length, height: rows.length, terrain: rows, heights: levels, biomes: f('g'), cover: f('.'), areas: f('.'), props: [], npcs: [], spawns: [], places: [], currents: [], dives: [] }, KINDS); };
   it('on descend une cascade, on ne la remonte qu’avec Cascade', () => {

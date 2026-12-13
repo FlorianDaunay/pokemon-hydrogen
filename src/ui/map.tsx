@@ -20,7 +20,7 @@ export function drawMap(w: World): ImageData {
     let c = GROUND[w.biome(x, y)], shade = 1 + (l - w.level(x + 1, y + 1)) * 0.09 + (w.level(x - 1, y - 1) ? (l - w.level(x - 1, y - 1)) * 0.07 : 0);
     if (t === 'water') { c = [72, 158, 214]; shade = 1; }
     else if (t === 'lava') { c = [240, 92, 30]; shade = 1; }
-    else if (t === 'path' || t === 'bridge' || w.stairs(x, y)) c = [255, 240, 190];
+    else if (t === 'path' || t === 'bridge' || w.deck(x, y) || w.stairs(x, y)) c = [255, 240, 190];
     else if (t === 'beach') c = [246, 236, 196];
     else if (!w.open(x, y)) shade *= 0.78;
     else shade *= 1.06;

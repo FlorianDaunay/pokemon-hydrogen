@@ -84,7 +84,7 @@ const LIST: Record<string, Biome> = {
   gorge: { ground: f => ramp(f('criff', 6), [176, 150, 112], [206, 182, 142]), rockSet: 6, rock: [[92, 66, 46], [206, 170, 126]], trees: [{ tex: 'tree01', set: 17 }, PINE], boulder: 0 },
   dorsale: {
     ground: f => ramp(f('criff', 6), [122, 126, 136], [158, 162, 170]), rockSet: 6, rock: [[58, 62, 76], [186, 192, 204]],
-    trees: [{ ...PINE, leaves: [[24, 62, 58], [92, 146, 118]] }, PINE], boulder: 6, boulderColors: [[62, 66, 82], [214, 220, 230]],
+    trees: [{ ...PINE, leaves: [[24, 62, 58], [92, 146, 118]] }, PINE], boulder: 6, boulderColors: [[62, 66, 82], [214, 220, 230]], tall: [[44, 84, 72], [146, 180, 128]],
   },
   cristal: {
     ground: f => ramp(f('beach', 6), [196, 190, 222], [226, 222, 244]), rockSet: 6, rock: [[104, 94, 146], [214, 206, 240]],
@@ -138,6 +138,15 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
   }
   out.set('pont', bridge);
   out.set('escalier', f('newstep', 6));
+  // Pont suspendu : planches espacees, corde tendue et sa retombee, poteau.
+  const wood: Rgb[] = [[96, 62, 40], [150, 104, 66], [184, 134, 88]], cord: Rgb[] = [[110, 78, 48], [206, 170, 116]];
+  const slats = new Image(16, 16), ropes = new Image(16, 16), pole = new Image(8, 24);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (y % 4 < 3) slats.set(x, y, x < 1 || x > 14 || y % 4 === 2 ? wood[0] : y % 4 === 0 ? wood[2] : wood[1]);
+  for (let y = 0; y < 4; y++) { slats.set(2, y * 4 + 3, cord[0]); slats.set(13, y * 4 + 3, cord[0]); }
+  for (let x = 0; x < 16; x++) { ropes.set(x, 0, cord[1]); ropes.set(x, 1, cord[0]); ropes.set(x, 7, cord[0]); }
+  for (let y = 2; y < 16; y++) { ropes.set(3, y, cord[1]); ropes.set(11, y, cord[1]); }
+  for (let y = 0; y < 24; y++) for (let x = 0; x < 6; x++) pole.set(x, y, y < 2 ? wood[2] : x < 1 || x > 4 ? wood[0] : x < 3 ? wood[2] : wood[1]);
+  out.set('tablier', slats); out.set('corde', ropes); out.set('poteau', pole);
   // Ciel sous les arenes : degrade et nuages de l'arene 6 de Platine.
   const sky = new Image(96, 96), cloud = f('gym06_06', 27);
   for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) sky.set(x, y, [120, 190, 244]);
