@@ -12,7 +12,7 @@ import { DELTA, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
 import { itemName, monName, speciesName } from '../ui/names.ts';
-import { hasRod, useItem, type Prompt, type UseResult } from './bag.ts';
+import { able, hasRod, remember, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
 import { basePp, createMon, dex, heal, learnable } from './mons.ts';
@@ -276,12 +276,12 @@ export class Game {
 
   private followerChar(): string { return followerSheet(this.save.party[0]); }
 
-  get canSurf(): boolean { return this.save.bag.cs03 > 0; }
+  get canSurf(): boolean { return able(this.save, 'surf'); }
   /** Sur le dos d'un Pokemon : a la surface, ou au fond. */
   get riding(): boolean { return this.afloat || !!this.world.map.sea; }
   /** Ce que le joueur sait faire dans l'eau. Deja sur l'eau, il peut toujours avancer. */
-  private swim(): Swim | undefined { return this.canSurf || this.riding ? { badges: this.save.badges.length, climb: this.save.bag.cs05 > 0, afloat: this.afloat } : undefined; }
-  private mount(): Mon | undefined { return this.save.party.find(m => followerSheet(m) && learnable(m.species).has('surf')); }
+  private swim(): Swim | undefined { return this.canSurf || this.riding ? { badges: this.save.badges.length, climb: able(this.save, 'waterfall'), afloat: this.afloat } : undefined; }
+  private mount(): Mon | undefined { const p = this.save.party.filter(m => followerSheet(m)); return p.find(m => m.moves.some(v => v.id === 'surf')) ?? p.find(m => learnable(m.species).has('surf')); }
   private rideChar(): string { return followerSheet(this.mount()) || LENT; }
   private float(x: number, y: number, before: boolean): void { this.afloat = this.world.afloat(x, y, before); this.me.afloat = this.follower.afloat = this.afloat; }
 
@@ -751,13 +751,13 @@ export class Game {
     const { world, save } = this, { x, y, dir } = this.me, [nx, ny] = this.front(), list: { label: string; run: () => void }[] = [];
     const spot = this.riding ? world.dive(x, y) : undefined, to = spot && diveOf(world.map.id, spot, x, y);
     if (to && world.map.sea) list.push({ label: 'Remonter à la surface', run: () => void this.travel(to) });
-    else if (to && save.bag.cs06 > 0) list.push({ label: 'Plonger', run: () => void this.travel(to) });
+    else if (to && able(save, 'dive')) list.push({ label: 'Plonger', run: () => { remember(save); void this.travel(to); } });
     if (to && !list.length) this.say(`L’eau est très profonde ici. Avec ${itemName('cs06')}, tu pourrais descendre.`);
     const wet = world.wet(nx, ny), rod = wet ? hasRod(save) : 0;
-    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, run: () => this.go(nx, ny, dir, JUMP) });
+    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, run: () => { remember(save); this.go(nx, ny, dir, JUMP); } });
     if (rod) list.push({ label: `Pêcher avec la ${itemName(['oldrod', 'goodrod', 'superrod'][rod - 1])}`, run: () => void this.cast(rod) });
     if (!list.length) {
-      if (wet && !this.riding) this.say(this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon pour la traverser, ou une canne.');
+      if (wet && !this.riding) this.say(this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon qui connaît Surf pour la traverser, ou une canne pour pêcher.');
       return;
     }
     this.held = [];

@@ -14,6 +14,7 @@ Demandes de Florian : surf et pêche ; cascades de tailles variées, descendues 
 | Méga Canne | île volcanique du nord-est (566,78) | partie 2 |
 
 - Monture : premier Pokémon de l'équipe qui peut apprendre Surf, sinon un Lokhlass prêté. L'état « sur l'eau » se déduit du terrain : format de sauvegarde inchangé.
+- Savoir surfer, remonter ou plonger : avoir la CS, ou un Pokémon de l'équipe qui connaît l'attaque (`able` dans `src/game/bag.ts`). Retenu au départ sur l'eau (`flags['sait.*']`) pour ne jamais rester coincé.
 - Courants à 4 et 8 badges : le surf ne contourne pas les cols.
 - `fonds` : 10 salles, 9 points de plongée. Lac Central, Égouts et Baie reliés en partie 1 ; Sub-Atoma, Cratère et Nord en partie 2.
 

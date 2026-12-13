@@ -1,6 +1,6 @@
 /** Surf, cascades, plongee et peche : on n'est jamais coince, et l'eau ne contourne aucun barrage. */
 import { describe, expect, it } from 'vitest';
-import { useItem } from '../src/game/bag.ts';
+import { able, remember, useItem } from '../src/game/bag.ts';
 import { check } from '../src/game/quests.ts';
 import { createMon, dex } from '../src/game/mons.ts';
 import { diveOf, KINDS, MAPS } from '../src/game/places.ts';
@@ -102,5 +102,12 @@ describe('pêche et rencontres aquatiques', () => {
     expect(useItem(s, 'cs03', fish, undefined, here).prompts).toEqual([{ t: 'learn', uid: fish.uid, move: 'surf' }]);
     expect(useItem(s, 'cs03', bird, undefined, here).prompts).toBeUndefined();
     expect(s.bag.cs03).toBe(1);
+  });
+  it('un Pokémon qui connaît Surf suffit, et on ne reste pas coincé s’il part', () => {
+    const mon = { moves: [{ id: 'surf' }] }, s = { bag: {}, flags: {}, party: [mon] } as unknown as Save;
+    expect([able(s, 'surf'), able(s, 'waterfall'), able(s, 'dive')]).toEqual([true, false, false]);
+    expect(able({ ...s, party: [] }, 'surf')).toBe(false);
+    remember(s);
+    expect([able({ ...s, party: [] }, 'surf'), able({ ...s, party: [] }, 'dive')]).toEqual([true, false]);
   });
 });

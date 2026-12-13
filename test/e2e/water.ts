@@ -30,7 +30,7 @@ const shore = await flo.evaluate(() => { const g = (window as any).game, w = g.w
 assert.ok(shore, 'une plage au sud');
 await go('atomia', shore.x, shore.y);
 await flo.keyboard.press('KeyE');
-assert.match((await state()).notice, /Pokémon pour la traverser/);
+assert.match((await state()).notice, /connaît Surf pour la traverser/);
 
 // 2. Canne et surf : le choix, puis la peche jusqu'au combat.
 await flo.evaluate(() => { const g = (window as any).game; g.save.bag = { ...g.save.bag, oldrod: 1, cs03: 1 }; });

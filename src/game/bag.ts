@@ -18,6 +18,13 @@ export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.
 /** Meilleure canne du sac, de 1 a 3, ou 0. */
 export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).filter(id => s.bag[id] > 0).map(id => ITEMS[id]?.rod ?? 0));
 
+const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06' };
+export type Skill = keyof typeof CS;
+/** Sait surfer, remonter une cascade ou plonger : grace a la CS, ou a un Pokemon de l'equipe qui connait l'attaque. */
+export const able = (s: Save, move: Skill): boolean => s.bag[CS[move]] > 0 || s.flags[`sait.${move}`] > 0 || s.party.some(m => m.moves.some(v => v.id === move));
+/** Retient ce que l'equipe sait faire avant de partir sur l'eau : echanger le Pokemon en route ne laisse jamais coince sur une ile. */
+export function remember(s: Save): void { for (const move of Object.keys(CS) as Skill[]) if (able(s, move)) s.flags[`sait.${move}`] = 1; }
+
 export function add(s: Save, id: string, n: number): void {
   s.bag[id] = (s.bag[id] ?? 0) + n;
   if (s.bag[id] <= 0) delete s.bag[id];
