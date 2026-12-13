@@ -1,9 +1,9 @@
 /** Sac, boutique et soins en dehors des combats. */
 import shopJson from '../../content/shop.json';
 import { applyMedicine, ITEMS } from '../battle/session.ts';
-import { itemName, monName } from '../ui/names.ts';
+import { itemName, monName, moveName } from '../ui/names.ts';
 import { evolution, levelUp, type Surroundings } from './growth.ts';
-import { dex } from './mons.ts';
+import { dex, learnable } from './mons.ts';
 import type { Mon, Save } from './types.ts';
 
 export type Prompt = { t: 'evolve'; uid: string; to: string; when: { on: 'level' | 'trade' } | { on: 'item'; item: string } } | { t: 'learn'; uid: string; move: string };
@@ -13,7 +13,10 @@ const NONE: UseResult = { text: "Cela n'aurait aucun effet." };
 export const price = (id: string) => ITEMS[id]?.price || (dex.items.get(id).isBerry ? 80 : dex.items.get(id).exists ? 2000 : 0);
 export const stock = (badges: number) => (shopJson as { badges: number; items: string[] }[]).filter(s => s.badges <= badges).flatMap(s => s.items);
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
-export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone); };
+export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone || i.rod || i.teach); };
+
+/** Meilleure canne du sac, de 1 a 3, ou 0. */
+export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).filter(id => s.bag[id] > 0).map(id => ITEMS[id]?.rod ?? 0));
 
 export function add(s: Save, id: string, n: number): void {
   s.bag[id] = (s.bag[id] ?? 0) + n;
@@ -35,6 +38,12 @@ export function useItem(s: Save, id: string, m: Mon | undefined, move: string | 
     return done.length ? spend('Les Pokémon K.O. sont de nouveau en forme !') : NONE;
   }
   if (!m) return NONE;
+  if (it.teach) {
+    const move = it.teach;
+    if (m.moves.some(x => x.id === move)) return { text: `${monName(m)} connaît déjà ${moveName(move)}.` };
+    if (!learnable(m.species).has(move)) return { text: `${monName(m)} ne peut pas apprendre ${moveName(move)}.` };
+    return { text: m.moves.length < 4 ? `${monName(m)} apprend ${moveName(move)} !` : '', prompts: [{ t: 'learn', uid: m.uid, move }] };
+  }
   if (it.stone) {
     const to = evolution(m, { on: 'item', item: id }, at);
     return to ? spend('', [{ t: 'evolve', uid: m.uid, to, when: { on: 'item', item: id } }]) : NONE;

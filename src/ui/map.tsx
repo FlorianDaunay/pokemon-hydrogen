@@ -7,7 +7,7 @@ import { World, type PlaceName } from '../world/map.ts';
 export const GROUND: Record<string, number[]> = {
   prairie: [104, 200, 120], automne: [214, 140, 62], calcaire: [206, 218, 140], marais: [112, 150, 140], gorge: [186, 160, 120], dorsale: [128, 132, 146],
   cristal: [200, 192, 228], canyon: [206, 148, 102], volcan: [98, 86, 84], neige: [238, 244, 252],
-  souterrain: [196, 168, 140], egouts: [132, 176, 160],
+  souterrain: [196, 168, 140], egouts: [132, 176, 160], fonds: [92, 158, 196], 'fonds-roc': [22, 52, 88],
 };
 
 /** Vue d'ensemble : un pixel par case, ombree selon le relief. */
@@ -28,7 +28,7 @@ export function drawMap(w: World): ImageData {
   return img;
 }
 
-/** Reseau souterrain, a l'echelle 1/2, pose sur la region assombrie. */
+/** Reseau souterrain ou fonds marins, a l'echelle 1/2, pose sur la region assombrie. */
 function drawUnder(surface: ImageData, w: World): ImageData {
   const { width: W, height: H } = surface, img = new ImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -53,22 +53,25 @@ function routes(w: World): PlaceName[] {
   });
 }
 
-const ZOOMS = [1, 2, 4, 8], UNDER = 'souterrain';
+/** Niveaux sous la region, a l'echelle 1/2. */
+const ZOOMS = [1, 2, 4, 8], DEEP = { souterrain: 'Souterrain', fonds: 'Fonds marins' };
+type Deep = keyof typeof DEEP;
+const deepOf = (map: string): Deep | null => map in DEEP ? map as Deep : null;
 
 export function MapPanel({ game, onClose }: { game: Game; onClose: () => void }) {
-  const me = game.outside(), region = me.map === UNDER ? 'atomia' : me.map, m = MAPS[region];
-  const [under, setUnder] = useState(me.map === UNDER), [zoom, setZoom] = useState(1);
+  const me = game.outside(), region = deepOf(me.map) ? 'atomia' : me.map, m = MAPS[region];
+  const [under, setUnder] = useState(deepOf(me.map)), [zoom, setZoom] = useState(1);
   const canvas = useRef<HTMLCanvasElement>(null), view = useRef<HTMLDivElement>(null);
   /** Point de la carte a garder au centre, de 0 a 1. */
   const focus = useRef<[number, number] | null>(null), drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
-  const world = useMemo(() => new World(m, KINDS), [m]), below = useMemo(() => new World(MAPS[UNDER], KINDS), []);
+  const world = useMemo(() => new World(m, KINDS), [m]), below = useMemo(() => new World(MAPS[under ?? 'souterrain'], KINDS), [under]);
   const surface = useMemo(() => drawMap(world), [world]), depths = useMemo(() => region === 'atomia' ? drawUnder(surface, below) : null, [surface, below]);
   const roads = useMemo(() => routes(world), [world]);
   useEffect(() => { canvas.current!.getContext('2d')!.putImageData(under && depths ? depths : surface, 0, 0); }, [surface, depths, under]);
 
   /** Position dans le repere de la region, ou null si elle est sur l'autre niveau. */
   const spot = (p: Position | { map: string; x: number; y: number }) => {
-    const q = game.outside({ dir: 'down', ...p }), deep = q.map === UNDER;
+    const q = game.outside({ dir: 'down', ...p }), deep = deepOf(q.map);
     return deep !== under || (!deep && q.map !== m.id) ? null : deep ? { x: q.x * 2, y: q.y * 2 } : { x: q.x, y: q.y };
   };
   const scale = under ? 2 : 1, here = spot(me);
@@ -89,8 +92,8 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
   const pin = (x: number, y: number) => ({ left: `${x / m.width * 100}%`, top: `${y / m.height * 100}%` });
 
   return <div class="modal map"><div>
-    <header><h2>{under ? below.map.name : m.name}</h2><span>{(me.map === UNDER ? below : world).area(me.x, me.y)}</span>
-      {depths && <div class="tabs" role="group" aria-label="Niveau"><button aria-pressed={!under} onClick={() => setUnder(false)}>Surface</button><button aria-pressed={under} onClick={() => setUnder(true)}>Souterrain</button></div>}
+    <header><h2>{under ? below.map.name : m.name}</h2><span>{game.world.area(game.save.pos.x, game.save.pos.y)}</span>
+      {depths && <div class="tabs" role="group" aria-label="Niveau"><button aria-pressed={!under} onClick={() => setUnder(null)}>Surface</button>{(Object.keys(DEEP) as Deep[]).map(d => <button key={d} aria-pressed={under === d} onClick={() => setUnder(d)}>{DEEP[d]}</button>)}</div>}
       <div class="tabs" role="group" aria-label="Zoom"><button aria-label="Dézoomer" disabled={zoom === 1} onClick={() => step(-1)}>−</button><output>×{zoom}</output><button aria-label="Zoomer" disabled={zoom === ZOOMS.at(-1)} onClick={() => step(1)}>+</button></div>
       <button onClick={onClose}>Fermer</button></header>
     <div class="mapview" ref={view} style={{ aspectRatio: `${m.width} / ${m.height}` }}
@@ -107,11 +110,11 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
         e.currentTarget.scrollLeft = d.left + d.x - e.clientX;
         e.currentTarget.scrollTop = d.top + d.y - e.clientY;
       }}>
-      <div class="sheet" data-under={under} style={{ width: `${zoom * 100}%` }} onClick={e => {
+      <div class="sheet" data-under={!!under} style={{ width: `${zoom * 100}%` }} onClick={e => {
         // En developpement, un clic teleporte : pratique pour relire la map.
         if (!import.meta.env.DEV || drag.current?.moved) return;
         const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * m.width, y = (e.clientY - r.top) / r.height * m.height;
-        void game.teleport(Math.floor(x / scale), Math.floor(y / scale), under ? UNDER : m.id);
+        void game.teleport(Math.floor(x / scale), Math.floor(y / scale), under ?? m.id);
         onClose();
       }}>
         <canvas ref={canvas} width={m.width} height={m.height} />

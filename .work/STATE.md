@@ -18,15 +18,19 @@
 | [015 Jour, saisons, météo](tasks/015-temps-meteo.md) | **faite** | opus |
 | [016 Éditeur des apparitions](tasks/016-editeur-apparitions.md) | **faite** | opus |
 | [017 Éditeur de partie](tasks/017-editeur-partie.md) | **faite** | opus |
+| [018 Surf, pêche, cascades, plongée](tasks/018-surf-peche.md) | **faite**, à jouer par Florian | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 84 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage).
+- `npm test` : 96 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
 - `test/e2e/solo.ts` : quête dans le désordre, saut de rebord au clavier. `test/e2e/published.ts` : site construit, import du pack, export/import de partie, double onglet refusé.
 - `test/e2e/wild.ts` : contact avec un sauvage dans les deux sens, pluie en combat. `test/e2e/music.ts` : son réellement émis dans chaque situation. `test/e2e/editor.ts` : les quatre onglets, « Jouer ici », partie créée puis importée, rechargement du jeu (remet `content/` en état).
+
+- `test/e2e/water.ts` : pêche, surf, cascade, plongée.
+- Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
@@ -39,7 +43,10 @@
 - `two-players.ts` a échoué une fois le 12/12 à une étape « le joueur avance » (cause probable : un sauvage sur le chemin, désormais désactivé dans ce test). 4 réussites de suite avant cette correction.
 - Contenu de la tâche 010 : jamais joué par un humain (ton, difficulté).
 
+## Piste étudiée
+- Personnages de SoulSilver (`a/0/8/1`) : même format et même dessin que Platine, intégrables tels quels. Blanche (`a/0/4/9`, environ 130 personnages) : même taille, contour et ombrages un peu plus marqués, ordre des poses à reprendre. En attente du choix de Florian.
+
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
-- Absents : combats doubles, CT/CS, pêche et surf, bruitages et cris, intérieurs des maisons et des 7 autres arènes.
+- Absents : combats doubles, CT, bruitages et cris, intérieurs des maisons et des 7 autres arènes.
 - Pas de commandes tactiles.

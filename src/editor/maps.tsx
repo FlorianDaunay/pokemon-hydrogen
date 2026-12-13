@@ -11,7 +11,7 @@ import { Preview } from './preview.tsx';
 import { BIOME_NAMES, KINDS } from './spawns.tsx';
 import { slug } from './teams.tsx';
 
-const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', 'arene-cristallin': 'Arène Cristalline' };
+const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', fonds: 'Fonds marins', 'arene-cristallin': 'Arène Cristalline' };
 const TERRAIN_NAMES: Record<string, string> = {
   '.': 'Sol nu', ',': 'Chemin', t: 'Hautes herbes', f: 'Fleurs', '~': 'Eau', b: 'Plage', '=': 'Pont', l: 'Lave', o: 'Vide',
   '^': 'Escalier montant vers le haut', v: 'Escalier montant vers le bas', '<': 'Escalier montant vers la gauche', '>': 'Escalier montant vers la droite',

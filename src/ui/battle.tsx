@@ -18,7 +18,7 @@ type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party';
 const ARENAS: Record<string, [string, string]> = {
   prairie: ['prairie', 'herbe'], automne: ['foret', 'herbe'], calcaire: ['prairie', 'terre'], marais: ['foret', 'marais'], gorge: ['montagne', 'terre'], dorsale: ['montagne', 'roche'],
   interieur: ['salle', 'uni'], souterrain: ['grotte', 'grotte'], 'arene-vol-roche': ['montagne', 'roche'],
-  cristal: ['grotte', 'glace'], canyon: ['montagne', 'sable'], volcan: ['montagne', 'roche'], neige: ['neige', 'neige'], duel: ['salle', 'uni'],
+  cristal: ['grotte', 'glace'], canyon: ['montagne', 'sable'], volcan: ['montagne', 'roche'], neige: ['neige', 'neige'], duel: ['salle', 'uni'], mer: ['mer', 'eau'], fonds: ['mer', 'eau'],
 };
 export const TYPE_COLORS: Record<string, string> = {
   Normal: '#8a8a6a', Fighting: '#a83028', Flying: '#7a6cc4', Poison: '#8a3a8a', Ground: '#a07a28', Rock: '#8a7a30', Bug: '#728214', Ghost: '#5f4a82', Steel: '#6f6f92', Fire: '#c8601c', Water: '#3f68c8', Grass: '#3f8f32', Electric: '#a88400', Psychic: '#c83c6a', Ice: '#3f8f8f', Dragon: '#5a30d8', Dark: '#5a4638',

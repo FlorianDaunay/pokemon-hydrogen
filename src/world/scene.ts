@@ -4,8 +4,10 @@ import type { Pack } from './assets.ts';
 import { DELTA, type Prop, type PropKind, type World } from './map.ts';
 import type { Puzzle } from './puzzle.ts';
 import { ambientAt, hourAt, lightAt, seasonAt, weatherAt } from './climate.ts';
+import { Effects } from './effects.ts';
+import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
-import { buildTerrain, CELL, sky, type Builder } from './terrain.ts';
+import { buildTerrain, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
 
 const CHUNK = 32;
 /** Paillasson des sorties. */
@@ -14,27 +16,9 @@ const MAT = 78;
 const REACH = 36;
 /** Couleur du sol de chaque biome : fond de l'image, qui masque les jointures d'un pixel entre cases. */
 const BACKGROUND: Record<string, number> = {
-  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a,
+  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
 };
-/** Inclinaison de la camera vers le sol. */
-const PITCH = 0.92;
 const FOV = 24;
-/** Taille de l'image, en pixels reels, et nombre de pixels reels par pixel de sprite (toujours entier). */
-const view = { size: { value: new THREE.Vector2(1, 1) }, zoom: { value: 1 } };
-
-/**
- * Personnages dessines a taille constante et cales sur les pixels : la perspective ne les deforme jamais.
- * Seule leur profondeur reste celle d'un plan vertical, pour passer correctement devant ou derriere le decor.
- */
-function flat(this: THREE.Material, shader: THREE.WebGLProgramParametersWithUniforms): void {
-  shader.uniforms.viewSize = view.size;
-  shader.uniforms.viewZoom = view.zoom;
-  shader.vertexShader = 'uniform vec2 viewSize;\nuniform float viewZoom;\n' + shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-    vec4 foot = projectionMatrix * modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-    vec2 size = vec2(modelMatrix[0][0], modelMatrix[1][1] * ${Math.cos(PITCH).toFixed(6)});
-    vec2 at = floor((foot.xy / foot.w * 0.5 + 0.5) * viewSize + 0.5) + floor(position.xy * size * viewZoom + 0.5);
-    gl_Position = vec4(at / viewSize * 2.0 - 1.0, gl_Position.z / gl_Position.w, 1.0);`);
-}
 const AIR = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false });
 let starMap: THREE.Texture | null = null;
 /** Petite etoile a quatre branches. */
@@ -59,7 +43,20 @@ export class Actor {
   /** Silhouette visible a travers le decor, pour ne jamais perdre un joueur de vue. */
   private ghost: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null = null;
   private frames = 1;
-  private from = [0, 0]; private to = [0, 0]; private t = 1; private duration = 1; private steps = 0;
+  private from = [0, 0]; private to = [0, 0]; private t = 1; private duration = 1;
+  /** Nombre de pas faits. */
+  steps = 0;
+  /** Hauteur au depart et a l'arrivee du pas en cours. */
+  private ha = 0; private hb = 0;
+  /** Sur l'eau, meme sous un pont. */
+  afloat = false;
+  /** Assis sur une monture : hauteur en pixels. */
+  lift = 0;
+  /** Decalage du a la selle et au tangage : la camera n'en tient pas compte. */
+  sway: [number, number] = [0, 0];
+  /** Pose tenue (peche), au lieu de la marche. */
+  pose: number | null = null;
+  private wanted = '';
   world: World;
   /** Absent de la scene : autre map, condition non remplie. */
   hidden = false;
@@ -87,8 +84,11 @@ export class Actor {
 
   async look(pack: Pack, char: string): Promise<void> {
     const info = pack.chars[char];
-    if (!info) return;
+    if (!info || this.wanted === char) return;
+    this.wanted = char;
     const tex = (await pack.texture(`char/${char}.png`)).clone();
+    if (this.wanted !== char) return;
+    this.mesh.material.map?.dispose();
     this.frames = info.frames;
     tex.repeat.set(1 / info.frames, 1);
     this.mesh.material.map = tex;
@@ -128,20 +128,28 @@ export class Actor {
 
   place(x: number, y: number, dir: Dir): void {
     this.x = x; this.y = y; this.dir = dir; this.from = this.to = [x, y]; this.t = 1;
+    this.ha = this.hb = this.height(x, y);
     this.update(0);
   }
 
   walk(x: number, y: number, dir: Dir, seconds: number, running = false): void {
     if (x === this.x && y === this.y) { this.dir = dir; return; }
     this.from = this.moving ? this.shown() : [this.x, this.y];
+    this.ha = this.moving ? this.ha + (this.hb - this.ha) * this.t : this.hb;
+    this.hb = this.height(x, y);
     this.to = [x, y]; this.x = x; this.y = y; this.dir = dir; this.running = running;
     this.t = 0; this.duration = seconds; this.steps++;
+  }
+
+  private height(x: number, y: number): number {
+    const water = this.world.wet(x, y) || this.afloat ? this.world.water(x, y) : null;
+    return water === null ? this.world.standing(x, y) * CELL : water * CELL - WATER_DROP;
   }
 
   /** Rebord franchi : la marche devient un saut, y compris pour les suiveurs et les autres joueurs. */
   private get hop(): number {
     const [ax, ay] = this.from.map(Math.round), [bx, by] = this.to;
-    const drops = !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+    const drops = !this.world.wet(ax, ay) && !this.world.wet(bx, by) && !this.afloat && !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
     return drops ? Math.sin(this.t * Math.PI) * 12 : 0;
   }
 
@@ -151,14 +159,20 @@ export class Actor {
     this.mesh.visible = this.ready && !this.hidden;
     this.t = Math.min(1, this.t + dt / this.duration);
     const [x, y] = this.shown();
-    const ha = this.world.standing(Math.round(this.from[0]), Math.round(this.from[1])), hb = this.world.standing(this.to[0], this.to[1]);
-    this.mesh.position.set((x + 0.5) * CELL, (ha + (hb - ha) * this.t) * CELL + 0.5 + this.hop, (y + 0.85) * CELL);
+    // Sur l'eau, tout le monde tangue un peu.
+    const bob = this.lift || this.world.wet(this.x, this.y) ? Math.round(Math.sin(performance.now() / 420)) : 0;
+    // En selle : un peu vers l'arriere de la monture, et plus haut quand elle nous regarde.
+    const facing = this.lift ? this.dir : null;
+    this.sway = [facing === 'left' ? 8 : facing === 'right' ? -8 : 0, bob + this.lift + (facing === 'down' ? 6 : 0)];
+    this.mesh.position.set((x + 0.5) * CELL + this.sway[0], this.ha + (this.hb - this.ha) * this.t + 0.5 + this.hop + this.sway[1], (y + 0.85) * CELL + (facing ? 1.5 : 0));
     this.twinkle();
     const map = this.mesh.material.map;
     if (!map) return;
     const d = DIRS.indexOf(this.dir);
     let f: number;
-    if (this.frames >= 16) {
+    if (this.frames === 4) f = d;
+    else if (this.pose !== null && this.frames >= 16) f = d * 4 + this.pose;
+    else if (this.frames >= 16) {
       const stride = this.moving && this.t < 0.6 ? (this.steps % 2 ? 1 : 3) : 0;
       f = (this.running && this.moving && this.frames >= 32 ? 16 : 0) + d * 4 + stride;
     } else if (this.frames === 8) f = d * 2 + (Math.floor(performance.now() / 260) % 2);
@@ -183,9 +197,12 @@ export class Scene {
   /** Filets d'air animes : objet, longueur du courant, decalage. */
   private air: { mesh: THREE.Mesh; length: number; at: number; dir: Dir; x: number; y: number }[] = [];
   private sky: Sky;
+  private effects: Effects;
   /** Batiments eclaires la nuit. */
   private lamps: { x: number; y: number; z: number; r: number }[] = [];
   private jumped = true;
+  /** Badges du joueur : les courants qu'il sait remonter ne se voient plus. */
+  badges = 0;
   private background = new THREE.Color(BACKGROUND.prairie);
   private last = 0;
   private observer: ResizeObserver;
@@ -199,6 +216,7 @@ export class Scene {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
     this.scene.background = this.background;
     this.sky = new Sky(this.scene);
+    this.effects = new Effects(this.scene, pack);
     const size = () => {
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
@@ -266,6 +284,7 @@ export class Scene {
       const key = `${Math.floor(p.x / CHUNK)},${Math.floor(p.y / CHUNK)}`;
       this.props.set(key, [...this.props.get(key) ?? [], p]);
     }
+    this.effects.clear();
     this.gusts();
     await this.ready();
   }
@@ -281,6 +300,13 @@ export class Scene {
     for (const a of this.air) { a.mesh.removeFromParent(); a.mesh.geometry.dispose(); }
     this.air = [];
     const w = this.world!, seen = this.puzzle!;
+    // Courants marins infranchissables : des remous qui filent.
+    for (const c of (w.map.currents ?? []).filter(c => c.badges > this.badges)) for (let y = c.y; y < c.y + c.h; y += 2) for (let x = c.x + (y / 2) % 3; x < c.x + c.w; x += 3) {
+      if (!(w.map.sea ? w.open(x, y) : w.wet(x, y))) continue;
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.6).rotateX(-Math.PI / 2), AIR);
+      this.scene.add(mesh);
+      this.air.push({ mesh, length: 3, at: (x * 0.7 + y * 1.3) % 3, dir: y % 4 ? 'right' : 'left', x: y % 4 ? x : x + 2, y });
+    }
     for (const s of w.map.winds ?? []) {
       const [dx, dy] = DELTA[s.dir];
       let length = 0;
@@ -297,7 +323,7 @@ export class Scene {
     this.air.forEach((a, i) => {
       a.at = (a.at + dt * 7) % a.length;
       const [dx, dy] = DELTA[a.dir], side = ((i * 0.618) % 1) * 12 - 6;
-      a.mesh.position.set((a.x + 0.5 + dx * (a.at - 0.5)) * CELL + (dy ? side : 0), this.world!.level(a.x, a.y) * CELL + 3 + (i * 5) % 9, (a.y + 0.5 + dy * (a.at - 0.5)) * CELL + (dx ? side : 0));
+      a.mesh.position.set((a.x + 0.5 + dx * (a.at - 0.5)) * CELL + (dy ? side : 0), this.world!.level(a.x, a.y) * CELL + (this.world!.wet(a.x, a.y) ? 1 - WATER_DROP : 3 + (i * 5) % 9), (a.y + 0.5 + dy * (a.at - 0.5)) * CELL + (dx ? side : 0));
     });
   }
 
@@ -372,7 +398,7 @@ export class Scene {
     });
     this.sky.update(dt, {
       width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : null,
-      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : null,
+      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : w.map.sea ? 'fonds' : null,
     }, this.jumped);
     this.jumped = false;
   }
@@ -395,8 +421,9 @@ export class Scene {
       this.onFrame(dt);
       this.blow(dt);
       for (const a of this.actors) a.update(dt);
+      if (this.world) this.effects.update(dt, this.world, this.actors);
       if (this.target) {
-        const p = this.target.mesh.position, dist = view.size.value.y / view.zoom.value / (2 * Math.tan(FOV * Math.PI / 360));
+        const { sway, mesh } = this.target, p = mesh.position.clone().sub(new THREE.Vector3(...sway, 0)), dist = view.size.value.y / view.zoom.value / (2 * Math.tan(FOV * Math.PI / 360));
         this.camera.position.set(p.x, p.y + 12 + Math.sin(PITCH) * dist, p.z + Math.cos(PITCH) * dist);
         this.camera.lookAt(p.x, p.y + 12, p.z);
         if (this.world) {

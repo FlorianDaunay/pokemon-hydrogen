@@ -14,6 +14,10 @@ import { Narrator, type Ev } from './log.ts';
 export interface ItemDef {
   num: number; price: number; ball?: number; heal?: number; cure?: string; revive?: number; pp?: number; allMoves?: boolean;
   boost?: keyof Stats | 'accuracy'; focus?: boolean; repel?: number; candy?: boolean; stone?: boolean;
+  /** Canne a peche, de 1 a 3. */
+  rod?: number;
+  /** CS : apprend cette attaque, autant de fois qu'on veut, et sert sur la carte. */
+  teach?: string;
   /** A faire tenir, a revendre, pour toute l'equipe. */
   held?: boolean; sell?: boolean; allParty?: boolean;
 }

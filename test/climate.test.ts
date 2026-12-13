@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createMon, dex } from '../src/game/mons.ts';
 import { KINDS, MAPS } from '../src/game/places.ts';
-import type { Save } from '../src/game/types.ts';
+import type { Mon, Save } from '../src/game/types.ts';
 import { ENCOUNTERS, odds, wildMon, type Spot } from '../src/game/wild.ts';
 import { BattleSession } from '../src/battle/session.ts';
 import { ambientAt, boost, CLIMATE, force, hourAt, isNight, lightAt, phase, SEASONS, seasonAt, weatherAt } from '../src/world/climate.ts';
-import { BIOMES, World } from '../src/world/map.ts';
-import { Roam, roamable, type Roamer } from '../src/world/roam.ts';
+import { BIOMES, reachable, World } from '../src/world/map.ts';
+import { MOST, Roam, roamable, type Roamer, SCHOOL } from '../src/world/roam.ts';
 
 const MIN = 60_000, DAY = 86_400_000;
 /** Hasard reproductible. */
@@ -85,7 +85,7 @@ describe('rencontres', () => {
     expect(boost(['Ghost'], 'brume', true)).toBe(5);
   });
   it('une table de lieu remplace celle du biome, avec ses conditions', () => {
-    const all = { biomes: ENCOUNTERS.biomes, places: { 'Route 1': { levels: [3, 3] as [number, number], mons: [{ species: 'snorunt', rate: 1, seasons: ['hiver' as const] }, { species: 'lotad', rate: 1, weathers: ['pluie' as const] }, { species: 'bidoof', rate: 1 }] } } };
+    const all = { ...ENCOUNTERS, places: { 'Route 1': { levels: [3, 3] as [number, number], mons: [{ species: 'snorunt', rate: 1, seasons: ['hiver' as const] }, { species: 'lotad', rate: 1, weathers: ['pluie' as const] }, { species: 'bidoof', rate: 1 }] } } };
     expect(odds(at(), all).map(m => m.species)).toEqual(['bidoof']);
     expect(odds(at({ season: 'hiver', weather: 'pluie' }), all).length).toBe(3);
   });
@@ -123,7 +123,7 @@ describe('sauvages visibles', () => {
   it('restent près de leur touffe, sans jamais marcher sur un chemin', () => {
     const { steps, most } = run(world, 335, 232, 600);
     expect(most).toBeGreaterThan(2);
-    expect(most).toBeLessThanOrEqual(7);
+    expect(most).toBeLessThanOrEqual(MOST + SCHOOL);
     expect(steps).toBeGreaterThan(100);
   });
   it('peuvent toucher un joueur immobile dans les herbes', () => {
@@ -135,6 +135,29 @@ describe('sauvages visibles', () => {
     let touch: Roamer | null = null;
     for (let t = 0; t < 1200 && !touch; t++) touch = roam.tick(0.1, here).touch;
     expect(touch).not.toBeNull();
+  });
+  it('il y en a toujours devant un joueur qui court', () => {
+    // Route 15, d'un bout a l'autre, a 0,13 s par case.
+    const random = dice(), roam = new Roam(), W = world.map.width, from = [...reachable(world, world.map.spawns[0].x, world.map.spawns[0].y).keys()].filter(i => world.area(i % W, i / W | 0) === 'Route 15' && world.terrain(i % W, i / W | 0) === 'path');
+    from.sort((a, b) => a % W - b % W);
+    let empty = 0, seen = 0;
+    for (const i of from) {
+      const x = i % W, y = i / W | 0;
+      for (let k = 0; k < 2; k++) roam.tick(0.065, { world, x, y, busy: () => false, make: () => ({}) as Mon, random });
+      const n = roam.list.filter(r => Math.abs(r.x - x) <= 14 && Math.abs(r.y - y) <= 9).length;
+      seen += n; if (!n) empty++;
+    }
+    expect(from.length).toBeGreaterThan(100);
+    expect(empty).toBe(0);
+    expect(seen / from.length).toBeGreaterThan(3);
+  });
+  it('chacun reste dans son milieu', () => {
+    const random = dice(), roam = new Roam(), w = new World(MAPS.souterrain, KINDS), p = w.map.dives!.find(d => d.id === 'egouts')!, homes = new Map<Roamer, boolean>();
+    for (let t = 0; t < 4000; t++) {
+      roam.tick(0.1, { world: w, x: p.x, y: p.y + 6, busy: () => false, make: () => ({}) as Mon, random });
+      for (const r of roam.list) { const wet = w.wet(r.x, r.y); if (!homes.has(r)) homes.set(r, wet); if (homes.get(r) !== wet) throw new Error('il a changé de milieu'); }
+    }
+    expect(new Set(homes.values()).size).toBe(2);
   });
   it('vivent aussi sous terre, mais pas en ville', () => {
     const under = new World(MAPS.souterrain, KINDS), hole = MAPS.souterrain.props.find(p => p.id === 'hydrogene')!;

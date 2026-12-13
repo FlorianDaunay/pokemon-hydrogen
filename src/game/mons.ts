@@ -58,3 +58,17 @@ export function heal(m: Mon): void {
   m.status = '';
   for (const slot of m.moves) slot.pp = basePp(slot.id);
 }
+
+const learned = new Map<string, Set<string>>();
+/** Attaques accessibles jusqu'a la 5e generation, pre-evolutions comprises. */
+export function learnable(species: string): Set<string> {
+  let out = learned.get(species);
+  if (!out) {
+    learned.set(species, out = new Set());
+    for (let s = dex.species.get(species); s.exists; s = dex.species.get(s.prevo)) {
+      for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (how.some(h => Number(h[0]) <= 5)) out.add(id);
+      if (!s.prevo) break;
+    }
+  }
+  return out;
+}

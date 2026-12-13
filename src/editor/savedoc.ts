@@ -146,7 +146,7 @@ export function allowed(s: Save): boolean {
   const at = s.pos.map === 'atomia' ? s.pos : s.pos.map.includes('@') || s.pos.map.startsWith('arene-') ? outsideOf(s.pos.map) : null;
   if (!at) return true;
   const m = MAPS.atomia, w = new World(m, KINDS), guards = new Set(m.npcs.filter(n => n.when && !n.trainer && check(n.when, s)).map(n => `${n.x},${n.y}`)), from = m.spawns[0];
-  const seen = reachable(w, from.x, from.y, (x, y) => guards.has(`${x},${y}`));
+  const seen = reachable(w, from.x, from.y, (x, y) => guards.has(`${x},${y}`), false, s.bag.cs03 > 0 ? { badges: s.badges.length, climb: s.bag.cs05 > 0 } : undefined);
   return [[0, 0], ...Object.values(DELTA)].some(([dx, dy]) => seen[(at.y + dy) * m.width + at.x + dx]);
 }
 function outsideOf(id: string): { x: number; y: number } | null {

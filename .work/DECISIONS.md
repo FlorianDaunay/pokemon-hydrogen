@@ -38,3 +38,7 @@
 | 34 | Réveil au dernier Centre où l'on est entré, devant l'infirmière | Demande de Florian. Remplace le dernier lieu de soins |
 | 35 | Habitants ajoutés par `add-people.ts`, qui ne fait qu'ajouter | Compatible avec une carte retouchée dans l'éditeur |
 | 36 | Les gardiens des Arènes mis à part, aucun dresseur ne barre un chemin | Dresseurs esquivables |
+| 37 | CS apprises sans être consommées, Lokhlass prêté si personne ne sait surfer | Pas de Pokémon esclave, jamais bloqué |
+| 38 | Courants marins barrés à 4 et 8 badges | Le surf ne doit pas contourner les cols |
+| 39 | Une cascade se descend toujours et se remonte avec Cascade ; chaque bassin a une sortie à pied ou en aval | Demande de Florian, contrôlée par test |
+| 40 | Sauvages visibles tirés dans la table du terrain et qui n'en sortent pas | Un Rattatac marchait sur l'eau |

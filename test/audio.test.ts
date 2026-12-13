@@ -58,9 +58,9 @@ describe('synthétiseur', () => {
 });
 
 describe('choix des musiques', () => {
-  const at = (more: Partial<Moment> = {}): Moment => ({ map: 'atomia', area: 'Bourg Hydrogène', night: false, battle: null, won: false, facing: null, evolving: false, trading: false, ...more });
+  const at = (more: Partial<Moment> = {}): Moment => ({ map: 'atomia', area: 'Bourg Hydrogène', night: false, surfing: false, battle: null, won: false, facing: null, evolving: false, trading: false, ...more });
   it('chaque ville, route et galerie a son morceau, sans nom mal écrit', () => {
-    const named = new Set(Object.values(MAPS).filter(m => !m.exits).flatMap(m => Object.values(m.areaNames)));
+    const named = new Set(Object.values(MAPS).filter(m => !m.exits && !m.sea).flatMap(m => Object.values(m.areaNames)));
     named.delete('Région d’Atomia');
     expect([...named].filter(n => !(n in table.places))).toEqual([]);
     expect(Object.keys(table.places).filter(n => !named.has(n))).toEqual([]);

@@ -1,6 +1,6 @@
 /** Pokemon sauvages visibles : chacun flane autour de sa touffe d'herbe. Propres a chaque joueur, sans affichage ici. */
 import type { Dir, Mon } from '../game/types.ts';
-import { DELTA, DIRS, type World } from './map.ts';
+import { DELTA, DIRS, type Swim, type World } from './map.ts';
 
 export interface Roamer { mon: Mon; x: number; y: number; dir: Dir; home: [number, number]; /** Secondes avant le prochain mouvement. */ wait: number; age: number }
 export interface Around {
@@ -10,15 +10,21 @@ export interface Around {
   make(x: number, y: number): Mon;
   random(): number;
 }
-const MOST = 7;
+/** Sauvages presents a la fois, a terre puis dans l'eau. */
+export const MOST = 12, SCHOOL = 7;
 /** Eloignement maximal du point d'apparition, et des hautes herbes. */
 const LEASH = 4, SPILL = 2;
 /** Demi-ecran, en cases : on n'apparait ni ne disparait sous les yeux du joueur. */
 const VIEW: [number, number] = [14, 9];
-const FAR = 26, LIFE = 150;
+/** Zone entretenue autour du joueur : juste un peu plus grande que l'ecran, pour que ceux qu'on laisse derriere soi cedent vite leur place. */
+const RING: [number, number] = [22, 16];
+const LIFE = 150;
+/** Les sauvages de l'eau vont partout, sauf dans les cascades. */
+const FISH: Swim = { badges: Infinity };
 
-/** Case ou un sauvage peut se tenir : herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
+/** Case ou un sauvage peut se tenir : eau, herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
 export function roamable(w: World, x: number, y: number): boolean {
+  if (w.wet(x, y)) return true;
   if (!w.open(x, y)) return false;
   const t = w.terrain(x, y);
   if (t === 'tall') return true;
@@ -32,6 +38,8 @@ export class Roam {
   readonly list: Roamer[] = [];
   private clock = 0;
   private fresh = true;
+  /** Place du joueur au dernier peuplement : donne le sens de sa marche. */
+  private last: [number, number] = [0, 0];
 
   at(x: number, y: number): Roamer | undefined { return this.list.find(r => r.x === x && r.y === y); }
   remove(r: Roamer): void { const i = this.list.indexOf(r); if (i >= 0) this.list.splice(i, 1); }
@@ -42,9 +50,9 @@ export class Roam {
     for (const r of [...this.list]) {
       r.age += dt;
       const dx = Math.abs(r.x - a.x), dy = Math.abs(r.y - a.y), seen = dx <= VIEW[0] && dy <= VIEW[1];
-      if (Math.max(dx, dy) > FAR || (!seen && r.age > LIFE)) this.remove(r);
+      if (dx > RING[0] + 2 || dy > RING[1] + 2 || (!seen && r.age > LIFE)) this.remove(r);
     }
-    if ((this.clock -= dt) <= 0) { this.clock = 0.4; this.populate(a); }
+    if ((this.clock -= dt) <= 0) { this.clock = 0.3; this.populate(a); }
     const moved: Roamer[] = [];
     let touch: Roamer | null = null;
     for (const r of this.list) {
@@ -57,8 +65,8 @@ export class Roam {
       r.wait = a.random() < 0.45 ? 0.5 : 1.5 + a.random() * 4;
       r.dir = dir;
       moved.push(r);
-      if (x === a.x && y === a.y && a.world.move(r.x, r.y, dir) === 'walk') { touch = r; break; }
-      if (Math.max(Math.abs(x - r.home[0]), Math.abs(y - r.home[1])) > LEASH || a.world.move(r.x, r.y, dir, a.busy) !== 'walk' || !roamable(a.world, x, y) || this.at(x, y)) continue;
+      if (x === a.x && y === a.y && a.world.wet(x, y) === a.world.wet(r.x, r.y) && a.world.move(r.x, r.y, dir, undefined, FISH) === 'walk') { touch = r; break; }
+      if (Math.max(Math.abs(x - r.home[0]), Math.abs(y - r.home[1])) > LEASH || a.world.wet(x, y) !== a.world.wet(r.x, r.y) || a.world.move(r.x, r.y, dir, a.busy, FISH) !== 'walk' || !roamable(a.world, x, y) || this.at(x, y)) continue;
       r.x = x; r.y = y;
     }
     return { moved, touch };
@@ -66,12 +74,21 @@ export class Roam {
 
   private populate(a: Around): void {
     // A l'arrivee dans un lieu, tout le monde est deja la ; ensuite on n'apparait que hors de l'ecran.
-    const tries = this.fresh ? 150 : 12;
-    for (let k = 0; k < tries && this.list.length < MOST; k++) {
-      const dx = Math.floor(a.random() * 41) - 20, dy = Math.floor(a.random() * 29) - 14, x = a.x + dx, y = a.y + dy;
-      if (Math.abs(dx) + Math.abs(dy) < 5 || (!this.fresh && Math.abs(dx) <= VIEW[0] && Math.abs(dy) <= VIEW[1])) continue;
-      if (!a.world.open(x, y) || a.busy(x, y) || this.at(x, y) || (a.world.map.wild ? !roamable(a.world, x, y) : a.world.terrain(x, y) !== 'tall')) continue;
+    const w = a.world, mx = this.fresh ? 0 : a.x - this.last[0], my = this.fresh ? 0 : a.y - this.last[1], moving = mx || my;
+    this.last = [a.x, a.y];
+    const hidden = (dx: number, dy: number) => Math.abs(dx) > VIEW[0] || Math.abs(dy) > VIEW[1], behind = (dx: number, dy: number) => dx * mx + dy * my < 0;
+    // En chemin, ceux qu'on vient de depasser laissent la place aux suivants.
+    if (moving) for (const r of [...this.list]) if (hidden(r.x - a.x, r.y - a.y) && behind(r.x - a.x, r.y - a.y)) this.remove(r);
+    const room = [MOST, SCHOOL];
+    for (const r of this.list) room[+w.wet(r.x, r.y)]--;
+    for (let k = 0; k < 300 && (room[0] > 0 || room[1] > 0); k++) {
+      const dx = Math.floor(a.random() * (RING[0] * 2 + 1)) - RING[0], dy = Math.floor(a.random() * (RING[1] * 2 + 1)) - RING[1], x = a.x + dx, y = a.y + dy;
+      if (Math.abs(dx) + Math.abs(dy) < 5 || (!this.fresh && (!hidden(dx, dy) || (moving && behind(dx, dy))))) continue;
+      if (w.wet(x, y)) {
+        if (room[1] <= 0 || a.busy(x, y) || this.at(x, y)) continue;
+      } else if (room[0] <= 0 || !w.open(x, y) || a.busy(x, y) || this.at(x, y) || (w.map.wild ? !roamable(w, x, y) : w.terrain(x, y) !== 'tall')) continue;
       if (this.list.some(r => Math.max(Math.abs(r.home[0] - x), Math.abs(r.home[1] - y)) < 4)) continue;
+      room[+w.wet(x, y)]--;
       this.list.push({ mon: a.make(x, y), x, y, dir: DIRS[Math.floor(a.random() * 4)], home: [x, y], wait: a.random() * 3, age: 0 });
     }
     this.fresh = false;

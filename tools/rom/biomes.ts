@@ -48,6 +48,8 @@ const BIOMES: Record<string, Biome> = {
   souterrain: { ...ARENA, ground: f => ramp(f('dun_floor', 52), [96, 84, 88], [138, 122, 118]), rock: [[44, 36, 46], [134, 114, 112]], boulderColors: [[56, 46, 54], [176, 154, 146]] },
   'souterrain-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [34, 29, 40], [44, 38, 50]), rock: [[44, 36, 46], [134, 114, 112]] },
   egouts: { ...ARENA, ground: f => ramp(f('gyml_base', 22), [98, 110, 104], [136, 148, 138]), rock: [[40, 50, 50], [126, 142, 134]], boulderColors: [[52, 62, 60], [160, 176, 164]] },
+  fonds: { ...ARENA, ground: f => ramp(f('beach', 6), [58, 112, 158], [104, 158, 192]), rock: [[18, 40, 74], [92, 138, 172]], trees: [{ ...ROUND, leaves: [[142, 44, 92], [255, 158, 170]] }, { ...ROUND, leaves: [[120, 70, 30], [250, 190, 96]] }], boulderColors: [[26, 52, 88], [128, 176, 204]], tall: [[14, 88, 84], [92, 206, 160]] },
+  'fonds-roc': { ...ARENA, ground: f => ramp(f('dun_floor', 52), [12, 34, 60], [20, 48, 80]), rock: [[18, 40, 74], [92, 138, 172]] },
   'arene-ciel': { ...ARENA, ground: f => ramp(f('gyml_base', 22), [196, 212, 230], [232, 242, 250]), rock: [[112, 124, 150], [236, 242, 250]], boulderColors: [[98, 110, 140], [236, 242, 250]] },
   prairie: { ground: f => f('ngrass', 6), rockSet: 6, trees: [PINE, ROUND], boulder: 6 },
   automne: {
@@ -108,6 +110,12 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     for (let i = 0; i < src.w * src.h; i++) img.set(i % src.w, (i / src.w) | 0, src.px[i * 4 + 3] ? [src.px[i * 4], src.px[i * 4 + 1], src.px[i * 4 + 2]] : [98, 196, 255]);
     out.set(name, img);
   }
+  // Eaux profondes, ou l'on plonge, et taches de clarte au fond, ou l'on remonte : contour des chemins.
+  for (const [name, dark, light] of [['eau-profonde', [22, 74, 150], [44, 112, 190]], ['clarte', [150, 214, 236], [214, 246, 255]]] as [string, Rgb, Rgb][]) {
+    const fill = ramp(f('sea', 6), dark, light);
+    out.set(name, fill);
+    out.set(`${name}-bord`, map(pathEdge, (c, x, y) => { if (isGreen(c)) return null; const i = ((y % fill.h) * fill.w + (x % fill.w)) * 4; return [fill.px[i], fill.px[i + 1], fill.px[i + 2]]; }));
+  }
 
   for (const [name, b] of Object.entries(BIOMES)) {
     const ground = b.ground(f);
@@ -137,7 +145,7 @@ export function biomeTextures(f: Fetch): Map<string, Image> {
     }
     out.set(`${name}-R`, b.boulderColors ? ramp(rock, b.boulderColors[0], b.boulderColors[1]) : rock);
     // Obstacle d'une case : buisson la ou il y a de la verdure, caillou ailleurs.
-    const stony = ['gorge', 'dorsale', 'canyon', 'volcan', 'neige', 'cristal', 'arene-roche', 'arene-ciel', 'souterrain', 'souterrain-roc', 'egouts'].includes(name), small = new Image(16, 16);
+    const stony = ['gorge', 'dorsale', 'canyon', 'volcan', 'neige', 'cristal', 'arene-roche', 'arene-ciel', 'souterrain', 'souterrain-roc', 'egouts', 'fonds', 'fonds-roc'].includes(name), small = new Image(16, 16);
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
       const i = ((y + (stony ? 48 : 32)) * 64 + x + (stony ? 32 : 48)) * 4;
       if (imped.px[i + 3] > 100) small.set(x, y, [imped.px[i], imped.px[i + 1], imped.px[i + 2]]);

@@ -2660,5 +2660,99 @@
     ]
    }
   ]
+ },
+ {
+  "id": "iles-marina",
+  "name": "Marina",
+  "class": "Nageuse",
+  "char": "pl63",
+  "money": 30,
+  "lines": {
+   "intro": "Tu es venu à la nage ? Alors montre-moi ce que valent tes Pokémon dans l’eau !",
+   "lose": "Quelle vague ! Tu mérites la CS Cascade.",
+   "after": "Avec Cascade, plus aucune chute ne t’arrêtera."
+  },
+  "win": [
+   {
+    "give": "cs05"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "tentacool",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "staryu",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "buizel",
+      "level": 17,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "tentacruel",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "mantine",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "tentacruel",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "mantine",
+      "level": 53,
+      "moves": []
+     },
+     {
+      "species": "lapras",
+      "level": 54,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

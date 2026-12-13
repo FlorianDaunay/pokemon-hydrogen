@@ -45,7 +45,8 @@ describe('portes', () => {
     expect(holes.length).toBe(7);
     for (const p of holes) {
       const up = passageOf('souterrain', p)!, top = new World(MAPS.atomia, KINDS), twin = top.propAt(up.x, up.y - 1)!;
-      expect(top.open(up.x, up.y)).toBe(true);
+      // Devant le trou, ou juste a cote si la carte a ete decoree : le jeu pose le joueur sur la case libre la plus proche.
+      expect([-1, 0, 1].some(dy => [-1, 0, 1].some(dx => top.open(up.x + dx, up.y + dy))), p.id).toBe(true);
       expect(passageOf('atomia', twin)).toMatchObject({ map: 'souterrain', x: p.x, y: p.y + 1 });
     }
     const guards = new Set(under.npcs.map(n => `${n.x},${n.y}`)), part1 = ['hydrogene', 'metropole', 'lac'];

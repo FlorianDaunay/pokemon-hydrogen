@@ -5,7 +5,7 @@
  */
 import type { Command, Condition } from '../../src/game/types.ts';
 import type { Npc } from '../../src/world/map.ts';
-import type { Pt } from './plan.ts';
+import { SIZE, SKETCH, type Pt } from './plan.ts';
 
 export interface Person extends Omit<Npc, 'x' | 'y'> { area: string; /** En pixels du croquis. */ near: Pt }
 
@@ -32,7 +32,24 @@ const step = (quest: string, flag: string, during: Text, otherwise: Text, more: 
   { if: { all: [{ quest }, { not: { flag } }] }, then: [...lines(during), ...more, { set: flag }], else: lines(otherwise) },
 ];
 
+/** Case de la carte, en reperes du croquis. */
+const on = (x: number, y: number): Pt => [x / SIZE.w * SKETCH.w, y / SIZE.h * SKETCH.h];
+/** Donne un objet une seule fois. */
+const present = (item: string, text: Text, after: Text): Command[] => [{ if: { item }, then: lines(after), else: [...lines(text), { give: item }] }];
+
 export const PEOPLE: Person[] = [
+  // --- Eau : cannes et CS ---
+  { id: 'pecheur-port', char: 'pl52', area: 'Port Alluvial', near: on(270, 300), dir: 'down', script: present('oldrod',
+    ['Ça mord bien, par ici ! Tiens, prends ma vieille Canne, j’en ai trois autres.', 'Mets-toi face à l’eau et lance la ligne. Dès que tu vois un point d’exclamation, ferre !'], 'Patience, et ferre au bon moment. Les meilleures prises demandent une meilleure canne.') },
+  { id: 'navigatrice', char: 'pl54', area: 'Port Alluvial', near: on(290, 305), dir: 'down', script: [{ if: { item: 'cs03' }, then: lines(['Les îles du sud-ouest valent le détour. On y croise une nageuse redoutable.', 'Attention aux chutes : on les descend sans mal, mais pour les remonter il faut Cascade.']), else: [
+    { if: { badges: 1 }, then: [...lines(['Un Badge ! Alors la mer est à toi. Voici la CS Surf.', 'Si personne dans ton équipe ne sait nager, mon Lokhlass te portera.']), { give: 'cs03' }], else: lines('La mer ne pardonne pas aux débutants. Reviens me voir avec un Badge, et je t’apprendrai à surfer.') }] }] },
+  foe('iles-marina', 'pl63', 'Région d’Atomia', on(84, 293)),
+  { id: 'ermite-canne', char: 'pl52', area: 'Région d’Atomia', near: on(63, 257), dir: 'down', script: present('goodrod',
+    ['De la visite ? Sur mon île ? Tu dois vraiment aimer la mer.', 'Prends cette Super Canne. Elle remonte des Pokémon que la vieille ne sentait même pas passer.'], 'La nuit, d’autres Pokémon mordent. Reviens essayer.') },
+  { id: 'plongeuse-lac', char: 'pl63', area: 'Région d’Atomia', near: on(273, 158), dir: 'down', script: [{ if: { item: 'cs06' }, then: lines('Là où l’eau est sombre, tu peux plonger. Le fond du lac mène plus loin que tu ne crois.'), else: [
+    { if: { item: 'cs05' }, then: [...lines(['Tu sais remonter les cascades ? Alors tu as le souffle qu’il faut.', 'Voici la CS Plongée. Cherche les eaux sombres : au fond, des tunnels relient les mers, ce lac et le réseau souterrain.']), { give: 'cs06' }], else: lines('Le fond de ce lac cache un passage. Mais je n’apprends à plonger qu’à ceux qui maîtrisent Cascade. Une nageuse l’enseigne dans les îles du sud-ouest.') }] }] },
+  { id: 'maitre-peche', char: 'pl52', area: 'Région d’Atomia', near: on(566, 78), dir: 'down', script: present('superrod',
+    ['Les eaux chaudes du volcan attirent les plus gros. Je n’ai plus l’âge de les remonter.', 'Toi, si. Voici ma Méga Canne.'], 'Des Leviator, des Relicanth... Il faut du temps, mais ils sont là.') },
   { id: 'fille', char: 'pl5', area: 'Bourg Hydrogène', near: [677, 543], dir: 'down', script: [
     { if: { quest: 'reperage', step: 1 }, then: [
       { if: { flag: 'reperage.fin' }, then: [{ say: 'Merci encore, {joueur} !' }], else: [{ say: 'Tu les as vus tous les deux ? Merci {joueur}, voilà une Potion.' }, { give: 'potion' }, { set: 'reperage.fin' }] },

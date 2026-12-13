@@ -1,7 +1,7 @@
 /** Outils communs aux onglets de l'editeur : fichiers, annulation, champs de recherche. */
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
-import type { Encounters } from '../game/wild.ts';
+import type { Encounters, Group } from '../game/wild.ts';
 import { dex } from '../game/mons.ts';
 import { abilityName, itemName, moveName, speciesName } from '../ui/names.ts';
 
@@ -19,10 +19,10 @@ export async function store(file: string, doc: unknown): Promise<void> {
 /** Une espece par ligne dans les tables de rencontres, comme a la main. */
 export function write(file: string, doc: unknown): string {
   if (file !== 'encounters.json') return JSON.stringify(doc, null, 1) + '\n';
-  const { biomes, places } = doc as Encounters;
-  const group = (g: Encounters['biomes']) => Object.keys(g).length
-    ? `{\n${Object.entries(g).map(([k, t]) => `  ${JSON.stringify(k)}: { "levels": ${JSON.stringify(t.levels)}, "mons": [\n${t.mons.map(m => `   ${JSON.stringify(m)}`).join(',\n')}\n  ] }`).join(',\n')}\n }` : '{}';
-  return `{\n "biomes": ${group(biomes)},\n "places": ${group(places)}\n}\n`;
+  const group = (g: Encounters['biomes'], pad = ' ') => Object.keys(g).length
+    ? `{\n${Object.entries(g).map(([k, t]) => `  ${JSON.stringify(k)}: { "levels": ${JSON.stringify(t.levels)}, "mons": [\n${t.mons.map(m => `   ${JSON.stringify(m)}`).join(',\n')}\n  ] }`).join(',\n')}\n${pad}}` : '{}';
+  const all = (e: Group, pad = ' ') => `"biomes": ${group(e.biomes, pad)},\n${pad}"places": ${group(e.places, pad)}`, e = doc as Encounters;
+  return `{\n ${all(e)},\n "surf": { ${all(e.surf, '  ')} },\n "peche": { ${all(e.peche, '  ')} }\n}\n`;
 }
 
 /** Fichiers modifies et pas encore enregistres : previent avant de quitter. */
@@ -134,16 +134,4 @@ export const MOVES = once(() => dex.moves.all().filter(m => m.num > 0 && m.gen <
 export const ITEMS = once(() => dex.items.all().filter(i => i.num > 0 && i.gen <= 5 && i.isNonstandard !== 'Future' && i.isNonstandard !== 'CAP').map((i): Option => [i.id, itemName(i.id)]).sort(byName));
 export const ABILITIES = (species: string): Option[] => [...new Set(Object.values(dex.species.get(species).abilities))].map((a): Option => { const id = dex.abilities.get(a).id; return [id, abilityName(id)]; });
 
-const learned = new Map<string, Set<string>>();
-/** Attaques accessibles jusqu'a la 5e generation, pre-evolutions comprises. */
-export function learnable(species: string): Set<string> {
-  let out = learned.get(species);
-  if (!out) {
-    learned.set(species, out = new Set());
-    for (let s = dex.species.get(species); s.exists; s = dex.species.get(s.prevo)) {
-      for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (how.some(h => Number(h[0]) <= 5)) out.add(id);
-      if (!s.prevo) break;
-    }
-  }
-  return out;
-}
+export { learnable } from '../game/mons.ts';

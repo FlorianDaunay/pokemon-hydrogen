@@ -129,6 +129,8 @@ await a.locator('.battle').waitFor({ state: 'detached', timeout: 30_000 });
 assert.equal(JSON.stringify(await a.evaluate(() => (window as any).game.save.party)), JSON.stringify(JSON.parse(unharmed)[0]), 'équipe intacte après la coupure');
 step('duel annulé proprement');
 const p1 = await state(a);
+// Sans carte graphique, la premiere image apres un combat prend plus d'une seconde : on attend que l'affichage ait repris.
+await a.evaluate(() => new Promise<void>(r => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
 await press(a, 'ArrowLeft', 1500);
 assert.ok((await state(a)).pos.x < p1.pos.x, 'Alpha joue toujours');
 

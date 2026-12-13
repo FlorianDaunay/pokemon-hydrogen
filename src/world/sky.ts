@@ -22,6 +22,7 @@ const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
   brume: { count: 0, speed: [0, 0], size: [1, 1], color: 0, alpha: 0, haze: [0xe6edf2, 0.5] },
   petales: { count: 16, speed: [14, 20], size: [3, 2], color: 0xffb3d1, alpha: 0.9, sway: 14 },
   feuilles: { count: 16, speed: [18, 22], size: [3, 2], color: 0xd9772b, alpha: 0.95, sway: 16 },
+  fonds: { count: 34, speed: [4, -26], size: [2, 2], color: 0xbfe8ff, alpha: 0.6, sway: 8, haze: [0x1a5fb0, 0.3], dim: 0.9 },
   lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
 };
 const MAX = 2600, LIGHTS = 10;

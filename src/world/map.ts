@@ -14,7 +14,7 @@ export const TERRAINS: Record<string, Terrain> = {
 /** L'ordre donne la priorite : un biome deborde sur ceux qui le precedent. Memes noms dans tools/rom/biomes.ts. */
 export const BIOMES: Record<string, string> = {
   g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', o: 'arene-roche', s: 'arene-ciel',
-  w: 'souterrain-roc', u: 'souterrain', e: 'egouts',
+  w: 'souterrain-roc', u: 'souterrain', e: 'egouts', q: 'fonds-roc', p: 'fonds',
 };
 const RANK = Object.keys(BIOMES);
 
@@ -59,7 +59,17 @@ export interface GameMap {
   /** Rochers a pousser et courants d'air (voir puzzle.ts). */
   boulders?: { x: number; y: number }[];
   winds?: { x: number; y: number; dir: Dir; length: number }[];
+  /** Courants marins : rectangles d'eau infranchissables sans ce nombre de badges. */
+  currents?: { x: number; y: number; w: number; h: number; badges: number }[];
+  /** Eaux profondes : on plonge vers le rectangle du meme nom, sur une autre map. */
+  dives?: Dive[];
+  /** Fonds marins : tout s'y fait sur le dos d'un Pokemon. */
+  sea?: boolean;
 }
+export interface Dive { id: string; x: number; y: number; w: number; h: number }
+/** Ce que sait faire celui qui nage. */
+export interface Swim { badges: number; /** Sait remonter les cascades. */ climb?: boolean; /** Deja sur l'eau : passe sous les ponts au lieu de monter dessus. */ afloat?: boolean }
+export type Move = 'walk' | 'jump' | 'fall' | 'climb';
 
 /** Emprise au sol des modeles, en cases. `building` : numero dans build_model de Platine. */
 export interface PropKind {
@@ -112,7 +122,7 @@ export class World {
   /** Biome dont on emprunte les textures. */
   skin(x: number, y: number): string { const b = this.biome(x, y); return this.season && CLIMATE.skins[b]?.[this.season] || b; }
   /** A ciel ouvert : soleil, pluie et saisons. */
-  get outdoors(): boolean { return !this.map.exits && !this.map.wild; }
+  get outdoors(): boolean { return !this.map.exits && !this.map.wild && !this.map.sea; }
   biomeRank(x: number, y: number): number { return RANK.indexOf(this.map.biomes[y]?.[x]); }
   stairs(x: number, y: number): Dir | null { const t = this.terrain(x, y); return STAIRS.has(t) ? t as Dir : null; }
 
@@ -123,14 +133,42 @@ export class World {
     const t = this.terrain(x, y);
     return t !== null && t !== 'water' && t !== 'lava' && t !== 'void' && !this.solid[y * this.map.width + x];
   }
+  /** Case d'eau libre, ou l'on peut surfer. */
+  wet(x: number, y: number): boolean { return this.terrain(x, y) === 'water' && !this.solid[y * this.map.width + x]; }
+  /** Niveau de l'eau d'une case, y compris sous un pont, ou null. */
+  water(x: number, y: number): number | null {
+    if (this.wet(x, y)) return this.level(x, y);
+    if (this.terrain(x, y) !== 'bridge') return null;
+    let low: number | null = null;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (this.terrain(x + dx, y + dy) === 'water') low = Math.min(low ?? 99, this.level(x + dx, y + dy));
+    return low;
+  }
+  /** Celui qui nage est-il encore sur l'eau dans cette case ? */
+  afloat(x: number, y: number, before: boolean): boolean { return this.wet(x, y) || (before && this.water(x, y) !== null); }
+  /** Badges exiges par le courant de cette case. */
+  current(x: number, y: number): number {
+    let n = 0;
+    for (const c of this.map.currents ?? []) if (x >= c.x && y >= c.y && x < c.x + c.w && y < c.y + c.h) n = Math.max(n, c.badges);
+    return n;
+  }
+  /** Eau profonde d'une case. */
+  dive(x: number, y: number): Dive | undefined { return this.map.dives?.find(d => x >= d.x && y >= d.y && x < d.x + d.w && y < d.y + d.h); }
 
   /**
    * Deplacement d'une case, ou null s'il est impossible. On peut sauter d'un rebord d'un niveau, jamais le remonter.
    * `busy` : cases occupees par les PNJ du joueur. Les autres joueurs ne bloquent jamais.
+   * `swim` : sait surfer. L'eau s'aborde et se quitte de plain-pied ; on descend toujours une cascade, on ne la remonte qu'avec `climb`.
    */
-  move(x: number, y: number, dir: Dir, busy: (x: number, y: number) => boolean = () => false): 'walk' | 'jump' | null {
+  move(x: number, y: number, dir: Dir, busy: (x: number, y: number) => boolean = () => false, swim?: Swim): Move | null {
     const [dx, dy] = DELTA[dir], nx = x + dx, ny = y + dy;
-    if (!this.open(nx, ny) || busy(nx, ny)) return null;
+    if (busy(nx, ny) || ((this.map.sea || this.wet(nx, ny)) && this.current(nx, ny) > (swim?.badges ?? 0))) return null;
+    if (swim && this.afloat(x, y, !!swim.afloat)) {
+      const from = this.water(x, y)!, to = this.water(nx, ny);
+      if (to === null) return this.wet(x, y) && this.open(nx, ny) && this.edge(nx, ny, OPPOSITE[dir]) === from ? 'walk' : null;
+      return to === from ? 'walk' : to < from ? 'fall' : swim.climb ? 'climb' : null;
+    }
+    if (swim && this.wet(nx, ny)) return this.terrain(x, y) !== 'bridge' && this.edge(x, y, dir) === this.level(nx, ny) ? 'walk' : null;
+    if (!this.open(nx, ny)) return null;
     const drop = this.edge(x, y, dir) - this.edge(nx, ny, OPPOSITE[dir]);
     if (drop === 0) return 'walk';
     return drop === 1 && !this.stairs(x, y) && !this.stairs(nx, ny) ? 'jump' : null;
@@ -155,7 +193,8 @@ export class World {
  * Cases accessibles depuis un point, sauts compris : sert a verifier qu'une map est jouable.
  * `back` : a l'inverse, cases d'ou l'on peut rejoindre ce point.
  */
-export function reachable(w: World, x: number, y: number, busy?: (x: number, y: number) => boolean, back = false): Uint8Array {
+export function reachable(w: World, x: number, y: number, busy?: (x: number, y: number) => boolean, back = false, swim?: Swim): Uint8Array {
+  if (swim) return afloat(w, x, y, swim, busy, back);
   const W = w.map.width, seen = new Uint8Array(W * w.map.height), todo = [y * W + x];
   seen[todo[0]] = 1;
   for (let c = todo.pop(); c !== undefined; c = todo.pop()) {
@@ -167,6 +206,27 @@ export function reachable(w: World, x: number, y: number, busy?: (x: number, y: 
     }
   }
   return seen;
+}
+/** Comme `reachable`, en surfant. Une case de pont compte deux fois : dessus, et dessous. */
+function afloat(w: World, x: number, y: number, swim: Swim, busy: ((x: number, y: number) => boolean) | undefined, back: boolean): Uint8Array {
+  const W = w.map.width, N = W * w.map.height, seen = new Uint8Array(N * 2), todo = [y * W + x + (w.wet(x, y) ? N : 0)];
+  seen[todo[0]] = 1;
+  for (let s = todo.pop(); s !== undefined; s = todo.pop()) {
+    const c = s % N, on = s >= N, cx = c % W, cy = (c / W) | 0;
+    for (const dir of DIRS) {
+      const [dx, dy] = DELTA[dir], nx = back ? cx - dx : cx + dx, ny = back ? cy - dy : cy + dy, n = ny * W + nx;
+      if (!w.inside(nx, ny)) continue;
+      if (!back) {
+        const to = n + (w.afloat(nx, ny, on) ? N : 0);
+        if (!seen[to] && w.move(cx, cy, dir, busy, { ...swim, afloat: on })) { seen[to] = 1; todo.push(to); }
+      } else for (const was of [false, true]) {
+        const from = n + (was ? N : 0);
+        if (seen[from] || (was ? w.water(nx, ny) === null : !w.open(nx, ny)) || w.afloat(cx, cy, was) !== on || !w.move(nx, ny, dir, busy, { ...swim, afloat: was })) continue;
+        seen[from] = 1; todo.push(from);
+      }
+    }
+  }
+  return seen.slice(0, N).map((v, i) => v || seen[N + i]);
 }
 
 export function validateMap(map: GameMap, kinds: Record<string, PropKind>): string[] {
@@ -184,12 +244,12 @@ export function validateMap(map: GameMap, kinds: Record<string, PropKind>): stri
   const w = new World(map, kinds);
   for (const s of map.spawns) if (!w.open(s.x, s.y)) errors.push(`départ ${s.id} sur une case bloquée`);
   if (errors.length) return errors;
-  const reach = map.spawns.map(s => reachable(w, s.x, s.y));
+  const reach = map.spawns.map(s => reachable(w, s.x, s.y)), swum = map.spawns.map(s => reachable(w, s.x, s.y, undefined, false, { badges: 99, climb: true }));
   map.spawns.forEach((s, k) => {
     const back = reachable(w, s.x, s.y, undefined, true), traps = reach[k].reduce((n, v, i) => n + (v && !back[i] ? 1 : 0), 0);
     if (traps) errors.push(`depuis ${s.id} : ${traps} cases sans retour possible après un saut`);
   });
   for (const n of map.npcs)
-    if (!reach.some(r => Object.values(DELTA).some(([dx, dy]) => r[(n.y + dy) * map.width + n.x + dx]))) errors.push(`PNJ ${n.id} inaccessible`);
+    if (!swum.some(r => Object.values(DELTA).some(([dx, dy]) => r[(n.y + dy) * map.width + n.x + dx]))) errors.push(`PNJ ${n.id} inaccessible`);
   return errors;
 }

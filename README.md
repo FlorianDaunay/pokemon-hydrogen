@@ -17,4 +17,4 @@ Avec `npm run dev`, ouvrir `/editeur.html` : carte, équipes des dresseurs, taux
 
 ## Jouer
 
-Ouvrir le site, choisir `hydrogen.pack` à la première visite, créer sa partie. Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou Espace pour parler, Échap pour le menu.
+Ouvrir le site, choisir `hydrogen.pack` à la première visite, créer sa partie. Flèches ou ZQSD pour marcher, Maj pour courir, Entrée ou Espace pour parler, Échap pour le menu. Face à l'eau, la même touche permet de pêcher ou de surfer, et de plonger sur l'eau sombre.

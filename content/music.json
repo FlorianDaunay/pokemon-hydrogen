@@ -50,7 +50,9 @@
   "Tunnel d’infiltration": "ss.GS_D_AJITO",
   "Accès de Valence": "pl.TANKOU"
  },
+ "surf": "pl.NAMINORI",
  "interiors": {
+  "fonds": "pl.D_LAKE",
   "centre": "pl.PC_01",
   "boutique": "pl.FS",
   "arene": "pl.GYM"

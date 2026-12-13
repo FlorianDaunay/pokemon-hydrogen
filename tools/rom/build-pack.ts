@@ -173,8 +173,8 @@ function battlers(): void {
 /** Decors et plateformes de combat : [image, premiere palette], puis jour, soir, nuit. */
 function arenas(): void {
   const bg = pt.narc('battle/graphic/pl_batt_bg.narc'), obj = pt.narc('resource/fra/battle_graphic/pl_batt_obj.narc');
-  const FONDS = { prairie: [3, 172], ville: [5, 178], foret: [6, 181], montagne: [7, 184], neige: [8, 187], salle: [9, 190], grotte: [12, 199] };
-  const SOLS = { herbe: [130, 1], terre: [136, 7], glace: [138, 10], roche: [140, 13], neige: [142, 16], uni: [144, 19], sable: [146, 22], grotte: [150, 28], marais: [152, 31] };
+  const FONDS = { prairie: [3, 172], mer: [4, 175], ville: [5, 178], foret: [6, 181], montagne: [7, 184], neige: [8, 187], salle: [9, 190], grotte: [12, 199] };
+  const SOLS = { herbe: [130, 1], eau: [134, 4], terre: [136, 7], glace: [138, 10], roche: [140, 13], neige: [142, 16], uni: [144, 19], sable: [146, 22], grotte: [150, 28], marais: [152, 31] };
   for (let h = 0; h < 3; h++) {
     for (const [k, [i, p]] of Object.entries(FONDS)) files.set(`arene/fond-${k}-${h}.png`, backdrop(bg[i], readPalette(bg[p + h])).png());
     for (const [k, [i, p]] of Object.entries(SOLS)) files.set(`arene/sol-${k}-${h}.png`, platform(obj[i], readPalette(obj[p + h])).png());

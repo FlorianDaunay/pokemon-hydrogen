@@ -3,7 +3,7 @@ import type { Dir } from '../game/types.ts';
 import type { World } from './map.ts';
 
 export const CELL = 16;
-const WATER_DROP = 6;
+export const WATER_DROP = 6;
 /** Profondeur du ciel sous les ilots d'une arene. */
 const VOID_DROP = CELL * 4;
 /** Decalage vertical entre deux couches de sol superposees. */
@@ -55,6 +55,7 @@ function cell(b: Builder, w: World, x: number, y: number): void {
       const n = w.terrain(x + dx, y + dy);
       return n === null || n === 'water' || n === 'bridge';
     });
+    if (t === 'water' && w.dive(x, y)) tile(b, 'eau-profonde', 'eau-profonde-bord', x, top + LAYER, y, (dx, dy) => !!w.dive(x + dx, y + dy));
     // Chute d'eau quand le niveau baisse.
     walls(b, w, x, y, top, () => [t === 'lava' ? 'lave' : 'cascade', t === 'lava' ? 'lave' : 'cascade'], false);
     return;
@@ -77,6 +78,7 @@ function cell(b: Builder, w: World, x: number, y: number): void {
 
   if (t === 'path') tile(b, 'chemin', 'chemin-bord', x, Y + LAYER * 2, y, like(['path', 'bridge']));
   else if (t === 'beach') tile(b, 'sable', 'sable-bord', x, Y + LAYER * 2, y, like(['beach', 'water', 'bridge']));
+  else if (w.map.sea && w.dive(x, y)) tile(b, 'clarte', 'clarte-bord', x, Y + LAYER * 2, y, (dx, dy) => !!w.dive(x + dx, y + dy));
   else if (t === 'tall') flat(b, `${biome}-herbes`, x, Y + LAYER * 2, y);
   else if (t === 'flower' && biome !== 'neige') flat(b, 'fleurs', x, Y + LAYER * 2, y);
 

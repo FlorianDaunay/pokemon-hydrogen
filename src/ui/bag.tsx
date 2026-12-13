@@ -53,7 +53,7 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
   return <><h2>Sac</h2><p>{money(save.money)}</p>
     {!entries.length && <p>Ton sac est vide.</p>}
     {entries.map(([id, n]) => <article class="line" key={id}><span class="grow"><b>{itemName(id)}</b> × {n}</span>
-      {usable(id) && <button onClick={() => { const i = ITEMS[id]; if (i.repel || i.allParty) { game.say(game.use(id).text); } else setItem({ id, use: true }); }}>Utiliser</button>}
+      {usable(id) && <button onClick={() => { const i = ITEMS[id]; if (i.repel || i.allParty || i.rod) { const { text } = game.use(id); if (text) game.say(text); } else setItem({ id, use: true }); }}>Utiliser</button>}
       {holdable(id) && <button onClick={() => setItem({ id, use: false })}>Donner</button>}</article>)}</>;
 }
 

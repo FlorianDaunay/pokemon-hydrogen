@@ -71,5 +71,11 @@
   "heartscale": {"num":93,"price":100,"sell":true},
   "honey": {"num":94,"price":100,"sell":true},
   "cometshard": {"num":583,"price":30000,"sell":true},
+  "oldrod": {"num":445,"price":0,"rod":1},
+  "goodrod": {"num":446,"price":0,"rod":2},
+  "superrod": {"num":447,"price":0,"rod":3},
+  "cs03": {"num":422,"price":0,"teach":"surf"},
+  "cs05": {"num":424,"price":0,"teach":"waterfall"},
+  "cs06": {"num":425,"price":0,"teach":"dive"},
   "sacredash": {"num":44,"price":200,"revive":1,"allParty":true}
 }

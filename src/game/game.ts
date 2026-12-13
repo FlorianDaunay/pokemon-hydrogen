@@ -2,36 +2,42 @@ import questsJson from '../../content/quests.json';
 import startersJson from '../../content/starters.json';
 import trainersJson from '../../content/trainers.json';
 import type { Jingle, Moment } from '../audio/soundtrack.ts';
-import { BattleSession } from '../battle/session.ts';
+import { BattleSession, ITEMS } from '../battle/session.ts';
 import { Mesh, type Meeting, type Place, type Profile } from '../net/mesh.ts';
 import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
 import type { Pack } from '../world/assets.ts';
-import { DELTA, OPPOSITE, World, type Npc } from '../world/map.ts';
+import { DELTA, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
-import { monName, speciesName } from '../ui/names.ts';
-import { useItem, type Prompt, type UseResult } from './bag.ts';
+import { itemName, monName, speciesName } from '../ui/names.ts';
+import { hasRod, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
-import { basePp, createMon, dex, heal } from './mons.ts';
-import { atDoor, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
+import { basePp, createMon, dex, heal, learnable } from './mons.ts';
+import { atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, passageOf, refuge } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
 import { scriptFor, teamFor } from './trainers.ts';
 import type { Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
 import { Roam, type Roamer } from '../world/roam.ts';
-import { RATE, wildMon } from './wild.ts';
+import { RATE, WATER_RATE, wildMon } from './wild.ts';
 
 export const QUESTS = questsJson as Quest[];
 export const STARTERS = startersJson;
 const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
 export const START_MAP = 'atomia';
 export const CHARS = { hero: 'pl417', heroine: 'pl418' };
+/** Planches du joueur assis sur sa monture, et avec sa canne. */
+const POSES: Record<string, { ride: string; fish: string }> = { pl417: { ride: 'pl159', fish: 'pl166' }, pl418: { ride: 'pl160', fish: 'pl167' } };
+/** Monture pretee quand personne dans l'equipe ne sait surfer : on n'est jamais bloque sur une ile. */
+const LENT = followerSheet({ species: 'lapras', gender: 'F', shiny: false });
+/** Hauteur du cavalier sur sa monture, en pixels. */
+const SADDLE = 9;
 
 /** Secondes par case. */
-const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09;
+const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09, SURF = 0.17, FALL = 0.3, CLIMB = 0.6;
 /** Secondes entre deux regards d'un dresseur qui surveille plusieurs directions. */
 const GLANCE = 1.8;
 /** Secondes entre deux sauvegardes pendant la marche. */
@@ -82,6 +88,13 @@ export class Game {
   private sinceNudge = 0;
   private battleDone: ((won: boolean) => void) | null = null;
   private arrived = false;
+  /** Sur l'eau. Sans effet sur la sauvegarde : se deduit de la case. */
+  private afloat = false;
+  /** Actions possibles devant l'eau, au choix du joueur. */
+  choice: { label: string; run: () => void }[] | null = null;
+  /** Ligne a l'eau : appelee quand le joueur ferre. */
+  private hook: (() => void) | null = null;
+  private fishing = false;
   private mesh: Mesh;
   private me: Actor;
   private follower: Actor;
@@ -113,17 +126,19 @@ export class Game {
     this.puzzle = new Puzzle(this.world);
     // La map a pu changer depuis la derniere partie : on ne laisse jamais le joueur coince dans un mur.
     // Les rochers d'une enigme ne sont pas sauvegardes : on reprend a l'entree de la salle.
-    if (save.pos.map !== map.id || !this.world.open(save.pos.x, save.pos.y) || map.boulders) {
+    if (save.pos.map !== map.id || !(this.world.open(save.pos.x, save.pos.y) || (this.canSurf && this.world.wet(save.pos.x, save.pos.y))) || map.boulders) {
       const s = map.spawns[0];
       save.pos = { map: map.id, x: s.x, y: s.y, dir: s.dir };
     }
     this.scene = new Scene(canvas, pack, KINDS);
-    this.me = this.actor(CHARS[save.look], save.name);
+    this.scene.badges = save.badges.length;
+    this.afloat = this.world.wet(save.pos.x, save.pos.y);
+    this.me = this.actor('', save.name);
     this.follower = this.actor('');
     this.me.place(save.pos.x, save.pos.y, save.pos.dir);
     const [dx, dy] = DELTA[OPPOSITE[save.pos.dir]];
     const behind = this.world.open(save.pos.x + dx, save.pos.y + dy);
-    this.follower.place(save.pos.x + (behind ? dx : 0), save.pos.y + (behind ? dy : 0), save.pos.dir);
+    this.follower.place(save.pos.x + (behind && !this.riding ? dx : 0), save.pos.y + (behind && !this.riding ? dy : 0), save.pos.dir);
     this.scene.target = this.me;
     this.populate();
     this.trades = new Trades(save, {
@@ -242,12 +257,15 @@ export class Game {
     this.roam.clear();
     this.showRoamers();
     for (let r = 0; r < 60; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !this.world.open(x + dx, y + dy)) continue;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !(this.world.open(x + dx, y + dy) || (this.canSurf && this.world.wet(x + dx, y + dy)))) continue;
+      this.float(x + dx, y + dy, false);
       this.me.place(x + dx, y + dy, dir);
-      this.follower.place(x + dx, y + dy, dir);
+      const [bx, by] = DELTA[OPPOSITE[dir]], behind = !this.riding && this.world.open(x + dx + bx, y + dy + by) && this.world.level(x + dx + bx, y + dy + by) === this.world.level(x + dx, y + dy);
+      this.follower.place(x + dx + (behind ? bx : 0), y + dy + (behind ? by : 0), dir);
       this.save.pos = { map: this.world.map.id, x: x + dx, y: y + dy, dir };
       if (this.world.map.wake) this.save.home = refuge(this.save.pos);
       this.arrived = false;
+      this.refreshFollower();
       this.mesh.move(this.place());
       return;
     }
@@ -258,8 +276,21 @@ export class Game {
 
   private followerChar(): string { return followerSheet(this.save.party[0]); }
 
+  get canSurf(): boolean { return this.save.bag.cs03 > 0; }
+  /** Sur le dos d'un Pokemon : a la surface, ou au fond. */
+  get riding(): boolean { return this.afloat || !!this.world.map.sea; }
+  /** Ce que le joueur sait faire dans l'eau. Deja sur l'eau, il peut toujours avancer. */
+  private swim(): Swim | undefined { return this.canSurf || this.riding ? { badges: this.save.badges.length, climb: this.save.bag.cs05 > 0, afloat: this.afloat } : undefined; }
+  private mount(): Mon | undefined { return this.save.party.find(m => followerSheet(m) && learnable(m.species).has('surf')); }
+  private rideChar(): string { return followerSheet(this.mount()) || LENT; }
+  private float(x: number, y: number, before: boolean): void { this.afloat = this.world.afloat(x, y, before); this.me.afloat = this.follower.afloat = this.afloat; }
+
+  /** Accorde les deux planches a la situation : a pied avec son suiveur, ou sur sa monture. */
   refreshFollower(): void {
-    const c = this.followerChar();
+    const look = CHARS[this.save.look], ride = this.riding;
+    void this.me.look(this.pack, this.fishing ? POSES[look].fish : ride ? POSES[look].ride : look);
+    this.me.lift = ride ? SADDLE : 0;
+    const c = ride ? this.rideChar() : this.followerChar();
     if (c === this.shownFollower) return;
     this.shownFollower = c;
     if (c) void this.follower.look(this.pack, c);
@@ -271,7 +302,7 @@ export class Game {
   private refreshNpcs(): void { for (const n of this.npcs) n.actor.hidden = !!n.def.when && !check(n.def.when, this.save); }
 
   private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: CHARS[this.save.look], follower: this.followerChar() }; }
-  private place(): Place { return { ...this.save.pos, run: this.running }; }
+  private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {} }; }
 
   // --- Sauvegarde ---
 
@@ -297,6 +328,7 @@ export class Game {
       this.say(this.save.quests[q.id] >= q.steps.length ? `Quête terminée : ${q.title}` : `Quête mise à jour : ${q.title}`);
     }
     this.refreshNpcs();
+    if (this.scene.badges !== this.save.badges.length) { this.scene.badges = this.save.badges.length; this.scene.gusts(); }
     this.persist().catch(() => undefined);
   }
 
@@ -313,11 +345,10 @@ export class Game {
     let r = this.remotes.get(p.playerId);
     const fresh = !r;
     if (!r) this.remotes.set(p.playerId, r = { profile: p, actor: this.actor('', p.name), trail: this.actor(''), at: null });
-    if (fresh || r.profile.look !== p.look) void r.actor.look(this.pack, p.look);
-    if (p.follower && (fresh || r.profile.follower !== p.follower)) void r.trail.look(this.pack, p.follower);
     r.profile = p;
+    this.dress(r);
     r.actor.hidden = r.at?.map !== this.world.map.id;
-    r.trail.hidden = r.actor.hidden || !p.follower;
+    r.trail.hidden = r.actor.hidden || !(p.follower || r.at?.ride);
     if (fresh) {
       this.say(`${p.name} est là !`);
       this.trades.peerJoined(p.playerId);
@@ -325,22 +356,36 @@ export class Game {
     this.emit();
   }
 
+  /** Tenue d'un autre joueur : a pied, sur sa monture ou en train de pecher. */
+  private dress(r: Remote): void {
+    const { look, follower } = r.profile, ride = r.at?.ride, pose = POSES[look];
+    void r.actor.look(this.pack, r.at?.fish && pose ? pose.fish : ride && pose ? pose.ride : look);
+    r.actor.pose = r.at?.fish ? 3 : null;
+    r.actor.lift = ride ? SADDLE : 0;
+    r.actor.afloat = r.trail.afloat = !!ride && !this.world.map.sea;
+    if (ride || follower) void r.trail.look(this.pack, ride ?? follower);
+  }
+
   private onPlace(id: string, at: Place): void {
     const r = this.remotes.get(id);
     if (!r) return;
     const t = (at.run ? RUN : WALK) * 1.05, here = at.map === this.world.map.id, was = !r.actor.hidden;
     r.actor.hidden = !here;
-    r.trail.hidden = !here || !r.profile.follower;
+    r.trail.hidden = !here || !(at.ride || r.profile.follower);
     if (!here) { r.at = at; return; }
-    if (was && r.at?.map === at.map && Math.abs(r.actor.x - at.x) + Math.abs(r.actor.y - at.y) <= 1) {
-      if (r.actor.x !== at.x || r.actor.y !== at.y) r.trail.walk(r.actor.x, r.actor.y, toward(r.trail, r.actor), t);
+    const last = r.at;
+    r.at = at;
+    this.dress(r);
+    if (was && last?.map === at.map && Math.abs(r.actor.x - at.x) + Math.abs(r.actor.y - at.y) <= 1) {
+      if (at.ride && last.ride) r.trail.walk(at.x, at.y, at.dir, t);
+      else if (at.ride || last.ride) r.trail.place(at.x, at.y, at.dir);
+      else if (r.actor.x !== at.x || r.actor.y !== at.y) r.trail.walk(r.actor.x, r.actor.y, toward(r.trail, r.actor), t);
       r.actor.walk(at.x, at.y, at.dir, t, at.run);
     } else {
       const [dx, dy] = DELTA[OPPOSITE[at.dir]];
       r.actor.place(at.x, at.y, at.dir);
-      r.trail.place(at.x + dx, at.y + dy, at.dir);
+      r.trail.place(at.x + (at.ride ? 0 : dx), at.y + (at.ride ? 0 : dy), at.dir);
     }
-    r.at = at;
   }
 
   private onLeft(id: string): void {
@@ -377,21 +422,21 @@ export class Game {
   // --- Combats ---
 
   /** Occupe a autre chose qu'a marcher. */
-  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || this.shop || !!this.meeting || this.fading; }
+  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || this.shop || !!this.choice || !!this.meeting || this.fading; }
   private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
   /** Decor de combat : le biome, habille par la saison. */
-  private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? this.world.skin(x, y); }
+  private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
   private weather() { const { x, y } = this.save.pos; return this.world.outdoors ? weatherAt(Date.now(), this.world.biome(x, y)) : 'clair' as const; }
-  private wild(x = this.save.pos.x, y = this.save.pos.y): Mon {
+  private wild(x = this.save.pos.x, y = this.save.pos.y, rod?: number): Mon {
     const now = Date.now();
-    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)) }, this.save.badges.length);
+    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)), water: rod ?? (this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
   }
 
   /** Situation, pour choisir la musique. */
   moment(): Moment {
     const b = this.battle, { x, y } = this.save.pos;
     return {
-      map: this.world.map.id, area: this.world.area(x, y), night: isNight(hourAt(Date.now())), won: this.won,
+      map: this.world.map.id, area: this.world.area(x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, won: this.won,
       battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : this.facing?.win?.some(c => 'badge' in c) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
@@ -406,11 +451,11 @@ export class Game {
     this.emit();
   }
 
-  private meetWild(foe = this.wild()): void {
+  private meetWild(foe = this.wild(), sure = false): void {
     const { hour } = this.around();
     const lead = this.save.party.find(m => m.hp > 0);
     if (!lead) return void this.blackout();
-    if (this.save.flags.repousse > 0 && foe.level < lead.level) return;
+    if (!sure && this.save.flags.repousse > 0 && foe.level < lead.level) return;
     this.fight(new BattleSession({ kind: 'wild', save: this.save, foes: [foe], hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
   }
 
@@ -516,6 +561,13 @@ export class Game {
 
   /** Objet du sac utilise hors combat. */
   use(id: string, uid?: string, move?: string): UseResult {
+    const { rod } = ITEMS[id] ?? {};
+    if (rod) {
+      const [x, y] = this.front();
+      if (this.engaged || this.world.map.sea || !this.world.wet(x, y)) return { text: 'Il faut être face à l’eau pour pêcher.' };
+      void this.cast(rod);
+      return { text: '' };
+    }
     const r = useItem(this.save, id, this.save.party.find(m => m.uid === uid), move, this.around());
     for (const p of r.prompts ?? []) this.prompts.push(p);
     this.autoLearn();
@@ -595,7 +647,7 @@ export class Game {
     if (this.watched(dt)) return;
     if (this.arrived) {
       this.arrived = false;
-      const rate = this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.map.wild ?? 0;
+      const rate = this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.wet(this.me.x, this.me.y) ? WATER_RATE : this.world.map.wild ?? 0;
       if (rate && Math.random() < rate) return this.meetWild();
     }
     if (!dir) return;
@@ -613,13 +665,15 @@ export class Game {
       if (this.me.dir !== dir || !this.notice) this.say('La porte est fermée pour l’instant.');
     }
     const foe = this.roam.at(x + DELTA[dir][0], y + DELTA[dir][1]);
-    if (foe && this.world.move(x, y, dir)) {
+    const swim = this.riding ? this.swim() : undefined;
+    if (foe && this.world.move(x, y, dir, undefined, swim)) {
       this.me.dir = this.save.pos.dir = dir;
       this.mesh.move(this.place());
       return this.bump(foe);
     }
-    const step = this.puzzle.step(x, y, dir, busy);
+    const step = this.puzzle.step(x, y, dir, busy, swim);
     if (!step) {
+      if (swim) this.hint(x + DELTA[dir][0], y + DELTA[dir][1]);
       if (this.me.dir !== dir) {
         this.me.walk(x, y, dir, WALK);
         this.save.pos.dir = dir;
@@ -633,7 +687,7 @@ export class Game {
       if (rock.boulder.sunk) setTimeout(() => { rock.actor.hidden = true; this.scene.refresh(); }, WALK * 1000);
       this.scene.gusts();
     }
-    const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : this.running && !rock ? RUN : WALK;
+    const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : step.kind === 'fall' ? FALL : step.kind === 'climb' ? CLIMB : this.running && !rock ? RUN : this.riding ? SURF : WALK;
     this.go(step.x, step.y, dir, t);
     if (this.save.flags.repousse > 0 && --this.save.flags.repousse === 0) this.say('Le Repousse ne fait plus effet.');
     if (Math.random() < 1 / 128) for (const m of this.save.party) befriend(m, 1);
@@ -666,14 +720,83 @@ export class Game {
   }
 
   private go(nx: number, ny: number, dir: Dir, t: number): void {
-    const { x, y } = this.me, before = this.world.area(x, y);
-    this.follower.walk(x, y, toward(this.follower, this.me), t);
+    const { x, y } = this.me, before = this.world.area(x, y), rode = this.riding;
+    this.float(nx, ny, this.afloat);
+    // La monture avance avec le joueur ; au bord, elle laisse la place au suiveur.
+    if (rode && this.riding) this.follower.walk(nx, ny, dir, t);
+    else if (rode || this.riding) this.follower.place(nx, ny, dir);
+    else this.follower.walk(x, y, toward(this.follower, this.me), t);
+    if (rode !== this.riding) this.refreshFollower();
     this.me.walk(nx, ny, dir, t, this.running && t !== FLY);
     this.save.pos = { map: this.world.map.id, x: this.me.x, y: this.me.y, dir };
     this.dirty = this.arrived = true;
     this.mesh.move(this.place());
     const zone = this.world.area(this.me.x, this.me.y);
     if (zone !== before) this.say(zone);
+  }
+
+  // --- Eau ---
+
+  private front(): [number, number] { return [this.me.x + DELTA[this.me.dir][0], this.me.y + DELTA[this.me.dir][1]]; }
+
+  /** Pourquoi l'eau refuse le passage. */
+  private hint(x: number, y: number): void {
+    const need = this.world.current(x, y), here = this.world.water(this.me.x, this.me.y), there = this.world.water(x, y);
+    const text = need > this.save.badges.length ? `Le courant est trop fort. Il faudrait ${need} Badges pour le remonter.` : this.afloat && here !== null && there !== null && there > here ? `Impossible de remonter la chute sans ${itemName('cs05')}.` : '';
+    if (text && text !== this.notice) this.say(text);
+  }
+
+  /** Surfer, pecher, plonger ou remonter, selon l'endroit et ce que le joueur possede. */
+  private shore(): void {
+    const { world, save } = this, { x, y, dir } = this.me, [nx, ny] = this.front(), list: { label: string; run: () => void }[] = [];
+    const spot = this.riding ? world.dive(x, y) : undefined, to = spot && diveOf(world.map.id, spot, x, y);
+    if (to && world.map.sea) list.push({ label: 'Remonter à la surface', run: () => void this.travel(to) });
+    else if (to && save.bag.cs06 > 0) list.push({ label: 'Plonger', run: () => void this.travel(to) });
+    if (to && !list.length) this.say(`L’eau est très profonde ici. Avec ${itemName('cs06')}, tu pourrais descendre.`);
+    const wet = world.wet(nx, ny), rod = wet ? hasRod(save) : 0;
+    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, run: () => this.go(nx, ny, dir, JUMP) });
+    if (rod) list.push({ label: `Pêcher avec la ${itemName(['oldrod', 'goodrod', 'superrod'][rod - 1])}`, run: () => void this.cast(rod) });
+    if (!list.length) {
+      if (wet && !this.riding) this.say(this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon pour la traverser, ou une canne.');
+      return;
+    }
+    this.held = [];
+    if (list.length === 1) list[0].run(); else { this.choice = [...list, { label: 'Rien', run: () => undefined }]; this.emit(); }
+  }
+
+  choose(i: number): void {
+    const c = this.choice?.[i];
+    this.choice = null;
+    this.emit();
+    c?.run();
+  }
+
+  /** Lance la ligne, attend une touche, puis laisse un court instant pour ferrer. */
+  private async cast(rod: number): Promise<void> {
+    const [x, y] = this.front(), wait = (s: number) => new Promise<void>(ok => setTimeout(ok, s * 1000));
+    /** Attend, sauf si le joueur ferre avant. */
+    const pull = (s: number) => new Promise<boolean>(ok => { const id = setTimeout(() => { this.hook = null; ok(false); }, s * 1000); this.hook = () => { clearTimeout(id); this.hook = null; ok(true); }; });
+    this.held = [];
+    this.busy = this.fishing = true;
+    this.me.pose = 0;
+    this.refreshFollower();
+    this.mesh.move(this.place());
+    let end = '', foe: Mon | null = null;
+    await wait(0.18); this.me.pose = 1;
+    await wait(0.18); this.me.pose = 3;
+    if (await pull(1.3 + Math.random() * 3)) end = 'Trop tôt ! La ligne remonte à vide.';
+    else if (Math.random() < 0.12) end = 'Ça ne mord pas...';
+    else {
+      this.spotted = this.me; this.me.pose = 2; this.emit();
+      if (await pull(1)) foe = this.wild(x, y, rod); else end = 'Trop tard ! Il s’est enfui.';
+      this.spotted = null;
+    }
+    if (foe) this.meetWild(foe, true); else this.say(end);
+    this.busy = this.fishing = false;
+    this.me.pose = null;
+    this.refreshFollower();
+    this.mesh.move(this.place());
+    this.emit();
   }
 
   /** Outil de developpement : clic sur la carte. */
@@ -720,6 +843,7 @@ export class Game {
   // --- PNJ ---
 
   interact(): void {
+    if (this.hook) return this.hook();
     if (this.next) {
       const n = this.next;
       this.next = null;
@@ -734,6 +858,7 @@ export class Game {
     if (npc) return void this.talk(npc.def, npc.actor);
     const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
     if (other) { this.meeting = other[0]; this.emit(); return; }
+    this.shore();
   }
 
   closeShop(): void {

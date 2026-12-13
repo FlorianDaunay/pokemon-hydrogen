@@ -7,7 +7,7 @@ import data from '../../content/climate.json' with { type: 'json' };
 
 export type Season = 'printemps' | 'ete' | 'automne' | 'hiver';
 export type Weather = keyof typeof data.weathers;
-export type Ambient = 'petales' | 'feuilles' | 'lucioles';
+export type Ambient = 'petales' | 'feuilles' | 'lucioles' | 'fonds';
 interface Table {
   dayMinutes: number;
   seasonHours: number;

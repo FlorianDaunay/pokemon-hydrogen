@@ -10,7 +10,9 @@ export function loadNames(pack: Pack): void { names = JSON.parse(new TextDecoder
 export const speciesName = (id: string) => names.species[speciesNum(id)] || id;
 export const moveName = (id: string) => names.moves[moveNum(id)] || id;
 export const abilityName = (id: string) => names.abilities[abilityNum(id)] || id;
-export const itemName = (id: string) => names.items[(itemsJson as Record<string, { num: number }>)[id]?.num ?? dex.items.get(id).num] || dex.items.get(id).name || id;
+/** Une CS porte le nom de son attaque. */
+export const itemName = (id: string): string => { const teach = (itemsJson as Record<string, { teach?: string }>)[id]?.teach; return teach ? `${plainItem(id)} ${moveName(teach)}` : plainItem(id); };
+const plainItem = (id: string) => names.items[(itemsJson as Record<string, { num: number }>)[id]?.num ?? dex.items.get(id).num] || dex.items.get(id).name || id;
 export const moveDescription = (id: string) => names.moveDescriptions[moveNum(id)] ?? '';
 /** Ordre des types dans les jeux. */
 const TYPES = ['Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark'];

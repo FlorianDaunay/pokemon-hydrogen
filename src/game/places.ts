@@ -7,12 +7,13 @@ import arene from '../../content/maps/arene-cristallin.json';
 import atomia from '../../content/maps/atomia.json';
 import boutique from '../../content/maps/boutique.json';
 import centre from '../../content/maps/centre.json';
+import fonds from '../../content/maps/fonds.json';
 import souterrain from '../../content/maps/souterrain.json';
-import type { GameMap, Prop, PropKind } from '../world/map.ts';
+import type { Dive, GameMap, Prop, PropKind } from '../world/map.ts';
 import type { Position } from './types.ts';
 
 export const KINDS = kindsJson as unknown as Record<string, PropKind>;
-export const MAPS = Object.fromEntries([atomia, souterrain, centre, boutique, arene].map(m => [m.id, m as unknown as GameMap]));
+export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene].map(m => [m.id, m as unknown as GameMap]));
 
 /** Map d'apres son nom, ou null si elle n'existe pas (ou plus). */
 export function openMap(id: string): GameMap | null {
@@ -34,6 +35,13 @@ export function passageOf(from: string, p: Prop): Position | null {
   if (!KINDS[p.model].passage) return null;
   for (const m of Object.values(MAPS)) if (m.id !== from) for (const q of m.props)
     if (q.id === p.id && KINDS[q.model].passage) return { map: m.id, x: q.x, y: q.y + 1, dir: 'down' };
+  return null;
+}
+
+/** Autre bout d'une plongee : la meme case, au fond ou a la surface. */
+export function diveOf(from: string, d: Dive, x: number, y: number): Position | null {
+  for (const m of Object.values(MAPS)) if (m.id !== from) for (const e of m.dives ?? [])
+    if (e.id === d.id) return { map: m.id, x: e.x + Math.min(e.w - 1, x - d.x), y: e.y + Math.min(e.h - 1, y - d.y), dir: 'down' };
   return null;
 }
 

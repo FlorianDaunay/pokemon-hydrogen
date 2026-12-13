@@ -214,7 +214,8 @@ describe('règles', () => {
 
 describe('contenu', () => {
   it('espèces, objets et dresseurs existent', () => {
-    for (const [biome, e] of Object.entries(encounters.biomes)) for (const { species: id } of e.mons) {
+    const groups = [encounters, encounters.surf, encounters.peche];
+    for (const [biome, e] of groups.flatMap(g => [...Object.entries(g.biomes), ...Object.entries(g.places as typeof g.biomes)])) for (const { species: id } of e.mons) {
       const s = dex.species.get(id);
       expect(s.exists && s.num <= 649 && levelMoves(id, e.levels[0]).length > 0, `${biome} ${id}`).toBe(true);
       expect(dex.species.get(grown(id, 60)).exists).toBe(true);
