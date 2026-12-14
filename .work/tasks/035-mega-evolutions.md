@@ -10,7 +10,7 @@ Statut : **faite en première version** (14/12/2026), à jouer par Florian
 - 47 formes : 46 gemmes (`mega` dans `content/items.json`) et Rayquaza, qui n'est pas dans le jeu. Il faut le Méga-Bracelet (`megaring`) ; un bouton apparaît alors parmi les attaques. Une fois par combat, duels compris. Les dresseurs s'en servent dès qu'un de leurs Pokémon tient sa gemme.
 - Quête « Au-delà de l'évolution » : chercheuse du Bois Irradié, 5 Badges, battre Tesla et Luce. Bracelet, et une gemme au choix (Ectoplasma, Lucario, Carchacrok).
 - Autres gemmes : récompenses des revanches des champions, selon leurs types. Scarabrute, Latias et Latios : Grand magasin après la Ligue. Celles de Mewtwo ne s'obtiennent pas.
-- Enrica, Hideki et Marya ont chacun une Méga (Ectoplasma, Carchacrok, Métalosse).
+- À la Ligue, chacun a six Pokémon dont une Méga : Isaac Steelix, Maxine Élecsprint, Enrica Ectoplasma, Hideki Carchacrok, Marya Métalosse.
 
 ## Images
 - `packs/megas/` (jamais commité) : face et dos, normal et shiny, depuis Pokémon Showdown. Dos de Méga-Métalosse et icônes des gemmes : PokéAPI. Planche : https://claude.ai/artifact/5rDAK71kr646fqph1xRW8s

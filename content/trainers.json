@@ -12699,6 +12699,17 @@
        "icepunch"
       ],
       "item": "sitrusberry"
+     },
+     {
+      "species": "steelix",
+      "level": 65,
+      "moves": [
+       "ironhead",
+       "earthquake",
+       "stoneedge",
+       "crunch"
+      ],
+      "item": "steelixite"
      }
     ]
    }
@@ -12771,6 +12782,17 @@
        "dragonclaw"
       ],
       "item": "sitrusberry"
+     },
+     {
+      "species": "manectric",
+      "level": 66,
+      "moves": [
+       "thunderbolt",
+       "flamethrower",
+       "signalbeam",
+       "quickattack"
+      ],
+      "item": "manectite"
      }
     ]
    }
@@ -12831,6 +12853,16 @@
        "energyball",
        "shadowball",
        "toxic"
+      ]
+     },
+     {
+      "species": "cofagrigus",
+      "level": 66,
+      "moves": [
+       "shadowball",
+       "willowisp",
+       "energyball",
+       "psychic"
       ]
      },
      {
@@ -12901,6 +12933,16 @@
        "dragonclaw",
        "earthquake",
        "xscissor",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "scrafty",
+      "level": 67,
+      "moves": [
+       "highjumpkick",
+       "crunch",
+       "icepunch",
        "dragondance"
       ]
      },

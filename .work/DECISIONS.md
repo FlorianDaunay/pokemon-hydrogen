@@ -79,3 +79,4 @@
 | 75 | Méga-évolutions : règles 6G et type Fée, sans Pokémon 6G | Demande de Florian, sprites validés |
 | 76 | Méga-Gemmes gagnées surtout en revanche contre les champions, selon leurs types | Donne un but aux revanches |
 | 77 | Allure du Conseil 4 et de Marya validée | Florian, 14/12/2026 |
+| 78 | Ligue : six Pokémon et une Méga pour chacun | Demande de Florian, 14/12/2026 |

@@ -12,10 +12,11 @@ const go = async (map: string, x: number, y: number, dir = 'up') => { await page
 /** Joue jusqu'a ce que `end` soit vrai : textes, choix (le premier), attaques. */
 async function play(end: string, name = ''): Promise<void> {
   let seen = false;
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 4000; i++) {
     if (await page.evaluate(`(g => ${end})(window.game)`)) return;
     if (await page.locator('.actions.main').isVisible()) { if (name && !seen) { seen = true; await shot(name); } await page.getByRole('button', { name: 'Attaque' }).click({ timeout: 800 }).catch(() => undefined); }
     else if (await page.locator('.actions.moves').isVisible()) await page.locator('.actions.moves button.move').nth(i % 2).click({ timeout: 800 }).catch(() => undefined);
+    else if (await run(g => !!g.battle?.asking && g.battle.view.forced) && await page.getByText('Quel Pokémon envoyer ?').isVisible()) await page.locator('.battle button:enabled').filter({ hasText: 'N. 100' }).first().click({ timeout: 800 }).catch(() => undefined);
     else if (await page.locator('.battle').isVisible()) await page.locator('.say').click({ timeout: 400 }).catch(() => undefined);
     else if (await run(g => !!g.choice)) await run(g => g.choose(0));
     else if (await page.locator('.dialog').isVisible()) await page.locator('.dialog').click({ timeout: 400 }).catch(() => undefined);

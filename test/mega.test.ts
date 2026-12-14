@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import champions from '../content/champions.json';
 import maps from '../content/maps/atomia.json';
+import trainers from '../content/trainers.json';
 import rayons from '../content/rayons.json';
 import type { Ev } from '../src/battle/log.ts';
 import { BattleSession, ITEMS, MEGA_RING, type BattleMsg } from '../src/battle/session.ts';
 import { createMon, dex, levelMoves } from '../src/game/mons.ts';
-import type { Mon, Save } from '../src/game/types.ts';
+import { teamFor } from '../src/game/trainers.ts';
+import type { Mon, Save, Trainer } from '../src/game/types.ts';
 import { abilityName, moveName, typeName } from '../src/ui/names.ts';
 
 const rng = (seed: number) => () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
@@ -60,6 +62,17 @@ describe('méga-évolutions', () => {
     const b = new BattleSession({ kind: 'trainer', save: save([mon('blissey', 60, undefined, ['protect'])]), foes: [mon('metagross', 68, 'metagrossite', ['meteormash'])], foeName: 'Marya', random: rng(2) });
     b.act({ move: 'protect' });
     expect(b.events.some(e => e.t === 'look' && e.who === 'foe' && e.species === 'metagrossmega')).toBe(true);
+  });
+  it('à la Ligue, chacun a six Pokémon dont un seul méga-évolue', () => {
+    const league = (trainers as Trainer[]).filter(t => t.id.startsWith('ligue-'));
+    expect(league).toHaveLength(5);
+    for (const t of league) {
+      const team = teamFor(t, 8), stars = team.filter(m => m.item && ITEMS[m.item]?.mega);
+      expect([team.length, new Set(team.map(m => m.species)).size, stars.length], t.name).toEqual([6, 6, 1]);
+      const b = new BattleSession({ kind: 'trainer', save: save([mon('blissey', 100, undefined, ['protect'])]), foes: [createMon(stars[0], ot, rng(3))], foeName: t.name, random: rng(2) });
+      b.act({ move: 'protect' });
+      expect(b.events.some(e => e.t === 'look' && e.who === 'foe' && e.species === ITEMS[stars[0].item!].mega), t.name).toBe(true);
+    }
   });
   it('un duel avec méga-évolutions reste identique chez les deux joueurs', () => {
     for (let i = 0; i < 40; i++) {
