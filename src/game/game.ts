@@ -36,6 +36,7 @@ export const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]))
 const LENT = followerSheet({ species: 'lapras', gender: 'F', shiny: false });
 /** Hauteur du cavalier sur sa monture, en pixels. */
 const SADDLE = 9;
+const LENT_LAVA = followerSheet({ species: 'camerupt', gender: 'M', shiny: false });
 
 /** Secondes par case. */
 const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09, SURF = 0.17, FALL = 0.3, CLIMB = 0.6, BIKE = 0.085;
@@ -155,6 +156,7 @@ export class Game {
     this.scene = new Scene(canvas, pack, KINDS);
     this.scene.badges = save.badges.length;
     this.afloat = this.world.wet(save.pos.x, save.pos.y);
+    this.molten = this.world.hot(save.pos.x, save.pos.y);
     // La position ne dit pas si l'on est dessus ou dessous : dessus, on ne franchit jamais un poste de garde.
     this.up = !!this.world.deck(save.pos.x, save.pos.y);
     this.me = this.actor('', save.name);
@@ -381,10 +383,13 @@ export class Game {
   /** Sur le dos d'un Pokemon : a la surface, ou au fond. */
   get riding(): boolean { return this.afloat || !!this.world.map.sea; }
   /** Ce que le joueur sait faire dans l'eau. Deja sur l'eau, il peut toujours avancer. */
-  private swim(): Swim | undefined { return this.canSurf || this.riding ? { badges: this.save.badges.length, climb: able(this.save, 'waterfall'), afloat: this.afloat } : undefined; }
-  private mount(): Mon | undefined { const p = this.save.party.filter(m => followerSheet(m)); return p.find(m => m.moves.some(v => v.id === 'surf')) ?? p.find(m => learnable(m.species).has('surf')); }
-  private rideChar(): string { return followerSheet(this.mount()) || LENT; }
-  private float(x: number, y: number, before: boolean): void { this.afloat = this.world.afloat(x, y, before); this.me.afloat = this.follower.afloat = this.afloat; }
+  private swim(): Swim | undefined { return this.canSurf || this.riding ? { badges: this.save.badges.length, climb: able(this.save, 'waterfall'), afloat: this.afloat, suit: this.molten || able(this.save, 'lava') } : undefined; }
+  /** Sur la lave. */
+  private molten = false;
+  /** Pokemon qui porte le joueur. Sur la lave, seul un type Feu s'y risque. */
+  private mount(lava = this.molten): Mon | undefined { const p = this.save.party.filter(m => followerSheet(m)); if (lava) return p.find(m => dex.species.get(m.species).types.includes('Fire')); return p.find(m => m.moves.some(v => v.id === 'surf')) ?? p.find(m => learnable(m.species).has('surf')); }
+  private rideChar(): string { return followerSheet(this.mount()) || (this.molten ? LENT_LAVA : LENT); }
+  private float(x: number, y: number, before: boolean): void { this.afloat = this.world.afloat(x, y, before); this.molten = this.afloat && this.world.hot(x, y); this.me.afloat = this.follower.afloat = this.afloat; }
 
   /** Accorde les deux planches a la situation : a pied avec son suiveur, ou sur sa monture. */
   refreshFollower(): void {
@@ -529,11 +534,11 @@ export class Game {
   get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || this.shop || !!this.choice || !!this.meeting || this.fading; }
   private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
   /** Decor de combat : le biome, habille par la saison. */
-  private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
+  private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.molten ? 'volcan' : this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
   private weather() { const { x, y } = this.save.pos; return this.world.outdoors ? weatherAt(Date.now(), this.world.biome(x, y)) : 'clair' as const; }
   private wild(x = this.save.pos.x, y = this.save.pos.y, rod?: number): Mon {
     const now = Date.now();
-    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)), water: rod ?? (this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
+    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)), water: rod ?? (this.world.hot(x, y) ? 'lave' : this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
   }
 
   /** Ce qui peut apparaitre la ou se tient le joueur, par milieu (Pokedex). */
@@ -551,7 +556,7 @@ export class Game {
   moment(): Moment {
     const b = this.battle, { x, y } = this.save.pos;
     return {
-      map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, biking: this.biking, won: this.won,
+      map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, lava: this.molten, biking: this.biking, won: this.won,
       battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : isLeader(this.facing) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
@@ -682,7 +687,7 @@ export class Game {
     const { rod } = ITEMS[id] ?? {};
     if (rod) {
       const [x, y] = this.front();
-      if (this.engaged || this.world.map.sea || !this.world.wet(x, y)) return { text: 'Il faut être face à l’eau pour pêcher.' };
+      if (this.engaged || this.world.map.sea || !this.world.wet(x, y) || this.world.hot(x, y)) return { text: 'Il faut être face à l’eau pour pêcher.' };
       void this.cast(rod);
       return { text: '' };
     }
@@ -930,11 +935,11 @@ export class Game {
     if (to && world.map.sea) list.push({ label: 'Remonter à la surface', item: 'cs06', run: () => void this.travel(to) });
     else if (to && able(save, 'dive')) list.push({ label: 'Plonger', item: 'cs06', run: () => { remember(save); void this.travel(to); } });
     if (to && !list.length) this.say(`L’eau est très profonde ici. Avec ${itemName('cs06')}, tu pourrais descendre.`);
-    const wet = world.wet(nx, ny), rod = wet ? hasRod(save) : 0;
-    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer avec ${this.mount() ? monName(this.mount()!) : `un ${speciesName('lapras')} prêté`}`, mon: this.mount() ?? { species: 'lapras', shiny: false, gender: 'N' }, run: () => { remember(save); this.go(nx, ny, dir, JUMP); } });
+    const wet = world.wet(nx, ny), hot = world.hot(nx, ny), rod = wet && !hot ? hasRod(save) : 0, ride = this.mount(hot);
+    if (wet && !this.riding && this.canSurf && world.move(x, y, dir, (a, b) => !!this.roam.at(a, b), this.swim())) list.push({ label: `Surfer ${hot ? 'sur la lave ' : ''}avec ${ride ? monName(ride) : `un ${speciesName(hot ? 'camerupt' : 'lapras')} prêté`}`, mon: ride ?? { species: hot ? 'camerupt' : 'lapras', shiny: false, gender: 'N' }, run: () => { remember(save); this.go(nx, ny, dir, JUMP); } });
     if (rod) list.push({ label: `Pêcher avec la ${itemName(['oldrod', 'goodrod', 'superrod'][rod - 1])}`, item: ['oldrod', 'goodrod', 'superrod'][rod - 1], run: () => void this.cast(rod) });
     if (!list.length) {
-      if (wet && !this.riding) this.say(this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon qui connaît Surf pour la traverser, ou une canne pour pêcher.');
+      if (wet && !this.riding) this.say(hot ? able(save, 'lava') ? this.canSurf ? 'La lave est trop basse pour s’y lancer d’ici.' : 'Ta tenue te protège, mais il te faut aussi savoir surfer.' : `La lave bout à gros remous. Sans une ${itemName('ignifuge')}, mieux vaut ne pas y mettre un orteil.` : this.canSurf ? 'L’eau est trop basse ou trop agitée pour s’y lancer d’ici.' : 'L’eau est calme. Il faudrait un Pokémon qui connaît Surf pour la traverser, ou une canne pour pêcher.');
       return;
     }
     this.held = [];

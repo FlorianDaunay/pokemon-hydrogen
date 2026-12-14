@@ -34,7 +34,7 @@ export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).fil
 export const repels = (s: Save, last = ''): string[] => Object.keys(ITEMS).filter(id => ITEMS[id].repel && s.bag[id] > 0)
   .sort((a, b) => Number(b === last) - Number(a === last) || ITEMS[a].repel! - ITEMS[b].repel!);
 
-const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06', fly: 'cs02' };
+const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06', fly: 'cs02', /** Pas une attaque : la tenue ignifugee. */ lava: 'ignifuge' };
 export type Skill = keyof typeof CS;
 /** Sait surfer, remonter une cascade ou plonger : grace a la CS, ou a un Pokemon de l'equipe qui connait l'attaque. */
 export const able = (s: Save, move: Skill): boolean => s.bag[CS[move]] > 0 || s.flags[`sait.${move}`] > 0 || s.party.some(m => m.moves.some(v => v.id === move));

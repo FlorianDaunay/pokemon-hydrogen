@@ -278,6 +278,18 @@ export class Scene {
     return m;
   }
 
+  /** Meme sol, dont chaque sommet a sa propre opacite. */
+  private async faded(path: string): Promise<THREE.MeshBasicMaterial> {
+    const key = `fondu:${path}`;
+    let m = this.mats.get(key);
+    if (!m) {
+      m = (await this.material(path)).clone();
+      Object.assign(m, { transparent: true, vertexColors: true, alphaTest: 0, depthWrite: false });
+      this.mats.set(key, m);
+    }
+    return m;
+  }
+
   private static geometry(pos: number[], uv: number[], w: number, h: number): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -290,6 +302,14 @@ export class Scene {
       const mat = await this.material(`sol/${tex}.png`);
       const img = mat.map!.image as { width: number; height: number };
       group.add(new THREE.Mesh(Scene.geometry(pos, uv, img.width, img.height), mat));
+    }
+    for (const [tex, { pos, uv, alpha, order }] of b.fades) {
+      const mat = await this.faded(`sol/${tex}.png`), img = mat.map!.image as { width: number; height: number }, g = Scene.geometry(pos, uv, img.width, img.height);
+      g.setAttribute('color', new THREE.Float32BufferAttribute(alpha.flatMap(a => [1, 1, 1, a]), 4));
+      const mesh = new THREE.Mesh(g, mat);
+      // Avant tout ce qui est transparent, et toujours dans le meme ordre d'un bloc a l'autre.
+      mesh.renderOrder = order - 1000;
+      group.add(mesh);
     }
   }
 

@@ -20,7 +20,7 @@ const VIEW: [number, number] = [14, 9];
 const RING: [number, number] = [22, 16];
 const LIFE = 150;
 /** Les sauvages de l'eau vont partout, sauf dans les cascades. */
-const FISH: Swim = { badges: Infinity };
+const FISH: Swim = { badges: Infinity, suit: true };
 
 /** Case ou un sauvage peut se tenir : eau, herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
 export function roamable(w: World, x: number, y: number): boolean {

@@ -30,6 +30,6 @@ export function Pad({ game }: { game: Game }) {
       onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) point(e); }}
       onPointerUp={() => steer(null)} onPointerCancel={() => steer(null)} onLostPointerCapture={() => steer(null)}>
       {(['up', 'right', 'down', 'left'] as const).map(d => <i key={d} class={d}><Icon name="next" size={26} /></i>)}</div>
-    <div class="keys2"><button class="b" aria-label="Courir" aria-pressed={run} onClick={() => { game.hurry(!run); setRun(!run); }}><Icon name="run" size={24} /></button>
+    <div class="keys2">{game.hasBike && <button class="b" aria-label="Vélo" aria-pressed={game.biking} onClick={() => { if (!game.battle && !game.engaged) game.pedal(); }}><Icon name="bike" size={24} /></button>}<button class="b" aria-label="Courir" aria-pressed={run} onClick={() => { game.hurry(!run); setRun(!run); }}><Icon name="run" size={24} /></button>
       <button class="a" aria-label="Action" onClick={() => game.interact()}>A</button></div></div>;
 }

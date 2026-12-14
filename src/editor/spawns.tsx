@@ -20,11 +20,11 @@ export const BIOME_NAMES: Record<string, string> = {
 export const biomeName = (b: string): string => BIOME_NAMES[b] ?? (b.endsWith('-roc') ? `${biomeName(b.slice(0, -4))}, paroi` : b);
 export interface PlaceInfo { name: string; map: string; outdoors: boolean; /** Cases de rencontre par biome. */ biomes: Record<string, number>; cells: number }
 
-/** Lieux d'une map et leurs cases de rencontre, a terre ou dans l'eau. */
-export function survey(map: GameMap, kinds: Record<string, PropKind>, water = false): PlaceInfo[] {
+/** Lieux d'une map et leurs cases de rencontre, a terre, dans l'eau ou sur la lave. */
+export function survey(map: GameMap, kinds: Record<string, PropKind>, liquid?: 'water' | 'lava'): PlaceInfo[] {
   const w = new World(map, kinds), out = new Map<string, PlaceInfo>();
   for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) {
-    if (water ? !w.wet(x, y) : map.wild ? !w.open(x, y) : w.terrain(x, y) !== 'tall') continue;
+    if (liquid ? !w.wet(x, y) || w.terrain(x, y) !== liquid : map.wild ? !w.open(x, y) : w.terrain(x, y) !== 'tall') continue;
     const name = w.area(x, y), b = w.biome(x, y);
     let p = out.get(name);
     if (!p) out.set(name, p = { name, map: map.name, outdoors: w.outdoors, biomes: {}, cells: 0 });
@@ -43,10 +43,10 @@ type Milieu = 'herbe' | 'surf' | 'peche' | 'lave';
 const MILIEUX: Record<Milieu, string> = { herbe: 'Hautes herbes et grottes', surf: 'À la surface de l’eau', peche: 'À la pêche', lave: 'À la surface de la lave' }, RODS = ['Canne', 'Super Canne', 'Méga Canne'];
 
 export function Spawns({ pack }: { pack: Pack }) {
-  const doc = useDoc<Encounters>('encounters.json'), [surveys, setSurveys] = useState<{ land: PlaceInfo[]; water: PlaceInfo[] }>({ land: [], water: [] }), [milieu, setMilieu] = useState<Milieu>('herbe'), [rod, setRod] = useState(1), [pick, setPick] = useState<{ kind: 'places' | 'biomes'; id: string }>({ kind: 'places', id: 'Route 1' });
+  const doc = useDoc<Encounters>('encounters.json'), [surveys, setSurveys] = useState<{ land: PlaceInfo[]; water: PlaceInfo[]; lava: PlaceInfo[] }>({ land: [], water: [], lava: [] }), [milieu, setMilieu] = useState<Milieu>('herbe'), [rod, setRod] = useState(1), [pick, setPick] = useState<{ kind: 'places' | 'biomes'; id: string }>({ kind: 'places', id: 'Route 1' });
   const [search, setSearch] = useState(''), [night, setNight] = useState(false), [season, setSeason] = useState<Season>('printemps'), [weather, setWeather] = useState<Weather>('clair');
-  useEffect(() => { void Promise.all(['atomia', 'souterrain', 'fonds'].map(m => load<GameMap>(`maps/${m}.json`))).then(l => setSurveys({ land: l.flatMap(m => survey(m, KINDS)), water: l.flatMap(m => survey(m, KINDS, true)) })); }, []);
-  const places = milieu === 'herbe' ? surveys.land : surveys.water;
+  useEffect(() => { void Promise.all(['atomia', 'souterrain', 'fonds'].map(m => load<GameMap>(`maps/${m}.json`))).then(l => setSurveys({ land: l.flatMap(m => survey(m, KINDS)), water: l.flatMap(m => survey(m, KINDS, 'water')), lava: l.flatMap(m => survey(m, KINDS, 'lava')) })); }, []);
+  const places = milieu === 'herbe' ? surveys.land : milieu === 'lave' ? surveys.lava : surveys.water;
   const info = pick.kind === 'places' ? places.find(p => p.name === pick.id) : undefined, mix = info ? Object.entries(info.biomes).sort((a, b) => b[1] - a[1]) : [];
   const group = (d: Encounters): Group => milieu === 'herbe' ? d : d[milieu];
   const all = typeof doc === 'string' ? null : doc.value, mine = all && group(all), table: EncounterTable | undefined = mine?.[pick.kind][pick.id], water = milieu === 'herbe' ? undefined : milieu === 'surf' || milieu === 'lave' ? milieu : rod;
@@ -64,7 +64,7 @@ export function Spawns({ pack }: { pack: Pack }) {
   const found = (n: string) => plain(n).includes(plain(search)), percent = (n = 0) => `${(n * 100).toFixed(1).replace('.', ',')} %`;
   const here = group(doc.value), enter = (k: Milieu) => {
     setMilieu(k);
-    const l = k === 'herbe' ? surveys.land : surveys.water;
+    const l = k === 'herbe' ? surveys.land : k === 'lave' ? surveys.lava : surveys.water;
     if (pick.kind === 'places' ? !l.some(p => p.name === pick.id) : !(k === 'herbe' ? doc.value : doc.value[k]).biomes[pick.id]) setPick({ kind: 'biomes', id: 'prairie' });
   };
   const shown = (p: PlaceInfo) => here.places[p.name] ? 'taux propres au lieu' : `biome : ${Object.keys(p.biomes).map(biomeName).join(', ')}`;

@@ -116,7 +116,7 @@ export const within = (a: Area, x: number, y: number): boolean => x >= a.x && y 
 export const isPuzzle = (m: GameMap): boolean => !!(m.boulders || m.tide || m.beds || m.twins || m.screens || m.arcs || m.lanes || m.ice);
 export interface Dive { id: string; x: number; y: number; w: number; h: number }
 /** Ce que sait faire celui qui nage. */
-export interface Swim { badges: number; /** Sait remonter les cascades. */ climb?: boolean; /** Deja sur l'eau : passe sous les ponts au lieu de monter dessus. */ afloat?: boolean }
+export interface Swim { badges: number; /** Sait remonter les cascades. */ climb?: boolean; /** Deja sur l'eau : passe sous les ponts au lieu de monter dessus. */ afloat?: boolean; /** Protege de la lave. */ suit?: boolean }
 export type Move = 'walk' | 'jump' | 'fall' | 'climb';
 
 /** Emprise au sol des modeles, en cases. `building` : numero dans build_model de Platine. */
@@ -195,8 +195,10 @@ export class World {
     const t = this.terrain(x, y);
     return t !== null && t !== 'water' && t !== 'lava' && t !== 'void' && !this.solid[y * this.map.width + x] && !this.shut.has(y * this.map.width + x);
   }
-  /** Case d'eau libre, ou l'on peut surfer. */
-  wet(x: number, y: number): boolean { return this.terrain(x, y) === 'water' && !this.solid[y * this.map.width + x]; }
+  /** Case d'eau libre, ou l'on peut surfer. La lave en fait partie, sauf dans les arenes et au fond de la mer. */
+  wet(x: number, y: number): boolean { return (this.terrain(x, y) === 'water' || this.hot(x, y)) && !this.solid[y * this.map.width + x]; }
+  /** Lave sur laquelle on peut surfer avec la bonne tenue. */
+  hot(x: number, y: number): boolean { return this.terrain(x, y) === 'lava' && !this.map.exits && !this.map.sea; }
   /** Niveau de l'eau d'une case, y compris sous un pont, ou null. */
   water(x: number, y: number): number | null {
     if (this.wet(x, y)) return this.level(x, y);
@@ -237,6 +239,7 @@ export class World {
     if (this.raised(nx, ny, x, y, up)) return 'walk';
     if (up) return !busy(nx, ny) && this.open(nx, ny) && !this.stairs(nx, ny) && this.level(nx, ny) === this.deck(x, y)?.level ? 'walk' : null;
     if (busy(nx, ny) || ((this.map.sea || this.wet(nx, ny)) && this.current(nx, ny) > (swim?.badges ?? 0))) return null;
+    if (this.hot(nx, ny) && !swim?.suit) return null;
     if (swim && this.afloat(x, y, !!swim.afloat)) {
       const from = this.water(x, y)!, to = this.water(nx, ny);
       if (to === null) return this.wet(x, y) && this.open(nx, ny) && this.edge(nx, ny, OPPOSITE[dir]) === from ? 'walk' : null;

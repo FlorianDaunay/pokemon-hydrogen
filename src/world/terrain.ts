@@ -13,12 +13,67 @@ const LAYER = 0.12;
 /** Triangles accumules par texture. */
 export class Builder {
   readonly parts = new Map<string, { pos: number[]; uv: number[] }>();
+  /** Sols fondus par-dessus le premier : opacite a chaque sommet, et ordre de dessin. */
+  readonly fades = new Map<string, { pos: number[]; uv: number[]; alpha: number[]; order: number }>();
   /** Quatre coins dans l'ordre : haut gauche, bas gauche, bas droite, haut droite. UV en texels, origine en haut. */
   quad(tex: string, p: number[][], uv: number[][]): void {
     let part = this.parts.get(tex);
     if (!part) this.parts.set(tex, part = { pos: [], uv: [] });
     for (const i of [0, 1, 2, 0, 2, 3]) { part.pos.push(...p[i]); part.uv.push(...uv[i]); }
   }
+  fade(tex: string, order: number, p: number[][], uv: number[][], alpha: number[]): void {
+    let part = this.fades.get(tex);
+    if (!part) this.fades.set(tex, part = { pos: [], uv: [], alpha: [], order });
+    for (const i of [0, 1, 2, 0, 2, 3]) { part.pos.push(...p[i]); part.uv.push(...uv[i]); part.alpha.push(alpha[i]); }
+  }
+}
+
+/** Distance, en cases, sur laquelle deux biomes se melangent. */
+const BLEND = 3;
+type Blend = Map<string, { part: number; rank: number }>;
+
+/** Part de chaque sol au coin (x, y) d'une case, pour un niveau donne : une falaise reste nette. */
+function blend(w: World, x: number, y: number, level: number): Blend {
+  const out: Blend = new Map();
+  let sum = 0;
+  for (let b = y - BLEND; b < y + BLEND; b++) for (let a = x - BLEND; a < x + BLEND; a++) {
+    const far = Math.hypot(a + 0.5 - x, b + 0.5 - y);
+    if (far >= BLEND || !w.inside(a, b) || w.level(a, b) !== level) continue;
+    // Un peu de hasard, toujours le meme pour une case : la limite ondule au lieu de suivre la grille.
+    const h = Math.imul(a * 374761393 + b * 668265263, 1274126177) >>> 0, part = (BLEND - far) * (0.5 + (h % 1000) / 1000), skin = w.skin(a, b);
+    const had = out.get(skin);
+    if (had) had.part += part; else out.set(skin, { part, rank: w.biomeRank(a, b) });
+    sum += part;
+  }
+  for (const v of out.values()) v.part /= sum;
+  return out;
+}
+
+/** Apparence des herbes ou d'un arbre : pres d'une limite, quelques-uns prennent deja celle du biome voisin. */
+function stray(w: World, x: number, y: number): string {
+  const own = w.skin(x, y), level = w.level(x, y);
+  if (w.map.exits || ![-2, 2].some(d => (w.level(x + d, y) === level && w.skin(x + d, y) !== own) || (w.level(x, y + d) === level && w.skin(x, y + d) !== own))) return own;
+  let left = (Math.imul(x * 73856093 ^ y * 19349663, 83492791) >>> 0) % 1000 / 1000;
+  for (const [skin, { part }] of blend(w, x, y, level)) if ((left -= part) < 0) return skin === 'ville' ? own : skin;
+  return own;
+}
+
+/** Sol d'une case pres d'une limite de biomes : le premier opaque, les suivants fondus par-dessus. Faux s'il n'y a rien a melanger. */
+function gradient(b: Builder, w: World, x: number, y: number, Y: number): boolean {
+  const own = w.skin(x, y), level = w.level(x, y);
+  let mixed = false;
+  for (let d = y - BLEND; d <= y + BLEND && !mixed; d++) for (let c = x - BLEND; c <= x + BLEND; c++) if (w.inside(c, d) && w.skin(c, d) !== own && w.level(c, d) === level) { mixed = true; break; }
+  if (!mixed) return false;
+  const corners = [[0, 0], [0, 1], [1, 1], [1, 0]].map(([a, c]) => blend(w, x + a, y + c, level));
+  const skins = new Map(corners.flatMap(c => [...c].map(([k, v]) => [k, v.rank] as const)));
+  const under = [0, 0, 0, 0];
+  [...skins].sort((p, q) => p[1] - q[1] || (p[0] < q[0] ? -1 : 1)).forEach(([skin, rank], i) => {
+    const alpha = corners.map((c, k) => { const part = c.get(skin)?.part ?? 0; under[k] += part; return under[k] ? part / under[k] : 1; });
+    if (!i) return flat(b, `${skin}-sol`, x, Y, y);
+    const X = x * CELL, Z = y * CELL, h = Y + LAYER;
+    b.fade(`${skin}-sol`, rank, [[X, h, Z], [X, h, Z + CELL], [X + CELL, h, Z + CELL], [X + CELL, h, Z]], [[X, Z], [X, Z + CELL], [X + CELL, Z + CELL], [X + CELL, Z]], alpha);
+  });
+  return true;
 }
 
 export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: number): Builder {
@@ -29,7 +84,7 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
     const d = w.deck(x, y);
     if (d) deck(b, w, d, x, y);
     const c = w.map.cover[y][x];
-    if (c !== '.' && c !== '#') cover(b, `${w.skin(x, y)}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : TREE);
+    if (c !== '.' && c !== '#') cover(b, `${stray(w, x, y)}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : TREE);
   }
   return b;
 }
@@ -144,7 +199,8 @@ function cell(b: Builder, w: World, x: number, y: number): void {
   // Sol, avec debordement arrondi sur le biome voisin de moindre priorite.
   const rank = w.biomeRank(x, y);
   const lower = AROUND.find(([dx, dy]) => near(dx, dy) && w.biomeRank(x + dx, y + dy) < rank);
-  if (lower) {
+  if (!w.map.exits && gradient(b, w, x, y, Y)) { /* fondu */ }
+  else if (lower) {
     flat(b, `${w.skin(x + lower[0], y + lower[1])}-sol`, x, Y, y);
     tile(b, `${biome}-sol`, `${biome}-bord`, x, Y + LAYER, y, (dx, dy) => !near(dx, dy) || w.biomeRank(x + dx, y + dy) >= rank);
   } else flat(b, `${biome}-sol`, x, Y, y);
@@ -152,7 +208,7 @@ function cell(b: Builder, w: World, x: number, y: number): void {
   if (t === 'path') tile(b, biome === 'ville' ? 'rue' : 'chemin', biome === 'ville' ? 'rue-bord' : 'chemin-bord', x, Y + LAYER * 2, y, like(['path', 'bridge']));
   else if (t === 'beach') tile(b, 'sable', 'sable-bord', x, Y + LAYER * 2, y, like(['beach', 'water', 'bridge']));
   else if (w.map.sea && w.dive(x, y)) tile(b, 'clarte', 'clarte-bord', x, Y + LAYER * 2, y, (dx, dy) => !!w.dive(x + dx, y + dy));
-  else if (t === 'tall') flat(b, `${biome}-herbes`, x, Y + LAYER * 2, y);
+  else if (t === 'tall') flat(b, `${stray(w, x, y)}-herbes`, x, Y + LAYER * 2, y);
   else if (t === 'flower' && biome !== 'neige') flat(b, 'fleurs', x, Y + LAYER * 2, y);
 
   walls(b, w, x, y, Y, drop => drop === 1 && w.level(x, y) === 1 ? [`${biome}-berge`, `${biome}-berge`] : [`${biome}-falaise`, `${biome}-paroi`], true);

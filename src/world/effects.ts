@@ -8,7 +8,7 @@ import type { Actor } from './scene.ts';
 type Plate = ReturnType<typeof plate>;
 interface Bit { mesh: Plate; v: [number, number, number]; life: number; span: number; floor: number }
 interface Trace { steps: number; cover: Plate; skin: string; next: number }
-const DROPS = [0xffffff, 0xd8f2ff, 0xa8dcff], MOST = 160;
+const DROPS = [0xffffff, 0xd8f2ff, 0xa8dcff], SPARKS = [0xfff0a0, 0xffb040, 0xf06020], MOST = 160;
 /** Hauteur d'herbe devant les pieds, en pixels. */
 const GRASS = 8;
 
@@ -77,7 +77,7 @@ export class Effects {
       if (stepped) this.burst(p, this.blades.get(skin) ?? [], 5, [2, 2], 32, w.level(x, y) * 16);
     }
     if (wet) {
-      if (stepped) { this.burst(p, DROPS.map(c => new THREE.Color(c)), 7, [1, 2], 48, p.y - 2); t.next = 0; }
+      if (stepped) { this.burst(p, (w.hot(x, y) ? SPARKS : DROPS).map(c => new THREE.Color(c)), 7, [1, 2], 48, p.y - 2); t.next = 0; }
       if ((t.next -= dt) <= 0) { t.next = 1.1 + Math.random() * 0.5; this.ripple(p); }
     }
   }

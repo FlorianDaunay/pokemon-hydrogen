@@ -146,3 +146,23 @@ describe('pêche et rencontres aquatiques', () => {
     }
   });
 });
+
+describe('lave', () => {
+  const w = worlds.atomia, W = w.map.width, [x, y] = [490, 96];
+  it('ne se traverse qu’avec la tenue ignifugée', () => {
+    expect([w.hot(x, y - 1), w.open(x, y)]).toEqual([true, true]);
+    expect(w.move(x, y, 'up')).toBeNull();
+    expect(w.move(x, y, 'up', undefined, { badges: 8 })).toBeNull();
+    expect(w.move(x, y, 'up', undefined, { badges: 8, suit: true })).toBe('walk');
+    // Et l'on peut toujours en ressortir.
+    const swim = { badges: 8, suit: true }, go = reachable(w, x, y, undefined, false, swim), back = reachable(w, x, y, undefined, true, swim);
+    expect([go[(y - 1) * W + x], back[(y - 1) * W + x]]).toEqual([1, 1]);
+  });
+  it('reste un obstacle dans les arènes et au fond de la mer', () => {
+    for (const m of ['fonds', 'arene-alcalins']) {
+      const map = MAPS[m], at = map.terrain.flatMap((r, v) => [...r].flatMap((c, u) => c === 'l' ? [[u, v]] : []));
+      expect(at.length).toBeGreaterThan(0);
+      for (const [u, v] of at) expect(new World(map, KINDS).wet(u, v)).toBe(false);
+    }
+  });
+});
