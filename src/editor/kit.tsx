@@ -2,6 +2,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import type { Encounters, Group } from '../game/wild.ts';
+import { ITEMS as GAME_ITEMS } from '../battle/session.ts';
 import { dex } from '../game/mons.ts';
 import { abilityName, itemName, moveName, speciesName } from '../ui/names.ts';
 
@@ -130,8 +131,8 @@ const byName = (a: Option, b: Option) => a[1].localeCompare(b[1], 'fr');
 /** Listes en francais, calculees une seule fois, quand les noms sont charges. */
 const once = <T,>(f: () => T) => { let v: T | undefined; return () => v ??= f(); };
 export const SPECIES = once(() => dex.species.all().filter(s => s.num >= 1 && s.num <= 649 && !s.forme).map((s): Option => [s.id, speciesName(s.id)]).sort(byName));
-export const MOVES = once(() => dex.moves.all().filter(m => m.num > 0 && m.gen <= 5 && m.isNonstandard !== 'Future' && m.isNonstandard !== 'CAP').map((m): Option => [m.id, moveName(m.id)]).sort(byName));
-export const ITEMS = once(() => dex.items.all().filter(i => i.num > 0 && i.gen <= 5 && i.isNonstandard !== 'Future' && i.isNonstandard !== 'CAP').map((i): Option => [i.id, itemName(i.id)]).sort(byName));
+export const MOVES = once(() => dex.moves.all().filter(m => m.num > 0 && m.gen <= 6 && m.isNonstandard !== 'Future' && m.isNonstandard !== 'CAP').map((m): Option => [m.id, moveName(m.id)]).sort(byName));
+export const ITEMS = once(() => dex.items.all().filter(i => i.num > 0 && (i.gen <= 5 || i.id in GAME_ITEMS) && i.isNonstandard !== 'Future' && i.isNonstandard !== 'CAP').map((i): Option => [i.id, itemName(i.id)]).sort(byName));
 export const ABILITIES = (species: string): Option[] => [...new Set(Object.values(dex.species.get(species).abilities))].map((a): Option => { const id = dex.abilities.get(a).id; return [id, abilityName(id)]; });
 
 export { learnable } from '../game/mons.ts';

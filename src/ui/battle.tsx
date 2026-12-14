@@ -11,7 +11,7 @@ import type { Pack } from '../world/assets.ts';
 import { Learn, openPocket, Pockets } from './bag.tsx';
 import { Icon, ItemIcon, MonIcon, Sex, Status, TYPE_COLORS, Types } from './icons.tsx';
 import { HpBar } from './mon.tsx';
-import { itemDescription, itemName, monImage, monName, moveDescription, moveName } from './names.ts';
+import { itemDescription, itemName, monImage, monName, moveDescription, moveName, speciesName } from './names.ts';
 import { MonRow, MoveCard, moveStyle } from './party.tsx';
 
 /** Ce que le joueur sait d'un Pokemon adverse deja vu. */
@@ -38,7 +38,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const [text, setText] = useState(''), [panel, setPanel] = useState<Panel>('play'), [error, setError] = useState('');
   const [learning, setLearning] = useState<{ mon: Mon; move: string; done: (n: number | null) => void } | null>(null);
   const [seen, setSeen] = useState<Record<string, Seen>>({});
-  const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false);
+  const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false), [mega, setMega] = useState(false);
   const hurry = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -75,7 +75,18 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           sprites[e.who].current?.classList.remove('cry');
           break;
         }
-        case 'look': change(e.who, s => ({ ...s, look: { ...s.look, species: e.species } })); await wait(300); break;
+        case 'look': {
+          const turn = () => change(e.who, s => ({ ...s, look: { ...s.look, species: e.species, name: e.mega ?? s.look.name } }));
+          if (!e.mega) { turn(); await wait(300); break; }
+          const el = sprites[e.who].current;
+          await anim(el, [{ filter: 'none' }, { filter: 'brightness(1.6) drop-shadow(0 0 8px #ff8ad8)' }, { filter: 'brightness(8) drop-shadow(0 0 18px #8ad8ff)', transform: 'scale(1.08)' }], 620, { fill: 'forwards' });
+          turn();
+          if (e.who === 'foe') note(() => ({ name: e.mega! }));
+          await frame();
+          for (const a of el?.getAnimations() ?? []) a.cancel();
+          await anim(el, [{ filter: 'brightness(8) drop-shadow(0 0 18px #ffe27a)', transform: 'scale(1.12)' }, { filter: 'none', transform: 'none' }], 620);
+          break;
+        }
         case 'cured': if (e.who === 'foe') setSeen(all => Object.fromEntries(Object.entries(all).map(([uid, s]) => [uid, !e.uid || e.uid === uid ? { ...s, status: '' } : s]))); break;
         case 'hp': if (e.who === 'foe') note(() => e.max < 0 ? { status: e.status } : { hp: e.hp, max: e.max, status: e.status }); change(e.who, s => e.max < 0 ? { ...s, status: e.status } : { ...s, hp: e.hp, max: e.max, status: e.status }); if (e.max >= 0) await wait(520); break;
         case 'attack': {
@@ -166,7 +177,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const act = (a: Action) => {
     const refused = session.act(a);
     setError(refused ?? '');
-    if (!refused) setPanel('play');
+    if (!refused) { setPanel('play'); setMega(false); }
   };
   const back = () => { setError(''); if (!session.view.forced) setPanel('main'); };
 
@@ -174,7 +185,12 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   useEffect(() => { root.current?.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.focus(); }, [panel, learning]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (['Enter', 'Space', 'KeyE'].includes(e.code) && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); hurry.current(); return; }
+      if (['Enter', 'Space', 'KeyE'].includes(e.code) && !(e.target instanceof HTMLButtonElement)) {
+        e.preventDefault(); hurry.current();
+        // Un clic sur le texte a pu retirer la selection : la touche la rend au premier choix.
+        if (panel === 'main') root.current?.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.click();
+        return;
+      }
       if (e.key === 'Escape' && (panel === 'moves' || panel === 'bag' || panel === 'party')) { e.stopPropagation(); back(); return; }
       const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
       const from = document.activeElement;
@@ -198,9 +214,9 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const sprite = (who: Who) => {
     const s = shown[who];
     if (!s) return null;
-    const { url, num, pad } = monImage(pack, s.look, who === 'me' ? 'back' : 'front'), size = num <= 493 ? 80 : 96;
+    const { url, size, poses, pad } = monImage(pack, s.look, who === 'me' ? 'back' : 'front');
     return <span class={`sprite fighter ${who}`} ref={sprites[who]} style={{
-      width: `${size * scale}px`, height: `${size * scale}px`, backgroundImage: `url(${url})`, backgroundSize: `${size * scale * (num <= 493 ? 2 : 1)}px ${size * scale}px`,
+      width: `${size * scale}px`, height: `${size * scale}px`, backgroundImage: `url(${url})`, backgroundSize: `${size * scale * poses}px ${size * scale}px`,
       marginBottom: `${-pad * scale}px`, visibility: s.gone ? 'hidden' : undefined, '--pose': `${-size * scale}px`,
     }} />;
   };
@@ -227,7 +243,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
             {session.kind === 'player' ? <button class="flee" onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}><Icon name="flag" size={26} />Abandonner</button>
               : <button class="flee" disabled={session.kind === 'trainer'} onClick={() => act({ run: true })}><Icon name="run" size={26} />Fuite</button>}
           </>}
-          {panel === 'moves' && <>{v.moves.map(m => <button key={m.id} class="move movecard" style={moveStyle(m.id)} disabled={m.disabled || m.pp <= 0} title={moveDescription(m.id)} onClick={() => act({ move: m.id })}><MoveCard move={m.id} pp={m.pp} /></button>)}<button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button></>}
+          {panel === 'moves' && <>{v.moves.map(m => <button key={m.id} class="move movecard" style={moveStyle(m.id)} disabled={m.disabled || m.pp <= 0} title={moveDescription(m.id)} onClick={() => act({ move: m.id, ...mega && session.mega && { mega: true } })}><MoveCard move={m.id} pp={m.pp} /></button>)}{session.mega && <button class="megabtn" aria-pressed={mega} onClick={() => setMega(!mega)}><Icon name="mega" size={22} />{mega ? `${speciesName(session.mega)} : choisis une attaque` : 'Méga-Évolution'}</button>}<button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button></>}
           {panel === 'party' && <>{session.team.map(m => <button key={m.uid} class="pickmon" disabled={!v.switches.includes(m.uid)} onClick={() => act({ switch: m.uid })}><MonRow pack={pack} mon={m} now={m === v.active ? v.hp : m.hp} /></button>)}
             {!v.forced && <button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button>}</>}
           {panel === 'bag' && <BattleBag game={game} session={session} pack={pack} onUse={act} onBack={back} />}

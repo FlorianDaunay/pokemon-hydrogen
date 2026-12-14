@@ -9,5 +9,5 @@
 | Combat entre joueurs : niveaux réels ou ramenés à 50 ? | Au choix au moment du défi, 50 proposé |
 | K.O. total : perte d'argent et retour au centre, ou plus dur ? | Règles classiques |
 | Le scénario proposé (tâche 010) te plaît-il : boss sincère, réacteur sous le Cratère, Isotopia ? | Proposition en place |
-| Méga-évolutions : les sprites de la planche te conviennent-ils ? (fiche 035) | Rien de codé |
-| Conseil 4 (Isaac, Maxine, Enrica, Hideki) et Maître Marya : noms, allures et équipes te vont-ils ? (fiche 033) | Personnages provisoires en place |
+| Dessins des Méga : contacter Smogon avant de redonner le pack aux potes ? (fiche 035) | Pack fabriqué sur ce PC, pas distribué |
+| Équipes du Conseil 4 et de Marya : te vont-elles ? (fiche 033) | Équipes en place |

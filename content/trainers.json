@@ -12842,7 +12842,7 @@
        "thunderbolt",
        "focusblast"
       ],
-      "item": "lifeorb"
+      "item": "gengarite"
      }
     ]
    }
@@ -12913,7 +12913,7 @@
        "stoneedge",
        "swordsdance"
       ],
-      "item": "yacheberry"
+      "item": "garchompite"
      }
     ]
    }
@@ -13011,6 +13011,7 @@
      {
       "species": "metagross",
       "level": 68,
+      "item": "metagrossite",
       "moves": [
        "meteormash",
        "zenheadbutt",

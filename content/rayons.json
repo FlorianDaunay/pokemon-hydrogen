@@ -2,5 +2,6 @@
   "pierres": {"name":"Grand magasin, pierres","items":["firestone","waterstone","thunderstone","leafstone","sunstone","moonstone","shinystone","duskstone","dawnstone","ovalstone","everstone"]},
   "balls": {"name":"Grand magasin, Balls","items":["pokeball","greatball","ultraball","premierball","netball","diveball","nestball","duskball","quickball","timerball","repeatball","healball","luxuryball"]},
   "vitamines": {"name":"Grand magasin, vitamines","items":["hpup","protein","iron","calcium","zinc","carbos","rarecandy","maxether","maxelixir","maxrevive"]},
-  "objets": {"name":"Grand magasin, objets à tenir","items":["muscleband","wiseglasses","expertbelt","lifeorb","scopelens","widelens","rockyhelmet","eviolite","airballoon","lightball","powerweight","powerbracer","powerbelt","powerlens","powerband","poweranklet"]}
+  "objets": {"name":"Grand magasin, objets à tenir","items":["muscleband","wiseglasses","expertbelt","lifeorb","scopelens","widelens","rockyhelmet","eviolite","airballoon","lightball","powerweight","powerbracer","powerbelt","powerlens","powerband","poweranklet"]},
+  "gemmes": {"name":"Grand magasin, Méga-Gemmes","items":["pinsirite","latiasite","latiosite"]}
 }

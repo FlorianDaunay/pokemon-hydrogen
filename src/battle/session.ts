@@ -23,7 +23,7 @@ export interface ItemDef {
   /** Objet propre au jeu : nom, description, et objet dont il prend l'icone. */
   name?: string; desc?: string; icon?: number;
   /** A faire tenir, a revendre, pour toute l'equipe. */
-  held?: boolean; sell?: boolean; allParty?: boolean;
+  held?: boolean; /** Mega-Gemme : forme obtenue. */ mega?: string; sell?: boolean; allParty?: boolean;
 }
 export const ITEMS = itemsJson as Record<string, ItemDef>;
 
@@ -54,6 +54,8 @@ export interface Setup {
   duel?: { id: string; me: SideId; team: Mon[]; send: (m: BattleMsg) => void };
 }
 
+/** Objet cle sans lequel les Mega-Gemmes ne reagissent pas. */
+export const MEGA_RING = 'megaring';
 const NO_EFFECT = "Cela n'aurait aucun effet.";
 /** Argent perdu par niveau du meilleur Pokemon, selon le nombre de badges. */
 const PANIC = [8, 16, 24, 36, 48, 64, 80, 100, 120];
@@ -136,12 +138,15 @@ export class BattleSession {
 
   private say(text: string): void { this.events.push({ t: 'text', text }); }
   get view() { return this.engine.view(this.me); }
+  /** Forme que mon Pokemon peut prendre, si j'ai le bracelet. */
+  get mega(): string | null { return this.save.bag[MEGA_RING] > 0 ? this.view.mega : null; }
   /** Le joueur doit choisir quelque chose. */
   get asking(): boolean { return !this.outcome && !this.sent && !this.view.waiting; }
 
   /** Renvoie un message si l'action est impossible. */
   act(a: Action): string | null {
     if (!this.asking) return 'Patiente un instant.';
+    if ('move' in a && 'mega' in a && a.mega && !this.mega) return 'La Méga-Évolution est impossible.';
     try {
       const error = this.kind === 'player' ? this.duelAct(a) : this.soloAct(a);
       if (!error) this.onChange();

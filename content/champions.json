@@ -17,7 +17,7 @@
         "lose": "Encore raté ! Tu montes plus vite que le vent.",
         "after": "Je vais profiter de la vue encore un peu. La prochaine fois, je serai ailleurs, avec d’autres Pokémon."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"hyperpotion","count":3},{"give":"duskball","count":5},{"give":"starpiece"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "rewards": [{"give":"aerodactylite"},{"give":"rarecandy"},{"give":"tyranitarite"},{"give":"hyperpotion","count":3},{"give":"gyaradosite"},{"give":"duskball","count":5},{"give":"pidgeotite"},{"give":"starpiece"},{"give":"salamencite"},{"give":"maxrevive"},{"give":"bigpearl"}],
       "ace": {"species":"archeops","ability":"defeatist","item":"flyinggem","moves":["acrobatics","stoneedge","earthquake","uturn"]},
       "pool": [
         {"species":"tyranitar","ability":"sandstream","item":"leftovers","moves":["stoneedge","crunch","earthquake","dragondance"]},
@@ -49,7 +49,7 @@
         "lose": "Dilué jusqu’à la dernière goutte...",
         "after": "Je continue mes prélèvements. La marée m’emmènera ailleurs."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"fullheal","count":3},{"give":"netball","count":5},{"give":"waterstone"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "rewards": [{"give":"venusaurite"},{"give":"rarecandy"},{"give":"blastoisinite"},{"give":"fullheal","count":3},{"give":"swampertite"},{"give":"netball","count":5},{"give":"slowbronite"},{"give":"waterstone"},{"give":"sharpedonite"},{"give":"maxrevive"},{"give":"beedrillite"},{"give":"bigpearl"}],
       "ace": {"species":"tentacruel","ability":"liquidooze","item":"blacksludge","moves":["surf","sludgebomb","icebeam","gigadrain"]},
       "pool": [
         {"species":"toxicroak","ability":"dryskin","moves":["poisonjab","suckerpunch","drainpunch","swordsdance"]},
@@ -81,7 +81,7 @@
         "lose": "Fauché en pleine floraison !",
         "after": "Je vais planter encore quelques graines par ici, puis je changerai de jardin."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"lemonade","count":5},{"give":"nestball","count":5},{"give":"leafstone"},{"give":"maxrevive"},{"give":"balmmushroom"}],
+      "rewards": [{"give":"sceptilite"},{"give":"rarecandy"},{"give":"garchompite"},{"give":"lemonade","count":5},{"give":"cameruptite"},{"give":"nestball","count":5},{"give":"steelixite"},{"give":"leafstone"},{"give":"maxrevive"},{"give":"balmmushroom"}],
       "ace": {"species":"torterra","ability":"overgrow","item":"leftovers","moves":["woodhammer","earthquake","stoneedge","synthesis"]},
       "pool": [
         {"species":"lilligant","ability":"chlorophyll","moves":["energyball","sleeppowder","quiverdance","synthesis"]},
@@ -113,7 +113,7 @@
         "lose": "La flamme vacille… mais elle ne s’éteint pas.",
         "after": "Continue ta route. Si ton ombre s’arrête, c’est que je ne suis pas loin."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"duskball","count":5},{"give":"hyperpotion","count":3},{"give":"duskstone"},{"give":"maxrevive"},{"give":"cometshard"}],
+      "rewards": [{"give":"gengarite"},{"give":"rarecandy"},{"give":"houndoominite"},{"give":"duskball","count":5},{"give":"absolite"},{"give":"hyperpotion","count":3},{"give":"banettite"},{"give":"duskstone"},{"give":"sablenite"},{"give":"maxrevive"},{"give":"cometshard"}],
       "ace": {"species":"chandelure","ability":"flashfire","item":"leftovers","moves":["fireblast","shadowball","energyball","calmmind"]},
       "pool": [
         {"species":"spiritomb","ability":"pressure","moves":["shadowball","darkpulse","willowisp","painsplit"]},
@@ -146,7 +146,7 @@
         "lose": "Arrêté net, en plein élan !",
         "after": "Je reprends mon souffle, puis je reprends la route. Tout droit, évidemment."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"hyperpotion","count":3},{"give":"ultraball","count":5},{"give":"blackbelt"},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "rewards": [{"give":"lucarionite"},{"give":"rarecandy"},{"give":"heracronite"},{"give":"hyperpotion","count":3},{"give":"kangaskhanite"},{"give":"ultraball","count":5},{"give":"medichamite"},{"give":"blackbelt"},{"give":"lopunnite"},{"give":"maxrevive"},{"give":"audinite"},{"give":"bigpearl"}],
       "ace": {"species":"conkeldurr","ability":"guts","item":"leftovers","moves":["drainpunch","machpunch","stoneedge","bulkup"]},
       "pool": [
         {"species":"snorlax","ability":"thickfat","moves":["bodyslam","crunch","earthquake","rest"]},
@@ -178,7 +178,7 @@
         "lose": "Les plombs ont sauté !",
         "after": "Je recharge mes batteries ici, puis je file. À la vitesse de la lumière, ou presque."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"thunderstone"},{"give":"firestone"},{"give":"quickball","count":5},{"give":"maxrevive"},{"give":"bigpearl"}],
+      "rewards": [{"give":"charizarditex"},{"give":"rarecandy"},{"give":"charizarditey"},{"give":"thunderstone"},{"give":"blazikenite"},{"give":"firestone"},{"give":"ampharosite"},{"give":"quickball","count":5},{"give":"manectite"},{"give":"maxrevive"},{"give":"bigpearl"}],
       "ace": {"species":"ampharos","ability":"static","item":"leftovers","moves":["thunderbolt","focusblast","powergem","cottonguard"]},
       "pool": [
         {"species":"arcanine","ability":"intimidate","moves":["flareblitz","extremespeed","wildcharge","crunch"]},
@@ -210,7 +210,7 @@
         "lose": "Ma force s’est inversée...",
         "after": "Je laisse l’aiguille choisir ma prochaine étape. Elle penche déjà."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"metalcoat"},{"give":"heavyball","count":5},{"give":"twistedspoon"},{"give":"maxrevive"},{"give":"cometshard"}],
+      "rewards": [{"give":"metagrossite"},{"give":"rarecandy"},{"give":"scizorite"},{"give":"metalcoat"},{"give":"alakazite"},{"give":"heavyball","count":5},{"give":"gardevoirite"},{"give":"twistedspoon"},{"give":"galladite"},{"give":"maxrevive"},{"give":"aggronite"},{"give":"cometshard"},{"give":"mawilite"}],
       "ace": {"species":"metagross","ability":"clearbody","item":"leftovers","moves":["meteormash","zenheadbutt","earthquake","bulletpunch"]},
       "pool": [
         {"species":"skarmory","ability":"sturdy","moves":["bravebird","steelwing","spikes","roost"]},
@@ -242,7 +242,7 @@
         "lose": "La glace a fini par céder.",
         "after": "Je pars quand le vent tourne. Couvre-toi bien."
       },
-      "rewards": [{"give":"rarecandy"},{"give":"nevermeltice"},{"give":"dragonfang"},{"give":"ultraball","count":5},{"give":"maxrevive"},{"give":"cometshard"}],
+      "rewards": [{"give":"abomasite"},{"give":"rarecandy"},{"give":"glalitite"},{"give":"nevermeltice"},{"give":"altarianite"},{"give":"dragonfang"},{"give":"ultraball","count":5},{"give":"maxrevive"},{"give":"cometshard"}],
       "ace": {"species":"dragonite","ability":"innerfocus","item":"leftovers","moves":["dragonclaw","extremespeed","firepunch","dragondance"]},
       "pool": [
         {"species":"cloyster","ability":"skilllink","moves":["iciclespear","rockblast","surf","shellsmash"]},

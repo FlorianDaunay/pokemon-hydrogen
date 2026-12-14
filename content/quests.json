@@ -232,5 +232,13 @@
       {"text":"Reprendre la régie, au deuxième étage.","done":{"flag":"tv.regie"}},
       {"text":"Arrêter Thora sur le plateau, au troisième étage.","done":{"flag":"tv.fin"}}
     ]
+  },
+  {
+    "id": "mega",
+    "title": "Au-delà de l’évolution",
+    "steps": [
+      {"text":"Reprendre les éclats de la chercheuse à Tesla et à Luce, près du Cratère de l’Atome.","done":{"all":[{"flag":"battu.irradie-tesla"},{"flag":"battu.irradie-luce"}]}},
+      {"text":"Rapporter les éclats à la chercheuse.","done":{"flag":"mega.fin"}}
+    ]
   }
 ]

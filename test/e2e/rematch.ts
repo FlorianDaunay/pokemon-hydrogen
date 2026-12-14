@@ -54,7 +54,7 @@ for (let i = 0; i < 400; i++) {
   await page.waitForTimeout(60);
 }
 assert.equal(await run(g => g.save.flags['revanche.cristallin.gains']), 1, 'revanche gagnée');
-assert.equal(await run(g => g.save.bag.rarecandy), 1, 'récompense');
+assert.equal(await run(g => g.save.bag.aerodactylite), 1, 'récompense');
 await page.keyboard.press('Space');
 await page.locator('.dialog').getByText('je serai ailleurs').waitFor();
 await page.locator('.dialog').click();

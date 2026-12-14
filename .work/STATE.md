@@ -35,12 +35,12 @@
 | [032 Éditeur : Musique et Quêtes](tasks/032-editeur-musique-quetes.md) | **faite** | opus |
 | [033 Métropole](tasks/033-metropole.md) | **faite** : coupes du Stade, Ligue, Grand magasin, Métropole TV, à jouer par Florian | opus |
 | [034 Légendaires](tasks/034-legendaires.md) | **faite en première version** : 14 gardiens, 5 fuyards sur la carte, à jouer par Florian | opus |
-| [035 Méga-évolutions](tasks/035-mega-evolutions.md) | sprites trouvés, **avis de Florian attendu avant de coder** | opus |
+| [035 Méga-évolutions](tasks/035-mega-evolutions.md) | **faite en première version** : règles 6G, type Fée, 46 gemmes, à jouer par Florian | opus |
 | [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | plus tard | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 155 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 162 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -50,6 +50,7 @@
 - `test/e2e/gyms.ts` : un passage clé de chaque mécanisme au clavier dans les sept arènes de `tools/arenes.ts`, puis le badge. Les salles entières sont résolues par `npm test`, pas au clavier.
 - `test/e2e/houses.ts` : maisons et immeubles au clavier (escaliers, ascenseur, objets, combat refusé ou accepté). `test/e2e/rooms.ts` : photos des 84 pièces.
 - `test/e2e/legends.ts` : fuyards sur la carte, Raikou, Celebi attrapé, Ligue entière, Coupe d’Atomia, Grand magasin, Métropole TV (équipe de niveau 100).
+- `test/e2e/mega.ts` : quête du bracelet, bouton Méga, formes de face et de dos.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.

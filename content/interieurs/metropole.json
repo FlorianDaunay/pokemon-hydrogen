@@ -538,7 +538,7 @@
         "people": [
           {"char":"bl48","dir":"down","say":["Le seul rayon ouvert, c’est le mien. Les peluches ne font pas de poussière. Enfin, si, mais elle leur va bien."]},
           {"char":"pl1","dir":"left","say":["T’es venu pour la peluche Ronflex ? On peut pas l’acheter, elle passe pas dans l’ascenseur.","Tiens, j’ai gagné ça à la pêche à la ligne. J’en veux pas, c’est pas une peluche."],"gift":{"item":"luckypunch"},"after":["Quand je serai grande, j’aurai un ascenseur plus grand."]},
-          {"id":"magasin.objets","char":"pl33","dir":"up","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Objets à tenir ! Essayés sur de vrais Pokémon consentants."},{"shop":"objets"}],"else":[{"say":"Les objets à tenir arrivent avec le reste. Un jour."}]}]}
+          {"id":"magasin.objets","char":"pl33","dir":"up","script":[{"if":{"flag":"magasin.fin"},"then":[{"if":{"all":[{"item":"megaring"},{"flag":"ligue.victoires"}]},"then":[{"say":"Pour qui a vaincu la Ligue, j’ouvre le tiroir du bas."},{"ask":"Que veux-tu voir ?","options":[{"text":"Les objets à tenir","then":[{"shop":"objets"}]},{"text":"Les Méga-Gemmes","then":[{"shop":"gemmes"}]}]}],"else":[{"say":"Objets à tenir ! Essayés sur de vrais Pokémon consentants."},{"shop":"objets"}]}],"else":[{"say":"Les objets à tenir arrivent avec le reste. Un jour."}]}]}
         ],
         "looks": {
           "s": ["Une peluche Ronflex, grandeur presque nature. Elle bloque le rayon depuis l’ouverture."]

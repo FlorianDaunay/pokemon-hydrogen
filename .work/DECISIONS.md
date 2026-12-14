@@ -76,4 +76,6 @@
 | 72 | Zekrom ou Reshiram : un seul par partie | Donne une raison d’échanger |
 | 73 | État des légendaires, de la Ligue et des coupes dans les drapeaux de quête | Format de sauvegarde inchangé, donc aucune migration |
 | 74 | Vitamines limitées à 100 par statistique | Règle de la 5G |
-| 75 | Méga-évolutions : règles 6G et type Fée, sans Pokémon 6G, seulement si les sprites plaisent | Demande de Florian |
+| 75 | Méga-évolutions : règles 6G et type Fée, sans Pokémon 6G | Demande de Florian, sprites validés |
+| 76 | Méga-Gemmes gagnées surtout en revanche contre les champions, selon leurs types | Donne un but aux revanches |
+| 77 | Allure du Conseil 4 et de Marya validée | Florian, 14/12/2026 |

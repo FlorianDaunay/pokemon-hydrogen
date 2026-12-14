@@ -1,7 +1,7 @@
 /** Traduit le journal du simulateur en evenements a jouer : textes francais, PV, entrees, coups. */
 import { dex, maxHp } from '../game/mons.ts';
 import type { Mon, StatusId } from '../game/types.ts';
-import { abilityName, itemName, monName, moveName, speciesName, typeName } from '../ui/names.ts';
+import { abilityName, formName, itemName, monName, moveName, speciesName, typeName } from '../ui/names.ts';
 import type { SideId } from './engine.ts';
 
 export type Who = 'me' | 'foe';
@@ -9,7 +9,8 @@ export interface Look { species: string; gender: Mon['gender']; shiny: boolean; 
 export type Ev =
   | { t: 'text'; text: string }
   | { t: 'in'; who: Who; look: Look; hp: number; max: number; status: StatusId }
-  | { t: 'look'; who: Who; species: string }
+  /** `mega` : nom de la forme obtenue. */
+  | { t: 'look'; who: Who; species: string; mega?: string }
   /** `max` negatif : seul le statut change. */
   | { t: 'hp'; who: Who; hp: number; max: number; status: StatusId }
   /** Pokemon gueri hors du terrain ; sans `uid`, toute l'equipe. */
@@ -31,7 +32,7 @@ const DAMAGE: Table = {
   brn: '{p} souffre de sa brûlure !', psn: '{p} souffre du poison !', tox: '{p} souffre du poison !', confusion: 'Il se blesse dans sa confusion.', recoil: '{p} est blessé par le contrecoup !',
   leechseed: "Vampigraine draine l'énergie de {p} !", sandstorm: '{p} est blessé par la tempête de sable !', hail: '{p} est blessé par la grêle !', curse: '{p} est blessé par la malédiction !', nightmare: '{p} est prisonnier d’un cauchemar !',
   stealthrock: 'Des pierres pointues transpercent {p} !', spikes: '{p} est blessé par les picots !', lifeorb: '{p} perd un peu de ses PV !',
-  roughskin: '{p} est blessé !', ironbarbs: '{p} est blessé !', aftermath: '{p} est blessé !', baddreams: '{p} est tourmenté !', highjumpkick: "{p} s'écrase au sol !", jumpkick: "{p} s'écrase au sol !",
+  roughskin: '{p} est blessé !', spikyshield: '{p} est blessé par les piquants !', infestation: '{p} est harcelé par l’essaim !', ironbarbs: '{p} est blessé !', aftermath: '{p} est blessé !', baddreams: '{p} est tourmenté !', highjumpkick: "{p} s'écrase au sol !", jumpkick: "{p} s'écrase au sol !",
 };
 const HEAL: Table = { drain: "{s} est vidé de son énergie !", wish: 'Le vœu se réalise !', ingrain: '{p} absorbe des nutriments avec ses racines !', aquaring: "Un voile d'eau entoure {p} et restaure ses PV !", healingwish: 'Le vœu de soin se réalise pour {p} !', lunardance: '{p} est baigné de lumière lunaire !' };
 const START: Table = {
@@ -57,10 +58,12 @@ type Pair = Record<string, [string, string]>;
 const SIDE: Pair = {
   reflect: ["{x} renforce l'équipe {q} !", "L'effet de {x} s'estompe pour l'équipe {q} !"], lightscreen: ["{x} renforce l'équipe {q} !", "L'effet de {x} s'estompe pour l'équipe {q} !"], safeguard: ["{x} recouvre l'équipe {q} !", "L'équipe {q} n'est plus protégée par {x} !"],
   mist: ["La brume enveloppe l'équipe {q} !", "La brume se dissipe autour de l'équipe {q} !"], tailwind: ["Un vent arrière souffle sur l'équipe {q} !", "Le vent arrière de l'équipe {q} s'arrête !"], luckychant: ["L'équipe {q} est protégée des coups critiques !", "L'équipe {q} n'est plus protégée des coups critiques !"],
+  stickyweb: ["Une toile gluante s'étend autour de l'équipe {q} !", "La toile gluante autour de l'équipe {q} disparaît !"],
   spikes: ["Des picots s'éparpillent autour de l'équipe {q} !", "Les picots autour de l'équipe {q} disparaissent !"], toxicspikes: ["Des pics toxiques s'éparpillent autour de l'équipe {q} !", "Les pics toxiques autour de l'équipe {q} disparaissent !"], stealthrock: ["Des pierres pointues lévitent autour de l'équipe {q} !", "Les pierres pointues autour de l'équipe {q} disparaissent !"],
 };
 const FIELD: Pair = {
   trickroom: ['Les dimensions sont faussées !', 'Les dimensions redeviennent normales !'], gravity: ["La gravité s'intensifie !", 'La gravité redevient normale !'], wonderroom: ['Défense et Défense Spéciale sont inversées !', 'Les défenses redeviennent normales !'],
+  mistyterrain: ['La brume recouvre le terrain !', 'La brume se dissipe.'], electricterrain: ['De l’électricité parcourt le terrain !', 'L’électricité se dissipe.'], grassyterrain: ['L’herbe envahit le terrain !', 'L’herbe disparaît.'], iondeluge: ['Un déluge d’ions recouvre le terrain !', ''],
   magicroom: ["Les objets n'ont plus aucun effet !", 'Les objets retrouvent leurs effets !'], mudsport: ["La puissance de l'électricité diminue !", ''], watersport: ['La puissance du feu diminue !', ''],
 };
 const WEATHER: Record<string, [string, string, string]> = {
@@ -145,18 +148,26 @@ export class Narrator {
         const m = this.mon(p), [species, ...rest] = a[1].split(', ');
         const look: Look = {
           species: dex.species.get(species).id, gender: rest.includes('M') ? 'M' : rest.includes('F') ? 'F' : 'N', shiny: rest.includes('shiny'),
-          level: Number(rest.find(x => /^L\d+$/.test(x))?.slice(1) ?? 100), name: monName(m), uid: m.uid,
+          level: Number(rest.find(x => /^L\d+$/.test(x))?.slice(1) ?? 100), name: formName(m, dex.species.get(species).id), uid: m.uid,
         };
         if (kind === 'drag') say('{p} est traîné au combat !');
-        else if (kind === 'switch') say(this.who(p) === 'me' ? '{p} ! Go !' : this.trainer ? `${this.trainer} envoie ${look.name} !` : `Un ${look.name} sauvage apparaît !`);
+        else if (kind === 'switch') say(this.who(p) === 'me' ? '{p} ! Go !' : this.trainer ? `${this.trainer} envoie ${monName(m)} !` : `Un ${look.name} sauvage apparaît !`);
         // Illusion rompue : le journal ne redonne pas les PV, ils ne changent pas.
         out.push(a[2] ? { t: 'in', ...hp(p, a[2]), look } : { t: 'in', who: this.who(p), hp: -1, max: -1, status: '', look });
         break;
       }
-      case 'detailschange': case '-formechange':
-        out.push({ t: 'look', who: this.who(p), species: dex.species.get(a[1].split(',')[0]).id });
+      case 'detailschange': case '-formechange': {
+        const form = dex.species.get(a[1].split(',')[0]);
+        if (form.isMega) {
+          say('La Méga-Gemme de {p} réagit !');
+          out.push({ t: 'look', who: this.who(p), species: form.id, mega: formName(this.mon(p), form.id) });
+          say('{p} méga-évolue en {x} !', { x: speciesName(form.id) });
+          break;
+        }
+        out.push({ t: 'look', who: this.who(p), species: form.id });
         say('{p} se transforme !');
         break;
+      }
       case '-transform':
         out.push({ t: 'look', who: this.who(p), species: this.mon(a[1]).species });
         say('{p} se transforme en {x} !', { x: speciesName(this.mon(a[1]).species) });

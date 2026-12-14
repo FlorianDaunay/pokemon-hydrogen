@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { openRoms, program } from './nds.ts';
-import { Image } from './image.ts';
+import { Image, readPng } from './image.ts';
+import { Dex } from '@pkmn/sim';
 import { backdrop, platform, readTextures, gen4Battle, gen5Battle, readPalette, tiled, type TextureSet } from './sprites.ts';
 import { biomeTextures } from './biomes.ts';
 import { allTracks } from '../../src/audio/soundtrack.ts';
@@ -191,6 +192,30 @@ function characters(): void {
   files.set('char/index.json', Buffer.from(JSON.stringify(index)));
 }
 
+/** Lignes vides sous les pieds, pour poser le Pokemon sur sa plateforme. */
+function padOf(img: Image): number {
+  let pad = 0;
+  while (pad < img.h && !Array.from({ length: img.w }, (_, x) => img.px[((img.h - 1 - pad) * img.w + x) * 4 + 3]).some(Boolean)) pad++;
+  return pad;
+}
+
+/** Mega-Evolutions : dessins de la communaute, ranges a la main dans packs/megas/ (voir .work/tasks/035). Sans eux, le jeu montre la forme de base. */
+function megas(pads: Record<string, number>): void {
+  const dir = path.join(root, 'packs/megas'), dex = Dex.forGen(6);
+  if (!fs.existsSync(dir)) { console.warn('packs/megas absent : pas de Mega-Evolutions dans ce pack'); return; }
+  for (const s of dex.species.all().filter(s => s.isMega && s.num <= 649 && s.gen === 6 && s.num > 0)) for (const view of ['front', 'back']) for (const shiny of ['', '-s']) {
+    const from = readPng(fs.readFileSync(path.join(dir, `gen5${view === 'back' ? '-back' : ''}${shiny && '-shiny'}/${s.spriteid}.png`))), img = new Image(96, 96);
+    img.blit(from, (96 - from.w) >> 1, 96 - from.h);
+    files.set(`battle/mega-${s.id}-${view}${shiny}.png`, img.png());
+    if (shiny) continue;
+    // Les plus grands descendent un peu sur leur plateforme : sinon leur tete sort de l'ecran.
+    const pad = padOf(img), top = img.px.findIndex((v, i) => i % 4 === 3 && v > 0) / 4 / img.w | 0;
+    pads[`mega-${s.id}-${view}`] = pad + (view === 'front' ? Math.max(0, Math.min(16, 96 - top - pad - 64)) : 0);
+  }
+  for (const [id, it] of Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'content/items.json'), 'utf8')) as Record<string, { num: number; mega?: string }>))
+    if (it.mega || id === 'megaring') files.set(`icone/objet/${it.num}.png`, fs.readFileSync(path.join(dir, `objets/${id}.png`)));
+}
+
 function battlers(): void {
   const pads: Record<string, number> = {};
   const g4 = pt.narc('poketool/pokegra/pl_pokegra.narc'), g5 = wh.narc('a/0/0/4');
@@ -212,6 +237,7 @@ function battlers(): void {
       });
     });
   }
+  megas(pads);
   files.set('battle/pads.json', Buffer.from(JSON.stringify(pads)));
 }
 

@@ -67,7 +67,7 @@ describe('contenu', () => {
   });
   it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
     const { save, gifts } = await play(4);
-    expect(done(save)).toEqual(given.filter(id => ![...DEEP, 'noyau', 'ligue'].includes(id)).sort());
+    expect(done(save)).toEqual(given.filter(id => ![...DEEP, 'noyau', 'ligue', 'mega'].includes(id)).sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee']);
   });
   it('avec 7 badges, le quartier général s’ouvre et l’histoire se finit', async () => {

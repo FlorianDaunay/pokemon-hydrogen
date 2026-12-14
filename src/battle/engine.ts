@@ -1,10 +1,10 @@
-/** Enveloppe du simulateur Pokemon Showdown (Gen 5). Deterministe : meme graine et memes choix = meme combat. */
+/** Enveloppe du simulateur Pokemon Showdown (Gen 6). Deterministe : meme graine et memes choix = meme combat. */
 import { Battle, type Pokemon } from '@pkmn/sim';
 import { basePp, dex, maxHp } from '../game/mons.ts';
 import type { Mon, Stats, StatusId } from '../game/types.ts';
 
 export type SideId = 'p1' | 'p2';
-export type Choice = { move: string } | { switch: string };
+export type Choice = { move: string; mega?: boolean } | { switch: string };
 export interface SideSetup { name: string; team: Mon[] }
 export interface View {
   active: Mon; hp: number; maxHp: number; status: StatusId;
@@ -16,6 +16,8 @@ export interface View {
   /** Attaque imposee (Colere, charge, repos apres Ultralaser) : aucun autre choix possible. */
   locked: string | null;
   waiting: boolean;
+  /** Forme que le Pokemon actif peut prendre ce tour-ci grace a sa gemme. */
+  mega: string | null;
 }
 
 export class BattleEngine {
@@ -31,7 +33,7 @@ export class BattleEngine {
         gender: m.gender, shiny: m.shiny, ivs: m.ivs, evs: m.evs, item: m.item ?? '', happiness: m.friendship, moves: m.moves.map(x => x.id),
       })),
     });
-    this.battle = new Battle({ formatid: 'gen5customgame' as never, seed: seed as never, p1: { ...spec(sides.p1), name: 'p1' }, p2: { ...spec(sides.p2), name: 'p2' } });
+    this.battle = new Battle({ formatid: 'gen6customgame' as never, seed: seed as never, p1: { ...spec(sides.p1), name: 'p1' }, p2: { ...spec(sides.p2), name: 'p2' } });
     for (const id of ['p1', 'p2'] as const) order(sides[id].team).forEach((m, i) => {
       const p = this.battle[id].pokemon[i];
       this.mons.set(p, m);
@@ -44,7 +46,7 @@ export class BattleEngine {
         p.statusState = this.battle.initEffectState({ id: m.status, target: p, ...m.status === 'slp' ? { startTime: nap, time: nap } : {} });
       }
       // Showdown donne les PP au maximum d'ameliorations : on remet les valeurs reelles.
-      p.baseMoveSlots.forEach((slot, k) => { slot.maxpp = basePp(slot.id); slot.pp = m.moves[k].pp; });
+      p.baseMoveSlots.forEach((slot, k) => { slot.maxpp = basePp(slot.id); slot.pp = Math.min(slot.maxpp, m.moves[k].pp); });
       p.clearVolatile();
     });
     for (const id of ['p1', 'p2'] as const) if (this.battle[id].requestState === 'teampreview') this.battle.choose(id, 'default');
@@ -64,7 +66,7 @@ export class BattleEngine {
 
   view(id: SideId): View {
     const side = this.battle[id], p = side.active[0], state = side.requestState;
-    const req = side.activeRequest as { active?: { moves: { id: string; pp?: number; disabled?: boolean | string }[]; trapped?: boolean }[] } | null;
+    const req = side.activeRequest as { active?: { moves: { id: string; pp?: number; disabled?: boolean | string }[]; trapped?: boolean; canMegaEvo?: boolean }[] } | null;
     const active = state === 'move' ? req?.active?.[0] : undefined;
     return {
       active: this.mons.get(p)!, hp: p.hp, maxHp: p.maxhp, status: p.status as StatusId,
@@ -72,6 +74,7 @@ export class BattleEngine {
       switches: side.pokemon.filter(x => x !== p && x.hp > 0).map(x => this.mons.get(x)!.uid),
       forced: state === 'switch', trapped: !!active?.trapped || !!p.trapped,
       locked: active ? (p.getLockedMove() as string | null) || null : null, waiting: !state || side.isChoiceDone(),
+      mega: active?.canMegaEvo && p.canMegaEvo ? dex.species.get(p.canMegaEvo as string).id : null,
     };
   }
 
@@ -79,7 +82,7 @@ export class BattleEngine {
   choose(id: SideId, c: Choice | 'default'): boolean {
     const side = this.battle[id];
     if (c === 'default') return this.battle.choose(id, 'default');
-    if ('move' in c) return this.battle.choose(id, `move ${c.move}`);
+    if ('move' in c) return this.battle.choose(id, `move ${c.move}${c.mega ? ' mega' : ''}`);
     const at = side.pokemon.findIndex(p => this.mons.get(p)?.uid === c.switch);
     return at >= 0 && this.battle.choose(id, `switch ${at + 1}`);
   }
@@ -100,6 +103,8 @@ export class BattleEngine {
   /** Hors d'atteinte (Vol, Tunnel...). */
   isHidden(id: SideId): boolean { const v = this.battle[id].active[0].volatiles; return ['fly', 'dig', 'dive', 'bounce', 'shadowforce', 'skydrop'].some(m => m in v); }
   speed(id: SideId): number { return this.battle[id].active[0].getStat('spe', false, true); }
+  /** Types du moment : une Mega-Evolution peut les changer. */
+  types(id: SideId): string[] { return this.battle[id].active[0].types; }
   ability(id: SideId): string { return this.battle[id].active[0].ability; }
 
   /** Applique au combat un changement venu de l'exterieur : soin, rappel, PP, attaque apprise, niveau. */
@@ -177,8 +182,8 @@ const order = (team: Mon[]) => [...team.filter(m => m.hp > 0), ...team.filter(m 
 
 /** IA de base : attaque la plus rentable, remplacement au meilleur profil de types. */
 export function pickChoice(engine: BattleEngine, id: SideId, team: Mon[]): Choice {
-  const v = engine.view(id), foe = engine.view(id === 'p1' ? 'p2' : 'p1').active;
-  const foeTypes = dex.species.get(foe.species).types;
+  const v = engine.view(id);
+  const foeTypes = engine.types(id === 'p1' ? 'p2' : 'p1');
   const score = (user: Mon, moveId: string) => {
     const m = dex.moves.get(moveId), s = dex.species.get(user.species);
     if (m.category === 'Status' || !dex.getImmunity(m.type, foeTypes)) return m.category === 'Status' ? 20 : 0;
@@ -192,5 +197,5 @@ export function pickChoice(engine: BattleEngine, id: SideId, team: Mon[]): Choic
     return { switch: bench.sort((a, b) => best(b) - best(a))[0].uid };
   }
   const usable = v.moves.filter(m => !m.disabled && m.pp > 0).sort((a, b) => score(v.active, b.id) - score(v.active, a.id));
-  return { move: usable[0]?.id ?? v.moves[0].id };
+  return { move: usable[0]?.id ?? v.moves[0].id, ...v.mega && { mega: true } };
 }

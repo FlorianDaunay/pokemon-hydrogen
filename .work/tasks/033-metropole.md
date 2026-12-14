@@ -23,7 +23,7 @@ Statut : **idées 1, 2 et 3 faites** (14/12/2026), à jouer par Florian
 - **Métropole TV** : quête « Interruption des programmes », 3 Badges. L'ascenseur ne monte que si l'étage est libéré. Positon, Méson et Fluor, puis Thora.
 
 ## Reste
-- Noms, équipes et allures du Conseil 4 et de la Maître : inventés, provisoires. Idem Fluor, Positon et Méson.
+- Allure du Conseil 4 et de la Maître validée par Florian ; équipes à confirmer. Provisoires : Fluor, Positon et Méson.
 - Niveaux et lots jamais éprouvés par un humain.
 - Tournoi entre amis : plus tard.
 

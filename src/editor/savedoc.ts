@@ -20,7 +20,7 @@ export function minLevel(species: string): number {
 }
 
 const known = new Map<string, Map<string, number>>();
-/** Attaques possibles jusqu'a la 5e generation, pre-evolutions comprises, et le niveau a partir duquel elles le sont. */
+/** Attaques possibles jusqu'a la 6e generation, pre-evolutions comprises, et le niveau a partir duquel elles le sont. */
 function learnset(species: string): Map<string, number> {
   let out = known.get(species);
   if (out) return out;
@@ -28,12 +28,12 @@ function learnset(species: string): Map<string, number> {
   for (let s = dex.species.get(species); s.exists; s = dex.species.get(s.prevo)) {
     for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) for (const h of how) {
       // L : par niveau, M : CT, T : maitre des attaques, E : reproduction.
-      const m = /^([3-5])([LMTE])(\d*)/.exec(h);
+      const m = /^([3-6])([LMTE])(\d*)/.exec(h);
       if (m) out.set(id, Math.min(out.get(id) ?? 101, m[2] === 'L' ? Number(m[3]) : 1));
     }
     if (!s.prevo) break;
   }
-  if (out.has('sketch')) for (const m of dex.moves.all()) if (m.num > 0 && m.gen <= 5 && !m.isZ && !m.isMax) out.set(m.id, out.get(m.id) ?? 1);
+  if (out.has('sketch')) for (const m of dex.moves.all()) if (m.num > 0 && m.gen <= 6 && !m.isNonstandard && !m.isZ && !m.isMax) out.set(m.id, out.get(m.id) ?? 1);
   return out;
 }
 export const legalMoves = (species: string, level: number): string[] => [...learnset(species)].filter(([, at]) => at <= level).map(([id]) => id);

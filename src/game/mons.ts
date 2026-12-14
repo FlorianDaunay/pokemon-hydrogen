@@ -2,7 +2,8 @@ import { Dex } from '@pkmn/sim';
 import { baseFriendship, expAt } from './growth.ts';
 import type { Mon, Stats, TrainerMon } from './types.ts';
 
-export const dex = Dex.forGen(5);
+/** Regles de la 6e generation (type Fee, Mega-Evolutions), avec les seuls Pokemon des cinq premieres. */
+export const dex = Dex.forGen(6);
 
 export const speciesNum = (id: string) => dex.species.get(id).num;
 export const abilityNum = (id: string) => dex.abilities.get(id).num;
@@ -24,15 +25,15 @@ export function statsOf(m: Pick<Mon, 'species' | 'level' | 'ivs' | 'evs' | 'natu
     : Math.floor((Math.floor((2 * base[k] + m.ivs[k] + Math.floor(m.evs[k] / 4)) * m.level / 100) + 5) * (n.plus === n.minus ? 1 : n.plus === k ? 1.1 : n.minus === k ? 0.9 : 1)));
 }
 
-const levelMoves5 = (species: string) => Object.entries(dex.species.getLearnsetData(dex.species.get(species).id).learnset ?? {})
-  .flatMap(([id, how]) => how.map(h => /^5L(\d+)$/.exec(h)).filter(m => m !== null).map(m => ({ id, at: Number(m[1]) })));
+const byLevel = (species: string) => Object.entries(dex.species.getLearnsetData(dex.species.get(species).id).learnset ?? {})
+  .flatMap(([id, how]) => how.map(h => /^6L(\d+)$/.exec(h)).filter(m => m !== null).map(m => ({ id, at: Number(m[1]) })));
 
 /** Attaques apprises exactement a ce niveau. */
-export const levelMovesAt = (species: string, level: number): string[] => [...new Set(levelMoves5(species).filter(m => m.at === level).map(m => m.id))];
+export const levelMovesAt = (species: string, level: number): string[] => [...new Set(byLevel(species).filter(m => m.at === level).map(m => m.id))];
 
-/** Les quatre dernieres attaques apprises par niveau en 5G. */
+/** Les quatre dernieres attaques apprises par niveau en 6G. */
 export function levelMoves(species: string, level: number): string[] {
-  const known = levelMoves5(species).filter(m => m.at <= level).sort((a, b) => a.at - b.at).map(m => m.id);
+  const known = byLevel(species).filter(m => m.at <= level).sort((a, b) => a.at - b.at).map(m => m.id);
   const last = [...new Set(known.reverse())].slice(0, 4).reverse();
   return last.length ? last : ['struggle'];
 }
@@ -67,13 +68,13 @@ export function heal(m: Mon): void {
 }
 
 const learned = new Map<string, Set<string>>();
-/** Attaques accessibles jusqu'a la 5e generation, pre-evolutions comprises. */
+/** Attaques accessibles jusqu'a la 6e generation, pre-evolutions comprises. */
 export function learnable(species: string): Set<string> {
   let out = learned.get(species);
   if (!out) {
     learned.set(species, out = new Set());
     for (let s = dex.species.get(species); s.exists; s = dex.species.get(s.prevo)) {
-      for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (how.some(h => Number(h[0]) <= 5)) out.add(id);
+      for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (how.some(h => Number(h[0]) <= 6)) out.add(id);
       if (!s.prevo) break;
     }
   }

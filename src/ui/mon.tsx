@@ -3,10 +3,9 @@ import type { Pack } from '../world/assets.ts';
 import { monImage, speciesName } from './names.ts';
 
 export function MonImage({ pack, mon, size = 80 }: { pack: Pack; mon: Pick<Mon, 'species' | 'shiny' | 'gender'>; size?: number }) {
-  const { url, num } = monImage(pack, mon);
-  // Les planches 4G contiennent deux poses cote a cote, celles de 5G une seule.
+  const { url, poses } = monImage(pack, mon);
   return <span class="sprite" role="img" aria-label={speciesName(mon.species)}
-    style={{ width: `${size}px`, height: `${size}px`, backgroundImage: `url(${url})`, backgroundSize: num <= 493 ? `${size * 2}px ${size}px` : `${size}px` }} />;
+    style={{ width: `${size}px`, height: `${size}px`, backgroundImage: `url(${url})`, backgroundSize: `${size * poses}px ${size}px` }} />;
 }
 
 export function HpBar({ hp, max }: { hp: number; max: number }) {

@@ -8952,10 +8952,133 @@
    "dir": "right",
    "script": [
     {
-     "say": "N’aie pas peur : le rayonnement est devenu inoffensif. Les arbres, eux, n’ont jamais cessé de briller."
-    },
-    {
-     "say": "Les Pokémon d’ici sont attirés par la lumière. Certains ne vivent nulle part ailleurs."
+     "if": {
+      "badges": 5
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "mega.fin"
+       },
+       "then": [
+        {
+         "say": "Alors, cette Méga-Évolution ? Les champions gardent d’autres gemmes. Va les affronter en revanche."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "mega",
+          "step": 1
+         },
+         "then": [
+          {
+           "say": "Les éclats ! Regarde comme ils vibrent quand ils sont près de toi. Non, pas de toi : de ton équipe."
+          },
+          {
+           "say": "L’énergie du Cratère fait évoluer un Pokémon au-delà de sa dernière forme. Un instant seulement. Et seulement s’il te fait confiance."
+          },
+          {
+           "say": "J’ai serti un éclat dans ce bracelet. Il est à ta taille, j’ai l’œil."
+          },
+          {
+           "find": "megaring"
+          },
+          {
+           "ask": "Il me reste trois gemmes. Laquelle veux-tu ?",
+           "options": [
+            {
+             "text": "Celle d’Ectoplasma",
+             "then": [
+              {
+               "find": "gengarite"
+              },
+              {
+               "set": "mega.fin"
+              },
+              {
+               "say": "Fais-la tenir à ton Pokémon. En combat, touche le bracelet, puis choisis une attaque. Une seule fois par combat, et il redevient lui-même après."
+              },
+              {
+               "say": "Les autres gemmes ? Les champions les collectionnent. Bats-les en revanche, ils en perdent une de temps en temps."
+              }
+             ]
+            },
+            {
+             "text": "Celle de Lucario",
+             "then": [
+              {
+               "find": "lucarionite"
+              },
+              {
+               "set": "mega.fin"
+              },
+              {
+               "say": "Fais-la tenir à ton Pokémon. En combat, touche le bracelet, puis choisis une attaque. Une seule fois par combat, et il redevient lui-même après."
+              },
+              {
+               "say": "Les autres gemmes ? Les champions les collectionnent. Bats-les en revanche, ils en perdent une de temps en temps."
+              }
+             ]
+            },
+            {
+             "text": "Celle de Carchacrok",
+             "then": [
+              {
+               "find": "garchompite"
+              },
+              {
+               "set": "mega.fin"
+              },
+              {
+               "say": "Fais-la tenir à ton Pokémon. En combat, touche le bracelet, puis choisis une attaque. Une seule fois par combat, et il redevient lui-même après."
+              },
+              {
+               "say": "Les autres gemmes ? Les champions les collectionnent. Bats-les en revanche, ils en perdent une de temps en temps."
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "quest": "mega"
+           },
+           "then": [
+            {
+             "say": "Tesla et Luce, dans la clairière, un peu plus à l’est. Ils ont ramassé mes éclats et refusent de les rendre sans combattre."
+            }
+           ],
+           "else": [
+            {
+             "say": "Tu as vu ? Tes Pokémon brillent un peu, en bordure du Cratère. Ce n’est pas le rayonnement. C’est autre chose."
+            },
+            {
+             "say": "J’avais trouvé des éclats qui réagissent à eux. Tesla et Luce me les ont pris « pour les étudier ». Ils ne les rendent qu’à ceux qui les battent."
+            },
+            {
+             "say": "Tu veux bien me les rapporter ? J’ai une idée de ce qu’on peut en faire."
+            },
+            {
+             "quest": "mega"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "N’aie pas peur : le rayonnement est devenu inoffensif. Les arbres, eux, n’ont jamais cessé de briller."
+      },
+      {
+       "say": "Les Pokémon d’ici sont attirés par la lumière. Certains ne vivent nulle part ailleurs."
+      }
+     ]
     }
    ]
   },
