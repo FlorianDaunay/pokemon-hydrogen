@@ -15,7 +15,7 @@ Statut : **faite en première version** (14/12/2026), à jouer par Florian
 ## Images
 - `packs/megas/` (jamais commité) : face et dos, normal et shiny, depuis Pokémon Showdown. Dos de Méga-Métalosse et icônes des gemmes : PokéAPI. Planche : https://claude.ai/artifact/5rDAK71kr646fqph1xRW8s
 - `npm run pack` les ajoute au pack. Sans ce dossier, ou avec un ancien pack, le jeu montre la forme de base.
-- **Droits** : le dépôt de Smogon (https://github.com/smogon/sprites) dit que la licence des dessins de la communauté n'est pas fixée, et demande de les contacter avant usage. Pas fait. À décider par Florian avant de redonner le pack ; prévoir une page de crédits.
+- **Droits** : le dépôt de Smogon (https://github.com/smogon/sprites) dit que la licence des dessins de la communauté n'est pas fixée, et demande de les contacter avant usage. Décidé par Florian (14/12/2026) : pas de contact, pack réservé à quelques amis, en privé (décision 79).
 
 ## Contrôles
 `test/mega.test.ts` (les 46 gemmes, bracelet, duels), `test/e2e/mega.ts` (quête, sac, combat, shiny).

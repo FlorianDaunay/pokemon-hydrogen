@@ -9,4 +9,3 @@
 | Combat entre joueurs : niveaux réels ou ramenés à 50 ? | Au choix au moment du défi, 50 proposé |
 | K.O. total : perte d'argent et retour au centre, ou plus dur ? | Règles classiques |
 | Le scénario proposé (tâche 010) te plaît-il : boss sincère, réacteur sous le Cratère, Isotopia ? | Proposition en place |
-| Dessins des Méga : contacter Smogon avant de redonner le pack aux potes ? (fiche 035) | Pack fabriqué sur ce PC, pas distribué |

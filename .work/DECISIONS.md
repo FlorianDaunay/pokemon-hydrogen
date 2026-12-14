@@ -80,3 +80,4 @@
 | 76 | Méga-Gemmes gagnées surtout en revanche contre les champions, selon leurs types | Donne un but aux revanches |
 | 77 | Allure du Conseil 4 et de Marya validée | Florian, 14/12/2026 |
 | 78 | Ligue : six Pokémon et une Méga pour chacun | Demande de Florian, 14/12/2026 |
+| 79 | Pack complet, dessins des Méga compris, donné seulement à quelques amis, en privé ; Smogon non contacté | Florian, 14/12/2026 |
