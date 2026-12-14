@@ -60,3 +60,11 @@
 | 56 | Dans les maisons, un combat est toujours proposé, jamais imposé | Demande de Florian |
 | 57 | L’enfance de la boss se lit sur les meubles de sa maison, sans que personne la nomme | Garde la surprise pour la suite du scénario |
 | 58 | Les quatre lieutenants sont les frères et sœurs de la boss : Pola (aînée, discrète), Rico (brute loyale), Irida (la boss, 3e), Thora (rivale récurrente), Pluto (le petit dernier, suit la bande et admire de plus en plus le joueur) | Demande de Florian. Tenues noir et orange, mèche et yeux bleus en commun. Identifiants internes inchangés (`qg-polona`, `qg-americo`, `qg-uranie`, `qg-plutarque`) pour ne pas toucher aux sauvegardes |
+| 59 | Trois parties indépendantes, une seule ouverte à la fois | Demande de Florian |
+| 60 | Premier Pokémon proposé d’après trois questions, parmi toutes les générations, par pages de trois types différents | Ni la seule 1G, ni une liste de 15 |
+| 61 | La carte se dessine zone par zone autour de 22 veilleuses | Demande de Florian, sur le modèle des tours de Zelda. Lié à Isotopia |
+| 62 | Fond animé du menu : survol de la vraie région, pas de vidéo | Rien à ajouter au pack, toujours à jour |
+| 63 | Surf sur la lave réservé à la tenue ignifugée, monture Feu ou Camérupt prêté | Même règle que Lokhlass : jamais bloqué |
+| 64 | La carte se retouche par scripts à usage unique (`tools/atomia/carve.ts`) qui vérifient tout avant d’écrire | Garde les retouches faites à la main |
+| 65 | Nageurs dans l’eau seulement ; au fond de la mer, des plongeurs en pied | Demande de Florian |
+| 66 | Objectif affiché à l’écran seulement pour les étapes qui ont un `hint` | Guider au début sans remplir l’écran ensuite |

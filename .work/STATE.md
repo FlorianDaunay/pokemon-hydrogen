@@ -1,4 +1,4 @@
-# Avancement (13/12/2026)
+# Avancement (14/12/2026)
 
 | Tâche | Statut | Modèle |
 |---|---|---|
@@ -27,10 +27,20 @@
 | [024 Interface PC et téléphone](tasks/024-telephone.md) | **faite**, à essayer sur un vrai téléphone | opus |
 | [025 Maisons et immeubles](tasks/025-maisons.md) | **faite en première version** : 39 bâtiments, 84 pièces, 2 quêtes, à jouer par Florian | opus |
 | [026 Éditeur de personnages](tasks/026-editeur-personnages.md) | **faite en première version**, avis de Florian attendu | opus |
+| [027 Menu, trois parties, personnage, starter](tasks/027-menu-parties.md) | **faite**, avis de Florian attendu | opus |
+| [028 Carte à découvrir, Vol, vélo, Pokédex](tasks/028-carte-velo-pokedex.md) | **faite**, à jouer par Florian | opus |
+| [029 Biomes fondus, surf sur la lave](tasks/029-transitions-lave.md) | **faite** | opus |
+| [030 Région à explorer](tasks/030-region-explorable.md) | **faite en première version**, à jouer par Florian | opus |
+| [031 Début de partie et niveaux](tasks/031-debut-de-partie.md) | **faite**, à jouer par Florian | opus |
+| [032 Éditeur : Musique et Quêtes](tasks/032-editeur-musique-quetes.md) | **faite** | opus |
+| [033 Métropole](tasks/033-metropole.md) | inventaire et idées, choix de Florian attendu | opus |
+| [034 Légendaires](tasks/034-legendaires.md) | proposition à valider, rien de placé | opus |
+| [035 Méga-évolutions](tasks/035-mega-evolutions.md) | bloquée : images absentes des ROMs | opus |
+| [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | réflexion, secondaire | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 124 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 142 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -45,6 +55,8 @@
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
+- Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
+- Le pack reconstruit le 14/12 doit être redonné aux joueurs ; l'import par quelqu'un qui a l'ancien n'a pas été essayé.
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.
