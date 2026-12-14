@@ -22,6 +22,9 @@ export class Sdat {
     }
   }
 
+  /** Noms des musiques, sans les bruitages ni les reglages internes. */
+  get songs(): string[] { return [...this.names.keys()].filter(n => n.startsWith('SEQ_') && !/^SEQ_(SE|PV|GS_P_|PL_P_)/.test(n)).map(n => n.slice(4)); }
+
   /** Fiche n° `i` de la rubrique `kind` (0 partition, 2 banque, 3 echantillons). */
   private record(kind: number, i: number): number {
     const rec = this.info + this.b.readUInt32LE(this.info + 8 + kind * 4), p = this.b.readUInt32LE(rec + 4 + i * 4);

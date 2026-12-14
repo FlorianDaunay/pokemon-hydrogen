@@ -18,7 +18,7 @@ const open = async (name: string, look: string): Promise<Page> => {
   await page.evaluate(() => { const g = (window as any).game; g.roam.tick = () => ({ moved: [], touch: null }); });
   return page;
 };
-const flo = await open('Flo', 'Héros');
+const flo = await open('Flo', 'Platine, garçon en été');
 const state = (p = flo) => p.evaluate(() => { const g = (window as any).game, { x, y, map } = g.save.pos; return { map, x, y, riding: g.riding, wet: g.world.wet(x, y), notice: g.notice }; });
 const go = (map: string, x: number, y: number, dir = 'down', p = flo) => p.evaluate(a => { const g = (window as any).game; g.notice = ''; return g.travel(a); }, { map, x, y, dir });
 const face = (dir: string) => flo.evaluate(d => { const g = (window as any).game; g.me.dir = g.save.pos.dir = d; }, dir);
@@ -61,7 +61,7 @@ for (let i = 0; i < 300 && await flo.locator('.battle').isVisible(); i++) {
 console.log('pêche : choix, ferrage, combat');
 
 // 3. Surf, vu par un second joueur, puis rechargement de la page en pleine mer.
-const lea = await open('Léa', 'Héroïne');
+const lea = await open('Léa', 'Platine, fille en été');
 await go('atomia', shore.x, shore.y, 'down', lea);
 await face('down');
 await flo.keyboard.press('KeyE');

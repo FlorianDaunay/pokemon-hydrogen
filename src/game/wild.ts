@@ -10,10 +10,10 @@ export interface Encounter { species: string; rate: number; time?: 'jour' | 'nui
 export interface EncounterTable { levels: [number, number]; mons: Encounter[] }
 export interface Group { biomes: Record<string, EncounterTable>; /** Par nom de lieu : remplace la table du biome. */ places: Record<string, EncounterTable> }
 /** Hautes herbes, puis surface de l'eau, puis peche. */
-export interface Encounters extends Group { surf: Group; peche: Group }
+export interface Encounters extends Group { surf: Group; peche: Group; /** Surface de la lave. */ lave: Group }
 export const ENCOUNTERS = encountersJson as unknown as Encounters;
 
-export interface Spot { biome: string; area: string; season: Season; weather: Weather; night: boolean; /** Sur l'eau, ou rang de la canne a peche. Absent : a terre. */ water?: 'surf' | number }
+export interface Spot { biome: string; area: string; season: Season; weather: Weather; night: boolean; /** Sur l'eau, ou rang de la canne a peche. Absent : a terre. */ water?: 'surf' | 'lave' | number }
 /** Chance de rencontre a chaque pas dans les hautes herbes. */
 export const RATE = 0.1, WATER_RATE = 0.05;
 /** Niveaux gagnes a chaque rang de canne. */
@@ -21,7 +21,7 @@ const PER_ROD = 4;
 /** Les sauvages suivent la progression : les arenes se font dans n'importe quel ordre. */
 const PER_BADGE = 3;
 
-const tableAt = (at: Spot, all: Encounters): EncounterTable => { const g = at.water === 'surf' ? all.surf : at.water ? all.peche : all; return g.places[at.area] ?? g.biomes[at.biome] ?? g.biomes.prairie; };
+const tableAt = (at: Spot, all: Encounters): EncounterTable => { const g = at.water === 'surf' ? all.surf : at.water === 'lave' ? all.lave : at.water ? all.peche : all; return g.places[at.area] ?? g.biomes[at.biome] ?? g.biomes.prairie ?? Object.values(g.biomes)[0]; };
 
 /** Especes presentes et leurs chances, de somme 1. */
 export function odds(at: Spot, all: Encounters = ENCOUNTERS): { species: string; chance: number }[] {

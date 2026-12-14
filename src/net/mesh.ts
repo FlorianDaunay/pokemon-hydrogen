@@ -9,7 +9,7 @@ import type { Mon } from '../game/types.ts';
 import type { TradeMsg } from './trade.ts';
 
 export type Profile = { playerId: string; name: string; look: string; follower: string };
-export type Place = { map: string; x: number; y: number; dir: Dir; run: boolean; /** Planche de la monture, sur l'eau. */ ride?: string; fish?: boolean; /** Sur un pont suspendu. */ up?: boolean };
+export type Place = { map: string; x: number; y: number; dir: Dir; run: boolean; /** Planche de la monture, sur l'eau. */ ride?: string; fish?: boolean; /** A velo. */ bike?: boolean; /** Sur un pont suspendu. */ up?: boolean };
 export type Direct =
   | { kind: 'trade'; msg: TradeMsg }
   | { kind: 'battle'; msg: BattleMsg }
@@ -60,7 +60,7 @@ export class Mesh {
       this.placeAct = room.makeAction<Place>('place');
       this.directAct = room.makeAction<string>('direct');
       this.profileAct.onMessage((p, { peerId }) => {
-        if (!str(p?.playerId, 64) || !str(p.name, 20) || !str(p.look, 20) || typeof p.follower !== 'string' || p.playerId === this.profile.playerId) return;
+        if (!str(p?.playerId, 64) || !str(p.name, 20) || !str(p.look, 200) || typeof p.follower !== 'string' || p.playerId === this.profile.playerId) return;
         // Meme joueur revenu avec une nouvelle connexion : l'ancienne est oubliee sans le faire disparaitre.
         for (const [old, id] of this.players) if (id === p.playerId && old !== peerId) this.players.delete(old);
         this.players.set(peerId, p.playerId);

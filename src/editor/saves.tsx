@@ -3,13 +3,13 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import itemsJson from '../../content/items.json';
 import questsJson from '../../content/quests.json';
 import trainersJson from '../../content/trainers.json';
-import { CHARS } from '../game/game.ts';
 import { dex, maxHp } from '../game/mons.ts';
 import type { Mon, Quest, Save, StatusId, Trainer } from '../game/types.ts';
 import { parseSave } from '../save/schema.ts';
 import { MonImage } from '../ui/mon.tsx';
 import { abilityName, itemName, monName, moveName, natureName, speciesName, typeName } from '../ui/names.ts';
 import type { Pack } from '../world/assets.ts';
+import { PROTAGONISTS } from '../world/outfit.ts';
 import { CharSprite } from './chars.tsx';
 import { Bar, Find, ITEMS, Num, SPECIES, Text, useDoc, type Option } from './kit.tsx';
 import { abilitiesOf, BAG_MAX, beat, change, EV_MAX, EV_TOTAL, evTotal, finish, freshSave, gendersOf, GYMS, legalMoves, minLevel, newMon, problems, setBadge, setQuest, STAT_KEYS, stops, twin } from './savedoc.ts';
@@ -58,7 +58,7 @@ export function SaveEditor({ pack }: { pack: Pack }) {
       {issues.length > 0 && <ul class="problems">{issues.map(p => <li key={p.text}>{p.text}</li>)}</ul>}
       <section class="fields">
         <label>Nom du joueur<Text label="Nom du joueur" value={s.name} maxLength={12} onSet={v => edit(d => { d.name = v.trim().slice(0, 12); })} /></label>
-        <div><span>Apparence</span><div class="tools">{(['hero', 'heroine'] as const).map(l => <button key={l} aria-label={l === 'hero' ? 'Héros' : 'Héroïne'} aria-pressed={s.look === l} onClick={() => edit(d => { d.look = l; })}><CharSprite pack={pack} char={CHARS[l]} scale={1.5} /></button>)}</div></div>
+        <div><span>Apparence</span><div class="tools">{Object.entries(PROTAGONISTS).map(([l, p]) => <button key={l} aria-label={p.name} title={p.name} aria-pressed={s.look === l} onClick={() => edit(d => { if (d.look !== l) { d.look = l; d.colors = {}; } })}><CharSprite pack={pack} char={p.walk} scale={1.5} /></button>)}</div></div>
         <label>Argent<Num label="Argent" max={999_999} value={s.money} onSet={n => edit(d => { d.money = Math.round(n); })} /></label>
         <label>Temps de jeu (heures)<Num label="Temps de jeu" max={999} step={0.5} value={Math.round(s.playSeconds / 360) / 10} onSet={n => edit(d => { d.playSeconds = Math.round(n * 3600); })} /></label>
         <label style={{ flexBasis: '20rem' }}>Lieu de départ<select aria-label="Lieu de départ" value={place?.id ?? ''} onChange={e => { const p = places.find(q => q.id === e.currentTarget.value); if (p) edit(d => { d.pos = { ...p.pos }; }); }}>{!place && <option value="">Position de la sauvegarde</option>}{places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>

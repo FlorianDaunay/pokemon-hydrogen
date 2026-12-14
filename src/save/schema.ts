@@ -1,7 +1,8 @@
 import { baseFriendship, expAt } from '../game/growth.ts';
 import type { Mon, Save } from '../game/types.ts';
+import { isOutfit } from '../world/outfit.ts';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /** migrations[n] transforme une sauvegarde de version n en version n+1. */
 const migrations: Record<number, (raw: Record<string, unknown>) => Record<string, unknown>> = {
@@ -16,6 +17,8 @@ const migrations: Record<number, (raw: Record<string, unknown>) => Record<string
     if (isObj(raw.trades)) list(raw.trades.pending).forEach(p => { if (isObj(p)) fix(p.receive); });
     return { ...raw, dex: Object.fromEntries(mons.filter(m => isObj(m) && isStr(m.species)).map(m => [m.species, 2])), home: raw.pos };
   },
+  // v3 : couleurs de la tenue. Les deux apparences d'avant gardent leur nom et leurs couleurs.
+  2: raw => ({ ...raw, colors: {} }),
 };
 
 export class SaveError extends Error {}
@@ -50,7 +53,7 @@ export function parseSave(input: unknown): Save {
   }
   const bad = (what: string) => new SaveError(`Sauvegarde abîmée : ${what}.`);
   if (!isStr(raw.playerId) || !isStr(raw.name)) throw bad('joueur');
-  if (raw.look !== 'hero' && raw.look !== 'heroine') throw bad('apparence');
+  if (!isOutfit(raw.look, raw.colors)) throw bad('apparence');
   if (![raw.createdAt, raw.updatedAt, raw.playSeconds, raw.money].every(isNum)) throw bad('compteurs');
   if (!isPos(raw.pos) || !isPos(raw.home)) throw bad('position');
   if (!isCounts(raw.dex)) throw bad('Pokédex');

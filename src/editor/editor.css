@@ -123,3 +123,7 @@ body { background: #e9eee8; font-size: 15px; }
 .editor .swatches button[aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 1px; }
 .swatches label { display: flex; align-items: center; gap: .4rem; margin-left: .6rem; }
 .editor .swatches input { width: 3rem; height: 2rem; padding: 1px; }
+
+.songs { overflow: auto; padding: 1rem 1.3rem 3rem; flex: 1; min-height: 0; }
+.song { display: grid; grid-template-columns: 15rem minmax(14rem, 26rem) 6.5rem auto; gap: .6rem; align-items: center; padding: .2rem 0; } .song button { justify-self: start; }
+.cond { border-left: 3px solid var(--line); padding: .3rem 0 .3rem .7rem; margin: .35rem 0; display: grid; gap: .3rem; justify-items: start; } .cond .tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .cond .tools > * { width: auto; } .cond .tools input[type=number] { width: 4.5rem; } .cond small { display: block; }

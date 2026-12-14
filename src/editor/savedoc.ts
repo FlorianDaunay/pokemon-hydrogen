@@ -84,7 +84,7 @@ export const twin = (m: Mon): Mon => ({ ...structuredClone(m), uid: crypto.rando
 export function freshSave(now = Date.now()): Save {
   const s = MAPS.atomia.spawns[0], pos: Position = { map: 'atomia', x: s.x, y: s.y, dir: s.dir }, who = { playerId: crypto.randomUUID(), name: 'Joueur' };
   return {
-    version: SAVE_VERSION, ...who, look: 'hero', createdAt: now, updatedAt: now, playSeconds: 0, pos, home: pos,
+    version: SAVE_VERSION, ...who, look: 'hero', colors: {}, createdAt: now, updatedAt: now, playSeconds: 0, pos, home: pos,
     party: [newMon('charmander', 5, who)], box: [], bag: { potion: 3, pokeball: 5 }, money: 3000, badges: [], flags: {}, quests: {}, trades: { pending: [], done: [] }, dex: { charmander: 2 },
   };
 }

@@ -4,6 +4,8 @@ import { Icon } from './icons.tsx';
 import type { Position } from '../game/types.ts';
 import { KINDS, MAPS } from '../game/places.ts';
 import { World, type PlaceName } from '../world/map.ts';
+import { grain, isLit, stops, visited, zoneAt, zoneCells, ZONES, type Stop } from '../game/zones.ts';
+import type { Save } from '../game/types.ts';
 
 export const GROUND: Record<string, number[]> = {
   prairie: [104, 200, 120], automne: [214, 140, 62], calcaire: [206, 218, 140], marais: [112, 150, 140], gorge: [186, 160, 120], dorsale: [128, 132, 146],
@@ -42,6 +44,18 @@ function drawUnder(surface: ImageData, w: World): ImageData {
   return img;
 }
 
+/** Zones dont la veilleuse dort encore : parchemin sombre, sans rien laisser deviner du terrain. */
+function fog(img: ImageData, save: Save): ImageData {
+  const { width: W, height: H } = img, out = new ImageData(new Uint8ClampedArray(img.data), W, H), cells = zoneCells(W, H), open = ZONES.map(z => isLit(save, z));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const z = cells[y * W + x];
+    if (open[z]) continue;
+    const edge = (x + 1 < W && cells[y * W + x + 1] !== z) || (y + 1 < H && cells[(y + 1) * W + x] !== z), n = grain(x >> 1, y >> 1) * 9 + ((x + y) % 14 < 1 ? 7 : 0) + (edge ? 34 : 0);
+    out.data.set([44 + n, 58 + n, 74 + n, 255], (y * W + x) * 4);
+  }
+  return out;
+}
+
 /** Nom de chaque route, au milieu de son trace. */
 function routes(w: World): PlaceName[] {
   const { areas, areaNames, width, height } = w.map, named = new Set(w.map.places.map(p => p.name)), cells = new Map<string, [number, number][]>();
@@ -70,7 +84,10 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
   const world = useMemo(() => new World(m, KINDS), [m]), below = useMemo(() => new World(MAPS[under ?? 'souterrain'], KINDS), [under]);
   const surface = useMemo(() => drawMap(world), [world]), depths = useMemo(() => region === 'atomia' ? drawUnder(surface, below) : null, [surface, below]);
   const roads = useMemo(() => routes(world), [world]);
-  useEffect(() => { canvas.current!.getContext('2d')!.putImageData(under && depths ? depths : surface, 0, 0); }, [surface, depths, under]);
+  const { save } = game, hidden = region === 'atomia', lit = hidden ? ZONES.filter(z => isLit(save, z)) : [];
+  const shown = (x: number, y: number) => !hidden || isLit(save, zoneAt(x, y));
+  useEffect(() => { const img = under && depths ? depths : surface; canvas.current!.getContext('2d')!.putImageData(hidden ? fog(img, save) : img, 0, 0); }, [surface, depths, under, lit.length]);
+  const [target, setTarget] = useState<Stop | null>(null), why = game.grounded, flights = hidden && !under && !why ? stops(save, m.places) : [];
 
   /** Position dans le repere de la region, ou null si elle est sur l'autre niveau. */
   const spot = (p: Position | { map: string; x: number; y: number }) => {
@@ -78,7 +95,7 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
     return deep !== under || (!deep && q.map !== m.id) ? null : deep ? { x: q.x * 2, y: q.y * 2 } : { x: q.x, y: q.y };
   };
   const scale = under ? 2 : 1, here = spot(me);
-  const names = under ? below.map.places : zoom > 1 ? [...m.places, ...roads] : m.places;
+  const names = (under ? below.map.places : zoom > 1 ? [...m.places, ...roads] : m.places).filter(p => shown(p.x * scale, p.y * scale) || (!under && visited(save, p.name)));
   const change = (z: number, at?: [number, number]) => {
     const v = view.current!;
     if (z === zoom || !ZOOMS.includes(z)) return;
@@ -122,10 +139,13 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
       }}>
         <canvas ref={canvas} width={m.width} height={m.height} />
         {names.map(p => <span key={p.name} class={`place ${p.kind}${roads.includes(p) ? ' road' : ''}${p.x * scale > m.width * 0.85 ? ' flip' : ''}`} style={pin(p.x * scale, p.y * scale)}>{p.name}</span>)}
+        {hidden && !under && ZONES.map(z => { const on = isLit(save, z); return <span key={z.id} class={`beacon${on ? ' on' : ''}`} style={pin(z.x, z.y)} title={on ? z.name : 'Veilleuse éteinte'} role="img" aria-label={on ? `Veilleuse : ${z.name}` : 'Veilleuse éteinte'} />; })}
+        {flights.map(f => <button key={f.name} class="flight" style={pin(f.x, f.y)} aria-label={`Voler vers ${f.name}`} title={f.name} aria-pressed={target?.name === f.name} onClick={e => { e.stopPropagation(); setTarget(f); }} />)}
         {[...game.remotes.values()].flatMap(r => { const at = r.at && spot(r.at); return at ? [<span key={r.profile.playerId} class="place other" style={pin(at.x, at.y)}>{r.profile.name}</span>] : []; })}
         {here && <span class="place me" style={pin(here.x, here.y)} aria-label="Ta position" />}
       </div>
     </div>
-    <ul class="legend"><li class="place me">Toi</li>{game.remotes.size > 0 && <li class="place other">Autres joueurs</li>}<li class="place town">Ville ou lieu</li>{!under && <><li class="place gym">Arène</li><li class="place gate">Poste de passage</li></>}</ul>
+    {hidden && <p class="fly">{target ? <><b>{target.name}</b><button class="primary" onClick={() => { onClose(); game.flyTo(target); }}><Icon name="up" size={18} />S’envoler</button></> : <span>{lit.length}/{ZONES.length} veilleuses rallumées. {lit.length < ZONES.length && 'Approche-toi d’une veilleuse éteinte pour dessiner sa zone. '}{why ?? (under ? '' : 'Choisis un lieu connu pour t’y envoler.')}</span>}</p>}
+    <ul class="legend"><li class="place me">Toi</li>{game.remotes.size > 0 && <li class="place other">Autres joueurs</li>}<li class="place town">Ville ou lieu</li>{!under && <>{hidden && <li><span class="beacon" />Veilleuse</li>}<li class="place gym">Arène</li><li class="place gate">Poste de passage</li></>}</ul>
   </div></div>;
 }

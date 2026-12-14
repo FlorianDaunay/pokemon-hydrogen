@@ -6,6 +6,7 @@ import { LEVEL_CURVE, teamFor } from '../src/game/trainers.ts';
 import { advanceQuests, runScript } from '../src/game/quests.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { Store } from '../src/save/store.ts';
+import { outfitId, PROTAGONISTS, readOutfit } from '../src/world/outfit.ts';
 import { isLocked, Trades, type TradeMsg } from '../src/net/trade.ts';
 import { BattleEngine, pickChoice } from '../src/battle/engine.ts';
 
@@ -16,7 +17,7 @@ import { DELTA, reachable, validateMap, World, type GameMap, type PropKind } fro
 const kinds = kindsJson as Record<string, PropKind>;
 const ot = { id: 'a', name: 'Flo' };
 const save = (id: string, party: Mon[] = []): Save => ({
-  version: 2, playerId: id, name: id, look: 'hero', createdAt: 1, updatedAt: 1, playSeconds: 0, pos: { map: 'atomia', x: 1, y: 1, dir: 'down' },
+  version: 3, playerId: id, name: id, look: 'hero', colors: {}, createdAt: 1, updatedAt: 1, playSeconds: 0, pos: { map: 'atomia', x: 1, y: 1, dir: 'down' },
   dex: {}, home: { map: 'atomia', x: 1, y: 1, dir: 'down' }, party, box: [], bag: {}, money: 0, badges: [], flags: {}, quests: {}, trades: { pending: [], done: [] },
 });
 const mon = (species: string, level = 10) => createMon({ species, level }, ot);
@@ -73,6 +74,40 @@ describe('sauvegarde', () => {
     await store.write(save('ancien')); await store.replace(save('nouveau'));
     expect((await store.load()).save?.name).toBe('nouveau');
     expect((await store.backups()).map(b => b.save.name)).toContain('ancien');
+  });
+});
+
+describe('emplacements et apparence', () => {
+  it('garde trois parties séparées', async () => {
+    const store = await Store.open('slots');
+    for (const n of [1, 2, 3]) { store.slot = n; expect((await store.load()).save).toBeNull(); await store.write(save(`p${n}`)); }
+    for (const n of [1, 2, 3]) { store.slot = n; expect((await store.load()).save?.name).toBe(`p${n}`); expect((await store.backups()).every(b => b.save.name === `p${n}`)).toBe(true); }
+  });
+  it('efface un emplacement sans perdre la partie, et sans toucher aux autres', async () => {
+    const mem = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => { mem.set(k, v); }, removeItem: (k: string) => { mem.delete(k); } });
+    const store = await Store.open('erase'), s = save('b');
+    await store.write(save('a')); store.slot = 2; await store.write(s, 1000); s.money = 7; store.writeOnExit(s, 2000);
+    await store.erase(3000);
+    expect(await store.load()).toEqual({ save: null, from: null, errors: [] });
+    expect((await store.backups()).map(b => b.save.money)).toContain(7);
+    store.slot = 1; expect((await store.load()).save?.name).toBe('a');
+    store.slot = 2; await store.write(save('c'), 4000); expect((await store.load()).save?.name).toBe('c');
+    vi.unstubAllGlobals();
+  });
+  it('reprend une partie de la version 2 avec la même apparence', () => {
+    for (const look of ['hero', 'heroine']) { const { colors: _, ...old } = save('a'); expect(parseSave({ ...old, version: 2, look })).toEqual({ ...save('a'), look }); }
+    expect(() => parseSave({ ...save('a'), look: 'inconnu' })).toThrow(/apparence/);
+    expect(() => parseSave({ ...save('a'), colors: { tete: 'rouge' } })).toThrow(/apparence/);
+  });
+  it('transporte une tenue en un seul texte', () => {
+    for (const [look, p] of Object.entries(PROTAGONISTS)) {
+      const colors = Object.fromEntries(Object.keys(p.colors).map(k => [k, '#123456'])), id = outfitId(look, colors);
+      expect(id.length).toBeLessThan(200);
+      expect(readOutfit(id)).toEqual({ look, colors });
+      expect(outfitId(look, Object.fromEntries(Object.entries(p.colors).map(([k, [, c]]) => [k, c])))).toBe(look);
+    }
+    expect(readOutfit('../x~tete:zzzzzz').look).toBe('pt-m');
   });
 });
 

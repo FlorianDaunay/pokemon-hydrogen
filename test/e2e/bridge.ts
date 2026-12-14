@@ -17,7 +17,7 @@ const open = async (name: string, look: string): Promise<Page> => {
   await page.evaluate(() => { const g = (window as any).game; g.roam.tick = () => ({ moved: [], touch: null }); });
   return page;
 };
-const flo = await open('Flo', 'Héros'), ana = await open('Ana', 'Héroïne');
+const flo = await open('Flo', 'Platine, garçon en été'), ana = await open('Ana', 'Platine, fille en été');
 const go = (p: Page, x: number, y: number, dir: string) => p.evaluate(a => (window as any).game.travel(a), { map: 'atomia', x, y, dir });
 const walk = async (p: Page, key: string, until: (s: { x: number; y: number }) => boolean) => {
   const at = () => p.evaluate(() => { const { x, y } = (window as any).game.me; return { x, y }; });

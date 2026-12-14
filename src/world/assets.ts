@@ -1,5 +1,6 @@
 /** Pack de graphismes : un index puis les fichiers bout a bout (voir tools/rom/build-pack.ts). */
 import * as THREE from 'three';
+import { beacons } from './beacon.ts';
 import { cast } from './cast.ts';
 
 export interface BuildingMesh { texture: string; size: [number, number]; alpha: number; repeat: [boolean, boolean]; flip: [boolean, boolean]; pos: number[]; uv: number[]; color: number[] }
@@ -32,6 +33,7 @@ export class Pack {
     pack.chars = JSON.parse(new TextDecoder().decode(pack.bytes('char/index.json')));
     if (pack.has('battle/pads.json')) pack.pads = JSON.parse(new TextDecoder().decode(pack.bytes('battle/pads.json')));
     cast(pack);
+    beacons(pack);
     return pack;
   }
 
@@ -45,7 +47,7 @@ export class Pack {
   }
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
-  get outdated(): boolean { return !this.has('icone/mon/1.png'); }
+  get outdated(): boolean { return !this.has('char/bl6.png'); }
 
   has(path: string): boolean { return this.made.has(path) || path in this.index; }
 

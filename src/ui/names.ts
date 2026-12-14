@@ -1,4 +1,4 @@
-import itemsJson from '../../content/items.json';
+import json from '../../content/items.json';
 import { abilityNum, dex, moveNum, speciesNum } from '../game/mons.ts';
 import type { Mon } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
@@ -6,17 +6,19 @@ import type { Pack } from '../world/assets.ts';
 interface Names { species: string[]; moves: string[]; abilities: string[]; items: string[]; types: string[]; natures: string[]; moveDescriptions: string[]; itemDescriptions: string[]; abilityDescriptions: string[] }
 let names: Names = { species: [], moves: [], abilities: [], items: [], types: [], natures: [], moveDescriptions: [], itemDescriptions: [], abilityDescriptions: [] };
 
+const items = json as Record<string, { num: number; teach?: string; icon?: number; name?: string; desc?: string }>;
+
 export function loadNames(pack: Pack): void { names = JSON.parse(new TextDecoder().decode(pack.bytes('data/names-fr.json'))); }
 export const speciesName = (id: string) => names.species[speciesNum(id)] || id;
 export const moveName = (id: string) => names.moves[moveNum(id)] || id;
 export const abilityName = (id: string) => names.abilities[abilityNum(id)] || id;
 /** Une CS porte le nom de son attaque. */
-export const itemName = (id: string): string => { const teach = (itemsJson as Record<string, { teach?: string }>)[id]?.teach; return teach ? `${plainItem(id)} ${moveName(teach)}` : plainItem(id); };
-const itemNum = (id: string) => (itemsJson as Record<string, { num: number }>)[id]?.num ?? dex.items.get(id).num;
+export const itemName = (id: string): string => { const teach = items[id]?.teach; return teach ? `${plainItem(id)} ${moveName(teach)}` : plainItem(id); };
+const itemNum = (id: string) => items[id]?.num ?? dex.items.get(id).num;
 /** Icone d'un objet. Ceux qui n'existaient pas en 4e generation en empruntent une. */
-export const itemIcon = (id: string) => `icone/objet/${(itemsJson as Record<string, { icon?: number }>)[id]?.icon ?? itemNum(id)}.png`;
-export const itemDescription = (id: string): string => { const teach = (itemsJson as Record<string, { teach?: string }>)[id]?.teach; return (teach ? moveDescription(teach) : names.itemDescriptions?.[itemNum(id)]) ?? ''; };
-const plainItem = (id: string) => names.items[itemNum(id)] || dex.items.get(id).name || id;
+export const itemIcon = (id: string) => `icone/objet/${items[id]?.icon ?? itemNum(id)}.png`;
+export const itemDescription = (id: string): string => { const it = items[id]; return it?.desc ?? (it?.teach ? moveDescription(it.teach) : names.itemDescriptions?.[itemNum(id)]) ?? ''; };
+const plainItem = (id: string) => items[id]?.name ?? (names.items[itemNum(id)] || dex.items.get(id).name || id);
 export const abilityDescription = (id: string) => names.abilityDescriptions?.[abilityNum(id)] ?? '';
 export const moveDescription = (id: string) => names.moveDescriptions[moveNum(id)] ?? '';
 /** Ordre des types dans les jeux. */

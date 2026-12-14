@@ -64,6 +64,8 @@
   "Accès de Valence": "pl.TANKOU"
  },
  "surf": "pl.NAMINORI",
+ "lava": "pl.D_HARDMT",
+ "bike": "pl.BICYCLE",
  "interiors": {
   "fonds": "pl.D_LAKE",
   "centre": "pl.PC_01",

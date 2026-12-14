@@ -14,7 +14,7 @@ const ot = { id: 'a', name: 'Flo' };
 const rng = (seed: number) => () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
 const mon = (species: string, level = 10, extra: Partial<Mon> = {}): Mon => ({ ...createMon({ species, level, nature: 'hardy' }, ot, rng(level)), ...extra });
 const save = (party: Mon[]): Save => ({
-  version: 2, playerId: 'a', name: 'Flo', look: 'hero', createdAt: 1, updatedAt: 1, playSeconds: 0, pos: { map: 'atomia', x: 1, y: 1, dir: 'down' }, home: { map: 'atomia', x: 1, y: 1, dir: 'down' },
+  version: 3, playerId: 'a', name: 'Flo', look: 'hero', colors: {}, createdAt: 1, updatedAt: 1, playSeconds: 0, pos: { map: 'atomia', x: 1, y: 1, dir: 'down' }, home: { map: 'atomia', x: 1, y: 1, dir: 'down' },
   party, box: [], bag: {}, money: 1000, badges: [], flags: {}, quests: {}, trades: { pending: [], done: [] }, dex: {},
 });
 const texts = (evs: Ev[]) => evs.flatMap(e => e.t === 'text' ? [e.text] : []);
@@ -228,7 +228,7 @@ describe('contenu', () => {
     const { dex: _d, home: _h, ...old } = save([mon('snivy', 12)]), raw = structuredClone(old) as Record<string, any>;
     raw.version = 1; raw.party[0].exp = 1728; delete raw.party[0].friendship; raw.box = [structuredClone(raw.party[0])];
     const s = parseSave(raw);
-    expect(s).toMatchObject({ version: 2, dex: { snivy: 2 }, home: s.pos, money: 1000 });
+    expect(s).toMatchObject({ version: 3, dex: { snivy: 2 }, home: s.pos, money: 1000 });
     expect([s.party[0].exp, s.party[0].friendship, s.party[0].uid, s.box.length]).toEqual([expAt('snivy', 12), 70, raw.party[0].uid, 1]);
   });
 });

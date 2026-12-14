@@ -72,6 +72,10 @@ export class Music {
     if (calm) this.timer = window.setTimeout(() => this.send(1), SETTLE * 1000); else this.send();
   }
 
+  /** Ecoute dans l'editeur. */
+  try(id: string): void { this.place = ''; this.want(id); }
+  silence(): void { this.try(''); }
+
   private send(fade = 0.25): void {
     if (!this.deck || this.sent === this.current) return;
     this.sent = this.current;

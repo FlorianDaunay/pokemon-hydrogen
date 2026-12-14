@@ -254,8 +254,10 @@ function Plate({ who, s, caught }: { who: Who; s: Shown; caught: boolean }) {
   </div>;
 }
 
+/** Dernier onglet ouvert : le sac se rouvre au meme endroit d'un tour et d'un combat a l'autre. */
+let lastPocket: Pocket | null = null;
 function BattleBag({ game, session, pack, onUse, onBack }: { game: Game; session: BattleSession; pack: Pack; onUse: (a: Action) => void; onBack: () => void }) {
-  const [wanted, setPocket] = useState<Pocket | null>(null), [item, setItem] = useState<string | null>(null), [target, setTarget] = useState<Mon | null>(null);
+  const [wanted, pick] = useState<Pocket | null>(lastPocket), setPocket = (p: Pocket) => { lastPocket = p; pick(p); }, [item, setItem] = useState<string | null>(null), [target, setTarget] = useState<Mon | null>(null);
   const bag = Object.entries(game.save.bag).filter(([id, n]) => { const i = ITEMS[id]; return n > 0 && i && !i.allParty && (i.ball || i.heal || i.cure || i.revive || i.pp || i.boost || i.focus); });
   const it = item ? ITEMS[item] : null;
   if (item && it && target) return <>{target.moves.map(m => <button key={m.id} class="movecard" style={moveStyle(m.id)} onClick={() => onUse({ item, target: target.uid, move: m.id })}><MoveCard move={m.id} pp={m.pp} /></button>)}<button class="quiet" onClick={() => setTarget(null)}><Icon name="back" size={18} />Retour</button></>;

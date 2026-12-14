@@ -9,6 +9,7 @@ import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
 import { drawn } from './tiles.ts';
 import { chamber, buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
+export { CELL };
 
 const CHUNK = 32;
 /** Paillasson des sorties. */
@@ -74,6 +75,8 @@ export class Actor {
   world: World;
   /** Absent de la scene : autre map, condition non remplie. */
   hidden = false;
+  /** Altitude fixe, en pixels : point de vue qui glisse au-dessus de la region au lieu de marcher. */
+  fly: number | null = null;
   private ready = false;
   /** Chromatique : quelques etincelles discretes. */
   private stars: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
@@ -164,6 +167,7 @@ export class Actor {
   }
 
   private height(x: number, y: number): number {
+    if (this.fly !== null) return this.fly;
     const deck = this.up && this.world.deck(x, y);
     if (deck) return this.world.span(deck, x, y) * CELL;
     const water = this.world.wet(x, y) || this.afloat ? this.world.water(x, y) : null;
@@ -173,9 +177,12 @@ export class Actor {
   /** Rebord franchi : la marche devient un saut, y compris pour les suiveurs et les autres joueurs. */
   private get hop(): number {
     const [ax, ay] = this.from.map(Math.round), [bx, by] = this.to;
-    const drops = !this.level && !this.world.wet(ax, ay) && !this.world.wet(bx, by) && !this.afloat && !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+    const drops = this.fly === null && !this.level && !this.world.wet(ax, ay) && !this.world.wet(bx, by) && !this.afloat && !this.world.stairs(ax, ay) && !this.world.stairs(bx, by) && this.world.level(ax, ay) > this.world.level(bx, by) && Math.abs(ax - bx) + Math.abs(ay - by) === 1;
     return drops ? Math.sin(this.t * Math.PI) * 12 : 0;
   }
+
+  /** Case au centre de l'image : un point de vue en vol est loin de sa destination. */
+  get near(): { x: number; y: number } { if (this.fly === null) return this; const [x, y] = this.shown(); return { x: Math.round(x), y: Math.round(y) }; }
 
   private shown(): number[] { return [0, 1].map(i => this.from[i] + (this.to[i] - this.from[i]) * this.t); }
 
@@ -379,7 +386,7 @@ export class Scene {
 
   private wanted(): [number, number][] {
     if (!this.target || !this.world) return [];
-    const { x, y } = this.target, { width, height } = this.world.map, out: [number, number][] = [];
+    const { x, y } = this.target.near, { width, height } = this.world.map, out: [number, number][] = [];
     for (let cy = Math.floor((y - REACH) / CHUNK); cy <= Math.floor((y + REACH) / CHUNK); cy++)
       for (let cx = Math.floor((x - REACH) / CHUNK); cx <= Math.floor((x + REACH) / CHUNK); cx++)
         if (cx >= 0 && cy >= 0 && cx * CHUNK < width && cy * CHUNK < height) out.push([cx, cy]);
@@ -388,7 +395,7 @@ export class Scene {
 
   /** Au plus un bloc construit par image, et ceux qui sont loin sont liberes. */
   private stream(): void {
-    const { x, y } = this.target!;
+    const { x, y } = this.target!.near;
     const missing = this.wanted().find(([cx, cy]) => !this.chunks.has(`${cx},${cy}`));
     if (missing) this.load(...missing).catch(e => console.error('Bloc de map illisible', e));
     for (const key of this.chunks.keys()) {
@@ -433,7 +440,7 @@ export class Scene {
   private weather(dt: number): void {
     const w = this.world!, t = this.target!, now = Date.now(), zoom = view.zoom.value, width = view.size.value.x / zoom, height = view.size.value.y / zoom, out = w.outdoors;
     if (out && w.season !== seasonAt(now)) { w.season = seasonAt(now); this.refresh(); }
-    const p = t.mesh.position, biome = w.biome(t.x, t.y), v = new THREE.Vector3();
+    const p = t.mesh.position, at0 = t.near, biome = w.biome(at0.x, at0.y), v = new THREE.Vector3();
     const dark = w.map.lamps, at = (a: Actor) => ({ x: a.mesh.position.x, y: a.mesh.position.y + 8, z: a.mesh.position.z, r: a.glow || LANTERN });
     const lamps = !dark ? this.lamps : [...[...this.actors].filter(a => !a.hidden && (a.label || a.glow)).map(at), ...dark.map(l => ({ x: (l.x + 0.5) * CELL, y: w.level(l.x, l.y) * CELL, z: (l.y + 0.5) * CELL, r: l.r }))];
     const near = lamps.filter(l => Math.abs(l.x - p.x) < width * 0.7 + 60 && Math.abs(l.z - p.z) < height + 60).sort((a, b) => Math.abs(a.x - p.x) + Math.abs(a.z - p.z) - Math.abs(b.x - p.x) - Math.abs(b.z - p.z));

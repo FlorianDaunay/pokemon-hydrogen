@@ -18,6 +18,10 @@ export interface ItemDef {
   rod?: number;
   /** CS : apprend cette attaque, autant de fois qu'on veut, et sert sur la carte. */
   teach?: string;
+  /** Velo. Simple objet cle, qui sert en l'ayant sur soi. */
+  bike?: boolean; key?: boolean;
+  /** Objet propre au jeu : nom, description, et objet dont il prend l'icone. */
+  name?: string; desc?: string; icon?: number;
   /** A faire tenir, a revendre, pour toute l'equipe. */
   held?: boolean; sell?: boolean; allParty?: boolean;
 }
@@ -238,6 +242,8 @@ export class BattleSession {
       return;
     }
     this.say(`Et hop ! ${monName(m)} est attrapé !`);
+    // Une capture rapporte autant d'experience qu'une victoire.
+    this.reward(m);
     const mon: Mon = { ...structuredClone(m), hp: v.hp, status: v.status === 'tox' ? 'psn' : v.status, ot: { id: playerId, name }, friendship: baseFriendship(m.species) };
     if (id !== 'pokeball') mon.ball = id;
     if (id === 'healball') { mon.hp = maxHp(mon); mon.status = ''; for (const x of mon.moves) x.pp = basePp(x.id); }

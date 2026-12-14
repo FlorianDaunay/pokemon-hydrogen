@@ -1,1 +1,22 @@
-["bulbasaur", "charmander", "squirtle"]
+{
+  "questions": [
+    { "id": "caractere", "text": "Une panne plonge la ville dans le noir. Que fais-tu ?", "answers": { "douceur": "Je rassure les voisins", "audace": "J’entre voir ce qui se passe", "malice": "Je cherche qui a fait le coup" } },
+    { "id": "lieu", "text": "Où te sens-tu le mieux ?", "answers": { "nature": "En forêt, dans les herbes", "eau": "Au bord de l’eau ou dans la neige", "hauteur": "Sur une crête, en plein vent", "nuit": "En ville, la nuit tombée", "chaleur": "Au soleil ou près d’un feu" } },
+    { "id": "style", "text": "En combat, tu préfères...", "answers": { "endurance": "Tenir bon", "force": "Frapper fort", "vitesse": "Frapper d’abord" } }
+  ],
+  "pool": [
+    { "species": "bulbasaur", "tags": ["douceur", "nature", "endurance"] }, { "species": "charmander", "tags": ["audace", "chaleur", "vitesse"] }, { "species": "squirtle", "tags": ["douceur", "eau", "endurance"] },
+    { "species": "chikorita", "tags": ["douceur", "nature", "vitesse"] }, { "species": "cyndaquil", "tags": ["douceur", "chaleur", "vitesse"] }, { "species": "totodile", "tags": ["audace", "eau", "force"] },
+    { "species": "treecko", "tags": ["malice", "nature", "vitesse"] }, { "species": "torchic", "tags": ["audace", "chaleur", "force"] }, { "species": "mudkip", "tags": ["douceur", "eau", "force"] },
+    { "species": "turtwig", "tags": ["douceur", "nature", "force"] }, { "species": "chimchar", "tags": ["malice", "chaleur", "vitesse"] }, { "species": "piplup", "tags": ["audace", "eau", "endurance"] },
+    { "species": "snivy", "tags": ["malice", "nature", "force"] }, { "species": "tepig", "tags": ["audace", "chaleur", "endurance"] }, { "species": "oshawott", "tags": ["audace", "eau", "vitesse"] },
+    { "species": "shinx", "tags": ["audace", "nuit", "force"] }, { "species": "mareep", "tags": ["douceur", "hauteur", "endurance"] }, { "species": "machop", "tags": ["audace", "hauteur", "force"] },
+    { "species": "starly", "tags": ["audace", "hauteur", "vitesse"] }, { "species": "geodude", "tags": ["audace", "hauteur", "endurance"] }, { "species": "nidoranm", "tags": ["audace", "nature", "force"] },
+    { "species": "nidoranf", "tags": ["douceur", "nature", "endurance"] }, { "species": "gastly", "tags": ["malice", "nuit", "vitesse"] }, { "species": "sandile", "tags": ["malice", "chaleur", "force"] },
+    { "species": "trapinch", "tags": ["malice", "chaleur", "endurance"] }, { "species": "poliwag", "tags": ["malice", "eau", "vitesse"] }, { "species": "spheal", "tags": ["douceur", "eau", "endurance"] },
+    { "species": "swinub", "tags": ["douceur", "eau", "force"] }, { "species": "klink", "tags": ["malice", "nuit", "endurance"] }, { "species": "timburr", "tags": ["audace", "nuit", "force"] },
+    { "species": "litwick", "tags": ["malice", "nuit", "force"] }, { "species": "pidove", "tags": ["douceur", "hauteur", "vitesse"] }, { "species": "zubat", "tags": ["malice", "hauteur", "vitesse"] },
+    { "species": "venipede", "tags": ["malice", "nature", "endurance"] }, { "species": "aron", "tags": ["audace", "hauteur", "endurance"] }, { "species": "gothita", "tags": ["malice", "nuit", "endurance"] },
+    { "species": "whismur", "tags": ["douceur", "nuit", "force"] }, { "species": "lillipup", "tags": ["douceur", "nuit", "vitesse"] }, { "species": "vanillite", "tags": ["malice", "eau", "endurance"] }
+  ]
+}

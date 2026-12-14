@@ -39,8 +39,8 @@ function toggle<T>(list: T[] | undefined, v: T, all: number): T[] | undefined {
   return l.length && l.length < all ? l : undefined;
 }
 
-type Milieu = 'herbe' | 'surf' | 'peche';
-const MILIEUX: Record<Milieu, string> = { herbe: 'Hautes herbes et grottes', surf: 'À la surface de l’eau', peche: 'À la pêche' }, RODS = ['Canne', 'Super Canne', 'Méga Canne'];
+type Milieu = 'herbe' | 'surf' | 'peche' | 'lave';
+const MILIEUX: Record<Milieu, string> = { herbe: 'Hautes herbes et grottes', surf: 'À la surface de l’eau', peche: 'À la pêche', lave: 'À la surface de la lave' }, RODS = ['Canne', 'Super Canne', 'Méga Canne'];
 
 export function Spawns({ pack }: { pack: Pack }) {
   const doc = useDoc<Encounters>('encounters.json'), [surveys, setSurveys] = useState<{ land: PlaceInfo[]; water: PlaceInfo[] }>({ land: [], water: [] }), [milieu, setMilieu] = useState<Milieu>('herbe'), [rod, setRod] = useState(1), [pick, setPick] = useState<{ kind: 'places' | 'biomes'; id: string }>({ kind: 'places', id: 'Route 1' });
@@ -49,7 +49,7 @@ export function Spawns({ pack }: { pack: Pack }) {
   const places = milieu === 'herbe' ? surveys.land : surveys.water;
   const info = pick.kind === 'places' ? places.find(p => p.name === pick.id) : undefined, mix = info ? Object.entries(info.biomes).sort((a, b) => b[1] - a[1]) : [];
   const group = (d: Encounters): Group => milieu === 'herbe' ? d : d[milieu];
-  const all = typeof doc === 'string' ? null : doc.value, mine = all && group(all), table: EncounterTable | undefined = mine?.[pick.kind][pick.id], water = milieu === 'herbe' ? undefined : milieu === 'surf' ? 'surf' : rod;
+  const all = typeof doc === 'string' ? null : doc.value, mine = all && group(all), table: EncounterTable | undefined = mine?.[pick.kind][pick.id], water = milieu === 'herbe' ? undefined : milieu === 'surf' || milieu === 'lave' ? milieu : rod;
   const chances = useMemo(() => {
     const m = new Map<string, number>();
     // Un lieu sans table melange celles de ses biomes, selon leur surface.

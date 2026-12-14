@@ -17,6 +17,7 @@ async function join(name: string, starter: string, spawn: string): Promise<Page>
   await page.goto(url);
   await page.getByRole('button', { name: 'Nouvelle partie' }).click();
   await page.getByLabel('Ton nom').fill(name);
+  if (starter === 'Carapuce') await page.getByLabel('Où te sens-tu le mieux ?').selectOption('eau');
   await page.getByText(starter).click();
   await page.getByText(spawn).click();
   if (name === 'Alpha') await page.screenshot({ path: `${shots}/1-creation.png` });

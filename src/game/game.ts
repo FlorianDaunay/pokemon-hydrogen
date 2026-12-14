@@ -1,5 +1,4 @@
 import questsJson from '../../content/quests.json';
-import startersJson from '../../content/starters.json';
 import trainersJson from '../../content/trainers.json';
 import type { Jingle, Moment } from '../audio/soundtrack.ts';
 import { BattleSession, ITEMS } from '../battle/session.ts';
@@ -8,6 +7,7 @@ import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
 import type { Pack } from '../world/assets.ts';
+import { outfitId, sheetOf, wear, type Pose } from '../world/outfit.ts';
 import { DELTA, isPuzzle, nearest, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
@@ -23,22 +23,22 @@ import { scriptFor, teamFor } from './trainers.ts';
 import type { Command, Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
 import { Roam, type Roamer } from '../world/roam.ts';
-import { RATE, WATER_RATE, wildMon } from './wild.ts';
+import { RATE, WATER_RATE, wildMon, type Spot } from './wild.ts';
+import type { Way } from './pokedex.ts';
+import { START_MAP } from './start.ts';
+import { beaconSheet } from '../world/beacon.ts';
+import { CHAMPIONS } from './champions.ts';
+import { catchUp, isLit, landing, light, litCount, NEAR, visit, ZONES, type Stop, type Zone } from './zones.ts';
 
 export const QUESTS = questsJson as Quest[];
-export const STARTERS = startersJson;
 export const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
-export const START_MAP = 'atomia';
-export const CHARS = { hero: 'pl417', heroine: 'pl418' };
-/** Planches du joueur assis sur sa monture, et avec sa canne. */
-const POSES: Record<string, { ride: string; fish: string }> = { pl417: { ride: 'pl159', fish: 'pl166' }, pl418: { ride: 'pl160', fish: 'pl167' } };
 /** Monture pretee quand personne dans l'equipe ne sait surfer : on n'est jamais bloque sur une ile. */
 const LENT = followerSheet({ species: 'lapras', gender: 'F', shiny: false });
 /** Hauteur du cavalier sur sa monture, en pixels. */
 const SADDLE = 9;
 
 /** Secondes par case. */
-const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09, SURF = 0.17, FALL = 0.3, CLIMB = 0.6;
+const WALK = 0.26, RUN = 0.13, JUMP = 0.34, FLY = 0.09, SURF = 0.17, FALL = 0.3, CLIMB = 0.6, BIKE = 0.085;
 /** Secondes entre deux regards d'un dresseur qui surveille plusieurs directions. */
 const GLANCE = 1.8;
 /** Secondes entre deux sauvegardes pendant la marche. */
@@ -104,11 +104,18 @@ export class Game {
   /** Ligne a l'eau : appelee quand le joueur ferre. */
   private hook: (() => void) | null = null;
   private fishing = false;
+  /** A velo : le Pokemon qui suit rentre dans sa Ball. */
+  biking = false;
+  /** Nom de la tenue du joueur. */
+  private outfit: string;
   private mesh: Mesh;
   private me: Actor;
   private follower: Actor;
   private shownFollower = '';
   private npcs: Figure[] = [];
+  private beacons: { zone: Zone; actor: Actor }[] = [];
+  /** Ouverture d'un panneau demandee par le decor : les boites, depuis un PC. */
+  onOpen: (what: 'box') => void = () => undefined;
   private roster = '';
   /** Sauvages qui se promenent, et leur personnage. */
   readonly roam = new Roam();
@@ -135,6 +142,7 @@ export class Game {
     this.save = save;
     this.store = store;
     this.pack = pack;
+    this.outfit = outfitId(save.look, save.colors);
     const map = openMap(save.pos.map) ?? MAPS[START_MAP];
     this.world = new World(map, KINDS);
     this.puzzle = new Puzzle(this.world);
@@ -157,6 +165,7 @@ export class Game {
     this.follower.place(save.pos.x + (behind && !this.riding ? dx : 0), save.pos.y + (behind && !this.riding ? dy : 0), save.pos.dir);
     this.scene.target = this.me;
     this.populate();
+    this.recall();
     this.trades = new Trades(save, {
       send: (to, msg) => this.mesh.send(to, { kind: 'trade', msg }),
       persist: () => this.persist(),
@@ -228,6 +237,9 @@ export class Game {
     return a;
   }
 
+  /** Habille un joueur. La premiere fois, sa tenue se prepare : elle apparait juste apres. */
+  private clothe(a: Actor, outfit: string, pose: Pose = 'walk'): void { void wear(this.pack, outfit).then(() => a.look(this.pack, sheetOf(outfit, pose))); }
+
   /** Change quand un champion battu se deplace. */
   private rosterNow(): string { return `${turnAt(Date.now())} ${this.save.badges.length} ${beaten(this.save).map(c => c.id)}`; }
   /** Les champions ne bougent pas sous les yeux du joueur. */
@@ -244,11 +256,18 @@ export class Game {
     for (const { actor } of [...this.npcs, ...this.rocks]) this.scene.remove(actor);
     for (const a of this.twins) this.scene.remove(a);
     this.twins = this.puzzle.twins.map(t => {
-      const a = this.actor(CHARS[this.save.look]);
+      const a = this.actor('');
+      this.clothe(a, this.outfit);
       a.shade(0x9a7dff);
       a.glow = 40;
       a.place(t.x, t.y, t.dir);
       return a;
+    });
+    for (const b of this.beacons) this.scene.remove(b.actor);
+    this.beacons = this.world.map.id !== START_MAP ? [] : ZONES.map(zone => {
+      const actor = this.actor(beaconSheet(isLit(this.save, zone)));
+      actor.place(zone.x, zone.y, 'down');
+      return { zone, actor };
     });
     this.leap = null;
     this.polarize();
@@ -263,6 +282,30 @@ export class Game {
       actor.place(boulder.x, boulder.y, 'down');
       return { boulder, actor };
     });
+  }
+
+  /** Parties d'avant la carte a decouvrir : lieux deja parcourus. */
+  private recall(): void {
+    const { places } = MAPS[START_MAP], map = MAPS[START_MAP], name = (p: { x: number; y: number }): Stop => ({ name: map.areaNames[map.areas[p.y]?.[p.x]] ?? '', x: p.x, y: p.y });
+    const homes = CHAMPIONS.filter(c => this.save.flags[`battu.${c.id}`] > 0).flatMap(c => { const out = doorOf(c.places.find(p => p.home)?.map ?? ''); return out ? [out] : []; });
+    catchUp(this.save, places, [this.outside(), doorOf(this.save.home.map) ?? this.save.home, ...map.spawns, ...homes].filter(p => !('map' in p) || p.map === START_MAP).map(name));
+    this.explore();
+  }
+
+  /** Lieu nomme ou veilleuse toute proche : la carte s'etoffe. */
+  private explore(): boolean {
+    if (this.world.map.id !== START_MAP) return false;
+    const { x, y } = this.save.pos;
+    visit(this.save, this.world.map.places, this.world.area(x, y));
+    const b = this.beacons.find(b => !isLit(this.save, b.zone) && Math.max(Math.abs(b.zone.x - x), Math.abs(b.zone.y - y)) <= NEAR);
+    if (!b) return false;
+    light(this.save, b.zone);
+    void b.actor.look(this.pack, beaconSheet(true));
+    b.actor.glow = 40;
+    this.jingle('item');
+    this.progressed();
+    this.say(`La veilleuse se rallume ! Carte complétée : ${b.zone.name} (${litCount(this.save)}/${ZONES.length}).`);
+    return true;
   }
 
   /** Couleur du joueur dans l'arene des aimants. */
@@ -297,6 +340,7 @@ export class Game {
   private settle(x: number, y: number, dir: Dir): void {
     this.roam.clear();
     this.showRoamers();
+    if (!this.rideable) this.biking = false;
     for (let r = 0; r < 60; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !(this.world.open(x + dx, y + dy) || (this.canSurf && this.world.wet(x + dx, y + dy)))) continue;
       this.float(x + dx, y + dy, false);
@@ -316,7 +360,22 @@ export class Game {
   /** Position sur la carte exterieure, meme depuis un interieur. */
   outside(at: Position = this.save.pos): Position { return doorOf(at.map) ?? at; }
 
-  private followerChar(): string { return followerSheet(this.save.party[0]); }
+  private followerChar(): string { return this.biking ? '' : followerSheet(this.save.party[0]); }
+
+  /** Le velo ne roule qu'a ciel ouvert et dans les grottes. */
+  private get rideable(): boolean { const m = this.world.map; return !m.house && !m.room && !m.sea && !isPuzzle(m); }
+  get hasBike(): boolean { return this.save.bag.bicyclette > 0; }
+  /** Monte sur le velo ou en descend. */
+  pedal(on = !this.biking): void {
+    if (on === this.biking || (on && this.engaged)) return;
+    if (on && !this.hasBike) return this.say('Un vélo serait bien pratique ici. On en vend à la Métropole, paraît-il.');
+    if (on && (!this.rideable || this.riding)) return this.say(this.riding ? 'Pas de vélo sur l’eau !' : 'Ce n’est pas l’endroit pour faire du vélo.');
+    this.biking = on;
+    if (!on) { const [dx, dy] = DELTA[OPPOSITE[this.me.dir]], free = this.world.open(this.me.x + dx, this.me.y + dy) && this.world.level(this.me.x + dx, this.me.y + dy) === this.world.level(this.me.x, this.me.y); this.follower.place(this.me.x + (free ? dx : 0), this.me.y + (free ? dy : 0), this.me.dir); }
+    this.refreshFollower();
+    this.mesh.move(this.place());
+    this.emit();
+  }
 
   get canSurf(): boolean { return able(this.save, 'surf'); }
   /** Sur le dos d'un Pokemon : a la surface, ou au fond. */
@@ -329,8 +388,8 @@ export class Game {
 
   /** Accorde les deux planches a la situation : a pied avec son suiveur, ou sur sa monture. */
   refreshFollower(): void {
-    const look = CHARS[this.save.look], ride = this.riding;
-    void this.me.look(this.pack, this.fishing ? POSES[look].fish : ride ? POSES[look].ride : look);
+    const ride = this.riding;
+    this.clothe(this.me, this.outfit, this.fishing ? 'fish' : ride ? 'surf' : this.biking ? 'bike' : 'walk');
     this.me.lift = ride ? SADDLE : 0;
     const c = ride ? this.rideChar() : this.followerChar();
     if (c === this.shownFollower) return;
@@ -343,8 +402,8 @@ export class Game {
 
   private refreshNpcs(): void { for (const n of this.npcs) n.actor.hidden = !!n.def.when && !check(n.def.when, this.save); }
 
-  private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: CHARS[this.save.look], follower: this.followerChar() }; }
-  private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {}, ...this.up ? { up: true } : {} }; }
+  private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: this.outfit, follower: this.followerChar() }; }
+  private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {}, ...this.biking ? { bike: true } : {}, ...this.up ? { up: true } : {} }; }
 
   // --- Sauvegarde ---
 
@@ -400,8 +459,8 @@ export class Game {
 
   /** Tenue d'un autre joueur : a pied, sur sa monture ou en train de pecher. */
   private dress(r: Remote): void {
-    const { look, follower } = r.profile, ride = r.at?.ride, pose = POSES[look];
-    void r.actor.look(this.pack, r.at?.fish && pose ? pose.fish : ride && pose ? pose.ride : look);
+    const { look, follower } = r.profile, ride = r.at?.ride;
+    this.clothe(r.actor, look, r.at?.fish ? 'fish' : ride ? 'surf' : r.at?.bike ? 'bike' : 'walk');
     r.actor.pose = r.at?.fish ? 3 : null;
     r.actor.lift = ride ? SADDLE : 0;
     r.actor.afloat = r.trail.afloat = !!ride && !this.world.map.sea;
@@ -411,7 +470,7 @@ export class Game {
   private onPlace(id: string, at: Place): void {
     const r = this.remotes.get(id);
     if (!r) return;
-    const t = (at.run ? RUN : WALK) * 1.05, here = at.map === this.world.map.id, was = !r.actor.hidden;
+    const t = (at.bike ? BIKE : at.run ? RUN : WALK) * 1.05, here = at.map === this.world.map.id, was = !r.actor.hidden;
     r.actor.hidden = !here;
     r.trail.hidden = !here || !(at.ride || r.profile.follower);
     if (!here) { r.at = at; return; }
@@ -477,11 +536,22 @@ export class Game {
     return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)), water: rod ?? (this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
   }
 
+  /** Ce qui peut apparaitre la ou se tient le joueur, par milieu (Pokedex). */
+  habitat(): { way: Way; spot: Spot }[] {
+    const { world, save } = this, { x, y } = save.pos, now = Date.now(), map = world.map;
+    if (map.exits) return [];
+    const spot = { biome: world.biome(x, y), area: world.area(x, y), season: seasonAt(now), weather: this.weather(), night: world.outdoors && isNight(hourAt(now)) }, rod = hasRod(save);
+    if (map.sea) return [{ way: 'herbes', spot }];
+    const near = (f: (x: number, y: number) => boolean) => { for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) if (f(x + dx, y + dy)) return true; return false; };
+    const water = near((a, b) => world.terrain(a, b) === 'water'), lava = near((a, b) => world.terrain(a, b) === 'lava');
+    return [{ way: 'herbes', spot }, ...water ? [{ way: 'eau' as const, spot: { ...spot, water: 'surf' as const } }, ...rod ? [{ way: 'peche' as const, spot: { ...spot, water: rod } }] : []] : [], ...lava ? [{ way: 'lave' as const, spot: { ...spot, water: 'lave' as const } }] : []];
+  }
+
   /** Situation, pour choisir la musique. */
   moment(): Moment {
     const b = this.battle, { x, y } = this.save.pos;
     return {
-      map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, won: this.won,
+      map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, biking: this.biking, won: this.won,
       battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : isLeader(this.facing) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
@@ -616,6 +686,7 @@ export class Game {
       void this.cast(rod);
       return { text: '' };
     }
+    if (ITEMS[id]?.bike) { this.pedal(); return { text: '' }; }
     if (ITEMS[id]?.repel) this.lastRepel = id;
     const r = useItem(this.save, id, this.save.party.find(m => m.uid === uid), move, this.around());
     for (const p of r.prompts ?? []) this.prompts.push(p);
@@ -667,7 +738,8 @@ export class Game {
       if (dir) {
         e.preventDefault();
         if (!this.held.includes(dir)) this.held.push(dir);
-      } else if (!e.repeat && !(e.target instanceof HTMLButtonElement) && ['Enter', 'Space', 'KeyE'].includes(e.code)) {
+      } else if (!e.repeat && e.code === 'KeyB') { if (!this.battle && !this.engaged) this.pedal(); }
+      else if (!e.repeat && !(e.target instanceof HTMLButtonElement) && ['Enter', 'Space', 'KeyE'].includes(e.code)) {
         e.preventDefault();
         this.interact();
       }
@@ -688,7 +760,7 @@ export class Game {
     if (this.dirty && this.sinceSave > AUTOSAVE) this.persist().catch(() => undefined);
     const dir = this.held.at(-1);
     if (this.me.moving || this.engaged) return;
-    const people = (nx: number, ny: number) => this.npcs.some(n => !n.actor.hidden && n.actor.x === nx && n.actor.y === ny);
+    const people = (nx: number, ny: number) => this.npcs.some(n => !n.actor.hidden && n.actor.x === nx && n.actor.y === ny) || this.beacons.some(b => b.zone.x === nx && b.zone.y === ny);
     const busy = (nx: number, ny: number) => people(nx, ny) || !!this.roam.at(nx, ny);
     if (this.wander(dt, people)) return;
     if (this.leap) {
@@ -705,6 +777,7 @@ export class Game {
     if (this.arrived) {
       this.arrived = false;
       this.wanderers();
+      this.explore();
       const rate = this.up ? 0 : this.world.terrain(this.me.x, this.me.y) === 'tall' ? RATE : this.world.wet(this.me.x, this.me.y) ? WATER_RATE : this.world.map.wild ?? 0;
       if (rate && Math.random() < rate) return this.meetWild();
     }
@@ -751,7 +824,7 @@ export class Game {
       this.scene.gusts();
     }
     if (step.changed) { this.scene.refresh(); this.scene.gusts(); }
-    const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : step.kind === 'fall' ? FALL : step.kind === 'climb' ? CLIMB : this.running && !rock ? RUN : this.riding ? SURF : WALK;
+    const t = step.kind === 'jump' ? JUMP : step.kind === 'fly' ? FLY : step.kind === 'fall' ? FALL : step.kind === 'climb' ? CLIMB : rock ? WALK : this.riding ? this.running ? RUN : SURF : this.biking ? BIKE : this.running ? RUN : WALK;
     this.go(step.x, step.y, dir, t);
     if (step.warp) this.leap = step.warp;
     if (this.world.map.screens && this.puzzle.run.n === 3 && !step.changed) this.say('Tu as pris ton élan : fonce !');
@@ -808,6 +881,7 @@ export class Game {
   private go(nx: number, ny: number, dir: Dir, t: number): void {
     const { x, y } = this.me, before = this.world.area(x, y), rode = this.riding;
     this.float(nx, ny, this.afloat);
+    if (this.riding) this.biking = false;
     // Le suiveur prend la place que le joueur quitte.
     this.follower.up = this.up;
     this.up = this.me.up = this.world.raised(nx, ny, x, y, this.up);
@@ -816,12 +890,26 @@ export class Game {
     else if (rode || this.riding) this.follower.place(nx, ny, dir);
     else this.follower.walk(x, y, toward(this.follower, this.me), t);
     if (rode !== this.riding) this.refreshFollower();
-    this.me.walk(nx, ny, dir, t, this.running && t !== FLY);
+    this.me.walk(nx, ny, dir, t, this.running && t !== FLY && !this.biking);
     this.save.pos = { map: this.world.map.id, x: this.me.x, y: this.me.y, dir };
     this.dirty = this.arrived = true;
     this.mesh.move(this.place());
     const zone = this.world.area(this.me.x, this.me.y);
     if (zone !== before) this.say(zone);
+  }
+
+  // --- Vol ---
+
+  /** Pourquoi on ne peut pas voler d'ici, ou null. */
+  get grounded(): string | null {
+    return !able(this.save, 'fly') ? `Avec ${itemName('cs02')}, tu pourrais rejoindre d’un coup les lieux que tu connais.` : this.engaged ? 'Pas maintenant.' : this.world.map.id !== START_MAP ? 'Il faut être à ciel ouvert pour s’envoler.' : null;
+  }
+  flyTo(stop: Stop): void {
+    const why = this.grounded, to = why ? null : landing(this.world, stop, this.save.badges.length);
+    if (!to) return this.say(why ?? 'Impossible de se poser là-bas.');
+    const bird = this.save.party.find(m => m.moves.some(v => v.id === 'fly')) ?? this.save.party.find(m => learnable(m.species).has('fly'));
+    this.biking = false;
+    void this.travel(to).then(() => this.say(`${bird ? monName(bird) : `Un ${speciesName('staraptor')} prêté`} te dépose : ${stop.name}.`));
   }
 
   // --- Eau ---
@@ -868,6 +956,7 @@ export class Game {
     /** Attend, sauf si le joueur ferre avant. */
     const pull = (s: number) => new Promise<boolean>(ok => { const id = setTimeout(() => { this.hook = null; ok(false); }, s * 1000); this.hook = () => { clearTimeout(id); this.hook = null; ok(true); }; });
     this.held = [];
+    this.pedal(false);
     this.busy = this.fishing = true;
     this.me.pose = 0;
     this.refreshFollower();
@@ -955,6 +1044,9 @@ export class Game {
     const far = (this.world.map.room || this.world.map.house) && !this.world.open(x, y) ? DELTA[this.me.dir] : [0, 0];
     const npc = this.npcs.find(n => !n.actor.hidden && ((n.actor.x === x && n.actor.y === y) || (n.actor.x === x + far[0] && n.actor.y === y + far[1])));
     if (npc) return void this.talk(npc.def, npc.actor);
+    const beacon = this.beacons.find(b => b.zone.x === x && b.zone.y === y);
+    if (beacon) return void this.perform([{ say: 'Une veilleuse des anciens d’Isotopia. Sa flamme réagit à la présence des voyageurs.' }, { say: `${beacon.zone.name} : la région est maintenant sur ta carte.` }]);
+    if (this.world.map.pcs?.some(p => p.x === x && p.y === y)) { this.say('Le PC s’allume. Tes boîtes sont ouvertes.'); return this.onOpen('box'); }
     const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
     if (other) { this.meeting = other[0]; this.emit(); return; }
     const thing = this.world.map.house && this.world.propAt(x, y), look = thing && (thing.script ?? KINDS[thing.model].say?.map(say => ({ say })));

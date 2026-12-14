@@ -5,13 +5,15 @@ export type Foe = 'wild' | 'trainer' | 'leader' | 'duel';
 export interface MusicTable {
   title: string; default: string; places: Record<string, string>; interiors: Record<string, string>;
   battle: Record<Foe, string>; victory: Record<Foe, string>; spotted: Record<string, string>;
-  evolution: string; trade: string; surf: string; jingles: Record<Jingle, string>;
+  evolution: string; trade: string; surf: string; lava: string; bike: string; jingles: Record<Jingle, string>;
 }
 export interface Moment {
   map: string; area: string; night: boolean;
   battle: Foe | null; won: boolean;
   /** Sur le dos d'un Pokemon, a la surface. */
   surfing: boolean;
+  /** Sur la lave. A velo. */
+  lava?: boolean; biking?: boolean;
   /** Classe du dresseur qui approche. */
   facing: string | null;
   evolving: boolean; trading: boolean;
@@ -22,7 +24,8 @@ export const variant = (id: string, night: boolean): string => id.replace('*', n
 /** Morceau du lieu, ou null dans une zone sans nom : on garde alors le precedent. */
 export function placeTrack(t: MusicTable, m: Moment): string | null {
   const id = t.interiors[m.map.split(/[@-]/)[0]] ?? t.places[m.area];
-  if (m.surfing && !t.interiors[m.map.split(/[@-]/)[0]]) return t.surf;
+  if (m.surfing && !t.interiors[m.map.split(/[@-]/)[0]]) return m.lava ? t.lava : t.surf;
+  if (m.biking) return t.bike;
   return id ? variant(id, m.night) : null;
 }
 
@@ -37,6 +40,6 @@ export function eventTrack(t: MusicTable, m: Moment): string | null {
 
 /** Tous les morceaux a mettre dans le pack. */
 export function allTracks(t: MusicTable): string[] {
-  const list = [t.title, t.default, t.evolution, t.trade, t.surf, ...[t.places, t.interiors, t.battle, t.victory, t.spotted, t.jingles].flatMap(g => Object.values(g))];
+  const list = [t.title, t.default, t.evolution, t.trade, t.surf, t.lava, t.bike, ...[t.places, t.interiors, t.battle, t.victory, t.spotted, t.jingles].flatMap(g => Object.values(g))];
   return [...new Set(list.flatMap(id => [variant(id, false), variant(id, true)]))].sort();
 }

@@ -1,0 +1,18 @@
+{
+  "pt-m": { "name": "Platine, garçon", "walk": "pl90", "bike": "pl92", "surf": "pl159", "fish": "pl166",
+    "colors": { "tete": ["Béret et écharpe", "#de6b7b"], "tenue": ["Tenue et cheveux", "#39638c"], "sac": ["Sac et bordures", "#cecede"], "detail": ["Motif du sac", "#5a84e7"], "peau": ["Peau", "#ffd6bd"] } },
+  "pt-f": { "name": "Platine, fille", "walk": "pl91", "bike": "pl93", "surf": "pl160", "fish": "pl167",
+    "colors": { "tete": ["Bonnet et manteau", "#efefff"], "tenue": ["Cheveux et gilet", "#39638c"], "echarpe": ["Écharpe", "#c63939"], "detail": ["Jupe et bottes", "#ef94c6"], "peau": ["Peau", "#ffd6bd"] } },
+  "hero": { "name": "Platine, garçon en été", "walk": "pl417", "bike": "pl92", "surf": "pl159", "fish": "pl166",
+    "colors": { "tete": ["Casquette et haut", "#f76b4a"], "tenue": ["Tenue et cheveux", "#4a6363"], "sac": ["Sac", "#ffde5a"], "detail": ["Pantalon", "#638cd6"], "peau": ["Peau", "#ffd6bd"] } },
+  "heroine": { "name": "Platine, fille en été", "walk": "pl418", "bike": "pl93", "surf": "pl160", "fish": "pl167",
+    "colors": { "tete": ["Bonnet", "#efefff"], "tenue": ["Cheveux", "#39638c"], "echarpe": ["Haut", "#c63939"], "sac": ["Sac", "#ffde5a"], "detail": ["Jupe", "#ef94c6"], "peau": ["Peau", "#ffd6bd"] } },
+  "ss-m": { "name": "SoulSilver, garçon", "walk": "ss69", "bike": "ss71", "surf": "ss73", "fish": "ss79",
+    "colors": { "tete": ["Bande de la casquette", "#ffb521"], "tenue": ["Casquette et cheveux", "#4a6363"], "haut": ["Veste", "#c63939"], "sac": ["Sac", "#bdb5d6"], "peau": ["Peau", "#ffd6bd"] } },
+  "ss-f": { "name": "SoulSilver, fille", "walk": "ss70", "bike": "ss72", "surf": "ss74", "fish": "ss80",
+    "colors": { "tete": ["Chapeau", "#efefff"], "cheveux": ["Cheveux", "#7b4242"], "haut": ["Ruban et haut", "#ff6b63"], "tenue": ["Salopette", "#39638c"], "sac": ["Sac", "#ffde5a"], "peau": ["Peau", "#ffd6bd"] } },
+  "bw-m": { "name": "Blanche, garçon", "walk": "bl6", "bike": "bl7", "surf": "bl8", "fish": "bl156",
+    "colors": { "tete": ["Casquette", "#ef6b6b"], "sac": ["Casquette, blanc", "#ffffff"], "cheveux": ["Cheveux", "#634231"], "haut": ["Veste", "#427bc6"], "tenue": ["Pantalon", "#5a5a84"], "peau": ["Peau", "#ffd6bd"] } },
+  "bw-f": { "name": "Blanche, fille", "walk": "bl9", "bike": "bl10", "surf": "bl11", "fish": "bl157",
+    "colors": { "tete": ["Visière et sac", "#ef5a9c"], "sac": ["Casquette et haut", "#ffffff"], "cheveux": ["Cheveux", "#634239"], "tenue": ["Short", "#427bc6"], "peau": ["Peau", "#ffd6bd"] } }
+}

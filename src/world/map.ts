@@ -101,6 +101,8 @@ export interface GameMap {
   currents?: { x: number; y: number; w: number; h: number; badges: number }[];
   /** Eaux profondes : on plonge vers le rectangle du meme nom, sur une autre map. */
   dives?: Dive[];
+  /** Cases des PC, ou l'on range ses Pokemon. */
+  pcs?: Spot[];
   /** Fonds marins : tout s'y fait sur le dos d'un Pokemon. */
   sea?: boolean;
 }

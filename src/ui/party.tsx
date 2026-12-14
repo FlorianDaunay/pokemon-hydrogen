@@ -1,5 +1,5 @@
 /** Equipe, boites et fiche d'un Pokemon. */
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { take } from '../game/bag.ts';
 import type { Game } from '../game/game.ts';
 import { expRatio } from '../game/growth.ts';
@@ -58,8 +58,9 @@ function Sheet({ game, pack, m, inBox, onGone }: { game: Game; pack: Pack; m: Mo
     </div></div>;
 }
 
-export function PartyPanel({ game, pack }: { game: Game; pack: Pack }) {
-  const { save } = game, [open, setOpen] = useState<string | null>(null), [box, setBox] = useState(false);
+export function PartyPanel({ game, pack, boxes = false }: { game: Game; pack: Pack; /** Ouvre directement les boites (PC). */ boxes?: boolean }) {
+  const { save } = game, [open, setOpen] = useState<string | null>(null), [box, setBox] = useState(boxes);
+  useEffect(() => setBox(boxes), [boxes]);
   const list = box ? save.box : save.party, shown = list.find(m => m.uid === open) ?? (box ? null : list[0]);
   return <><div class="tabs" role="group" aria-label="Rangement"><button aria-pressed={!box} onClick={() => setBox(false)}><Icon name="ball" size={18} />Avec toi {save.party.length}/6</button><button aria-pressed={box} onClick={() => setBox(true)}><Icon name="box" size={18} />Boîte {save.box.length}</button>
       <span class="count" title="Pokédex : attrapés et vus"><Icon name="dex" size={18} />{Object.values(save.dex).filter(x => x === 2).length} attrapés, {Object.keys(save.dex).length} vus</span></div>

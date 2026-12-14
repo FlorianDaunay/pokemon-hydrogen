@@ -127,9 +127,19 @@ function outsiders(add: (key: string, b: Buffer, palette: number) => void): void
     known.add(img);
     add(`ss${i}`, b, 0);
   });
+  // Monture des heros de SoulSilver : quatre images seulement, ecartees par le filtre ci-dessus.
+  for (const i of [73, 74]) add(`ss${i}`, ss.narc('a/0/8/1')[i], 0);
   const people = wh.narc('a/0/4/9');
-  for (const i of WHITE) add(`bl${i}`, people[i], 0);
+  for (const i of [...WHITE, ...HEROES]) add(`bl${i}`, people[i], 0);
 }
+
+/** Protagonistes de Blanche : marche et course, velo, surf, peche. */
+const HEROES = [6, 7, 8, 9, 10, 11, 156, 157];
+const STRIDE = (at: number) => [0, 3, 6, 9].flatMap(d => [at + d, at + d + 1, at + d, at + d + 2]);
+const HERO_POSES: Record<number, number[]> = {
+  6: [...STRIDE(0), ...STRIDE(12)], 9: [...STRIDE(0), ...STRIDE(12)], 7: STRIDE(0), 10: STRIDE(0),
+  156: [0, 9, 10, 11, 1, 2, 3, 4, 5, 6, 7, 8, -5, -6, -7, -8], 157: [0, 9, 10, 11, 1, 2, 3, 4, 5, 6, 7, 8, -5, -6, -7, -8],
+};
 
 /** Poses de Blanche. A 7 images, la droite est le miroir de la gauche, comme un pas sur deux de face et de dos. Negatif : miroir. */
 const POSES: Record<number, number[]> = {
@@ -141,11 +151,13 @@ function characters(): void {
   const index: Record<string, { name: string; w: number; h: number; frames: number }> = {};
   const add = (key: string, b: Buffer, palette: number) => {
     if (b.toString('latin1', 0, 4) !== 'BTX0') return;
-    const set = readTextures(b), raw = strip(set, palette), n = set.textures.length, w = raw.w / n, poses = key.startsWith('bl') ? POSES[n === 9 ? 7 : n] : null;
-    if (key.startsWith('bl') && !poses) throw new Error(`Personnage ${key} : ${n} poses`);
+    const set = readTextures(b), raw = strip(set, palette), n = set.textures.length, w = raw.w / n, hero = key.startsWith('bl') && HEROES.includes(+key.slice(2)), poses = hero ? HERO_POSES[+key.slice(2)] ?? null : key.startsWith('bl') ? POSES[n === 9 ? 7 : n] : null;
+    if (key.startsWith('bl') && !poses && !hero) throw new Error(`Personnage ${key} : ${n} poses`);
     let img = raw;
     if (poses) {
       img = new Image(w * poses.length, raw.h);
+      // Les images de peche font 64 de haut : on retire le vide sous les pieds.
+      if (raw.h === 64) img = new Image(w * poses.length, 51);
       poses.forEach((p, i) => { const one = new Image(w, raw.h); one.blit(raw, -Math.abs(p) * w, 0); img.blit(p < 0 ? flip(one) : one, i * w, 0); });
     }
     files.set(`char/${key}.png`, img.png());
@@ -251,6 +263,8 @@ function music(): void {
     files.set(`son/${id}.json`, Buffer.from(JSON.stringify({ ...s, gain: Math.round(0.1 / Math.sqrt(sum / n) * 100) / 100 })));
   }
   bytes.forEach((b, i) => files.set(`son/onde/${i}`, b));
+  // Tous les morceaux que l'editeur peut proposer.
+  files.set('data/songs.json', Buffer.from(JSON.stringify(Object.entries(sources).flatMap(([g, s]) => s.songs.map(n => `${g}.${n}`)))));
 }
 
 function names(): void {

@@ -70,7 +70,7 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
     <div class="list">{list.map(id => <article class="item" key={id} data-open={open === id}>
       <button class="line" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)}>{line(id, save.bag[id])}</button>
       {open === id && <div class="more"><p>{itemDescription(id)}</p><div class="row">
-        {usable(id) && <button class="primary" onClick={() => { const i = ITEMS[id]; if (i.repel || i.allParty || i.rod) { const { text } = game.use(id); if (text) game.say(text); } else setItem({ id, use: true }); }}>Utiliser</button>}
+        {usable(id) && <button class="primary" onClick={() => { const i = ITEMS[id]; if (i.repel || i.allParty || i.rod || i.bike) { const { text } = game.use(id); if (text) game.say(text); } else setItem({ id, use: true }); }}>Utiliser</button>}
         {holdable(id) && <button onClick={() => setItem({ id, use: false })}><Icon name="hand" size={18} />Donner</button>}</div></div>}</article>)}</div></>;
 }
 

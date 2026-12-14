@@ -38,7 +38,9 @@ export interface Save {
   version: number;
   playerId: string;
   name: string;
-  look: 'hero' | 'heroine';
+  /** Modele de protagoniste (content/protagonists.json) et couleurs choisies, par zone. */
+  look: string;
+  colors: Record<string, string>;
   createdAt: number;
   updatedAt: number;
   playSeconds: number;

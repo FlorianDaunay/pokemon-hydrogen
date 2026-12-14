@@ -151,7 +151,7 @@ try {
   // 5. Partie : creee dans l'editeur, importee dans le jeu.
   await tab('Partie');
   await page.getByLabel('Nom du joueur').fill('Léa');
-  await page.getByRole('button', { name: 'Héroïne' }).click();
+  await page.getByRole('button', { name: 'Platine, fille en été' }).click();
   await page.getByLabel('Argent').fill('12345');
   const sheet = page.locator('.moncard');
   await sheet.getByLabel('Espèce').fill('Carchacrok');

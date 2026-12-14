@@ -556,5 +556,27 @@
    {"species":"dratini","rate":5,"rod":3}
   ] }
   },
+  "places": {} },
+ "lave": { "biomes": {
+  "volcan": { "levels": [17,23], "mons": [
+   {"species":"slugma","rate":30},
+   {"species":"torkoal","rate":14},
+   {"species":"magby","rate":12},
+   {"species":"numel","rate":12},
+   {"species":"litwick","rate":10,"time":"nuit"},
+   {"species":"heatmor","rate":8},
+   {"species":"houndour","rate":8,"time":"nuit"},
+   {"species":"darumaka","rate":8},
+   {"species":"larvesta","rate":2,"weathers":["cendres","orage"]}
+  ] },
+  "magma": { "levels": [18,24], "mons": [
+   {"species":"slugma","rate":32},
+   {"species":"magmar","rate":14},
+   {"species":"torkoal","rate":16},
+   {"species":"heatmor","rate":12},
+   {"species":"litwick","rate":12},
+   {"species":"larvesta","rate":3}
+  ] }
+  },
   "places": {} }
 }

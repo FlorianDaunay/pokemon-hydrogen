@@ -13,7 +13,7 @@ const NONE: UseResult = { text: "Cela n'aurait aucun effet." };
 export const price = (id: string) => ITEMS[id]?.price || (dex.items.get(id).isBerry ? 80 : dex.items.get(id).exists ? 2000 : 0);
 export const stock = (badges: number) => (shopJson as { badges: number; items: string[] }[]).filter(s => s.badges <= badges).flatMap(s => s.items);
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
-export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone || i.rod || i.teach); };
+export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone || i.rod || i.teach || i.bike); };
 
 export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'cles';
 /** Poche du sac ou se range un objet. */
@@ -23,7 +23,7 @@ export function pocket(id: string): Pocket {
   if (i.ball) return 'balls';
   if (i.heal || i.cure || i.revive || i.pp) return 'soins';
   if (i.boost || i.focus) return 'combat';
-  if (i.rod || i.teach) return 'cles';
+  if (i.rod || i.teach || i.bike || i.key) return 'cles';
   return i.held ? 'tenus' : i.sell ? 'tresors' : 'outils';
 }
 
@@ -34,7 +34,7 @@ export const hasRod = (s: Save): number => Math.max(0, ...Object.keys(s.bag).fil
 export const repels = (s: Save, last = ''): string[] => Object.keys(ITEMS).filter(id => ITEMS[id].repel && s.bag[id] > 0)
   .sort((a, b) => Number(b === last) - Number(a === last) || ITEMS[a].repel! - ITEMS[b].repel!);
 
-const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06' };
+const CS = { surf: 'cs03', waterfall: 'cs05', dive: 'cs06', fly: 'cs02' };
 export type Skill = keyof typeof CS;
 /** Sait surfer, remonter une cascade ou plonger : grace a la CS, ou a un Pokemon de l'equipe qui connait l'attaque. */
 export const able = (s: Save, move: Skill): boolean => s.bag[CS[move]] > 0 || s.flags[`sait.${move}`] > 0 || s.party.some(m => m.moves.some(v => v.id === move));

@@ -1,181 +1,35 @@
-import type { ComponentChildren } from 'preact';
 import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
-import { Music } from '../audio/music.ts';
 import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../game/champions.ts';
-import { CHARS, Game, QUESTS, START_MAP, STARTERS, TRAINERS } from '../game/game.ts';
-import { MAPS, openMap } from '../game/places.ts';
-import { createMon } from '../game/mons.ts';
+import { Game, QUESTS, TRAINERS } from '../game/game.ts';
 import { check } from '../game/quests.ts';
 import type { Condition, Mon, Quest, Save } from '../game/types.ts';
 import { isLocked } from '../net/trade.ts';
-import { parseSave, SAVE_VERSION } from '../save/schema.ts';
-import type { Backup, LoadResult, Store } from '../save/store.ts';
+import type { Store } from '../save/store.ts';
 import { CLIMATE, force, hourAt, phase, SEASON_NAMES, seasonAt, weatherAt, type Season, type Weather } from '../world/climate.ts';
-import { Pack } from '../world/assets.ts';
+import type { Pack } from '../world/assets.ts';
 import { BagPanel, Money, PromptView, ShopView } from './bag.tsx';
 import { BattleView } from './battle.tsx';
 import { Icon, MonIcon, ItemIcon, Sex, Types, type IconName } from './icons.tsx';
+import { DexPanel } from './dex.tsx';
+import { date, exportSave, music, Person, playTime, Sprite, Volume } from './kit.tsx';
 import { MapPanel } from './map.tsx';
 import { MonImage } from './mon.tsx';
 import { Pad, useTouch } from './pad.tsx';
 import { PartyPanel, PartyStrip } from './party.tsx';
-import { loadNames, monName, speciesName } from './names.ts';
+import { monName } from './names.ts';
+import { Title } from './title.tsx';
 
 const room = () => new URLSearchParams(location.hash.slice(1)).get('salon') || 'hydrogen';
-const music = new Music();
 if (import.meta.env.DEV) Object.assign(window, { music, climate: force, champions: forced });
-const date = (t: number) => new Date(t).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-const playTime = (s: number) => `${Math.floor(s / 3600)} h ${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
-
-export function exportSave(save: Save): void {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(save, null, 1)], { type: 'application/json' }));
-  a.download = `hydrogen-${save.name}-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-}
-
-function FileButton({ accept, onFile, children, icon }: { accept: string; icon: IconName; onFile: (f: File) => void; children: ComponentChildren }) {
-  const input = useRef<HTMLInputElement>(null);
-  return <>
-    <button onClick={() => input.current?.click()}><Icon name={icon} />{children}</button>
-    <input ref={input} type="file" accept={accept} hidden onChange={e => {
-      const f = e.currentTarget.files?.[0];
-      if (f) onFile(f);
-      e.currentTarget.value = '';
-    }} />
-  </>;
-}
-
-async function findPack(store: Store): Promise<Pack | null> {
-  if (import.meta.env.DEV) {
-    const r = await fetch('/__pack');
-    if (r.ok) return Pack.from(await r.arrayBuffer());
-  }
-  const data = await store.getFile('pack');
-  return data ? Pack.from(data) : null;
-}
-
 export function App({ store }: { store: Store }) {
-  const [pack, setPack] = useState<Pack | null>();
-  const [loaded, setLoaded] = useState<LoadResult>();
-  const [playing, setPlaying] = useState<Save | null>(null);
-  const [creating, setCreating] = useState(false);
-  const [error, setError] = useState('');
-  const [backups, setBackups] = useState<Backup[] | null>(null);
-
-  const usePack = (p: Pack | null) => { if (p) loadNames(p); music.pack = p; setPack(p); };
-  useEffect(() => { if (pack && !playing) music.title(); }, [pack, playing]);
-  useEffect(() => {
-    findPack(store).then(usePack).catch(e => { setError(String(e.message)); setPack(null); });
-    store.load().then(r => {
-      // « Jouer ici » dans l'editeur, ou rechargement apres une modification.
-      const url = new URL(location.href), at = import.meta.env.DEV ? url.searchParams.get('ici')?.split(',') : undefined;
-      if (at) { url.searchParams.delete('ici'); history.replaceState(null, '', url); }
-      if (at && r.save && openMap(at[0])) {
-        r.save.pos = { map: at[0], x: Number(at[1]), y: Number(at[2]), dir: 'down' };
-        setPlaying(r.save);
-      }
-      setLoaded(r);
-    }, e => setError(String(e.message)));
-  }, []);
-  if (pack === undefined || (!loaded && !error)) return <main class="title"><p>Chargement...</p></main>;
-  if (playing && pack) return <Play save={playing} store={store} pack={pack} />;
-
-  const importPack = async (f: File) => {
-    try {
-      const data = await f.arrayBuffer(), p = await Pack.from(data);
-      await store.putFile('pack', data);
-      setError('');
-      usePack(p);
-    } catch { setError("Ce fichier n'est pas un pack de graphismes valide."); }
-  };
-  const take = async (s: Save) => { await store.replace(s); setPlaying(s); };
-  const importSave = async (f: File) => {
-    try {
-      const s = parseSave(JSON.parse(await f.text()));
-      if (!loaded?.save || confirm(`Charger la partie de ${s.name} ? La partie actuelle sera gardée dans les copies de secours.`)) await take(s);
-    } catch (e) { setError(e instanceof SyntaxError ? "Ce fichier n'est pas une sauvegarde." : (e as Error).message); }
-  };
-
-  return <main class="title">
-    <h1><small>Pokémon</small>Hydrogen</h1>
-    {error && <p class="error" role="alert">{error}</p>}
-    {loaded && loaded.errors.length > 0 && <p class="error" role="alert">
-      {loaded.save ? `La dernière sauvegarde était illisible. Copie du ${date(loaded.save.updatedAt)} récupérée.` : 'Les sauvegardes sont illisibles. Rien n’a été effacé.'}
-    </p>}
-    {!pack || pack.outdated ? <section>
-      <p>{pack ? 'Le jeu a été mis à jour : choisis le nouveau fichier' : 'Première visite : choisis le fichier'} de graphismes <b>hydrogen.pack</b> qu'on t'a envoyé. Il restera dans ce navigateur, et ta partie est intacte.</p>
-      <FileButton icon="upload" accept=".pack" onFile={importPack}>Choisir hydrogen.pack</FileButton>
-    </section> : creating ? <Create pack={pack} onCancel={() => setCreating(false)} onDone={s => { take(s).catch(e => setError(e.message)); }} />
-      : backups ? <section>
-        <h2>Copies de secours</h2>
-        <ul class="backups">{backups.map(b => <li key={b.key}>
-          <span>{b.save.name}, {date(b.at)}, {b.save.badges.length} badge(s), {playTime(b.save.playSeconds)}</span>
-          <button onClick={() => { if (confirm('Reprendre cette copie ? La partie actuelle sera gardée.')) take(b.save).catch(e => setError(e.message)); }}>Reprendre</button>
-        </li>)}</ul>
-        <button class="quiet" onClick={() => setBackups(null)}><Icon name="back" size={18} />Retour</button>
-      </section> : <section class="menu">
-        {loaded?.save && <button class="primary" onClick={() => setPlaying(loaded.save)}>
-          <Icon name="play" /><span>Continuer<small>{loaded.save.name}, {loaded.save.badges.length} badge(s), {playTime(loaded.save.playSeconds)}</small>{pack && <span class="team">{loaded.save.party.map(m => <MonIcon key={m.uid} pack={pack} species={m.species} size={40} />)}</span>}</span></button>}
-        <button onClick={() => setCreating(true)}><Icon name="plus" />Nouvelle partie</button>
-        <FileButton icon="upload" accept=".json,application/json" onFile={importSave}>Importer une sauvegarde</FileButton>
-        {loaded?.save && <button class="quiet" onClick={() => { void store.backups().then(setBackups); }}><Icon name="history" />Copies de secours</button>}
-      </section>}
-    {pack && <Volume />}
-  </main>;
+  const [playing, setPlaying] = useState<{ save: Save; pack: Pack } | null>(null);
+  return playing ? <Play {...playing} store={store} /> : <Title store={store} onPlay={(save, pack) => setPlaying({ save, pack })} />;
 }
 
-/** Volume de la musique, garde dans ce navigateur. */
-function Volume() {
-  const [v, set] = useState(music.volume);
-  return <label class="volume"><Icon name="music" />Musique<input type="range" min={0} max={1} step={0.05} value={v} onInput={e => set(music.volume = Number(e.currentTarget.value))}
-    onChange={e => e.currentTarget.blur() /* rend le clavier au jeu */} /><span>{v ? `${Math.round(v * 100)} %` : 'coupée'}</span></label>;
-}
+type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save';
+const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'] };
 
-/** Une pose d'une planche de personnage. */
-function Sprite({ pack, char, frame, scale }: { pack: Pack; char: string; frame: number; scale: number }) {
-  const i = pack.chars[char];
-  return <span class="sprite" style={{
-    width: `${i.w * scale}px`, height: `${i.h * scale}px`, backgroundImage: `url(${pack.url(`char/${char}.png`)})`,
-    backgroundSize: `${i.w * i.frames * scale}px`, backgroundPositionX: `${-frame * i.w * scale}px`,
-  }} />;
-}
-
-function Create({ pack, onDone, onCancel }: { pack: Pack; onDone: (s: Save) => void; onCancel: () => void }) {
-  const [name, setName] = useState(''), [look, setLook] = useState<Save['look']>('hero');
-  const [starter, setStarter] = useState(0), [spawn, setSpawn] = useState(0);
-  const spawns = MAPS[START_MAP].spawns;
-  const submit = (e: Event) => {
-    e.preventDefault();
-    const s = spawns[spawn], now = Date.now(), playerId = crypto.randomUUID(), n = name.trim();
-    if (!n) return;
-    onDone({
-      version: SAVE_VERSION, playerId, name: n, look, createdAt: now, updatedAt: now, playSeconds: 0,
-      pos: { map: START_MAP, x: s.x, y: s.y, dir: s.dir },
-      party: [createMon({ species: STARTERS[starter], level: 5 }, { id: playerId, name: n })],
-      box: [], bag: { potion: 3, pokeball: 5 }, money: 3000, badges: [], flags: {}, quests: {}, trades: { pending: [], done: [] },
-      dex: { [STARTERS[starter]]: 2 }, home: { map: START_MAP, x: s.x, y: s.y, dir: s.dir },
-    });
-  };
-  return <form class="create" onSubmit={submit}>
-    <label>Ton nom<input value={name} onInput={e => setName(e.currentTarget.value)} maxLength={12} required autofocus /></label>
-    <fieldset><legend>Apparence</legend>{(['hero', 'heroine'] as const).map(l => <label class="pick" key={l}>
-      <input type="radio" name="look" aria-label={l === 'hero' ? 'Héros' : 'Héroïne'} checked={look === l} onChange={() => setLook(l)} />
-      <Sprite pack={pack} char={CHARS[l]} frame={4} scale={3} /></label>)}</fieldset>
-    <fieldset><legend>Premier Pokémon</legend>{STARTERS.map((s, i) => <label class="pick" key={s}>
-      <input type="radio" name="starter" checked={starter === i} onChange={() => setStarter(i)} />
-      <MonImage pack={pack} mon={{ species: s, shiny: false, gender: 'M' }} size={96} /><b>{speciesName(s)}</b><Types species={s} small /></label>)}</fieldset>
-    <fieldset><legend>Point de départ</legend>{spawns.map((s, i) => <label class="pick text" key={s.id}>
-      <input type="radio" name="spawn" checked={spawn === i} onChange={() => setSpawn(i)} /><b><Icon name="pin" size={18} />{s.name}</b>{s.description}</label>)}</fieldset>
-    <div class="row"><button class="primary" type="submit">Commencer l'aventure</button><button type="button" class="quiet" onClick={onCancel}>Retour</button></div>
-  </form>;
-}
-
-type Panel = 'map' | 'party' | 'bag' | 'quests' | 'players' | 'options' | 'save';
-const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'] };
-
-const CONTROLS = [['Flèches ou ZQSD', 'Marcher'], ['Maj', 'Courir'], ['Espace ou E', 'Parler, ramasser, surfer, pêcher'], ['Échap', 'Ouvrir ou fermer le menu']];
+const CONTROLS = [['Flèches ou ZQSD', 'Marcher'], ['Maj', 'Courir'], ['Espace ou E', 'Parler, ramasser, surfer, pêcher'], ['B', 'Monter à vélo ou en descendre'], ['Échap', 'Ouvrir ou fermer le menu']];
 function Options() { return <><Volume /><h3>Touches</h3><dl class="keys">{CONTROLS.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl></>; }
 
 /** Les options restent accessibles en plein combat, par-dessus. */
@@ -209,20 +63,22 @@ function Choices({ game, pack }: { game: Game; pack: Pack }) {
 
 function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState('');
+  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false);
   const [, refresh] = useReducer((n: number, _: void) => n + 1, 0), touch = useTouch();
   useEffect(() => {
     const g = new Game(canvas.current!, save, store, pack, room());
     const off = g.subscribe(() => { refresh(); music.follow(g.moment()); });
+    g.onOpen = () => { setBoxes(true); setPanel('party'); };
     g.jingle = name => music.jingle(name);
     g.start().then(() => { setGame(g); music.follow(g.moment()); }, e => setError(String(e.message)));
     if (import.meta.env.DEV) (window as unknown as { game: Game }).game = g;
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) setPanel(p => p ? null : 'party'); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };
     addEventListener('keydown', key);
     return () => { off(); g.stop(); removeEventListener('keydown', key); };
   }, []);
   const tab = (id: Panel, label: string) => <button class={`nav-${id}`} aria-pressed={panel === id} aria-label={label} title={label} onClick={e => {
     e.currentTarget.blur(); // rend le clavier au jeu
+    setBoxes(false);
     setPanel(panel === id ? null : id);
   }}><Icon name={PANELS[id][1]} size={26} /><small>{PANELS[id][0]}</small>{id === 'players' && !!game?.remotes.size && <i class="pin">{game.remotes.size}</i>}</button>;
   return <div class="play" data-touch={touch}>
@@ -231,13 +87,14 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     {game && <>
       <Labels game={game} />
       {!game.battle && <><Almanac game={game} /><PartyStrip game={game} pack={pack} onOpen={() => setPanel(p => p === 'party' ? null : 'party')} /></>}
-      {!game.battle && <nav>{tab('map', 'Carte')}{tab('party', 'Équipe')}{tab('bag', 'Sac')}{tab('quests', 'Quêtes')}{tab('players', game.remotes.size ? `Joueurs (${game.remotes.size})` : 'Joueurs')}{tab('options', 'Options')}{tab('save', 'Sauvegarde')}</nav>}
+      {!game.battle && <nav>{tab('map', 'Carte')}{tab('party', 'Équipe')}{tab('bag', 'Sac')}{tab('dex', 'Pokédex')}{tab('quests', 'Quêtes')}{tab('players', game.remotes.size ? `Joueurs (${game.remotes.size})` : 'Joueurs')}{tab('options', 'Options')}{tab('save', 'Sauvegarde')}</nav>}
       {game.saveError && <p class="error over" role="alert">{game.saveError} <button onClick={() => exportSave(save)}>Exporter maintenant</button></p>}
       {game.notice && <p class="notice" role="status">{game.notice}</p>}
       {panel === 'map' && !game.battle && <MapPanel game={game} onClose={() => setPanel(null)} />}
       {panel && panel !== 'map' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
-        {panel === 'party' && <PartyPanel game={game} pack={pack} />}
+        {panel === 'party' && <PartyPanel game={game} pack={pack} boxes={boxes} />}
         {panel === 'bag' && <BagPanel game={game} pack={pack} />}
+        {panel === 'dex' && <DexPanel game={game} pack={pack} />}
         {panel === 'quests' && <Quests save={save} pack={pack} />}
         {panel === 'players' && <Players game={game} pack={pack} />}
         {panel === 'options' && <Options />}
@@ -338,7 +195,7 @@ function Players({ game, pack }: { game: Game; pack: Pack }) {
   const pending = game.save.trades.pending;
   return <>
     {game.remotes.size === 0 && <p class="empty"><Icon name="players" size={40} />Personne d'autre pour l'instant. Les autres apparaîtront dès qu'ils se connectent.</p>}
-    {[...game.remotes.values()].map(r => <article class="player" key={r.profile.playerId}><Sprite pack={pack} char={CHARS[r.profile.look === 'heroine' ? 'heroine' : 'hero']} frame={4} scale={2} /><div class="grow"><b>{r.profile.name}</b>
+    {[...game.remotes.values()].map(r => <article class="player" key={r.profile.playerId}><Person pack={pack} id={r.profile.look} scale={2} /><div class="grow"><b>{r.profile.name}</b>
       <div class="row"><Meet game={game} id={r.profile.playerId} /></div></div></article>)}
     {pending.length > 0 && <><h3>Échanges en attente</h3>{pending.map(p => <article class="player" key={p.id}><Icon name="clock" size={26} /><div class="grow">
       <p>Avec {p.partnerName} : la connexion a coupé pendant l'échange. Il se terminera tout seul quand vous serez tous les deux connectés.</p>
@@ -348,7 +205,7 @@ function Players({ game, pack }: { game: Game; pack: Pack }) {
 
 /** Carte de dresseur : l'avancement en un coup d'oeil. */
 function Card({ save, pack }: { save: Save; pack: Pack }) {
-  return <div class="card"><Sprite pack={pack} char={CHARS[save.look]} frame={4} scale={3} /><div class="grow"><b>{save.name}</b>
+  return <div class="card"><Person pack={pack} look={save.look} colors={save.colors} scale={3} /><div class="grow"><b>{save.name}</b>
     <ul><li title="Argent"><Money n={save.money} /></li><li title="Temps de jeu"><Icon name="clock" size={18} />{playTime(save.playSeconds)}</li><li title="Pokédex"><Icon name="dex" size={18} />{Object.values(save.dex).filter(x => x === 2).length} attrapés</li></ul>
     <div class="medals" role="img" aria-label={`${save.badges.length} badge(s) sur 8`}>{Array.from({ length: 8 }, (_, i) => <span key={i} data-ok={i < save.badges.length}><Icon name="badge" size={24} /></span>)}</div></div></div>;
 }
