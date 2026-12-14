@@ -8,7 +8,7 @@ import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
 import { drawn } from './tiles.ts';
-import { chamber, buildTerrain, mouth, CELL, sky, WATER_DROP, type Builder } from './terrain.ts';
+import { chamber, buildTerrain, mouth, CELL, sky, standing, WATER_DROP, type Builder } from './terrain.ts';
 export { CELL };
 
 const CHUNK = 32;
@@ -18,7 +18,7 @@ const MAT = 78;
 const REACH = 36;
 /** Couleur du sol de chaque biome : fond de l'image, qui masque les jointures d'un pixel entre cases. */
 const BACKGROUND: Record<string, number> = {
-  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
+  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, sylve: 0x1d3a2c, cerisaie: 0x9ed88c, lueur: 0x2c4658, salar: 0xf0eee8, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
   recif: 0x184c64, varech: 0x0c2c2c, abysses: 0x090b23, fumeurs: 0x191622, glaces: 0x305b8b, geode: 0x221b4a, vase: 0x212a26, glaciere: 0x253655, mine: 0x291d1c, magma: 0x201216, racines: 0x1c201e, bunker: 0x20222e,
   'arene-maree': 0x7549b0, 'arene-serre': 0x553826, 'arene-serre-roc': 0x553826, 'arene-reflets': 0x1d1537, 'arene-dojo': 0x4a2f24, 'arene-dojo-roc': 0x4a2f24, 'arene-centrale': 0xd8501c, 'arene-aimants': 0x2a1f4e, 'arene-glaciale': 0x142a4e,
 };
@@ -348,7 +348,7 @@ export class Scene {
     w.season = w.outdoors ? seasonAt(Date.now()) : null;
     this.jumped = true;
     this.props.clear();
-    this.lamps = w.outdoors ? w.map.props.flatMap(p => { const k = this.kinds[p.model]; return k.building === undefined ? [] : [{ x: (p.x + (k.entry ? k.entry[0] + 0.5 : k.w / 2)) * CELL, y: w.level(p.x, p.y) * CELL + 10, z: (p.y + k.h) * CELL, r: 20 + k.w * 4 }]; }) : [];
+    this.lamps = w.outdoors ? w.map.props.flatMap(p => { const k = this.kinds[p.model]; return k.building === undefined || k.dim ? [] : [{ x: (p.x + (k.entry ? k.entry[0] + 0.5 : k.w / 2)) * CELL, y: w.level(p.x, p.y) * CELL + 10, z: (p.y + k.h) * CELL, r: 20 + k.w * 4 }]; }) : [];
     for (const p of w.map.props) {
       const key = `${Math.floor(p.x / CHUNK)},${Math.floor(p.y / CHUNK)}`;
       this.props.set(key, [...this.props.get(key) ?? [], p]);
@@ -448,8 +448,9 @@ export class Scene {
     const b = house ? chamber(w) : buildTerrain(w, cx * CHUNK, cy * CHUNK, Math.min((cx + 1) * CHUNK, w.map.width), Math.min((cy + 1) * CHUNK, w.map.height));
     const models = (this.props.get(key) ?? []).flatMap(p => {
       const k = this.kinds[p.model];
+      if (k.tile) { standing(b, w, p.x, p.y, k); return []; }
       if (k.building === undefined) { if (!house) mouth(b, w, p.x, p.y, k.texture); return []; }
-      const [sx, sy, sz] = p.shift ?? k.shift ?? [0, 0, 0], X = (p.x + k.w / 2) * CELL + sx, Y = w.level(p.x, p.y) * CELL + sy, Z = (k.wall ? p.y + 1 : p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL + sz;
+      const [sx, sy, sz] = p.shift ?? k.shift ?? [0, 0, 0], X = (p.x + k.w / 2) * CELL + sx, Y = w.level(p.x, p.y) * CELL + sy - (k.afloat ? w.drop : 0), Z = (k.wall ? p.y + 1 : p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL + sz;
       return [this.model(`building/${k.building}`, X, Y, Z, group, k.shaded), ...k.door ? [this.model(`building/${k.door[0]}`, X + k.door[1], Y + k.door[2], Z + k.door[3], group)] : []];
     });
     const mats = (w.map.exits ?? []).map(e => this.model(`building/${MAT}`, (e.x + 0.5) * CELL, w.level(e.x, e.y) * CELL + 0.6, (e.y + 0.5) * CELL, group));
@@ -472,7 +473,7 @@ export class Scene {
     });
     this.sky.update(dt, {
       width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : dark ? GLOOM : null, lamp: dark ? 0.95 : 0.5,
-      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : CLIMATE.depths[biome] ?? null,
+      weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : CLIMATE.depths[biome] ?? null, canopy: out && biome === 'sylve',
     }, this.jumped);
     this.jumped = false;
   }

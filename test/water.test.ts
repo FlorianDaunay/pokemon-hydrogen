@@ -148,7 +148,7 @@ describe('pêche et rencontres aquatiques', () => {
 });
 
 describe('lave', () => {
-  const w = worlds.atomia, W = w.map.width, [x, y] = [490, 96];
+  const w = worlds.atomia, W = w.map.width, [x, y] = [475, 98];
   it('ne se traverse qu’avec la tenue ignifugée', () => {
     expect([w.hot(x, y - 1), w.open(x, y)]).toEqual([true, true]);
     expect(w.move(x, y, 'up')).toBeNull();

@@ -12,7 +12,7 @@
    {"species":"ralts","rate":3},
    {"species":"eevee","rate":1}
   ] },
-  "automne": { "levels": [4,8], "mons": [
+  "automne": { "levels": [4,7], "mons": [
    {"species":"sewaddle","rate":14},
    {"species":"pidove","rate":14},
    {"species":"kricketot","rate":12},
@@ -25,7 +25,7 @@
    {"species":"shroomish","rate":8},
    {"species":"heracross","rate":2}
   ] },
-  "marais": { "levels": [6,10], "mons": [
+  "marais": { "levels": [5,9], "mons": [
    {"species":"wooper","rate":18},
    {"species":"croagunk","rate":12},
    {"species":"tympole","rate":14},
@@ -37,7 +37,7 @@
    {"species":"stunfisk","rate":6},
    {"species":"yanma","rate":4}
   ] },
-  "cristal": { "levels": [8,12], "mons": [
+  "cristal": { "levels": [7,11], "mons": [
    {"species":"roggenrola","rate":18},
    {"species":"zubat","rate":14},
    {"species":"woobat","rate":14},
@@ -50,7 +50,7 @@
    {"species":"elgyem","rate":8},
    {"species":"clefairy","rate":4}
   ] },
-  "gorge": { "levels": [9,13], "mons": [
+  "gorge": { "levels": [8,12], "mons": [
    {"species":"geodude","rate":18},
    {"species":"onix","rate":8},
    {"species":"drilbur","rate":12},
@@ -311,6 +311,74 @@
    {"species":"rotom","rate":1},
    {"species":"bronzor","rate":10},
    {"species":"magneton","rate":3}
+  ] },
+  "sylve": { "levels": [6,10], "mons": [
+   {"species":"shroomish","rate":14},
+   {"species":"paras","rate":12},
+   {"species":"seedot","rate":12,"time":"jour"},
+   {"species":"hoothoot","rate":14,"time":"nuit"},
+   {"species":"spinarak","rate":10,"time":"nuit"},
+   {"species":"sewaddle","rate":10},
+   {"species":"venipede","rate":8},
+   {"species":"oddish","rate":8},
+   {"species":"foongus","rate":6},
+   {"species":"pansage","rate":3},
+   {"species":"pansear","rate":3},
+   {"species":"panpour","rate":3},
+   {"species":"murkrow","rate":4,"time":"nuit"},
+   {"species":"misdreavus","rate":2,"time":"nuit"},
+   {"species":"heracross","rate":2},
+   {"species":"scyther","rate":1},
+   {"species":"pinsir","rate":1},
+   {"species":"emolga","rate":4,"time":"jour"}
+  ] },
+  "cerisaie": { "levels": [5,9], "mons": [
+   {"species":"cherubi","rate":18},
+   {"species":"petilil","rate":12},
+   {"species":"cottonee","rate":12},
+   {"species":"hoppip","rate":12},
+   {"species":"combee","rate":8,"time":"jour"},
+   {"species":"deerling","rate":8},
+   {"species":"skitty","rate":8},
+   {"species":"jigglypuff","rate":6},
+   {"species":"audino","rate":4},
+   {"species":"ralts","rate":4},
+   {"species":"budew","rate":6},
+   {"species":"clefairy","rate":5,"time":"nuit"},
+   {"species":"illumise","rate":5,"time":"nuit"},
+   {"species":"volbeat","rate":5,"time":"nuit"},
+   {"species":"togepi","rate":1},
+   {"species":"roselia","rate":3}
+  ] },
+  "lueur": { "levels": [14,19], "mons": [
+   {"species":"voltorb","rate":12},
+   {"species":"magnemite","rate":12},
+   {"species":"koffing","rate":10},
+   {"species":"grimer","rate":10},
+   {"species":"trubbish","rate":10},
+   {"species":"solosis","rate":8},
+   {"species":"gothita","rate":8},
+   {"species":"foongus","rate":8},
+   {"species":"joltik","rate":8},
+   {"species":"elgyem","rate":5},
+   {"species":"litwick","rate":8,"time":"nuit"},
+   {"species":"porygon","rate":2},
+   {"species":"electabuzz","rate":2},
+   {"species":"gastly","rate":8,"time":"nuit"}
+  ] },
+  "salar": { "levels": [14,19], "mons": [
+   {"species":"sandile","rate":14},
+   {"species":"dwebble","rate":12},
+   {"species":"trapinch","rate":12},
+   {"species":"cacnea","rate":10},
+   {"species":"maractus","rate":8},
+   {"species":"hippopotas","rate":10},
+   {"species":"phanpy","rate":8},
+   {"species":"gligar","rate":6},
+   {"species":"baltoy","rate":8},
+   {"species":"sandshrew","rate":8},
+   {"species":"gible","rate":2},
+   {"species":"skorupi","rate":4,"time":"nuit"}
   ] }
  },
  "places": {
@@ -382,6 +450,102 @@
    {"species":"skarmory","rate":6},
    {"species":"dwebble","rate":14},
    {"species":"bagon","rate":3}
+  ] },
+  "Ruines du Canyon": { "levels": [15,20], "mons": [
+   {"species":"yamask","rate":14},
+   {"species":"golett","rate":8},
+   {"species":"cubone","rate":12},
+   {"species":"baltoy","rate":12},
+   {"species":"sigilyph","rate":8},
+   {"species":"drilbur","rate":10},
+   {"species":"natu","rate":8},
+   {"species":"sandile","rate":8},
+   {"species":"archen","rate":2},
+   {"species":"tirtouga","rate":2},
+   {"species":"kabuto","rate":2},
+   {"species":"omanyte","rate":2},
+   {"species":"bronzor","rate":8,"time":"nuit"}
+  ] },
+  "Sanctuaire Gelé": { "levels": [16,21], "mons": [
+   {"species":"snorunt","rate":14},
+   {"species":"swinub","rate":14},
+   {"species":"vanillite","rate":12},
+   {"species":"smoochum","rate":8},
+   {"species":"sneasel","rate":10,"time":"nuit"},
+   {"species":"cryogonal","rate":5},
+   {"species":"delibird","rate":5,"time":"jour"},
+   {"species":"absol","rate":3},
+   {"species":"cubchoo","rate":12},
+   {"species":"spheal","rate":8},
+   {"species":"snover","rate":10}
+  ] },
+  "Géode à Ciel Ouvert": { "levels": [9,13], "mons": [
+   {"species":"roggenrola","rate":16},
+   {"species":"geodude","rate":14},
+   {"species":"nosepass","rate":10},
+   {"species":"lunatone","rate":8,"time":"nuit"},
+   {"species":"solrock","rate":8,"time":"jour"},
+   {"species":"sableye","rate":6},
+   {"species":"mawile","rate":6},
+   {"species":"bronzor","rate":8},
+   {"species":"woobat","rate":10},
+   {"species":"clefairy","rate":4,"time":"nuit"},
+   {"species":"onix","rate":5},
+   {"species":"beldum","rate":1}
+  ] },
+  "Tourbière Engloutie": { "levels": [8,12], "mons": [
+   {"species":"croagunk","rate":14},
+   {"species":"wooper","rate":14},
+   {"species":"stunfisk","rate":10},
+   {"species":"carnivine","rate":6},
+   {"species":"skorupi","rate":8},
+   {"species":"shuppet","rate":8,"time":"nuit"},
+   {"species":"duskull","rate":8,"time":"nuit"},
+   {"species":"drifloon","rate":6},
+   {"species":"tympole","rate":10},
+   {"species":"ekans","rate":10},
+   {"species":"gulpin","rate":8},
+   {"species":"spiritomb","rate":1,"time":"nuit"}
+  ] },
+  "Dédale Calcaire": { "levels": [14,19], "mons": [
+   {"species":"dunsparce","rate":10},
+   {"species":"gligar","rate":10},
+   {"species":"mankey","rate":10},
+   {"species":"larvitar","rate":2},
+   {"species":"dwebble","rate":12},
+   {"species":"ferroseed","rate":8},
+   {"species":"karrablast","rate":8},
+   {"species":"shelmet","rate":8},
+   {"species":"nincada","rate":10},
+   {"species":"durant","rate":6},
+   {"species":"rufflet","rate":6},
+   {"species":"zigzagoon","rate":8},
+   {"species":"tauros","rate":4}
+  ] },
+  "Crique des Contrebandiers": { "levels": [7,11], "mons": [
+   {"species":"krabby","rate":16},
+   {"species":"wingull","rate":16},
+   {"species":"corphish","rate":10},
+   {"species":"shellos","rate":12},
+   {"species":"poochyena","rate":10},
+   {"species":"meowth","rate":10},
+   {"species":"trubbish","rate":8},
+   {"species":"rattata","rate":8},
+   {"species":"murkrow","rate":6,"time":"nuit"},
+   {"species":"aipom","rate":6},
+   {"species":"dwebble","rate":4}
+  ] },
+  "Forge du Volcan": { "levels": [20,25], "mons": [
+   {"species":"slugma","rate":16},
+   {"species":"numel","rate":14},
+   {"species":"torkoal","rate":10},
+   {"species":"heatmor","rate":8},
+   {"species":"durant","rate":8},
+   {"species":"magby","rate":6},
+   {"species":"houndour","rate":10},
+   {"species":"darumaka","rate":8},
+   {"species":"rhyhorn","rate":8},
+   {"species":"larvesta","rate":1}
   ] }
  },
  "surf": { "biomes": {
@@ -453,6 +617,38 @@
    {"species":"psyduck","rate":14},
    {"species":"shellder","rate":10},
    {"species":"lapras","rate":1}
+  ] },
+  "sylve": { "levels": [8,12], "mons": [
+   {"species":"lotad","rate":20},
+   {"species":"poliwag","rate":18},
+   {"species":"wooper","rate":14},
+   {"species":"surskit","rate":14},
+   {"species":"tympole","rate":14},
+   {"species":"psyduck","rate":10},
+   {"species":"marill","rate":8}
+  ] },
+  "cerisaie": { "levels": [8,12], "mons": [
+   {"species":"ducklett","rate":20},
+   {"species":"marill","rate":18},
+   {"species":"psyduck","rate":14},
+   {"species":"surskit","rate":14},
+   {"species":"lotad","rate":14},
+   {"species":"azurill","rate":6}
+  ] },
+  "lueur": { "levels": [15,20], "mons": [
+   {"species":"tentacool","rate":14},
+   {"species":"grimer","rate":16},
+   {"species":"tympole","rate":14},
+   {"species":"frillish","rate":10},
+   {"species":"chinchou","rate":12},
+   {"species":"stunfisk","rate":6}
+  ] },
+  "salar": { "levels": [15,20], "mons": [
+   {"species":"ducklett","rate":18},
+   {"species":"wingull","rate":18},
+   {"species":"shellos","rate":14},
+   {"species":"marill","rate":10},
+   {"species":"mantyke","rate":6}
   ] }
   },
   "places": {
@@ -554,6 +750,39 @@
    {"species":"spheal","rate":12,"rod":2},
    {"species":"gyarados","rate":8,"rod":3},
    {"species":"dratini","rate":5,"rod":3}
+  ] },
+  "sylve": { "levels": [6,10], "mons": [
+   {"species":"magikarp","rate":40},
+   {"species":"poliwag","rate":20},
+   {"species":"goldeen","rate":15},
+   {"species":"barboach","rate":12,"rod":2},
+   {"species":"basculin","rate":8,"rod":2},
+   {"species":"poliwhirl","rate":6,"rod":3},
+   {"species":"dratini","rate":1,"rod":3}
+  ] },
+  "cerisaie": { "levels": [6,10], "mons": [
+   {"species":"magikarp","rate":40},
+   {"species":"goldeen","rate":25},
+   {"species":"luvdisc","rate":6,"rod":2},
+   {"species":"corphish","rate":10,"rod":2},
+   {"species":"feebas","rate":1,"rod":3},
+   {"species":"seaking","rate":8,"rod":3}
+  ] },
+  "lueur": { "levels": [14,18], "mons": [
+   {"species":"magikarp","rate":35},
+   {"species":"chinchou","rate":20},
+   {"species":"barboach","rate":14},
+   {"species":"tynamo","rate":4,"rod":2},
+   {"species":"lanturn","rate":6,"rod":3},
+   {"species":"eelektrik","rate":2,"rod":3}
+  ] },
+  "salar": { "levels": [14,18], "mons": [
+   {"species":"magikarp","rate":35},
+   {"species":"krabby","rate":20},
+   {"species":"shellder","rate":14},
+   {"species":"corphish","rate":14,"rod":2},
+   {"species":"clamperl","rate":6,"rod":2},
+   {"species":"relicanth","rate":1,"rod":3}
   ] }
   },
   "places": {} },

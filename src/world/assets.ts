@@ -47,7 +47,7 @@ export class Pack {
   }
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
-  get outdated(): boolean { return !this.has('char/bl6.png'); }
+  get outdated(): boolean { return !this.has('sol/sylve-sol.png'); }
 
   has(path: string): boolean { return this.made.has(path) || path in this.index; }
 

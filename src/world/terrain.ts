@@ -1,6 +1,6 @@
 /** Geometrie du terrain : sols, bords automatiques, eau, falaises, escaliers, arbres. Une case = 16 unites. */
 import type { Dir } from '../game/types.ts';
-import type { Deck, World } from './map.ts';
+import type { Deck, PropKind, World } from './map.ts';
 import { TILES } from './tiles.ts';
 
 export const CELL = 16;
@@ -84,7 +84,7 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
     const d = w.deck(x, y);
     if (d) deck(b, w, d, x, y);
     const c = w.map.cover[y][x];
-    if (c !== '.' && c !== '#') cover(b, `${stray(w, x, y)}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : TREE);
+    if (c !== '.' && c !== '#') { const skin = stray(w, x, y); cover(b, `${skin}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : skin === 'sylve' ? TALL : TREE); }
   }
   return b;
 }
@@ -95,6 +95,12 @@ function ornament(b: Builder, w: World, x: number, y: number): void {
   if (!d) return;
   if (d.up) { const { h } = TILES[d.tile]; cover(b, d.tile, x, y, w.level(x, y), [[0, 16, 1, 15, h * 0.8, 15 - h * 0.7, 0, 16, h, 0]]); }
   else flat(b, d.tile, x, w.level(x, y) * CELL - (w.terrain(x, y) === 'water' ? w.drop : 0) + LAYER * 4, y);
+}
+
+/** Decor dessine, dresse face a la camera et centre sur son emprise. */
+export function standing(b: Builder, w: World, x: number, y: number, k: PropKind): void {
+  const t = TILES[k.tile!], mid = k.w * CELL / 2, foot = k.h * CELL - 1, sunk = k.afloat ? w.drop / CELL : 0;
+  cover(b, k.tile!, x, y, w.level(x, y) - sunk, [[mid - t.w / 2, mid + t.w / 2, 1, foot, t.h * 0.8, foot - t.h * 0.7, 0, t.w, t.h, 0]]);
 }
 
 /** Eau et vide propres a une arene. */
@@ -305,6 +311,8 @@ export const TREE = [
   [-1, 32, 18, 23, 36, -1, 0, 34, 30, 0],
   [5, 27, 30, 18, 42, 0, 0, 22, 64, 42],
 ];
+/** Vieux arbres de la foret : memes couches, plus hautes et plus larges, toujours posees sur leurs deux cases. */
+const TALL = TREE.map(([xa, xb, yn, zn, yf, zf, ...uv], i) => [16 + (xa - 16) * 1.25, 16 + (xb - 16) * 1.25, yn * (i ? 1.45 : 1), 31 + (zn - 31) * 1.45, yf * 1.45, 31 + (zf - 31) * 1.45, ...uv]);
 export const ROCK = [[0, 32, 1, 30, 26, 8, 0, 32, 32, 0]];
 export const BUSH = [[0, 16, 1, 15, 13, 4, 0, 16, 16, 0]];
 

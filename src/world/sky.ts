@@ -37,6 +37,10 @@ const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
   eclats: { count: 14, speed: [1, -3], size: [2, 2], color: 0xe8e0ff, alpha: 0.95, sway: 8, blink: true },
   vapeurs: { count: 30, speed: [3, -16], size: [2, 2], color: 0xd9b0ff, alpha: 0.7, sway: 7, haze: [0x9a62d0, 0.12] },
   follets: { count: 18, speed: [5, -6], size: [2, 2], color: 0xa8f0ff, alpha: 1, sway: 16, blink: true, haze: [0x2a1a50, 0.14] },
+  sylve: { count: 22, speed: [3, -4], size: [2, 2], color: 0xe6ffa8, alpha: 0.85, sway: 14, blink: true, haze: [0x1e4a38, 0.14] },
+  pollen: { count: 34, speed: [16, 18], size: [3, 2], color: 0xffc4dc, alpha: 0.95, sway: 16 },
+  retombees: { count: 30, speed: [2, -9], size: [2, 2], color: 0x8affd8, alpha: 0.95, sway: 12, blink: true, haze: [0x1c5a6a, 0.16], dim: 0.82 },
+  sel: { count: 24, speed: [60, 10], size: [2, 1], color: 0xffffff, alpha: 0.8, sway: 4, haze: [0xfff6ea, 0.1] },
   lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
 };
 const MAX = 2600, LIGHTS = 10;
@@ -67,6 +71,7 @@ export class Sky {
   private time = 0;
   private flash = 0;
   private storm = 6;
+  private shade = 0;
 
   constructor(scene: THREE.Scene) {
     this.drops = new THREE.Mesh(Sky.grid(), new THREE.ShaderMaterial({
@@ -92,15 +97,22 @@ export class Sky {
     this.drops.frustumCulled = false;
     this.drops.renderOrder = 90;
     this.tint = overlay(91, {
-      uniforms: { light: { value: new THREE.Vector3(1, 1, 1) }, dark: { value: 0 }, lamp: { value: 0.5 }, lights: { value: this.lights }, size: { value: this.size } },
+      uniforms: { light: { value: new THREE.Vector3(1, 1, 1) }, canopy: { value: 0 }, time: { value: 0 }, scroll: { value: new THREE.Vector2() }, dark: { value: 0 }, lamp: { value: 0.5 }, lights: { value: this.lights }, size: { value: this.size } },
       fragmentShader: /* glsl */`
-        uniform vec3 light; uniform float dark, lamp; uniform vec3 lights[${LIGHTS}]; uniform vec2 size; varying vec2 at;
+        uniform vec3 light; uniform float dark, lamp, canopy, time; uniform vec2 scroll; uniform vec3 lights[${LIGHTS}]; uniform vec2 size; varying vec2 at;
+        float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float blur(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
         void main() {
           vec2 p = floor(at * size); float glow = 0.0;
+          // Sous les arbres : une ombre verte, percee de taches de soleil qui bougent avec les feuilles.
+          vec2 q = floor(p / 2.0) * 2.0 + vec2(scroll.x, -scroll.y);
+          float leaf = blur(q / 26.0 + vec2(sin(time * 0.5) * 0.25, 0.0)) * 0.6 + blur(q / 11.0 + vec2(0.0, sin(time * 0.8) * 0.3)) * 0.4;
+          float sun = floor(smoothstep(0.56, 0.72, leaf) * 4.0) / 4.0;
+          vec3 base = light * mix(vec3(1.0), mix(vec3(0.5, 0.66, 0.6), vec3(1.0, 1.0, 0.9), sun), canopy);
           for (int i = 0; i < ${LIGHTS}; i++) if (lights[i].z > 0.0) { float d = length((p - lights[i].xy) * vec2(1.0, 1.35)) / lights[i].z; glow = max(glow, 1.0 - d * d); }
           // Paliers nets, comme un halo dessine.
           glow = floor(clamp(glow, 0.0, 1.0) * 8.0) / 8.0;
-          gl_FragColor = vec4(mix(light, vec3(1.0, 0.84, 0.6), glow * dark * lamp), 1.0);
+          gl_FragColor = vec4(mix(base, vec3(1.0, 0.84, 0.6), glow * dark * lamp), 1.0);
         }`,
       blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor, premultipliedAlpha: false,
     });
@@ -132,7 +144,7 @@ export class Sky {
    * `size` : ecran en pixels de sprite. `scroll` : position du point de vue. `weather` nul : a l'abri.
    * `now` : sans transition, apres un changement de lieu.
    */
-  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; /** Force des halos, de 0 a 1. */ lamp: number; weather: Weather | null; ambient: Ambient | null }, now = false): void {
+  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; /** Force des halos, de 0 a 1. */ lamp: number; weather: Weather | null; ambient: Ambient | null; /** Sous le couvert des arbres. */ canopy?: boolean }, now = false): void {
     this.size.set(o.width, o.height);
     this.time += dt;
     this.wanted = o.weather === 'clair' || !o.weather ? o.ambient : o.weather;
@@ -144,7 +156,10 @@ export class Sky {
     const d = this.drops.material.uniforms, h = this.haze.material.uniforms, t = this.tint.material.uniforms;
     // Au-dela d'une heure, la precision du calcul baisserait.
     const time = this.time % 3600;
-    d.time.value = h.time.value = time;
+    d.time.value = h.time.value = t.time.value = time;
+    this.shade = now ? Number(!!o.canopy) : Math.max(0, Math.min(1, this.shade + (o.canopy ? dt : -dt) / 1.6));
+    t.canopy.value = this.shade;
+    t.scroll.value.set(...o.scroll);
     d.scroll.value.set(...o.scroll); h.scroll.value.set(...o.scroll);
     this.drops.geometry.instanceCount = f ? Math.min(MAX, Math.round(f.count * o.width * o.height / (256 * 192) * this.level)) : 0;
     this.drops.visible = this.drops.geometry.instanceCount > 0;
@@ -163,7 +178,7 @@ export class Sky {
     t.light.value.set(r * dim, g * dim, b * Math.min(1, dim * 1.04));
     t.lamp.value = o.lamp;
     t.dark.value = o.light ? Math.min(1, Math.max(0, (1 - g * dim) * 2.2)) : 0;
-    this.tint.visible = !!o.light && (dim < 1 || g < 1);
+    this.tint.visible = !!o.light && (dim < 1 || g < 1 || this.shade > 0);
   }
 
   dispose(): void { for (const m of [this.drops, this.tint, this.haze]) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }

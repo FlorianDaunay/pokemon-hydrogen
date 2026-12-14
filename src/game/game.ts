@@ -1054,7 +1054,7 @@ export class Game {
     if (this.world.map.pcs?.some(p => p.x === x && p.y === y)) { this.say('Le PC s’allume. Tes boîtes sont ouvertes.'); return this.onOpen('box'); }
     const other = [...this.remotes].find(([, r]) => r.at?.map === this.world.map.id && r.actor.x === x && r.actor.y === y);
     if (other) { this.meeting = other[0]; this.emit(); return; }
-    const thing = this.world.map.house && this.world.propAt(x, y), look = thing && (thing.script ?? KINDS[thing.model].say?.map(say => ({ say })));
+    const thing = this.world.propAt(x, y), look = thing && (thing.script ?? KINDS[thing.model].say?.map(say => ({ say })));
     if (look) return void this.perform(look);
     const before = this.puzzle.solved.size, used = this.puzzle.use(x, y, this.me);
     if (used) {

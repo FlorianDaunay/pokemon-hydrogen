@@ -4411,12 +4411,12 @@
      },
      {
       "species": "magikarp",
-      "level": 6,
+      "level": 5,
       "moves": []
      },
      {
       "species": "poliwag",
-      "level": 8,
+      "level": 6,
       "moves": []
      }
     ]
@@ -4465,12 +4465,12 @@
     "team": [
      {
       "species": "oddish",
-      "level": 7,
+      "level": 6,
       "moves": []
      },
      {
       "species": "pidgey",
-      "level": 7,
+      "level": 6,
       "moves": []
      }
     ]
@@ -4514,12 +4514,12 @@
     "team": [
      {
       "species": "lillipup",
-      "level": 7,
+      "level": 6,
       "moves": []
      },
      {
       "species": "patrat",
-      "level": 7,
+      "level": 6,
       "moves": []
      }
     ]
@@ -4563,12 +4563,12 @@
     "team": [
      {
       "species": "machop",
-      "level": 8,
+      "level": 7,
       "moves": []
      },
      {
       "species": "magnemite",
-      "level": 8,
+      "level": 7,
       "moves": []
      }
     ]
@@ -4612,12 +4612,12 @@
     "team": [
      {
       "species": "mankey",
-      "level": 9,
+      "level": 8,
       "moves": []
      },
      {
       "species": "sentret",
-      "level": 9,
+      "level": 8,
       "moves": []
      }
     ]
@@ -4661,17 +4661,17 @@
     "team": [
      {
       "species": "cherubi",
-      "level": 9,
+      "level": 8,
       "moves": []
      },
      {
       "species": "happiny",
-      "level": 9,
+      "level": 8,
       "moves": []
      },
      {
       "species": "mareep",
-      "level": 10,
+      "level": 9,
       "moves": []
      }
     ]
@@ -4720,12 +4720,12 @@
     "team": [
      {
       "species": "geodude",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "diglett",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -4769,12 +4769,12 @@
     "team": [
      {
       "species": "ralts",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "growlithe",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -4818,12 +4818,12 @@
     "team": [
      {
       "species": "miltank",
-      "level": 12,
+      "level": 11,
       "moves": []
      },
      {
       "species": "tauros",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -4867,12 +4867,12 @@
     "team": [
      {
       "species": "sewaddle",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "deerling",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -4916,12 +4916,12 @@
     "team": [
      {
       "species": "glameow",
-      "level": 12,
+      "level": 11,
       "moves": []
      },
      {
       "species": "snubbull",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -4965,12 +4965,12 @@
     "team": [
      {
       "species": "doduo",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "ponyta",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -5014,12 +5014,12 @@
     "team": [
      {
       "species": "sandshrew",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "drilbur",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -5063,17 +5063,17 @@
     "team": [
      {
       "species": "wingull",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "krabby",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "tentacool",
-      "level": 10,
+      "level": 9,
       "moves": []
      }
     ]
@@ -5122,12 +5122,12 @@
     "team": [
      {
       "species": "nidoranm",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "sandile",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -5171,12 +5171,12 @@
     "team": [
      {
       "species": "budew",
-      "level": 12,
+      "level": 11,
       "moves": []
      },
      {
       "species": "lotad",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -5220,12 +5220,12 @@
     "team": [
      {
       "species": "tyrogue",
-      "level": 12,
+      "level": 11,
       "moves": []
      },
      {
       "species": "timburr",
-      "level": 13,
+      "level": 12,
       "moves": []
      }
     ]
@@ -5278,12 +5278,12 @@
     "team": [
      {
       "species": "koffing",
-      "level": 10,
+      "level": 7,
       "moves": []
      },
      {
       "species": "voltorb",
-      "level": 10,
+      "level": 7,
       "moves": []
      }
     ]
@@ -5336,12 +5336,12 @@
     "team": [
      {
       "species": "grimer",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "elekid",
-      "level": 12,
+      "level": 11,
       "moves": []
      }
     ]
@@ -5393,12 +5393,12 @@
     "team": [
      {
       "species": "magnemite",
-      "level": 11,
+      "level": 10,
       "moves": []
      },
      {
       "species": "trubbish",
-      "level": 12,
+      "level": 10,
       "moves": []
      }
     ]
@@ -5447,17 +5447,17 @@
     "team": [
      {
       "species": "magneton",
-      "level": 16,
+      "level": 14,
       "moves": []
      },
      {
       "species": "weezing",
-      "level": 16,
+      "level": 14,
       "moves": []
      },
      {
       "species": "manectric",
-      "level": 18,
+      "level": 15,
       "moves": []
      }
     ]
@@ -6687,12 +6687,12 @@
     "team": [
      {
       "species": "rattata",
-      "level": 10,
+      "level": 5,
       "moves": []
      },
      {
       "species": "hoothoot",
-      "level": 11,
+      "level": 5,
       "moves": []
      }
     ]
@@ -6771,12 +6771,12 @@
     "team": [
      {
       "species": "pichu",
-      "level": 10,
+      "level": 7,
       "moves": []
      },
      {
       "species": "cleffa",
-      "level": 11,
+      "level": 7,
       "moves": []
      }
     ]
@@ -6850,12 +6850,12 @@
     "team": [
      {
       "species": "krabby",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "wingull",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -6934,12 +6934,12 @@
     "team": [
      {
       "species": "starly",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "pidgey",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7013,12 +7013,12 @@
     "team": [
      {
       "species": "plusle",
-      "level": 10,
+      "level": 8,
       "moves": []
      },
      {
       "species": "minun",
-      "level": 11,
+      "level": 9,
       "moves": []
      }
     ]
@@ -7102,12 +7102,12 @@
     "team": [
      {
       "species": "croagunk",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "wooper",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7181,12 +7181,12 @@
     "team": [
      {
       "species": "geodude",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "omanyte",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7265,12 +7265,12 @@
     "team": [
      {
       "species": "budew",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "roselia",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7349,12 +7349,12 @@
     "team": [
      {
       "species": "electrike",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "growlithe",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7433,12 +7433,12 @@
     "team": [
      {
       "species": "magnemite",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "elekid",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7522,12 +7522,12 @@
     "team": [
      {
       "species": "chingling",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "buneary",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7611,12 +7611,12 @@
     "team": [
      {
       "species": "ponyta",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "bronzor",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7690,12 +7690,12 @@
     "team": [
      {
       "species": "persian",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "skitty",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7774,12 +7774,12 @@
     "team": [
      {
       "species": "slakoth",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "hoothoot",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7858,12 +7858,12 @@
     "team": [
      {
       "species": "machop",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "timburr",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -7932,12 +7932,12 @@
     "team": [
      {
       "species": "lotad",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "ralts",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8016,12 +8016,12 @@
     "team": [
      {
       "species": "poochyena",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "natu",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8100,12 +8100,12 @@
     "team": [
      {
       "species": "lillipup",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "psyduck",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8436,12 +8436,12 @@
     "team": [
      {
       "species": "voltorb",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "porygon",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8515,12 +8515,12 @@
     "team": [
      {
       "species": "meowth",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "murkrow",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8594,12 +8594,12 @@
     "team": [
      {
       "species": "stunky",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "trubbish",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8673,12 +8673,12 @@
     "team": [
      {
       "species": "skitty",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "ralts",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8757,12 +8757,12 @@
     "team": [
      {
       "species": "magnemite",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "klink",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8846,12 +8846,12 @@
     "team": [
      {
       "species": "makuhita",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "riolu",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -8925,12 +8925,12 @@
     "team": [
      {
       "species": "numel",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "slugma",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -9004,12 +9004,12 @@
     "team": [
      {
       "species": "drilbur",
-      "level": 10,
+      "level": 9,
       "moves": []
      },
      {
       "species": "geodude",
-      "level": 11,
+      "level": 10,
       "moves": []
      }
     ]
@@ -10215,6 +10215,2211 @@
        "spd": 31,
        "spe": 31
       }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bois-emile",
+  "name": "Émile",
+  "class": "Gamin",
+  "char": "ss161",
+  "money": 16,
+  "lines": {
+   "intro": "Chut ! Tu vas faire fuir mes insectes !",
+   "lose": "Ils se sont tous envolés...",
+   "after": "Regarde sous les fougères. Il y a toujours quelque chose qui bouge."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "caterpie",
+      "level": 8,
+      "moves": []
+     },
+     {
+      "species": "weedle",
+      "level": 8,
+      "moves": []
+     },
+     {
+      "species": "paras",
+      "level": 9,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "butterfree",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "beedrill",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "parasect",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "butterfree",
+      "level": 43,
+      "moves": []
+     },
+     {
+      "species": "beedrill",
+      "level": 43,
+      "moves": []
+     },
+     {
+      "species": "parasect",
+      "level": 44,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bois-agathe",
+  "name": "Agathe",
+  "class": "Exploratrice",
+  "char": "pl51",
+  "money": 28,
+  "lines": {
+   "intro": "Trois jours que je tourne en rond. Un combat me remettra les idées en place !",
+   "lose": "Je suis toujours perdue, et en plus j’ai perdu.",
+   "after": "Suis les champignons rouges. Ils mènent à la chapelle, je crois."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "shroomish",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "oddish",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "breloom",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "vileplume",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "tangrowth",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "breloom",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "vileplume",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "tangrowth",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bois-sylvain",
+  "name": "Sylvain",
+  "class": "Campeur",
+  "char": "bl51",
+  "money": 24,
+  "lines": {
+   "intro": "La forêt murmure. Elle dit que tu vas perdre !",
+   "lose": "Elle murmurait peut-être autre chose.",
+   "after": "La nuit, des lueurs tournent autour du vieil arbre. Je n’ose pas approcher."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "hoothoot",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "nuzleaf",
+      "level": 14,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "noctowl",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "shiftry",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "sudowoodo",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "noctowl",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "shiftry",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "sudowoodo",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bois-faustine",
+  "name": "Faustine",
+  "class": "Médium",
+  "char": "ss83",
+  "money": 32,
+  "lines": {
+   "intro": "Ce bois se souvient de tout. Même de toi.",
+   "lose": "Il se souviendra de ta victoire.",
+   "after": "Une stèle raconte l’histoire de celui qui voyage dans le temps."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "misdreavus",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "spinarak",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "mismagius",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "ariados",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "xatu",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "mismagius",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "ariados",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "xatu",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bois-octave",
+  "name": "Octave",
+  "class": "Artiste",
+  "char": "pl9",
+  "money": 24,
+  "lines": {
+   "intro": "Je peins la lumière entre les feuilles. Pose pour moi... en combattant !",
+   "lose": "Superbe composition.",
+   "after": "Reviens à l’aube, la lumière y est la plus belle."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "smeargle",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "sewaddle",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "smeargle",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "leavanny",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "ludicolo",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "smeargle",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "leavanny",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "ludicolo",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cerisaie-hana",
+  "name": "Hana",
+  "class": "Dame Parasol",
+  "char": "bl89",
+  "money": 36,
+  "lines": {
+   "intro": "Les pétales tombent toute l’année ici. Dansons avec eux !",
+   "lose": "Emportée par le vent...",
+   "after": "Cette cerisaie appartenait à un temple. Il n’en reste que les arbres."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "cherubi",
+      "level": 8,
+      "moves": []
+     },
+     {
+      "species": "petilil",
+      "level": 8,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "cherrim",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "lilligant",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "jumpluff",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "cherrim",
+      "level": 43,
+      "moves": []
+     },
+     {
+      "species": "lilligant",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "jumpluff",
+      "level": 44,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cerisaie-jun",
+  "name": "Jun",
+  "class": "Karatéka",
+  "char": "ss140",
+  "money": 28,
+  "lines": {
+   "intro": "Un pétale. Un coup. Un vainqueur !",
+   "lose": "Le pétale est tombé de ton côté.",
+   "after": "Je m’entraîne à trancher les pétales en vol. J’en suis à un."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "meditite",
+      "level": 9,
+      "moves": []
+     },
+     {
+      "species": "mienfoo",
+      "level": 9,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "medicham",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "mienshao",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "hitmonlee",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "medicham",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "mienshao",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "hitmonlee",
+      "level": 44,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "irradie-tesla",
+  "name": "Tesla",
+  "class": "Scientifique",
+  "char": "bl30",
+  "money": 44,
+  "lines": {
+   "intro": "N’avance plus ! Mon compteur s’affole. Ah, non : c’est ton équipe !",
+   "lose": "Mesure aberrante.",
+   "after": "Les champignons brillent depuis l’accident du réacteur. Les Pokémon, eux, s’en portent bien."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "reuniclus",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "reuniclus",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "irradie-luce",
+  "name": "Luce",
+  "class": "Médium",
+  "char": "ss83",
+  "money": 32,
+  "lines": {
+   "intro": "Tu vois ces lueurs ? Elles te voient aussi.",
+   "lose": "Elles se sont éteintes...",
+   "after": "Isotopia brillait comme ça, la dernière nuit."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "gothorita",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "lampent",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "amoonguss",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "gothorita",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "lampent",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "amoonguss",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salar-ruben",
+  "name": "Ruben",
+  "class": "Montagnard",
+  "char": "pl19",
+  "money": 32,
+  "lines": {
+   "intro": "Du sel rose à perte de vue ! Ça donne soif de combat !",
+   "lose": "La note est salée.",
+   "after": "Le sel garde tout. J’y ai trouvé une étoile tombée du ciel."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "claydol",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "hippowdon",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "crustle",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "claydol",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "hippowdon",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "crustle",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salar-dune",
+  "name": "Dune",
+  "class": "Topdresseuse",
+  "char": "ss212",
+  "money": 60,
+  "lines": {
+   "intro": "On voit arriver les gens de loin, ici. Je t’attendais.",
+   "lose": "Je ne l’avais pas vu venir.",
+   "after": "Au crépuscule, le salar reflète le ciel. On marche sur les nuages."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "maractus",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "krokorok",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "gabite",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "maractus",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "krokorok",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gabite",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "canyon-cassien",
+  "name": "Cassien",
+  "class": "Gentleman",
+  "char": "pl48",
+  "money": 70,
+  "lines": {
+   "intro": "Ces ruines m’appartiennent ! Enfin, je les ai vues le premier.",
+   "lose": "Je te laisse la moitié gauche.",
+   "after": "Les gravures parlent de trois géants : la pierre, la glace et l’acier."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "cofagrigus",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "golurk",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "sigilyph",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "cofagrigus",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "golurk",
+      "level": 54,
+      "moves": []
+     },
+     {
+      "species": "sigilyph",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "canyon-petra",
+  "name": "Petra",
+  "class": "Exploratrice",
+  "char": "ss171",
+  "money": 32,
+  "lines": {
+   "intro": "J’ai creusé toute la journée pour trouver ces fossiles. À eux de jouer !",
+   "lose": "Retour à la pelleteuse...",
+   "after": "Un fossile, c’est un Pokémon qui prend son temps."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "archeops",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "omastar",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "cradily",
+      "level": 40,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "archeops",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "omastar",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "cradily",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gel-sacha",
+  "name": "Sacha",
+  "class": "Skieur",
+  "char": "pl31",
+  "money": 32,
+  "lines": {
+   "intro": "Le sanctuaire est fermé aux frileux !",
+   "lose": "Brrr...",
+   "after": "Le géant de glace dort derrière le mur du fond. Personne n’a trouvé la clé."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "piloswine",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "cloyster",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "sneasel",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "piloswine",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "cloyster",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gel-boreal",
+  "name": "Boréale",
+  "class": "Skieuse",
+  "char": "pl30",
+  "money": 32,
+  "lines": {
+   "intro": "J’ai suivi une aurore jusqu’ici. Tu l’as vue, toi aussi ?",
+   "lose": "Elle est déjà repartie.",
+   "after": "Les nuits de neige, la glace du sanctuaire chante."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "froslass",
+      "level": 42,
+      "moves": []
+     },
+     {
+      "species": "cryogonal",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "jynx",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "froslass",
+      "level": 52,
+      "moves": []
+     },
+     {
+      "species": "cryogonal",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "jynx",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dedale-ariane",
+  "name": "Ariane",
+  "class": "Pique-Niqueuse",
+  "char": "bl36",
+  "money": 24,
+  "lines": {
+   "intro": "J’ai laissé un fil derrière moi. Quelqu’un l’a mangé.",
+   "lose": "Et voilà, je suis perdue ET battue.",
+   "after": "Garde toujours la falaise sur ta droite. Ça marche presque."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "galvantula",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "gligar",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "dunsparce",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "galvantula",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "gligar",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "dunsparce",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dedale-theseo",
+  "name": "Théséo",
+  "class": "Topdresseur",
+  "char": "ss116",
+  "money": 60,
+  "lines": {
+   "intro": "J’ai affronté le monstre du dédale. C’était un Tauros. Il a gagné.",
+   "lose": "Comme avec le Tauros.",
+   "after": "Le centre du dédale vaut le détour."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "tauros",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "excadrill",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "escavalier",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "tauros",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "excadrill",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "escavalier",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geode-onyx",
+  "name": "Onyx",
+  "class": "Ouvrier",
+  "char": "bl69",
+  "money": 28,
+  "lines": {
+   "intro": "Pas touche aux cristaux ! Ou alors, bats-moi d’abord.",
+   "lose": "Vas-y, regarde. Mais avec les yeux.",
+   "after": "La nuit, deux pierres flottent au-dessus de la géode. L’une ressemble à la lune."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "roggenrola",
+      "level": 12,
+      "moves": []
+     },
+     {
+      "species": "onix",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "boldore",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "steelix",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "probopass",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "boldore",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "steelix",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "probopass",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geode-prisme",
+  "name": "Prisma",
+  "class": "Aviatrice",
+  "char": "pl12",
+  "money": 36,
+  "lines": {
+   "intro": "Le soleil se casse en mille couleurs ici. Ta défense aussi !",
+   "lose": "Éblouie...",
+   "after": "Le toit de la géode est tombé il y a cent ans. On a gardé le meilleur."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "solrock",
+      "level": 13,
+      "moves": []
+     },
+     {
+      "species": "lunatone",
+      "level": 13,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "solrock",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "lunatone",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "solrock",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "lunatone",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourbe-morgan",
+  "name": "Morgane",
+  "class": "Médium",
+  "char": "ss83",
+  "money": 32,
+  "lines": {
+   "intro": "La tourbe n’a pas fini de rendre ce qu’elle a pris.",
+   "lose": "Elle te gardera une place.",
+   "after": "Cent huit esprits sont liés à une pierre. Si tu la trouves, repose-la."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "duskull",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "yamask",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "dusknoir",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "cofagrigus",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "gengar",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "dusknoir",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "cofagrigus",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gengar",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tourbe-loutre",
+  "name": "Anselme",
+  "class": "Pêcheur",
+  "char": "pl52",
+  "money": 24,
+  "lines": {
+   "intro": "J’ai perdu une botte, puis l’autre. Je ne perdrai pas ce combat !",
+   "lose": "Et voilà. Comme les bottes.",
+   "after": "Si ça fait « bloup », ne marche pas dessus."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "wooper",
+      "level": 11,
+      "moves": []
+     },
+     {
+      "species": "stunfisk",
+      "level": 12,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "quagsire",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "stunfisk",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "whiscash",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "quagsire",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "stunfisk",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "whiscash",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crique-barbarin",
+  "name": "Barbarin",
+  "class": "Marin",
+  "char": "pl54",
+  "money": 40,
+  "lines": {
+   "intro": "Tu n’as rien vu, compris ? Les caisses, c’est du... poisson.",
+   "lose": "Bon, d’accord. C’est pas du poisson.",
+   "after": "Un type masqué nous achète tout. Il travaille pour une fille aux cheveux rouges."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "poochyena",
+      "level": 9,
+      "moves": []
+     },
+     {
+      "species": "wingull",
+      "level": 9,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "sharpedo",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "sharpedo",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crique-mireille",
+  "name": "Mireille",
+  "class": "Voleur",
+  "char": "pl46",
+  "money": 36,
+  "lines": {
+   "intro": "Ce qui est échoué appartient à qui le trouve. Tes Poké Dollars aussi !",
+   "lose": "Rien ne va plus.",
+   "after": "La marée haute apporte des trésors, et des ennuis."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "meowth",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "krabby",
+      "level": 9,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "persian",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "kingler",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "crawdaunt",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "persian",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "kingler",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "crawdaunt",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-vulcain",
+  "name": "Vulcain",
+  "class": "Costaud",
+  "char": "bl88",
+  "money": 48,
+  "lines": {
+   "intro": "Tu as traversé la lave pour ça ? Tu vas être servi !",
+   "lose": "Tu as le feu sacré.",
+   "after": "Au fond de la Forge, quelque chose frappe le métal. Lentement. Je n’ai pas réveillé ce que c’est."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "magmortar",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "torkoal",
+      "level": 39,
+      "moves": []
+     },
+     {
+      "species": "camerupt",
+      "level": 39,
+      "moves": []
+     },
+     {
+      "species": "heatmor",
+      "level": 39,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magmortar",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "torkoal",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "camerupt",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "heatmor",
+      "level": 49,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-corentin",
+  "name": "Corentin",
+  "class": "Nageur",
+  "char": "pl44",
+  "money": 24,
+  "lines": {
+   "intro": "Le bassin est trop petit pour moi. Le large, ça c’est du sport !",
+   "lose": "Je bois la tasse...",
+   "after": "Vers le sud-ouest, il y a des îles. Compte deux cents brasses."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "tentacool",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "wingull",
+      "level": 15,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "tentacruel",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "tentacruel",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "pelipper",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "floatzel",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageuse-azur",
+  "name": "Azur",
+  "class": "Nageuse",
+  "char": "pl45",
+  "money": 24,
+  "lines": {
+   "intro": "Attention, je mords ! Enfin, mon Pokémon mord.",
+   "lose": "Plus de mordant.",
+   "after": "Le phare me ramène toujours au port."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "carvanha",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "goldeen",
+      "level": 15,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "sharpedo",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "lumineon",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "sharpedo",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "lumineon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-marius",
+  "name": "Marius",
+  "class": "Nageur",
+  "char": "ss138",
+  "money": 24,
+  "lines": {
+   "intro": "Je fais le tour du lac chaque matin. Un duel entre deux longueurs ?",
+   "lose": "Crampe !",
+   "after": "On dit que le lac n’a pas de fond au milieu."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "psyduck",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "poliwag",
+      "level": 15,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "poliwrath",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "poliwrath",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "golduck",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "seaking",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageuse-lena",
+  "name": "Léna",
+  "class": "Nageuse",
+  "char": "ss139",
+  "money": 24,
+  "lines": {
+   "intro": "L’eau est à douze degrés. Moi, je suis chaude !",
+   "lose": "Ça rafraîchit.",
+   "after": "Plonge si tu as la CS : il y a des murs, là-dessous."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "marill",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "staryu",
+      "level": 16,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "azumarill",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "azumarill",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "milotic",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-iwan",
+  "name": "Iwan",
+  "class": "Nageur",
+  "char": "pl44",
+  "money": 28,
+  "lines": {
+   "intro": "Nager dans un cratère, qui peut en dire autant ?",
+   "lose": "Toi, apparemment.",
+   "after": "L’eau est tiède ici. Je préfère ne pas savoir pourquoi."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lanturn",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "gyarados",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "walrein",
+      "level": 44,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "lanturn",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "gyarados",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "walrein",
+      "level": 54,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageuse-ondine",
+  "name": "Maëlys",
+  "class": "Nageuse",
+  "char": "pl45",
+  "money": 28,
+  "lines": {
+   "intro": "Je mesure la profondeur du cratère. J’ai lâché à trois cents mètres.",
+   "lose": "J’ai touché le fond.",
+   "after": "Des lumières vertes clignotent, tout en bas."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "jellicent",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "ludicolo",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "jellicent",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "ludicolo",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-titouan",
+  "name": "Titouan",
+  "class": "Nageur",
+  "char": "ss138",
+  "money": 24,
+  "lines": {
+   "intro": "Tu nages loin, pour quelqu’un de tout habillé !",
+   "lose": "Je rentre au rivage.",
+   "after": "À l’ouest, les courants portent. Laisse-toi faire."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "corphish",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "krabby",
+      "level": 16,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "crawdaunt",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "kingler",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "sharpedo",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "crawdaunt",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "kingler",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "sharpedo",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageuse-nerine",
+  "name": "Nérine",
+  "class": "Nageuse",
+  "char": "ss139",
+  "money": 24,
+  "lines": {
+   "intro": "Les Pokémon d’ici m’ont appris à nager. Montre ce que les tiens t’ont appris !",
+   "lose": "Belle leçon.",
+   "after": "Les vieilles pierres sous l’eau, c’était une route."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "horsea",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "spheal",
+      "level": 16,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "kingdra",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "sealeo",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "huntail",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "kingdra",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "sealeo",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "huntail",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-ulysse",
+  "name": "Ulysse",
+  "class": "Nageur",
+  "char": "pl44",
+  "money": 28,
+  "lines": {
+   "intro": "Dix ans que je cherche à rentrer chez moi. Un combat de plus ou de moins...",
+   "lose": "Encore raté.",
+   "after": "N’écoute pas chanter les Lokhlass. Enfin si, mais accroche-toi."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "lapras",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "qwilfish",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "octillery",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "lapras",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "qwilfish",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "octillery",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageuse-maree",
+  "name": "Marée",
+  "class": "Nageuse",
+  "char": "pl45",
+  "money": 24,
+  "lines": {
+   "intro": "La marée monte ! Moi aussi !",
+   "lose": "La marée descend...",
+   "after": "La crique, là-bas, se vide d’un coup à marée basse."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "shellder",
+      "level": 16,
+      "moves": []
+     },
+     {
+      "species": "mantyke",
+      "level": 15,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "cloyster",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "mantine",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "politoed",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "cloyster",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "mantine",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "politoed",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nageur-nils",
+  "name": "Nils",
+  "class": "Nageur",
+  "char": "ss138",
+  "money": 28,
+  "lines": {
+   "intro": "Les bains glacés, c’est la santé !",
+   "lose": "Je ne sens plus mes orteils.",
+   "after": "Des glaces flottent au nord. Dessous, c’est un autre monde."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "dewgong",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "sealeo",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "cloyster",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "dewgong",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "sealeo",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "cloyster",
+      "level": 47,
+      "moves": []
      }
     ]
    }

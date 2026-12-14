@@ -14,6 +14,7 @@ export const TERRAINS: Record<string, Terrain> = {
 /** L'ordre donne la priorite : un biome deborde sur ceux qui le precedent. Memes noms dans tools/rom/biomes.ts. */
 export const BIOMES: Record<string, string> = {
   g: 'prairie', a: 'automne', l: 'calcaire', m: 'marais', r: 'gorge', d: 'dorsale', k: 'cristal', c: 'canyon', v: 'volcan', n: 'neige', C: 'ville', o: 'arene-roche', s: 'arene-ciel',
+  Q: 'sylve', W: 'cerisaie', Z: 'lueur', I: 'salar',
   w: 'souterrain-roc', E: 'egouts-roc', K: 'cristal-roc', H: 'glaciere-roc', X: 'mine-roc', L: 'magma-roc', T: 'racines-roc', B: 'bunker-roc',
   u: 'souterrain', e: 'egouts', h: 'glaciere', x: 'mine', i: 'magma', t: 'racines', b: 'bunker',
   q: 'fonds-roc', R: 'recif-roc', V: 'varech-roc', A: 'abysses-roc', F: 'fumeurs-roc', G: 'glaces-roc', D: 'geode-roc', M: 'vase-roc',
@@ -124,6 +125,12 @@ export interface PropKind {
   name: string; w: number; h: number; offsetY?: number;
   /** Modele de Platine. Absent : bouche de grotte creusee dans la paroi au nord de l'entree. */
   building?: number;
+  /** Dessin dresse (voir nature.ts), a la place d'un modele. */
+  tile?: string;
+  /** Ne brille pas la nuit. */
+  dim?: boolean;
+  /** Flotte : pose a la surface de l'eau. */
+  afloat?: boolean;
   /** Texture de la bouche, si ce n'est pas la roche du biome. */
   texture?: string;
   /** Interieur et colonnes de la porte, depuis la gauche. `arene` : interieur propre a chaque ville (arene-<ville>). */
@@ -323,7 +330,7 @@ export function validateMap(map: GameMap, kinds: Record<string, PropKind>): stri
   for (const s of map.spawns) if (!w.open(s.x, s.y)) errors.push(`départ ${s.id} sur une case bloquée`);
   for (const d of map.decks ?? []) for (const [a, b] of d.w > d.h ? [[d.x - 1, d.y], [d.x + d.w, d.y]] : [[d.x, d.y - 1], [d.x, d.y + d.h]]) if (!w.open(a, b) || w.level(a, b) !== d.level) errors.push(`pont suspendu ${d.x},${d.y} : pas de rebord au niveau ${d.level} en ${a},${b}`);
   if (errors.length) return errors;
-  const reach = map.spawns.map(s => reachable(w, s.x, s.y)), swum = map.spawns.map(s => reachable(w, s.x, s.y, undefined, false, { badges: 99, climb: true }));
+  const reach = map.spawns.map(s => reachable(w, s.x, s.y)), swum = map.spawns.map(s => reachable(w, s.x, s.y, undefined, false, { badges: 99, climb: true, suit: true }));
   map.spawns.forEach((s, k) => {
     const back = reachable(w, s.x, s.y, undefined, true), traps = reach[k].reduce((n, v, i) => n + (v && !back[i] ? 1 : 0), 0);
     if (traps) errors.push(`depuis ${s.id} : ${traps} cases sans retour possible après un saut`);

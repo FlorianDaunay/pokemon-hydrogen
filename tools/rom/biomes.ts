@@ -93,6 +93,23 @@ const LIST: Record<string, Biome> = {
   },
   canyon: { ground: f => ramp(f('criff', 6), [196, 138, 92], [222, 170, 122]), rockSet: 6, rock: [[96, 50, 34], [214, 142, 96]], trees: [{ tex: 'tree01', set: 17 }, PINE], boulder: 6, boulderColors: [[96, 56, 42], [226, 160, 116]] },
   volcan: { ground: f => f('criff', 17), rockSet: 17, trees: [{ tex: 'tree2_01', set: 6, leaves: [[42, 34, 36], [104, 86, 84]] }, PINE], boulder: 17, tall: [[90, 44, 28], [214, 106, 48]] },
+  // Lieux rares.
+  sylve: {
+    ground: f => ramp(f('ngrass', 62), [58, 96, 62], [92, 132, 74]), rockSet: 6, rock: [[44, 56, 48], [142, 158, 124]],
+    trees: [{ ...ROUND, leaves: [[14, 48, 40], [82, 142, 74]] }, { ...PINE, leaves: [[14, 42, 48], [72, 126, 88]] }], boulder: 6, boulderColors: [[40, 58, 48], [150, 176, 124]], tall: [[18, 66, 46], [104, 168, 84]],
+  },
+  cerisaie: {
+    ground: f => ramp(f('ngrass', 6), [132, 200, 112], [170, 226, 136]), rockSet: 6,
+    trees: [{ ...ROUND, leaves: [[170, 58, 106], [255, 196, 220]] }, { ...ROUND, leaves: [[196, 112, 146], [255, 238, 242]] }], boulder: 6, tall: [[92, 146, 84], [252, 190, 212]],
+  },
+  lueur: {
+    ground: f => ramp(f('ngrass', 62), [44, 68, 86], [66, 100, 106]), rockSet: 6, rock: [[34, 36, 62], [120, 140, 164]],
+    trees: [{ ...ROUND, leaves: [[18, 60, 84], [112, 250, 208]] }, { ...PINE, leaves: [[60, 30, 96], [214, 130, 255]] }], boulder: 6, boulderColors: [[38, 48, 80], [150, 240, 230]], tall: [[30, 90, 104], [142, 255, 200]],
+  },
+  salar: {
+    ground: f => ramp(f('beach', 6), [224, 220, 216], [250, 248, 242]), rockSet: 6, rock: [[150, 138, 138], [252, 246, 238]],
+    trees: [{ tex: 'tree01', set: 17, leaves: [[140, 116, 96], [226, 208, 176]] }, { tex: 'tree01', set: 17 }], boulder: 6, boulderColors: [[188, 140, 146], [255, 238, 232]], tall: [[164, 96, 104], [242, 190, 172]],
+  },
   neige: { ground: f => f('ngrass', 14), rockSet: 14, trees: [{ tex: 'tree2_01', set: 14 }, { tex: 'tree2_01', set: 14 }], boulder: 14, tall: [[110, 148, 190], [214, 234, 250]] },
 };
 
