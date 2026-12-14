@@ -14,7 +14,7 @@ import atomia from '../content/maps/atomia.json';
 import kindsJson from '../content/props.json';
 import { DELTA, reachable, validateMap, World, type GameMap, type PropKind } from '../src/world/map.ts';
 
-const kinds = kindsJson as Record<string, PropKind>;
+const kinds = kindsJson as unknown as Record<string, PropKind>;
 const ot = { id: 'a', name: 'Flo' };
 const save = (id: string, party: Mon[] = []): Save => ({
   version: 3, playerId: id, name: id, look: 'hero', colors: {}, createdAt: 1, updatedAt: 1, playSeconds: 0, pos: { map: 'atomia', x: 1, y: 1, dir: 'down' },
