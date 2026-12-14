@@ -86,6 +86,8 @@ export class BattleEngine {
 
   /** Tour consacre a autre chose qu'une attaque : objet, Ball ratee, fuite ratee. */
   pass(id: SideId): void { (this.battle[id].choice.actions as { choice: string }[]).push({ choice: 'pass' }); }
+  /** Meme chose quand l'autre camp a deja choisi : le tour se joue. */
+  passLast(id: SideId): void { this.pass(id); if (this.battle.allChoicesDone()) this.battle.commitChoices(); }
 
   private pokemon(mon: Mon): Pokemon {
     for (const [p, m] of this.mons) if (m === mon) return p;

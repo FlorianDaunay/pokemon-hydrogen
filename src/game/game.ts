@@ -1,7 +1,7 @@
 import questsJson from '../../content/quests.json';
 import trainersJson from '../../content/trainers.json';
 import type { Jingle, Moment } from '../audio/soundtrack.ts';
-import { BattleSession, ITEMS } from '../battle/session.ts';
+import { BattleSession, ITEMS, type Outcome } from '../battle/session.ts';
 import { Mesh, type Meeting, type Place, type Profile } from '../net/mesh.ts';
 import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
@@ -18,6 +18,8 @@ import { followerSheet } from './followers.ts';
 import { basePp, createMon, dex, heal, learnable, maxHp } from './mons.ts';
 import { areaAt, atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, liftOf, passageOf, refuge, stairsOf } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
+import { conclude, isRunaway, legend, legendRoster, legendsOn } from './legends.ts';
+import { cupFoe, cupScript, SERIES } from './cups.ts';
 import { beaten, isLeader, rematch, residents, turnAt } from './champions.ts';
 import { scriptFor, teamFor } from './trainers.ts';
 import type { Command, Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
@@ -70,7 +72,10 @@ export class Game {
   arena = { biome: 'prairie', hour: 12 };
   /** Evolutions et attaques a apprendre, une a la fois. */
   readonly prompts: Prompt[] = [];
-  shop = false;
+  /** Boutique ouverte : `true` pour celle de la ville, ou nom d'un rayon du Grand magasin. */
+  shop: boolean | string = false;
+  /** Legendaire affronte, pour la musique. */
+  private prey: string | null = null;
   /** Ecran noir pendant un changement de lieu. */
   fading = false;
   /** Dresseur qui vient de reperer le joueur. */
@@ -91,7 +96,7 @@ export class Game {
   /** Dernier duel fini : l'autre joueur peut encore avoir besoin de mon dernier choix. */
   private lastDuel: BattleSession | null = null;
   private sinceNudge = 0;
-  private battleDone: ((won: boolean) => void) | null = null;
+  private battleDone: ((outcome: Outcome) => void) | null = null;
   private arrived = false;
   /** Sur l'eau. Sans effet sur la sauvegarde : se deduit de la case. */
   private afloat = false;
@@ -243,12 +248,13 @@ export class Game {
   private clothe(a: Actor, outfit: string, pose: Pose = 'walk'): void { void wear(this.pack, outfit).then(() => a.look(this.pack, sheetOf(outfit, pose))); }
 
   /** Change quand un champion battu se deplace. */
-  private rosterNow(): string { return `${turnAt(Date.now())} ${this.save.badges.length} ${beaten(this.save).map(c => c.id)}`; }
+  private rosterNow(): string { return `${turnAt(Date.now())} ${this.save.badges.length} ${beaten(this.save).map(c => c.id)} ${legendRoster(this.world.map.id, this.save, Date.now())}`; }
+  private locals(): Npc[] { const id = this.world.map.id, now = Date.now(); return [...residents(id, this.world.map.npcs, this.save, now), ...legendsOn(id, this.save, now)]; }
   /** Les champions ne bougent pas sous les yeux du joueur. */
   private wanderers(): void {
     if (this.roster === this.rosterNow() || this.engaged) return;
-    const near = (n: { x: number; y: number; id: string }) => Math.abs(n.x - this.me.x) + Math.abs(n.y - this.me.y) < 24, champion = (n: Npc) => n.id.startsWith('revanche.') || beaten(this.save).some(c => c.id === n.trainer);
-    if ([...this.npcs.map(n => n.def), ...residents(this.world.map.id, this.world.map.npcs, this.save, Date.now())].some(n => champion(n) && near(n))) return;
+    const near = (n: { x: number; y: number; id: string }) => Math.abs(n.x - this.me.x) + Math.abs(n.y - this.me.y) < 24, champion = (n: Npc) => /^(revanche|legende)\./.test(n.id) || beaten(this.save).some(c => c.id === n.trainer);
+    if ([...this.npcs.map(n => n.def), ...this.locals()].some(n => champion(n) && near(n))) return;
     this.populate();
     this.refreshNpcs();
   }
@@ -274,7 +280,7 @@ export class Game {
     this.leap = null;
     this.polarize();
     this.roster = this.rosterNow();
-    this.npcs = residents(this.world.map.id, this.world.map.npcs, this.save, Date.now()).map(def => {
+    this.npcs = this.locals().map(def => {
       const actor = this.actor(def.char);
       actor.place(def.x, def.y, def.dir);
       return { def, actor, glance: 0 };
@@ -321,6 +327,8 @@ export class Game {
     this.held = [];
     this.emit();
     await new Promise(ok => setTimeout(ok, 220));
+    // Une serie de combats (Ligue, coupe) s'arrete des qu'on quitte le batiment.
+    if (map.id.split('/')[0] !== this.world.map.id.split('/')[0]) for (const f of Object.keys(this.save.flags)) if (f.startsWith(SERIES)) delete this.save.flags[f];
     try {
       if (map.id !== this.world.map.id || isPuzzle(map)) {
         this.world = new World(map, KINDS);
@@ -331,7 +339,13 @@ export class Game {
         this.settle(to.x, to.y, to.dir);
         await this.scene.setWorld(this.world, this.puzzle);
         for (const [id, r] of this.remotes) if (r.at) this.onPlace(id, r.at);
-      } else { this.settle(to.x, to.y, to.dir); this.scene.jump(); await this.scene.ready(); }
+      } else {
+        this.settle(to.x, to.y, to.dir);
+        // Derriere le noir, champions et legendaires prennent leur place du moment.
+        if (this.roster !== this.rosterNow()) { this.populate(); this.refreshNpcs(); }
+        this.scene.jump();
+        await this.scene.ready();
+      }
     } catch (e) { console.error('Lieu illisible', e); }
     this.fading = false;
     this.say(this.world.area(this.me.x, this.me.y));
@@ -531,7 +545,7 @@ export class Game {
   // --- Combats ---
 
   /** Occupe a autre chose qu'a marcher. */
-  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || this.shop || !!this.choice || !!this.meeting || this.fading; }
+  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || !!this.shop || !!this.choice || !!this.meeting || this.fading; }
   private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
   /** Decor de combat : le biome, habille par la saison. */
   private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.molten ? 'volcan' : this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
@@ -557,7 +571,8 @@ export class Game {
     const b = this.battle, { x, y } = this.save.pos;
     return {
       map: this.world.map.id, area: areaAt(this.world, x, y), night: isNight(hourAt(Date.now())), surfing: this.afloat, lava: this.molten, biking: this.biking, won: this.won,
-      battle: !b ? null : b.kind === 'player' ? 'duel' : b.kind === 'wild' ? 'wild' : isLeader(this.facing) ? 'leader' : 'trainer',
+      legend: this.prey,
+      battle: !b ? null : b.kind === 'player' ? 'duel' : this.prey ? 'legend' : b.kind === 'wild' ? 'wild' : this.facing?.class === 'Maître' ? 'master' : this.facing?.class === 'Conseil 4' ? 'elite' : isLeader(this.facing) ? 'leader' : 'trainer',
       facing: this.facing?.class ?? null, evolving: this.prompts[0]?.t === 'evolve', trading: !!this.trades.session,
     };
   }
@@ -582,13 +597,30 @@ export class Game {
     this.fight(new BattleSession({ kind: 'wild', save: this.save, foes: [foe], hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
   }
 
+  /** Combat contre un legendaire. Renvoie vrai s'il est attrape ou mis K.O. */
+  private async meetLegend(id: string): Promise<boolean> {
+    if (!this.save.party.some(m => m.hp > 0)) return false;
+    const foe = legend(id, this.save);
+    this.dialog = null;
+    this.prey = id;
+    const outcome = await new Promise<Outcome>(done => {
+      this.battleDone = done;
+      this.fight(new BattleSession({ kind: 'wild', save: this.save, foes: [foe], hour: this.around().hour, flees: isRunaway(id), weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
+    });
+    this.prey = null;
+    const gone = conclude(id, outcome, foe, this.save, Date.now());
+    if (outcome !== 'loss') this.populate();
+    this.progressed();
+    return gone;
+  }
+
   private meetTrainer(id: string): Promise<boolean> {
-    const t = TRAINERS.get(id) ?? rematch(id, this.save, Date.now());
+    const t = TRAINERS.get(id) ?? rematch(id, this.save, Date.now()) ?? cupFoe(id, this.save);
     if (!t) { this.say(`Dresseur inconnu : ${id}`); return Promise.resolve(false); }
     this.facing = t;
-    const { hour } = this.around(), foes = teamFor(t, this.save.badges.length).map(m => createMon(m, { id: t.id, name: t.name }));
+    const { hour } = this.around(), foes = teamFor(t, this.save.badges.length, t.grows ? this.save.flags[t.grows] : 0).map(m => createMon(m, { id: t.id, name: t.name }));
     return new Promise(done => {
-      this.battleDone = done;
+      this.battleDone = o => done(o === 'win');
       this.fight(new BattleSession({ kind: 'trainer', save: this.save, foes, foeName: `${t.class} ${t.name}`, money: t.money, hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());
     });
   }
@@ -650,7 +682,7 @@ export class Game {
       this.refreshFollower();
       this.progressed();
     }
-    this.battleDone?.(b.outcome === 'win');
+    this.battleDone?.(b.outcome);
     this.battleDone = null;
     this.emit();
   }
@@ -812,6 +844,9 @@ export class Game {
       this.mesh.move(this.place());
       return this.bump(foe);
     }
+    // Un legendaire ne se contourne pas : on marche vers lui et il fait face.
+    const beast = this.npcs.find(n => n.def.id.startsWith('legende.') && !n.actor.hidden && n.actor.x === x + DELTA[dir][0] && n.actor.y === y + DELTA[dir][1]);
+    if (beast && !this.up && this.me.dir === dir) { this.held = []; return void this.talk(beast.def, beast.actor); }
     const step = this.puzzle.step(x, y, dir, busy, swim, this.up);
     if (!step) {
       if (swim) this.hint(x + DELTA[dir][0], y + DELTA[dir][1]);
@@ -1088,7 +1123,10 @@ export class Game {
         save: this.save,
         say: text => new Promise(ok => { this.dialog = text; this.next = ok; this.emit(); }),
         heal: () => this.healParty(),
-        shop: () => new Promise(ok => { this.dialog = null; this.shop = true; this.shopDone = ok; this.emit(); }),
+        legend: id => this.meetLegend(id),
+        enter: char => { const n = this.npcs.find(n => n.def.id.endsWith('.rival')); if (n && char) void n.actor.look(this.pack, char); },
+        cup: id => cupScript(id, this.save),
+        shop: shelf => new Promise(ok => { this.dialog = null; this.shop = shelf ?? true; this.shopDone = ok; this.emit(); }),
         battle: id => { this.dialog = null; return this.meetTrainer(id); },
         changed: () => this.progressed(),
         receive: (species, level) => this.receive(species, level),

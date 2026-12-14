@@ -6,6 +6,7 @@ export function check(c: Condition, s: Save): boolean {
   if ('badge' in c) return s.badges.includes(c.badge);
   if ('item' in c) return (s.bag[c.item] ?? 0) >= (c.count ?? 1);
   if ('quest' in c) return (s.quests[c.quest] ?? -1) >= (c.step ?? 0);
+  if ('mon' in c) return (s.party ?? []).some(m => m.species === c.mon);
   if ('all' in c) return c.all.every(x => check(x, s));
   if ('any' in c) return c.any.some(x => check(x, s));
   return !check(c.not, s);
@@ -42,9 +43,15 @@ export interface ScriptHost {
   save: Save;
   say(text: string): Promise<void>;
   heal(): void;
-  shop(): Promise<void>;
+  shop(shelf?: string): Promise<void>;
   /** Renvoie vrai si le joueur gagne. */
   battle(trainerId: string): Promise<boolean>;
+  /** Renvoie vrai si le legendaire est attrape ou mis K.O. */
+  legend?(id: string): Promise<boolean>;
+  /** Deroulement d'une coupe : tirage, combats et prix. */
+  cup?(id: string): Command[];
+  /** Habille l'adversaire de la coupe. */
+  enter?(char: string): void;
   changed(): void;
   /** Numero de la reponse choisie. */
   ask?(question: string, answers: string[]): Promise<number>;
@@ -69,7 +76,9 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
       await runScript(c.win ?? [], host);
       continue;
     }
-    if ('shop' in c) { await host.shop(); continue; }
+    if ('legend' in c) { if (!(await host.legend?.(c.legend))) return; host.changed(); continue; }
+    if ('cup' in c) { await runScript(host.cup?.(c.cup) ?? [], host); continue; }
+    if ('shop' in c) { await host.shop(c.shop === true ? undefined : c.shop); continue; }
     if ('ask' in c) { const n = await host.ask?.(c.ask.replaceAll('{joueur}', s.name), c.options.map(o => o.text)) ?? 0; await runScript(c.options[n]?.then ?? [], host); continue; }
     if ('go' in c) { await host.go?.(c.go); continue; }
     if ('find' in c) {
@@ -80,7 +89,9 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
       await host.found?.(c.find, n);
       continue;
     }
+    if ('enter' in c) { s.flags['serie.rival'] = +!!c.enter; host.enter?.(c.enter); host.changed(); continue; }
     if ('set' in c) s.flags[c.set] = c.value ?? 1;
+    else if ('add' in c) s.flags[c.add] = (s.flags[c.add] ?? 0) + 1;
     else if ('give' in c) { s.bag[c.give] = (s.bag[c.give] ?? 0) + (c.count ?? 1); host.got?.('item'); }
     else if ('take' in c) { const left = (s.bag[c.take] ?? 0) - (c.count ?? 1); if (left > 0) s.bag[c.take] = left; else delete s.bag[c.take]; }
     else if ('money' in c) { s.money += c.money; host.got?.('item'); }

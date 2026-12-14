@@ -12631,5 +12631,748 @@
     ]
    }
   ]
+ },
+ {
+  "id": "ligue-isaac",
+  "name": "Isaac",
+  "class": "Conseil 4",
+  "char": "isaac",
+  "money": 160,
+  "lines": {
+   "intro": "Je suis Isaac. Je garde la gravité. Tout ce qui monte finit par retomber, même les grands Dresseurs.",
+   "lose": "Tu ne retombes pas. C’est contrariant. Et très beau.",
+   "after": "L’escalier est derrière moi. Monte. Pour une fois, ça ne me dérange pas."
+  },
+  "grows": "ligue.victoires",
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "hippowdon",
+      "level": 62,
+      "moves": [
+       "earthquake",
+       "icefang",
+       "crunch",
+       "slackoff"
+      ],
+      "item": "leftovers"
+     },
+     {
+      "species": "gigalith",
+      "level": 62,
+      "moves": [
+       "stoneedge",
+       "earthquake",
+       "explosion",
+       "irondefense"
+      ]
+     },
+     {
+      "species": "snorlax",
+      "level": 63,
+      "moves": [
+       "bodyslam",
+       "crunch",
+       "earthquake",
+       "rest"
+      ]
+     },
+     {
+      "species": "rhyperior",
+      "level": 63,
+      "moves": [
+       "stoneedge",
+       "earthquake",
+       "megahorn",
+       "hammerarm"
+      ]
+     },
+     {
+      "species": "golurk",
+      "level": 65,
+      "moves": [
+       "earthquake",
+       "shadowpunch",
+       "hammerarm",
+       "icepunch"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ligue-maxine",
+  "name": "Maxine",
+  "class": "Conseil 4",
+  "char": "maxine",
+  "money": 160,
+  "lines": {
+   "intro": "Salut ! Maxine, électromagnétisme. Les contraires s’attirent, les pareils se repoussent, et moi je vais très, très vite.",
+   "lose": "Court-circuit ! J’adore. On recommence ? Non ? Dommage.",
+   "after": "Ne touche pas la rampe de l’escalier. Je dis ça pour toi."
+  },
+  "grows": "ligue.victoires",
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 63,
+      "moves": [
+       "thunderbolt",
+       "flashcannon",
+       "thunderwave",
+       "triattack"
+      ],
+      "item": "airballoon"
+     },
+     {
+      "species": "lanturn",
+      "level": 63,
+      "moves": [
+       "surf",
+       "thunderbolt",
+       "icebeam",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "jolteon",
+      "level": 64,
+      "moves": [
+       "thunderbolt",
+       "shadowball",
+       "signalbeam",
+       "thunderwave"
+      ]
+     },
+     {
+      "species": "galvantula",
+      "level": 64,
+      "moves": [
+       "thunder",
+       "bugbuzz",
+       "energyball",
+       "suckerpunch"
+      ]
+     },
+     {
+      "species": "eelektross",
+      "level": 66,
+      "moves": [
+       "wildcharge",
+       "crunch",
+       "brickbreak",
+       "dragonclaw"
+      ],
+      "item": "sitrusberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ligue-enrica",
+  "name": "Enrica",
+  "class": "Conseil 4",
+  "char": "enrica",
+  "money": 160,
+  "lines": {
+   "intro": "On m’appelle la force faible. C’est elle qui change les choses en d’autres choses. Lentement. Puis d’un coup.",
+   "lose": "Tu vois ? Quelque chose vient de changer.",
+   "after": "Les gens ont peur de ce qui se transforme. Toi, tu as traversé toute une région pour le faire."
+  },
+  "grows": "ligue.victoires",
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "crobat",
+      "level": 64,
+      "moves": [
+       "crosspoison",
+       "bravebird",
+       "uturn",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "drapion",
+      "level": 64,
+      "moves": [
+       "crosspoison",
+       "nightslash",
+       "earthquake",
+       "toxicspikes"
+      ],
+      "item": "blacksludge"
+     },
+     {
+      "species": "spiritomb",
+      "level": 65,
+      "moves": [
+       "darkpulse",
+       "shadowball",
+       "willowisp",
+       "confuseray"
+      ]
+     },
+     {
+      "species": "roserade",
+      "level": 65,
+      "moves": [
+       "sludgebomb",
+       "energyball",
+       "shadowball",
+       "toxic"
+      ]
+     },
+     {
+      "species": "gengar",
+      "level": 67,
+      "moves": [
+       "shadowball",
+       "sludgebomb",
+       "thunderbolt",
+       "focusblast"
+      ],
+      "item": "lifeorb"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ligue-hideki",
+  "name": "Hideki",
+  "class": "Conseil 4",
+  "char": "hideki",
+  "money": 160,
+  "lines": {
+   "intro": "Quatre forces tiennent le monde. La mienne est la plus courte et la plus solide. Elle ne lâche pas ce qu’elle aime.",
+   "lose": "Elle a lâché. Alors ton lien est plus fort que le mien.",
+   "after": "Une dernière porte. Derrière, il n’y a plus de force à vaincre, seulement quelqu’un."
+  },
+  "grows": "ligue.victoires",
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "conkeldurr",
+      "level": 65,
+      "moves": [
+       "drainpunch",
+       "machpunch",
+       "stoneedge",
+       "bulkup"
+      ]
+     },
+     {
+      "species": "lucario",
+      "level": 65,
+      "moves": [
+       "closecombat",
+       "flashcannon",
+       "dragonpulse",
+       "extremespeed"
+      ]
+     },
+     {
+      "species": "kingdra",
+      "level": 66,
+      "moves": [
+       "surf",
+       "dragonpulse",
+       "icebeam",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "haxorus",
+      "level": 66,
+      "moves": [
+       "dragonclaw",
+       "earthquake",
+       "xscissor",
+       "dragondance"
+      ]
+     },
+     {
+      "species": "garchomp",
+      "level": 68,
+      "moves": [
+       "dragonclaw",
+       "earthquake",
+       "stoneedge",
+       "swordsdance"
+      ],
+      "item": "yacheberry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ligue-maitre",
+  "name": "Marya",
+  "class": "Maître",
+  "char": "marya",
+  "money": 240,
+  "lines": {
+   "intro": "{joueur}. J’ai suivi ton voyage depuis cette fenêtre : les veilleuses qui se rallument, une par une. Tu as remis la lumière sur toute ma région. Montre-moi la tienne.",
+   "lose": "Voilà. C’était ça, la lumière que je cherchais d’ici.",
+   "after": "Les veilleuses brillent pour toi, ce soir."
+  },
+  "grows": "ligue.victoires",
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "porygonz",
+      "level": 66,
+      "moves": [
+       "triattack",
+       "icebeam",
+       "thunderbolt",
+       "darkpulse"
+      ],
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     },
+     {
+      "species": "starmie",
+      "level": 66,
+      "moves": [
+       "surf",
+       "psychic",
+       "icebeam",
+       "thunderbolt"
+      ],
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     },
+     {
+      "species": "scizor",
+      "level": 67,
+      "moves": [
+       "bulletpunch",
+       "uturn",
+       "superpower",
+       "swordsdance"
+      ],
+      "item": "leftovers",
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     },
+     {
+      "species": "gardevoir",
+      "level": 67,
+      "moves": [
+       "psychic",
+       "thunderbolt",
+       "shadowball",
+       "willowisp"
+      ],
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     },
+     {
+      "species": "metagross",
+      "level": 68,
+      "moves": [
+       "meteormash",
+       "zenheadbutt",
+       "earthquake",
+       "bulletpunch"
+      ],
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     },
+     {
+      "species": "dragonite",
+      "level": 70,
+      "moves": [
+       "dragonclaw",
+       "extremespeed",
+       "earthquake",
+       "dragondance"
+      ],
+      "item": "sitrusberry",
+      "ivs": {
+       "hp": 31,
+       "atk": 31,
+       "def": 31,
+       "spa": 31,
+       "spd": 31,
+       "spe": 31
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tv-sbire-encre",
+  "name": "Positon",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-h",
+  "money": 40,
+  "lines": {
+   "intro": "Cette rédaction est fermée ! Les nouvelles aussi !",
+   "lose": "Aucun commentaire.",
+   "after": "Je ne parlerai qu’en présence de mon attaché de presse."
+  },
+  "tiers": [
+   {
+    "badges": 3,
+    "team": [
+     {
+      "species": "magnemite",
+      "level": 28,
+      "moves": []
+     },
+     {
+      "species": "koffing",
+      "level": 29,
+      "moves": []
+     },
+     {
+      "species": "houndour",
+      "level": 29,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tv-sbire-tableau",
+  "name": "Méson",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-f",
+  "money": 40,
+  "lines": {
+   "intro": "Personne ne sort. Personne n’entre. Comment tu es entré, toi ?",
+   "lose": "Bon. Quelqu’un est entré.",
+   "after": "L’ascenseur est à toi. La régie est au deuxième. Je ne t’ai rien dit."
+  },
+  "win": [
+   {
+    "set": "tv.redaction"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 3,
+    "team": [
+     {
+      "species": "electrike",
+      "level": 29,
+      "moves": []
+     },
+     {
+      "species": "golbat",
+      "level": 30,
+      "moves": []
+     },
+     {
+      "species": "grimer",
+      "level": 30,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "muk",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "muk",
+      "level": 57,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tv-capitaine",
+  "name": "Fluor",
+  "class": "Capitaine Atomic",
+  "char": "atomic-capitaine-h",
+  "money": 80,
+  "lines": {
+   "intro": "Je suis Fluor. J’ai répété ce message quatorze fois devant un miroir. Tu ne me le feras pas annuler.",
+   "lose": "Quatorze fois...",
+   "after": "Le plateau est juste au-dessus. Thora n’a pas répété, elle. Elle n’en a pas besoin."
+  },
+  "win": [
+   {
+    "set": "tv.regie"
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 3,
+    "team": [
+     {
+      "species": "magneton",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "lampent",
+      "level": 31,
+      "moves": []
+     },
+     {
+      "species": "electabuzz",
+      "level": 32,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "chandelure",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 48,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "magnezone",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "chandelure",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "porygonz",
+      "level": 58,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tv-thora",
+  "name": "Thora",
+  "class": "Lieutenante Atomic",
+  "char": "thora",
+  "money": 100,
+  "lines": {
+   "intro": "On est en direct.",
+   "lose": "Coupez.",
+   "after": "Coupez, j’ai dit."
+  },
+  "tiers": [
+   {
+    "badges": 3,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "manectric",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "houndoom",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "electivire",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "weavile",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "ampharos",
+      "level": 60,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

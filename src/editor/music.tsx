@@ -2,15 +2,18 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Music } from '../audio/music.ts';
 import { variant, type MusicTable } from '../audio/soundtrack.ts';
+import { GUARDIANS, RUNAWAYS } from '../game/legends.ts';
+import { speciesName } from '../ui/names.ts';
 import { MAPS } from '../game/places.ts';
 import type { Pack } from '../world/assets.ts';
 import { Bar, Find, plain, useDoc, type Option } from './kit.tsx';
 
-type Group = 'places' | 'interiors' | 'battle' | 'victory' | 'spotted' | 'jingles';
+type Group = 'places' | 'interiors' | 'battle' | 'victory' | 'legends' | 'spotted' | 'jingles';
 const SINGLES = { title: 'Écran titre', default: 'Lieu sans musique', surf: 'En surfant', lava: 'Sur la lave', bike: 'À vélo', evolution: 'Évolution', trade: 'Échange' } as const;
 const GROUPS: Record<Group, [string, Record<string, string>]> = {
-  places: ['Lieux', {}], interiors: ['Intérieurs', { centre: 'Centre Pokémon', boutique: 'Boutique', arene: 'Arènes', fonds: 'Fonds marins' }],
-  battle: ['Combats', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs' }], victory: ['Victoires', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs' }],
+  places: ['Lieux', {}], interiors: ['Intérieurs', { centre: 'Centre Pokémon', boutique: 'Boutique', arene: 'Arènes', ligue: 'Ligue Pokémon', fonds: 'Fonds marins' }],
+  battle: ['Combats', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs', elite: 'Conseil 4', master: 'Maître', legend: 'Légendaire' }], victory: ['Victoires', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs', elite: 'Conseil 4', master: 'Maître', legend: 'Légendaire' }],
+  legends: ['Légendaires', Object.fromEntries([...GUARDIANS, ...RUNAWAYS].map(l => [l.id, speciesName(l.id)]))],
   spotted: ['Repéré par un dresseur', { default: 'Les autres classes' }], jingles: ['Petits airs', { level: 'Niveau gagné', item: 'Objet trouvé', quest: 'Quête finie', caught: 'Capture', evolved: 'Évolution finie', badge: 'Badge', heal: 'Soins' }],
 };
 const GAMES: Record<string, string> = { pl: 'Platine', ss: 'SoulSilver' };

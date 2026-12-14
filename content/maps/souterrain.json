@@ -1037,6 +1037,42 @@
    "x": 195,
    "y": 104,
    "id": "qg"
+  },
+  {
+   "model": "fresque",
+   "x": 203,
+   "y": 107,
+   "script": [
+    {
+     "say": "Une bête énorme, debout dans la lave. Le soleil est gravé juste au-dessus d’elle."
+    },
+    {
+     "say": "« Quand il se lève, la mer recule. Quand il dort, les volcans se taisent. »"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "quest": "mers"
+       },
+       {
+        "not": {
+         "flag": "mers.magma"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": "{joueur} recopie la gravure."
+      },
+      {
+       "set": "mers.magma"
+      }
+     ],
+     "else": []
+    }
+   ]
   }
  ],
  "npcs": [
@@ -1147,6 +1183,46 @@
        "say": "Et arrête de regarder la porte comme ça, elle est timide."
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "objet-113-47",
+   "char": "pl85",
+   "x": 113,
+   "y": 47,
+   "dir": "down",
+   "when": {
+    "not": {
+     "flag": "objet.souterrain.113-47"
+    }
+   },
+   "script": [
+    {
+     "set": "objet.souterrain.113-47"
+    },
+    {
+     "find": "nevermeltice"
+    }
+   ]
+  },
+  {
+   "id": "objet-pierremagma",
+   "char": "pl85",
+   "x": 197,
+   "y": 123,
+   "dir": "down",
+   "when": {
+    "not": {
+     "flag": "forge.pierre"
+    }
+   },
+   "script": [
+    {
+     "set": "forge.pierre"
+    },
+    {
+     "find": "pierremagma"
     }
    ]
   }

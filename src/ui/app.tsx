@@ -90,7 +90,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {!game.battle && <nav>{tab('map', 'Carte')}{tab('party', 'Équipe')}{tab('bag', 'Sac')}{tab('dex', 'Pokédex')}{tab('quests', 'Quêtes')}{tab('players', game.remotes.size ? `Joueurs (${game.remotes.size})` : 'Joueurs')}{tab('options', 'Options')}{tab('save', 'Sauvegarde')}</nav>}
       {game.saveError && <p class="error over" role="alert">{game.saveError} <button onClick={() => exportSave(save)}>Exporter maintenant</button></p>}
       {game.notice && <p class="notice" role="status">{game.notice}</p>}
-      {panel === 'map' && !game.battle && <MapPanel game={game} onClose={() => setPanel(null)} />}
+      {panel === 'map' && !game.battle && <MapPanel game={game} pack={pack} onClose={() => setPanel(null)} />}
       {panel && panel !== 'map' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
         {panel === 'party' && <PartyPanel game={game} pack={pack} boxes={boxes} />}
         {panel === 'bag' && <BagPanel game={game} pack={pack} />}

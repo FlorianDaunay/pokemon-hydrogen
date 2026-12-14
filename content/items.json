@@ -80,5 +80,18 @@
   "cs03": {"num":422,"price":0,"teach":"surf"},
   "cs05": {"num":424,"price":0,"teach":"waterfall"},
   "cs06": {"num":425,"price":0,"teach":"dive"},
-  "sacredash": {"num":44,"price":200,"revive":1,"allParty":true}
+  "sacredash": {"num":44,"price":200,"revive":1,"allParty":true},
+  "hpup": {"num":45,"price":9800,"ev":"hp"},
+  "protein": {"num":46,"price":9800,"ev":"atk"},
+  "iron": {"num":47,"price":9800,"ev":"def"},
+  "carbos": {"num":48,"price":9800,"ev":"spe"},
+  "calcium": {"num":49,"price":9800,"ev":"spa"},
+  "zinc": {"num":52,"price":9800,"ev":"spd"},
+  "pierremagma": {"num":458,"price":0,"key":true},
+  "arcenciaile": {"num":483,"price":0,"key":true,"icon":453,"desc":"Une plume aux sept couleurs, encore tiède. Elle brille dès que le soleil se lève."},
+  "argentaile": {"num":482,"price":0,"key":true,"icon":453,"desc":"Une plume d’argent qui tremble quand on chante près d’elle."},
+  "grelot": {"num":474,"price":0,"key":true,"icon":218,"desc":"Une cloche d’Isotopia. Son tintement semble venir d’hier."},
+  "orberouge": {"num":534,"price":0,"key":true,"icon":273,"desc":"Un orbe brûlant. Au grand jour, il tire vers le cœur de la terre."},
+  "orbebleu": {"num":535,"price":0,"key":true,"icon":136,"desc":"Un orbe glacé. La nuit, il tire vers le fond de la mer."},
+  "lunaile": {"num":453,"price":0,"key":true}
 }

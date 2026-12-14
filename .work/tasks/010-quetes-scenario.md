@@ -18,3 +18,4 @@ La boss veut offrir à Atomia une énergie sans fin, pour que plus personne n'ai
 ## Reste
 - Jamais joué : rythme, difficulté des dresseurs, ton des dialogues.
 - Panneaux, quêtes dans le souterrain, répliques selon l'heure ou la saison.
+- 14/12/2026 : la Ligue, la prise d'otage de Métropole TV et les quêtes des légendaires sont écrites (fiches 033 et 034).

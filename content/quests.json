@@ -131,5 +131,106 @@
       {"text":"Retrouver la peluche de Timéo, oubliée en haut de l’Hôtel de Métropole.","done":{"flag":"peluche.trouvee"}},
       {"text":"La rendre à Timéo, à la Résidence Céladon.","done":{"flag":"peluche.fin"}}
     ]
+  },
+  {
+    "id": "ligue",
+    "title": "Les quatre forces",
+    "main": true,
+    "steps": [
+      {"text":"Vaincre d’affilée les quatre gardiens de la Ligue Pokémon : Isaac, Maxine, Enrica et Hideki.","done":{"flag":"battu.ligue-hideki"}},
+      {"text":"Battre Marya, la Maître d’Atomia, au dernier étage.","done":{"flag":"ligue.victoires"}}
+    ]
+  },
+  {
+    "id": "eclairs",
+    "title": "Trois éclairs",
+    "steps": [
+      {"text":"Approcher Raikou, Entei et Suicune. Ta carte montre où ils se trouvent. Ils s’enfuient au premier tour et changent de lieu toutes les vingt minutes.","done":{"all":[{"flag":"legende.raikou.vu"},{"flag":"legende.entei.vu"},{"flag":"legende.suicune.vu"}]}},
+      {"text":"Raconter tes rencontres au gardien du Nid des Rapaces, sur la crête de la Dorsale.","done":{"flag":"eclairs.plume"}},
+      {"text":"Attendre le lever du jour au Nid des Rapaces, avec l’Arcenci’Aile.","done":{"flag":"legende.hooh.vu"}}
+    ]
+  },
+  {
+    "id": "freres",
+    "title": "Une rouge, une bleue",
+    "steps": [
+      {"text":"Trouver deux autres témoins des lumières : à l’observatoire de la Dorsale et au phare de Port Alluvial.","done":{"all":[{"flag":"freres.observatoire"},{"flag":"freres.phare"}]}},
+      {"text":"Retourner voir la petite fille de la Pointe du Couchant.","done":{"flag":"freres.libres"}},
+      {"text":"Approcher Latias et Latios. Ta carte montre où ils volent.","done":{"all":[{"flag":"legende.latias.vu"},{"flag":"legende.latios.vu"}]}}
+    ]
+  },
+  {
+    "id": "geants",
+    "title": "Les trois géants",
+    "steps": [
+      {"text":"Réveiller les trois géants, dans l’ordre de ton choix : aux Ruines du Canyon, au Sanctuaire Gelé et derrière les Monts Métalliques.","done":{"all":[{"flag":"legende.regirock.vu"},{"flag":"legende.regice.vu"},{"flag":"legende.registeel.vu"}]}},
+      {"text":"Réunir les trois géants dans ton équipe, devant le colosse des Ruines d’Isotopia.","done":{"flag":"legende.regigigas.vu"}}
+    ]
+  },
+  {
+    "id": "forge",
+    "title": "Le marteau sous la lave",
+    "steps": [
+      {"text":"Trouver une Pierre Magma. Il y en aurait dans la Chambre de Magma, dans les souterrains.","done":{"flag":"forge.pierre"}},
+      {"text":"Reposer la Pierre Magma sur la roche gravée de la Forge du Volcan.","done":{"flag":"legende.heatran.vu"}}
+    ]
+  },
+  {
+    "id": "temps",
+    "title": "Celle qui voyage dans le temps",
+    "steps": [
+      {"text":"Faire tinter le Glas d’Isotopia devant le vieil arbre du Bois des Murmures.","done":{"flag":"legende.celebi.vu"}}
+    ]
+  },
+  {
+    "id": "chant",
+    "title": "Le chant des profondeurs",
+    "steps": [
+      {"text":"Réunir les trois couplets du chant : au Marais Salins, à la Rive du Lac Central et à la Tourbière Engloutie.","done":{"all":[{"flag":"chant.1"},{"flag":"chant.2"},{"flag":"chant.3"}]}},
+      {"text":"Chanter devant le temple de la Cité Engloutie, au fond de la mer.","done":{"flag":"legende.lugia.vu"}}
+    ]
+  },
+  {
+    "id": "mers",
+    "title": "La terre et la mer",
+    "steps": [
+      {"text":"Lire les deux gravures : au Temple des Abysses et dans la Chambre de Magma.","done":{"all":[{"flag":"mers.abysses"},{"flag":"mers.magma"}]}},
+      {"text":"Rapporter les gravures à l’archéologue de la Cité Engloutie.","done":{"flag":"mers.orbes"}},
+      {"text":"Porter l’Orbe Bleu au Temple des Abysses, de nuit, et l’Orbe Rouge à la Chambre de Magma, de jour.","done":{"all":[{"flag":"legende.kyogre.vu"},{"flag":"legende.groudon.vu"}]}}
+    ]
+  },
+  {
+    "id": "nuits",
+    "title": "Nuits blanches",
+    "steps": [
+      {"text":"Passer la nuit à la Géode à Ciel Ouvert pour trouver d’où viennent les cauchemars.","done":{"flag":"legende.darkrai.vu"}},
+      {"text":"Revenir à la Géode une autre nuit : quelqu’un répare ce que Darkrai a fait.","done":{"flag":"legende.cresselia.vu"}},
+      {"text":"Rassurer la mère du Plateau Cristallin.","done":{"flag":"nuits.fin"}}
+    ]
+  },
+  {
+    "id": "coeur",
+    "title": "Vérité ou idéal",
+    "steps": [
+      {"text":"Redescendre au réacteur du quartier général : les cadrans bougent encore.","done":{"any":[{"flag":"legende.zekrom.vu"},{"flag":"legende.reshiram.vu"}]}}
+    ]
+  },
+  {
+    "id": "magasin",
+    "title": "Grande ouverture",
+    "steps": [
+      {"text":"Aider le directeur du Grand magasin de Métropole : retrouver les pierres au Plateau Cristallin, les Balls à Covalence et les flacons à Port Alluvial.","done":{"all":[{"flag":"magasin.pierres"},{"flag":"magasin.balls"},{"flag":"magasin.flacons"}]}},
+      {"text":"Retourner voir le directeur, au Grand magasin.","done":{"flag":"magasin.fin"}}
+    ]
+  },
+  {
+    "id": "direct",
+    "title": "Interruption des programmes",
+    "main": true,
+    "steps": [
+      {"text":"La Team Atomic occupe Métropole TV. Libérer la rédaction, au premier étage.","done":{"flag":"tv.redaction"}},
+      {"text":"Reprendre la régie, au deuxième étage.","done":{"flag":"tv.regie"}},
+      {"text":"Arrêter Thora sur le plateau, au troisième étage.","done":{"flag":"tv.fin"}}
+    ]
   }
 ]

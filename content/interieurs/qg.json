@@ -49,9 +49,7 @@
           "......=.mm.mm......5",
           "I.P...=..........DD."
         ],
-        "keys": {
-          "n": "lit-bleu"
-        },
+        "keys": {"n":"lit-bleu"},
         "people": [
           {"char":"atomic-sbire-f","dir":"down","say":["Je suis de repos. Alors je ne t’ai pas vu, et toi, tu n’as pas vu mon pyjama.","On nous avait promis un métier qui tient chaud aux gens. Au début, c’était vrai."]},
           {"id":"qg.neo","char":"neo","dir":"down","script":[{"say":"Tu as réussi à entrer ! Viens là, tes Pokémon tiennent à peine debout."},{"heal":true},{"say":"Voilà. Reviens quand tu veux, je ne bouge pas."},{"if":{"flag":"qg.couverte"},"then":[{"say":"C’est vrai, alors ? Elle dort ? Je crois que je vais dormir aussi. Trois jours de suite."}],"else":[{"if":{"flag":"qg.couverture"},"then":[{"say":"Irida demande une couverture pour la machine. Toutes les semaines. Personne n’ose lui dire que les machines n’ont pas froid."},{"say":"Sauf que cette machine-là, moi, je l’ai vue trembler."}],"else":[{"say":"Le code du réacteur est coupé en deux. Pluto garde une moitié au laboratoire, Rico l’autre aux archives."},{"say":"Irida ne confie ça qu’à ses frères et sœurs. Eh oui, les quatre lieutenants ! Ça surprend tout le monde."},{"say":"Prends une couverture en descendant. Celle du dernier lit. Je ne sais pas te dire pourquoi."}]}]}]},
@@ -88,11 +86,7 @@
           "....4.........vv..",
           "I.............vv.I"
         ],
-        "keys": {
-          "g": "machine-bleue",
-          "s": "sphere",
-          "v": "appareil"
-        },
+        "keys": {"g":"machine-bleue","s":"sphere","v":"appareil"},
         "people": [
           {"foe":"qg-strontian","dir":"down","sight":{"range":2}},
           {"foe":"qg-muon","dir":"left","sight":{"range":5,"turns":["left","down"]}},
@@ -100,49 +94,10 @@
           {"pokemon":"voltorb","dir":"down","say":["Voltorbe : ...","Voltorbe dort, un fil sur la tempe. Le fil n’est plus relié à rien. Quelqu’un l’a débranché en cachette."]}
         ],
         "works": {
-          "arcs": [
-            {
-              "x": 0,
-              "y": 5,
-              "dir": "right"
-            }
-          ],
-          "coils": [
-            {
-              "x": 6,
-              "y": 5,
-              "tilt": "\\"
-            },
-            {
-              "x": 6,
-              "y": 2,
-              "tilt": "\\"
-            },
-            {
-              "x": 12,
-              "y": 2,
-              "tilt": "/"
-            },
-            {
-              "x": 12,
-              "y": 5,
-              "tilt": "/"
-            }
-          ],
-          "sinks": [
-            {
-              "x": 17,
-              "y": 5,
-              "id": "labo"
-            }
-          ],
-          "gates": [
-            {
-              "x": 9,
-              "y": 7,
-              "id": "labo"
-            }
-          ]
+          "arcs": [{"x":0,"y":5,"dir":"right"}],
+          "coils": [{"x":6,"y":5,"tilt":"\\"},{"x":6,"y":2,"tilt":"\\"},{"x":12,"y":2,"tilt":"/"},{"x":12,"y":5,"tilt":"/"}],
+          "sinks": [{"x":17,"y":5,"id":"labo"}],
+          "gates": [{"x":9,"y":7,"id":"labo"}]
         },
         "looks": {
           "N": ["« Règle du labo : l’arc suit les miroirs. Amenez-le au récepteur, la grille se lève. »","« Ne jamais se tenir sur son chemin. Merci, Strontian. »"],
@@ -151,9 +106,7 @@
           "g": ["La machine vibre doucement. Elle est tiède comme un Pokémon endormi."],
           "v": ["L’aiguille pointe vers le bas. Vers le réacteur."]
         },
-        "needs": {
-          "flag": "battu.qg-polona"
-        },
+        "needs": {"flag":"battu.qg-polona"},
         "refuse": "L’ascenseur demande l’accord de la sécurité. La lieutenante Pola surveille la cantine, au premier sous-sol."
       },
       "-3": {
@@ -173,9 +126,7 @@
           "..................",
           "I............4...I"
         ],
-        "keys": {
-          "s": "serveur"
-        },
+        "keys": {"s":"serveur"},
         "people": [
           {"foe":"qg-beryl","dir":"left","sight":{"range":7}},
           {"foe":"qg-boson","dir":"down","sight":{"range":4,"turns":["down","left","right"]}},
@@ -189,9 +140,7 @@
           "c": ["Une carte du Cratère en coupe. Tout en bas, sous le réacteur, quelqu’un a écrit au crayon : « Elle est née ici. »"],
           "B": ["« Rapports d’Isotopia, copie intégrale. » La dernière page manque. Une note : « Béryl, où est la dernière page ? — I. »","Dessous, une autre écriture : « Je ne l’ai jamais retrouvée, madame. » C’est faux : elle est pliée dans la couverture du dossier.","« Laisse-la dormir. Et garde une couverture pour les autres. »"]
         },
-        "needs": {
-          "flag": "battu.qg-polona"
-        },
+        "needs": {"flag":"battu.qg-polona"},
         "refuse": "L’ascenseur demande l’accord de la sécurité. La lieutenante Pola surveille la cantine, au premier sous-sol."
       },
       "-4": {
@@ -214,22 +163,8 @@
           ".................",
           "..oo............."
         ],
-        "keys": {
-          "g": "machine-bleue",
-          "u": "cristal-ambre",
-          "t": "pupitre",
-          "j": "barils"
-        },
-        "needs": {
-          "all": [
-            {
-              "flag": "qg.code1"
-            },
-            {
-              "flag": "qg.code2"
-            }
-          ]
-        },
+        "keys": {"g":"machine-bleue","u":"cristal-ambre","t":"pupitre","j":"barils"},
+        "needs": {"all":[{"flag":"qg.code1"},{"flag":"qg.code2"}]},
         "refuse": "Niveau moins quatre : l’ascenseur demande un code en deux moitiés. L’une est au laboratoire, l’autre aux archives.",
         "people": [
           {"id":"qg.coeur","pokemon":"volcarona","dir":"down","script":[{"if":{"flag":"qg.couverte"},"then":[{"say":"Elle dort. Sous la couverture, la lumière est devenue toute petite. Bleue, presque."}],"else":[{"if":{"flag":"qg.fin"},"then":[{"if":{"flag":"qg.couverture"},"then":[{"say":"La lumière tremble. Ce n’est pas une machine. Ce n’est même pas une lumière."},{"say":"C’est quelqu’un qui a froid, depuis mille ans, et qui prend la chaleur où elle passe."},{"say":"{joueur} pose la couverture sur ses ailes."},{"say":"Pyrax : ..."},{"say":"Le ronflement du réacteur baisse. Puis s’arrête. Personne n’avait jamais entendu ce silence."},{"set":"qg.couverte"}],"else":[{"say":"La lumière tremble. Elle se penche vers toi, comme si tu étais un poêle."},{"say":"Il lui faudrait une couverture. Il y en avait au dortoir, au premier sous-sol."}]}],"else":[{"say":"Une chaleur immense. Tes Pokémon reculent d’un pas, puis avancent de deux."}]}]}]},
@@ -238,43 +173,12 @@
           {"door":{"flag":"battu.qg-thora"},"say":["Porte blindée. Elle est chaude au toucher. « RÉACTEUR. Manteau interdit au-delà de cette limite. »"]}
         ],
         "works": {
-          "lamps": [
-            {
-              "x": 8,
-              "y": 3,
-              "r": 150
-            },
-            {
-              "x": 1,
-              "y": 11,
-              "r": 60
-            },
-            {
-              "x": 8,
-              "y": 11,
-              "r": 70
-            },
-            {
-              "x": 2,
-              "y": 13,
-              "r": 45
-            },
-            {
-              "x": 5,
-              "y": 0,
-              "r": 40
-            },
-            {
-              "x": 12,
-              "y": 0,
-              "r": 40
-            }
-          ]
+          "lamps": [{"x":8,"y":3,"r":150},{"x":1,"y":11,"r":60},{"x":8,"y":11,"r":70},{"x":2,"y":13,"r":45},{"x":5,"y":0,"r":40},{"x":12,"y":0,"r":40}]
         },
         "looks": {
           "u": ["Le cristal est brûlant d’un côté, glacé de l’autre."],
           "g": ["« Essai 1 : réussi. » La même étiquette, recopiée à la main sur chaque machine, d’une écriture d’écolière."],
-          "t": ["Cent boutons. Un seul est usé : « Plus. »","Un post-it, tout en bas : « La nuit, baisser un peu. Elle dort mal. »"],
+          "t": [{"if":{"all":[{"quest":"coeur"},{"not":{"any":[{"flag":"reacteur.verite"},{"flag":"reacteur.ideal"}]}}]},"then":[{"say":"Cent boutons, tous éteints. Sauf deux, tout en bas, que personne n’avait jamais remarqués. Ils clignotent l’un après l’autre."},{"say":"« Vérité. » « Idéal. » Sous le sol, quelque chose écoute."},{"ask":"Sur lequel appuyer ? L’autre s’éteindra pour toujours.","options":[{"text":"Vérité","then":[{"set":"reacteur.verite"},{"say":"Le bouton « Idéal » s’éteint. Une lumière blanche monte du sol."}]},{"text":"Idéal","then":[{"set":"reacteur.ideal"},{"say":"Le bouton « Vérité » s’éteint. Un éclair noir court le long des murs."}]},{"text":"Réfléchir encore","then":[]}]}],"else":[{"say":"Cent boutons. Un seul est usé : « Plus. »"},{"say":"Un post-it, tout en bas : « La nuit, baisser un peu. Elle dort mal. »"}]}],
           "o": ["« Sources en cours : 0. » Tu clignes des yeux. Quelqu’un vient de toutes les débrancher."],
           "j": ["Des barils vides. « Atomic Énergie, votre chaleur, notre métier. »"]
         }

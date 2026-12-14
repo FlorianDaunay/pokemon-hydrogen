@@ -81,19 +81,42 @@
   "fonds": "pl.D_LAKE",
   "centre": "pl.PC_01",
   "boutique": "pl.FS",
-  "arene": "pl.GYM"
+  "arene": "pl.GYM",
+  "ligue": "pl.D_LEAGUE"
  },
  "battle": {
   "wild": "pl.BA_POKE",
   "trainer": "pl.BA_TRAIN",
   "leader": "pl.BA_GYM",
-  "duel": "ss.GS_VS_RIVAL"
+  "duel": "ss.GS_VS_RIVAL",
+  "elite": "pl.BA_TENNO",
+  "master": "pl.BA_CHANP",
+  "legend": "pl.BA_SECRET2"
+ },
+ "legends": {
+  "regirock": "pl.PL_BA_REGI",
+  "regice": "pl.PL_BA_REGI",
+  "registeel": "pl.PL_BA_REGI",
+  "raikou": "ss.GS_VS_RAIKOU",
+  "entei": "ss.GS_VS_ENTEI",
+  "suicune": "ss.GS_VS_SUICUNE",
+  "lugia": "ss.GS_VS_LUGIA",
+  "hooh": "ss.GS_VS_HOUOU",
+  "kyogre": "ss.GS_VS_KODAI",
+  "groudon": "ss.GS_VS_KODAI",
+  "regigigas": "pl.BA_SECRET1",
+  "zekrom": "pl.BA_DPOKE1",
+  "reshiram": "pl.BA_DPOKE1",
+  "darkrai": "pl.PL_BA_GIRA"
  },
  "victory": {
   "wild": "pl.WINPOKE",
   "trainer": "pl.WINTRAIN",
   "leader": "pl.WINTGYM",
-  "duel": "pl.WINCHAMP"
+  "duel": "pl.WINCHAMP",
+  "elite": "pl.WINTENNO",
+  "master": "pl.WINCHAMP",
+  "legend": "pl.WINPOKE"
  },
  "spotted": {
   "default": "pl.EYE_BOY",
@@ -119,7 +142,9 @@
   "Exploratrice": "pl.EYE_GIRL",
   "Ornithologue": "pl.EYE_SPORT",
   "Aviatrice": "pl.EYE_LADY",
-  "Champion": "pl.EYE_ELITE"
+  "Champion": "pl.EYE_ELITE",
+  "Conseil 4": "pl.EYE_TENNO",
+  "Maître": "pl.EYE_CHAMP"
  },
  "evolution": "pl.SHINKA",
  "trade": "pl.KOUKAN",

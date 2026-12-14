@@ -8,6 +8,8 @@ import { doorOf, KINDS, MAPS } from '../src/game/places.ts';
 import { newGame } from '../src/game/start.ts';
 import { advanceQuests, check, MILESTONES, objective, runScript } from '../src/game/quests.ts';
 import { scriptFor } from '../src/game/trainers.ts';
+import { CUPS } from '../src/game/cups.ts';
+import { conclude, free, GUARDIANS, legend, RUNAWAYS } from '../src/game/legends.ts';
 import type { Command, Condition, Quest, Save, Trainer } from '../src/game/types.ts';
 import { DELTA, reachable, World } from '../src/world/map.ts';
 
@@ -25,17 +27,23 @@ async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
   const near = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));
   // Les maisons dont la porte s'atteint : leurs habitants, et les meubles qui font quelque chose.
   const homes = Object.values(MAPS).filter(m => { const d = m.house && doorOf(m.id); return d && (d.map === 'souterrain' ? badges >= 7 : seen[d.y * map.width + d.x]); });
-  const people = [...near, ...badges >= 7 ? MAPS.souterrain.npcs : [], ...homes.flatMap(m => m.npcs)].map(n => ({ when: n.when, script: script(n) })).concat(homes.flatMap(m => m.props.flatMap(p => p.script && !KINDS[p.model].lift ? [{ when: undefined, script: p.script }] : [])));
-  for (let before = ''; before !== JSON.stringify(save);) {
+  const people = [...near, ...badges >= 7 ? [...MAPS.souterrain.npcs, ...MAPS.fonds.npcs] : [], ...homes.flatMap(m => m.npcs)].map(n => ({ when: n.when, script: script(n) })).concat(homes.flatMap(m => m.props.flatMap(p => p.script && !KINDS[p.model].lift ? [{ when: undefined, script: p.script }] : [])))
+    // Les decors de la region qui font avancer une quete, et les legendaires, des que tout est accessible.
+    .concat(badges >= 7 ? ['atomia', 'souterrain', 'fonds'].flatMap(m => MAPS[m].props.flatMap(p => p.script ? [{ when: undefined, script: p.script }] : [])) : [])
+    .concat(badges >= 7 ? [...GUARDIANS.map(g => ({ when: g.wake ? { all: [g.when!, g.wake] } : g.when, script: [{ legend: g.id }] })), ...RUNAWAYS.map(r => ({ when: r.when, script: [{ legend: r.id }] }))] : []);
+  for (let before = '', turn = 0; before !== JSON.stringify(save); turn++) {
+    if (turn > 60) throw new Error('un script change la partie sans fin');
     before = JSON.stringify(save);
     for (const n of people) {
       if (n.when && !check(n.when, save)) continue;
-      await runScript(n.script, { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); }, ask: async () => 0, go: async () => {} });
+      await runScript(n.script, { save, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() { advanceQuests(quests, save); }, receive: s => { gifts.push(s); }, legend: async id => { if (!free(id, save)) return false; const foe = legend(id, save); conclude(id, 'caught', foe, save, 0); save.party = [...save.party ?? [], foe]; return true; }, ask: async (_, list) => Math.max(0, list.indexOf('Sept')), go: async () => {} });
       advanceQuests(quests, save);
     }
   }
   return { save, gifts };
 }
+/** Quetes de legendaires : il faut descendre sous terre ou sous l'eau, ou attendre la fin d'une autre. */
+const DEEP = ['eclairs', 'freres', 'geants', 'forge', 'temps', 'chant', 'mers', 'nuits', 'coeur'];
 const given = quests.filter(q => !q.auto).map(q => q.id);
 const done = (s: Save) => quests.filter(q => (s.quests[q.id] ?? -1) >= q.steps.length).map(q => q.id).sort();
 
@@ -54,23 +62,28 @@ describe('contenu', () => {
   it('toutes les quêtes commencées sans badge se finissent sans badge', async () => {
     const { save } = await play(0);
     expect(done(save)).toEqual(Object.keys(save.quests).sort());
-    expect(done(save)).toEqual(['cahier', 'camp', 'colis', 'fossile', 'peluche', 'reaction', 'remede', 'reperage', 'reportage']);
+    expect(done(save)).toEqual(['cahier', 'camp', 'colis', 'fossile', 'magasin', 'peluche', 'reaction', 'remede', 'reperage', 'reportage']);
     expect(save.bag.antidote).toBeUndefined();
   });
   it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
     const { save, gifts } = await play(4);
-    expect(done(save)).toEqual(given.filter(id => id !== 'noyau').sort());
+    expect(done(save)).toEqual(given.filter(id => ![...DEEP, 'noyau', 'ligue'].includes(id)).sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee']);
   });
   it('avec 7 badges, le quartier général s’ouvre et l’histoire se finit', async () => {
     const { save, gifts } = await play(7);
-    expect(done(save)).toEqual([...given].sort());
+    expect(done(save)).toEqual(given.filter(id => id !== 'ligue').sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee', 'larvesta']);
     expect(save.bag.masterball).toBe(1);
   });
+  it('avec 8 badges, la Ligue se gagne et toutes les quêtes sont finies', async () => {
+    const { save } = await play(8);
+    expect(done(save)).toEqual([...given].sort());
+    expect(save.flags['ligue.victoires']).toBeGreaterThan(0);
+  });
   it('chaque drapeau attendu est posé quelque part', () => {
-    const all = [...npcs.flatMap(n => flat(script(n))), ...flat(things)], set = new Set([...Object.keys(MILESTONES), ...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
-    const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
+    const cups = CUPS.flatMap(c => [...c.first, ...c.again]), all = [...npcs.flatMap(n => flat(script(n))), ...flat(things), ...flat(cups), ...trainers.flatMap(t => flat(t.win ?? []))], set = new Set(['serie.rival', ...[...GUARDIANS, ...RUNAWAYS].map(l => `legende.${l.id}.vu`), ...Object.keys(MILESTONES), ...all.flatMap(c => 'set' in c ? [c.set] : 'add' in c ? [c.add] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
+    const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...CUPS.map(c => c.needs), ...[...GUARDIANS, ...RUNAWAYS].flatMap(g => [g.when, 'wake' in g ? g.wake : undefined].flatMap(x => x ? [x] : [])), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
     for (const c of wanted) if ('flag' in c) expect(set.has(c.flag), c.flag).toBe(true); else if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
     for (const c of all) {
       const item = 'give' in c ? c.give : 'take' in c ? c.take : 'find' in c ? c.find : null;

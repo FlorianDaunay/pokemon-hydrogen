@@ -17,6 +17,7 @@ export function sources(): Sources {
   const note = (m: Map<string, string[]>, k: string, where: string) => { const l = m.get(k) ?? []; if (!l.includes(where)) m.set(k, [...l, where]); };
   const read = (list: Command[] | undefined, where: string): void => list?.forEach(c => {
     if ('set' in c) note(flags, c.set, where);
+    if ('add' in c) note(flags, c.add, where);
     if ('quest' in c) note(starts, c.quest, where);
     if ('battle' in c) read(c.win, where);
     if ('if' in c) { read(c.then, where); read(c.else, where); }
@@ -31,13 +32,13 @@ export function sources(): Sources {
   return { flags, starts };
 }
 
-const KINDS = { flag: 'Un événement a eu lieu', item: 'Le sac contient', badges: 'Nombre de badges', badge: 'Un badge précis', quest: 'Une quête en est à', all: 'Toutes ces conditions', any: 'Au moins une de ces conditions', not: 'Le contraire de' };
+const KINDS = { flag: 'Un événement a eu lieu', item: 'Le sac contient', badges: 'Nombre de badges', badge: 'Un badge précis', quest: 'Une quête en est à', mon: 'L’équipe compte ce Pokémon', all: 'Toutes ces conditions', any: 'Au moins une de ces conditions', not: 'Le contraire de' };
 type Kind = keyof typeof KINDS;
 const kindOf = (c: Condition) => (Object.keys(KINDS) as Kind[]).find(k => k in c)!;
-const blank = (k: Kind): Condition => ({ flag: { flag: '' }, item: { item: 'potion' }, badges: { badges: 1 }, badge: { badge: CHAMPIONS[0].id }, quest: { quest: '' }, all: { all: [{ flag: '' }] }, any: { any: [{ flag: '' }] }, not: { not: { flag: '' } } } as Record<Kind, Condition>)[k];
+const blank = (k: Kind): Condition => ({ flag: { flag: '' }, item: { item: 'potion' }, badges: { badges: 1 }, badge: { badge: CHAMPIONS[0].id }, quest: { quest: '' }, mon: { mon: 'pikachu' }, all: { all: [{ flag: '' }] }, any: { any: [{ flag: '' }] }, not: { not: { flag: '' } } } as Record<Kind, Condition>)[k];
 /** Conditions sans effet : evenement que rien ne declenche, quete inconnue, groupe vide. */
 export function faults(c: Condition, s: Sources, ids: string[]): string[] {
-  if ('flag' in c) return !c.flag ? ['Événement à choisir.'] : s.flags.has(c.flag) || /^(veilleuse|visite|revanche)\./.test(c.flag) ? [] : [`Rien dans le jeu ne déclenche « ${c.flag} » pour l’instant.`];
+  if ('flag' in c) return !c.flag ? ['Événement à choisir.'] : s.flags.has(c.flag) || /^(veilleuse|visite|revanche|legende|coupe)\./.test(c.flag) ? [] : [`Rien dans le jeu ne déclenche « ${c.flag} » pour l’instant.`];
   if ('quest' in c) return ids.includes(c.quest) ? [] : ['Quête à choisir.'];
   if ('all' in c || 'any' in c) { const l = 'all' in c ? c.all : c.any; return l.length ? l.flatMap(x => faults(x, s, ids)) : ['Groupe sans condition.']; }
   return 'not' in c ? faults(c.not, s, ids) : [];
@@ -56,6 +57,7 @@ function Cond({ c, set, src, quests, remove }: { c: Condition; set: (c: Conditio
       {'badge' in c && <input aria-label="Badge" value={c.badge} onChange={e => set({ badge: slug(e.currentTarget.value) })} />}
       {'quest' in c && <><select aria-label="Quête" value={c.quest} onChange={e => set({ quest: e.currentTarget.value })}><option value="">Choisir</option>{quests.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
         {q && <select aria-label="Étape" value={c.step ?? 0} onChange={e => { const n = Number(e.currentTarget.value); set(n ? { quest: c.quest, step: n } : { quest: c.quest }); }}>{q.steps.map((s, i) => <option key={i} value={i}>{i ? `Étape ${i + 1}` : 'Commencée'} : {s.text.slice(0, 50)}</option>)}<option value={q.steps.length}>Terminée</option></select>}</>}
+      {'mon' in c && <input aria-label="Pokémon" value={c.mon} onChange={e => set({ mon: slug(e.currentTarget.value).replace(/-/g, '') })} />}
       {remove && <button onClick={remove}>Retirer</button>}</div>
     {'flag' in c && src.flags.has(c.flag) && <small>Déclenché par : {src.flags.get(c.flag)!.slice(0, 4).join(' ; ')}</small>}
     {'not' in c && <Cond c={c.not} set={n => set({ not: n })} src={src} quests={quests} />}

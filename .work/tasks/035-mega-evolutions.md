@@ -1,5 +1,14 @@
 # 035 Méga-évolutions
-Statut : **bloquée par les images**, décision de Florian attendue
+Statut : **sprites trouvés, avis de Florian attendu**. Ne rien coder avant son accord.
+
+## Décidé
+Règles de la 6G (Méga et type Fée), **sans aucun Pokémon de 6G**.
+
+## Sprites trouvés (14/12/2026)
+- Planche à regarder : https://claude.ai/artifact/5rDAK71kr646fqph1xRW8s (47 formes, face, dos, normal et shiny). Fichiers dans `packs/megas/`, jamais commités.
+- À savoir : le dos de Méga-Métalosse a un défaut. Conditions Smogon (non commercial, créditer les auteurs) à vérifier à la source avant de les mettre dans le pack.
+
+## Réflexion de départ
 
 - Elles viennent de la 6e génération. Aucune des ROMs utilisées (Platine, SoulSilver, Blanche) ne contient leurs images, et le jeu combat avec les règles de la 5e génération, qui ne les connaît pas.
 - Côté combat, `@pkmn/sim` sait les calculer dans les règles de 6e génération : il faudrait les autoriser au cas par cas sans changer le reste (type Fée, table des types).

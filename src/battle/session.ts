@@ -13,7 +13,7 @@ import { Narrator, type Ev } from './log.ts';
 
 export interface ItemDef {
   num: number; price: number; ball?: number; heal?: number; cure?: string; revive?: number; pp?: number; allMoves?: boolean;
-  boost?: keyof Stats | 'accuracy'; focus?: boolean; repel?: number; candy?: boolean; stone?: boolean;
+  boost?: keyof Stats | 'accuracy'; focus?: boolean; repel?: number; candy?: boolean; /** Vitamine : caracteristique renforcee. */ ev?: keyof Stats; stone?: boolean;
   /** Canne a peche, de 1 a 3. */
   rod?: number;
   /** CS : apprend cette attaque, autant de fois qu'on veut, et sert sur la carte. */
@@ -45,6 +45,8 @@ export interface Setup {
   /** Argent d'un dresseur, par niveau de son dernier Pokemon. */
   money?: number;
   hour?: number;
+  /** Fuyard : il file a la fin du tour, sauf s'il dort, s'il est gele ou pris au piege. */
+  flees?: boolean;
   /** Meteo du simulateur (raindance, hail...). */
   weather?: string;
   random?: () => number;
@@ -155,7 +157,8 @@ export class BattleSession {
   private soloAct(a: Action): string | null {
     const v = this.view;
     if (v.forced && !('switch' in a)) return 'Choisis un Pokémon à envoyer.';
-    const answer = this.engine.view(this.foe).waiting ? null : this.foeChoice();
+    const foe = this.engine.view(this.foe), bolts = !foe.waiting && this.bolting();
+    const answer = foe.waiting || bolts ? null : this.foeChoice();
     if ('item' in a) {
       if (v.locked) return 'Impossible maintenant.';
       const error = this.useItem(a.item, a.target, a.move);
@@ -177,10 +180,18 @@ export class BattleSession {
       this.say('Impossible de fuir !');
       this.engine.pass(this.me);
     } else if (!this.engine.choose(this.me, a)) return this.refusal(a);
+    if (bolts) this.engine.passLast(this.foe);
     if (answer && !this.engine.choose(this.foe, answer)) this.engine.choose(this.foe, 'default');
     this.settle();
+    if (!this.outcome && this.bolting()) {
+      this.say(`${monName(this.foes[0])} s’enfuit d’un bond !`);
+      this.outcome = 'fled';
+      this.close();
+    }
     return null;
   }
+
+  private bolting(): boolean { const v = this.engine.view(this.foe); return !!this.setup.flees && !v.trapped && v.status !== 'slp' && v.status !== 'frz'; }
 
   private refusal(a: Choice): string {
     if ('switch' in a) return this.view.trapped ? 'Ton Pokémon ne peut pas être rappelé !' : 'Ce Pokémon ne peut pas se battre.';
@@ -365,7 +376,7 @@ export class BattleSession {
     if (this.kind === 'player') {
       if (this.outcome !== 'cancelled') this.say(this.outcome === 'win' ? `Tu remportes le duel contre ${this.foeName} !` : this.outcome === 'tie' ? 'Égalité !' : `${this.foeName} remporte le duel !`);
     } else {
-      if (this.outcome !== 'cancelled') this.engine.writeBack(this.me, this.kind === 'wild');
+      if (this.outcome !== 'cancelled') { this.engine.writeBack(this.me, this.kind === 'wild'); if (this.kind === 'wild') this.engine.writeBack(this.foe); }
       if (this.outcome === 'win' && this.kind === 'trainer') {
         const prize = (this.setup.money ?? 0) * (this.foes.at(-1)?.level ?? 0) * (this.team.some(m => m.item === 'amuletcoin') ? 2 : 1);
         this.save.money += prize;

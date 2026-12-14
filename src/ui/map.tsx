@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Game } from '../game/game.ts';
-import { Icon } from './icons.tsx';
+import { Icon, MonIcon } from './icons.tsx';
+import { runaways, runEnd } from '../game/legends.ts';
+import { speciesName } from './names.ts';
+import type { Pack } from '../world/assets.ts';
 import type { Position } from '../game/types.ts';
 import { KINDS, MAPS } from '../game/places.ts';
 import { World, type PlaceName } from '../world/map.ts';
@@ -75,7 +78,7 @@ const ZOOMS = [1, 2, 4, 8], DEEP = { souterrain: 'Souterrain', fonds: 'Fonds mar
 type Deep = keyof typeof DEEP;
 const deepOf = (map: string): Deep | null => map in DEEP ? map as Deep : null;
 
-export function MapPanel({ game, onClose }: { game: Game; onClose: () => void }) {
+export function MapPanel({ game, pack, onClose }: { game: Game; pack: Pack; onClose: () => void }) {
   const me = game.outside(), region = deepOf(me.map) ? 'atomia' : me.map, m = MAPS[region];
   const [under, setUnder] = useState(deepOf(me.map)), [zoom, setZoom] = useState(() => innerHeight > innerWidth ? 4 : 1); // En portrait, la region entiere serait minuscule.
   const canvas = useRef<HTMLCanvasElement>(null), view = useRef<HTMLDivElement>(null);
@@ -94,6 +97,9 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
     const q = game.outside({ dir: 'down', ...p }), deep = deepOf(q.map);
     return deep !== under || (!deep && q.map !== m.id) ? null : deep ? { x: q.x * 2, y: q.y * 2 } : { x: q.x, y: q.y };
   };
+  // Fuyards : leur lieu change pendant que la carte est ouverte.
+  const [now, setNow] = useState(Date.now()), beasts = hidden ? runaways(save, now) : [], minutes = Math.max(1, Math.ceil((runEnd(now) - now) / 60_000));
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 5000); return () => clearInterval(id); }, []);
   const scale = under ? 2 : 1, here = spot(me);
   const names = (under ? below.map.places : zoom > 1 ? [...m.places, ...roads] : m.places).filter(p => shown(p.x * scale, p.y * scale) || (!under && visited(save, p.name)));
   const change = (z: number, at?: [number, number]) => {
@@ -142,10 +148,12 @@ export function MapPanel({ game, onClose }: { game: Game; onClose: () => void })
         {hidden && !under && ZONES.map(z => { const on = isLit(save, z); return <span key={z.id} class={`beacon${on ? ' on' : ''}`} style={pin(z.x, z.y)} title={on ? z.name : 'Veilleuse éteinte'} role="img" aria-label={on ? `Veilleuse : ${z.name}` : 'Veilleuse éteinte'} />; })}
         {flights.map(f => <button key={f.name} class="flight" style={pin(f.x, f.y)} aria-label={`Voler vers ${f.name}`} title={f.name} aria-pressed={target?.name === f.name} onClick={e => { e.stopPropagation(); setTarget(f); }} />)}
         {[...game.remotes.values()].flatMap(r => { const at = r.at && spot(r.at); return at ? [<span key={r.profile.playerId} class="place other" style={pin(at.x, at.y)}>{r.profile.name}</span>] : []; })}
+        {!under && beasts.filter(r => !r.hiding).map(r => <span key={r.id} class="runaway" style={pin(r.x, r.y)} title={speciesName(r.id)} role="img" aria-label={speciesName(r.id)}><MonIcon pack={pack} species={r.id} size={32} /></span>)}
         {here && <span class="place me" style={pin(here.x, here.y)} aria-label="Ta position" />}
       </div>
     </div>
     {hidden && <p class="fly">{target ? <><b>{target.name}</b><button class="primary" onClick={() => { onClose(); game.flyTo(target); }}><Icon name="up" size={18} />S’envoler</button></> : <span>{lit.length}/{ZONES.length} veilleuses rallumées. {lit.length < ZONES.length && 'Approche-toi d’une veilleuse éteinte pour dessiner sa zone. '}{why ?? (under ? '' : 'Choisis un lieu connu pour t’y envoler.')}</span>}</p>}
+    {beasts.length > 0 && !under && <p class="tracks">{beasts.map(r => <span key={r.id} data-hiding={r.hiding}><MonIcon pack={pack} species={r.id} size={32} still={r.hiding} />{speciesName(r.id)}{r.hiding && ' se cache'}</span>)}<small>Ils changent de lieu dans {minutes} min.</small></p>}
     <ul class="legend"><li class="place me">Toi</li>{game.remotes.size > 0 && <li class="place other">Autres joueurs</li>}<li class="place town">Ville ou lieu</li>{!under && <>{hidden && <li><span class="beacon" />Veilleuse</li>}<li class="place gym">Arène</li><li class="place gate">Poste de passage</li></>}</ul>
   </div></div>;
 }

@@ -1,5 +1,5 @@
 # 036 Rejoindre la Team Atomic
-Statut : **réflexion**, secondaire d'après Florian. Rien n'est développé.
+Statut : **plus tard**, décision de Florian du 14/12/2026
 
 ## À quel point est-ce compliqué ?
 - **Faisable sans tout casser** si l'on rejoint la Team comme *infiltré* : l'histoire principale ne change pas, la fin reste la même. Moyen.

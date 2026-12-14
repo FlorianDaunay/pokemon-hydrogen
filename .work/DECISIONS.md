@@ -68,3 +68,12 @@
 | 64 | La carte se retouche par scripts à usage unique (`tools/atomia/carve.ts`) qui vérifient tout avant d’écrire | Garde les retouches faites à la main |
 | 65 | Nageurs dans l’eau seulement ; au fond de la mer, des plongeurs en pied | Demande de Florian |
 | 66 | Objectif affiché à l’écran seulement pour les étapes qui ont un `hint` | Guider au début sans remplir l’écran ensuite |
+| 67 | Ligue à quatre gardiens, un par force de la nature (gravité, électromagnétisme, force faible, force forte), puis la Maître | Thème de la région. Nécessaire au tournoi de fin de jeu |
+| 68 | Ligue et coupes : sortir du bâtiment ou perdre fait tout recommencer | Une vraie série, comme dans les jeux |
+| 69 | Une coupe par palier de Badges (1, 3, 5, 8), la dernière après la Ligue | Le Stade sert tout au long de l’aventure |
+| 70 | Fuyards visibles sur la carte et pas dans le Pokédex, 20 minutes par lieu, les mêmes lieux pour tous | Demande de Florian |
+| 71 | Un légendaire mis K.O. revient après la victoire suivante sur la Ligue ; légendaires échangeables | Demande de Florian |
+| 72 | Zekrom ou Reshiram : un seul par partie | Donne une raison d’échanger |
+| 73 | État des légendaires, de la Ligue et des coupes dans les drapeaux de quête | Format de sauvegarde inchangé, donc aucune migration |
+| 74 | Vitamines limitées à 100 par statistique | Règle de la 5G |
+| 75 | Méga-évolutions : règles 6G et type Fée, sans Pokémon 6G, seulement si les sprites plaisent | Demande de Florian |

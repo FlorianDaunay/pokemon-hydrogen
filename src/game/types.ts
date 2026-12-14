@@ -66,6 +66,8 @@ export type Condition =
   | { badge: string }
   | { item: string; count?: number }
   | { quest: string; step?: number }
+  /** Espece presente dans l'equipe. */
+  | { mon: string }
   | { all: Condition[] }
   | { any: Condition[] }
   | { not: Condition };
@@ -82,9 +84,18 @@ export type Command =
   | { mon: string; level: number }
   | { quest: string }
   | { heal: true }
-  | { shop: true }
+  /** `true` : la Boutique. Sinon, un rayon du Grand magasin (content/rayons.json). */
+  | { shop: true | string }
   | { badge: string }
   | { battle: string; win?: Command[] }
+  /** Combat contre un legendaire (content/legendes.json). La suite n'est lue que s'il est attrape ou mis K.O. */
+  | { legend: string }
+  /** Ajoute 1 a un compteur. */
+  | { add: string }
+  /** Serie de combats du Stade (content/coupes.json). */
+  | { cup: string }
+  /** Fait entrer l'adversaire de la coupe sur la piste (personnage `.rival` du lieu). Vide : il sort. */
+  | { enter: string }
   /** Question : la suite depend de la reponse. */
   | { ask: string; options: { text: string; then: Command[] }[] }
   /** Donne un objet et l'annonce. */
@@ -127,6 +138,8 @@ export interface Trainer {
   lines?: { intro: string; lose: string; after: string };
   /** Suite de la victoire : badge, objets... */
   win?: Command[];
+  /** Compteur qui le rend plus fort : 2 niveaux a chaque fois, 10 au plus. */
+  grows?: string;
   /** Equipes completes par nombre de badges du joueur, dans l'ordre croissant. */
   tiers: { badges: number; team: TrainerMon[] }[];
 }

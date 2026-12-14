@@ -1,0 +1,30 @@
+{
+ "minutes": 20,
+ "guardians": [
+  {"id":"regirock","level":50,"map":"atomia","x":395,"y":77,"dir":"down","when":{"flag":"geants.roche"},"lines":["Un tas de rochers te regarde. Sept points orange clignotent.","Regirock : Ré... gi... rock."]},
+  {"id":"regice","level":50,"map":"atomia","x":132,"y":92,"dir":"down","when":{"flag":"geants.glace"},"lines":["L’air gèle dans ta gorge. Le cristal vient de faire un pas.","Regice : Ré... gi... ice."]},
+  {"id":"registeel","level":50,"map":"atomia","x":323,"y":82,"dir":"down","when":{"flag":"geants.acier"},"lines":["Une boule de métal plus vieille que les montagnes. Elle compte tes doigts.","Registeel : Ré... gi... steel."]},
+  {"id":"regigigas","level":65,"map":"atomia","x":488,"y":219,"dir":"down","when":{"quest":"geants"},"wake":{"all":[{"mon":"regirock"},{"mon":"regice"},{"mon":"registeel"}]},"asleep":["Un colosse assis, couvert de mousse. Trois creux sont gravés sur sa poitrine : roche, glace, acier.","Il a l’air d’attendre ses enfants."],"lines":["Les trois géants sortent de leurs Balls, tout seuls. Ils posent la main sur la pierre.","Le colosse ouvre les yeux. Tous.","Regigigas : GI... GAAAAS !"]},
+  {"id":"heatran","level":60,"map":"atomia","x":478,"y":85,"dir":"down","when":{"flag":"forge.allumee"},"lines":["La lave s’écarte. Quatre pattes de fer se posent sur l’île, et la pierre fume.","Heatran : Gwoooor !"]},
+  {"id":"celebi","level":50,"map":"atomia","x":245,"y":208,"dir":"down","when":{"flag":"temps.sonne"},"lines":["Une petite fée verte tourne autour de toi. Les fougères poussent sur son passage.","Elle a l’air de te connaître. Comme si vous vous étiez déjà rencontrés demain.","Celebi : Biii !"]},
+  {"id":"lugia","level":65,"map":"fonds","x":92,"y":104,"dir":"down","when":{"flag":"chant.fin"},"lines":["La fosse entière remue. Ce n’était pas le fond : c’était une aile.","Lugia : Gyaaaas !"]},
+  {"id":"hooh","level":65,"map":"atomia","x":361,"y":197,"dir":"down","time":"jour","when":{"flag":"eclairs.plume"},"lines":["L’Arcenci’Aile s’envole de ton sac. Le soleil passe derrière de grandes ailes, et la crête se couvre de couleurs.","Ho-Oh : Shaoooo !"]},
+  {"id":"kyogre","level":65,"map":"fonds","x":141,"y":52,"dir":"down","time":"nuit","when":{"flag":"mers.orbes"},"lines":["L’Orbe Bleu devient glacé. Les yeux de la statue s’éteignent : il est juste derrière toi.","Kyogre : Grooouuh !"]},
+  {"id":"groudon","level":65,"map":"souterrain","x":207,"y":115,"dir":"down","time":"jour","when":{"flag":"mers.orbes"},"lines":["L’Orbe Rouge te brûle la poche. La lave monte, et quelqu’un se lève dedans.","Groudon : Groaaaar !"]},
+  {"id":"darkrai","level":60,"map":"atomia","x":186,"y":299,"dir":"down","time":"nuit","night":0,"when":{"quest":"nuits"},"lines":["Les cristaux ne chantent plus. Une ombre blanche et noire flotte au milieu, seule.","Tu as envie de dormir. Tu as surtout envie de ne pas dormir.","Darkrai : ..."]},
+  {"id":"cresselia","level":60,"map":"atomia","x":186,"y":299,"dir":"down","time":"nuit","night":1,"when":{"flag":"legende.darkrai.vu"},"lines":["La Géode brille comme un ciel renversé. Un croissant de lune recoud les rêves, un par un.","Cresselia : Cressss..."]},
+  {"id":"reshiram","level":60,"map":"qg/-4","x":8,"y":6,"dir":"down","when":{"flag":"reacteur.verite"},"lines":["Les cadrans s’affolent. Des flammes blanches, sans chaleur, montent du sol.","Reshiram : Ravraaaah !"]},
+  {"id":"zekrom","level":60,"map":"qg/-4","x":8,"y":6,"dir":"down","when":{"flag":"reacteur.ideal"},"lines":["Les cadrans s’affolent. Un éclair noir tombe du plafond, et reste debout.","Zekrom : Babarishhh !"]}
+ ],
+ "runaways": [
+  {"id":"raikou","level":45,"when":{"flag":"eclairs.libres"},"haunts":"plaines","lines":["Ses poils crépitent. Raikou fléchit déjà les pattes pour bondir."]},
+  {"id":"entei","level":45,"when":{"flag":"eclairs.libres"},"haunts":"plaines","lines":["L’herbe roussit autour de lui. Entei te fixe, prêt à partir."]},
+  {"id":"suicune","level":45,"when":{"flag":"eclairs.libres"},"haunts":"plaines","lines":["L’air sent la neige. Suicune tourne la tête vers le nord, puis vers toi."]},
+  {"id":"latias","level":45,"when":{"flag":"freres.libres"},"haunts":"ciel","lines":["L’air se trouble. Latias te regarde par en dessous, curieuse, une aile déjà levée."]},
+  {"id":"latios","level":45,"when":{"flag":"freres.libres"},"haunts":"ciel","lines":["Une lueur bleue se pose. Latios t’observe, puis regarde le large."]}
+ ],
+ "haunts": {
+  "plaines": [[311,204],[307,270],[342,254],[282,240],[167,246],[125,191],[217,174],[283,186],[223,296],[397,276],[117,215],[455,168],[432,132],[404,92],[272,90],[504,197],[425,186],[121,174],[251,226],[368,106],[518,141]],
+  "ciel": [[108,141],[149,137],[198,136],[263,136],[345,141],[367,195],[404,240],[470,276],[355,293],[265,293],[271,179],[128,139],[427,297],[421,97]]
+ }
+}

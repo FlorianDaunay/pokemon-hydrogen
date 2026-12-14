@@ -1,0 +1,63 @@
+{
+ "welcome": ["Bienvenue aux coupes du Stade ! Des combats à la suite, contre des Dresseurs venus de toute la région."],
+ "question": "Quelle coupe veux-tu disputer ?",
+ "no": "Le public attendra. Il a pris des frites.",
+ "rules": [
+  "L’infirmière du Stade a soigné ton équipe. Ensuite, plus de soins entre les combats : fais avec ton sac.",
+  "L’infirmière du Stade soignera ton équipe entre chaque tour. Il n’y aura que des grands combats, ce soir."
+ ],
+ "next": "Pas le temps de souffler : l’adversaire suivant est déjà là !",
+ "healed": "L’infirmière repasse. Ton équipe est en pleine forme pour le tour suivant.",
+ "bye": "Les adversaires changent à chaque coupe. Reviens quand tu veux !",
+ "intros": [
+  "Je t’ai vu jouer. J’ai pris des notes. Beaucoup de notes.",
+  "On se connaît, non ? Cette fois, tout le Stade nous regarde.",
+  "Ma famille est dans les gradins. Ne sois pas trop gentil avec moi.",
+  "Ici, pas d’excuse : ni pluie, ni brume, ni hautes herbes.",
+  "J’ai traversé la région pour ce combat. Faisons-le durer.",
+  "Écoute ce bruit. C’est pour nous deux."
+ ],
+ "losses": [
+  "Bien joué. Va jusqu’au bout, maintenant.",
+  "Le public a choisi. Je crois que moi aussi.",
+  "Je rentre m’entraîner. Le bus est dans dix minutes.",
+  "J’ai perdu, mais j’aurai une histoire à raconter.",
+  "Quel combat ! J’en tremble encore."
+ ],
+ "from": {
+  "cristallin": "du Plateau Cristallin", "salins": "des Marais Salins", "alluvial": "de Port Alluvial", "gorges": "des Gorges Anciennes",
+  "calcaires": "des Collines Calcaires", "alcalins": "des Sources d’Alkali", "metallique": "des Monts Métalliques", "aurore": "des Cimes d’Aurore"
+ },
+ "cups": [
+  {
+   "id": "electron", "name": "Coupe Électron", "needs": {"badges": 1}, "closed": "La Coupe Électron est ouverte à partir d’un Badge. Reviens vite !", "level": 20, "size": 3,
+   "rounds": ["Quart de finale", "Demi-finale", "Finale"],
+   "pools": [["route1-tom", "route2-loic", "route2-sarah", "route3-hugo", "route4-nathan", "route4-clara", "stade-rufus", "route5-yvon", "route6-bastien", "route7-lucie"]],
+   "first": [{"money": 3000}, {"find": "scopelens"}], "again": [{"give": "rarecandy"}, {"give": "quickball", "count": 5}, {"give": "pearl", "count": 2}]
+  },
+  {
+   "id": "proton", "name": "Coupe Proton", "needs": {"badges": 3}, "closed": "La Coupe Proton demande 3 Badges.", "level": 34, "size": 3,
+   "rounds": ["Quart de finale", "Demi-finale", "Finale"],
+   "pools": [["route8-kevin", "route9-ronan", "route11-odile", "bois-sylvain", "salar-ruben", "cerisaie-jun", "geode-prisme", "stade-ingrid", "metropole-nova", "crique-barbarin"]],
+   "first": [{"money": 6000}, {"find": "wiseglasses"}], "again": [{"give": "rarecandy"}, {"give": "duskball", "count": 5}, {"give": "bigpearl"}]
+  },
+  {
+   "id": "neutron", "name": "Coupe Neutron", "needs": {"badges": 5}, "closed": "La Coupe Neutron demande 5 Badges.", "level": 46, "size": 4,
+   "rounds": ["Quart de finale", "Demi-finale", "Finale"],
+   "pools": [["col-nord-marc", "route12-adele", "route14-igor", "route16-victor", "route17-diane", "crete-salome", "canyon-petra", "gel-boreal", "dedale-theseo", "stade-leonce"]],
+   "first": [{"money": 10000}, {"find": "choicespecs"}], "again": [{"give": "rarecandy", "count": 2}, {"give": "maxrevive"}, {"give": "starpiece"}]
+  },
+  {
+   "id": "noyau", "name": "Coupe Noyau", "needs": {"badges": 8}, "closed": "La Coupe Noyau demande les 8 Badges.", "level": 58, "size": 4,
+   "rounds": ["Huitième de finale", "Quart de finale", "Demi-finale", "Finale"],
+   "pools": [["victoire-roxane", "victoire-edgar", "iles-marina", "canyon-cassien", "nageur-iwan", "abysses-nautile", "forge-vulcain", "gel-boreal", "crete-salome", "stade-leonce"], ["victoire-roxane", "victoire-edgar", "iles-marina", "canyon-cassien", "nageur-iwan", "abysses-nautile", "forge-vulcain"], ["cristallin", "salins", "alluvial", "gorges"], ["calcaires", "alcalins", "metallique", "aurore"]],
+   "first": [{"money": 20000}, {"find": "lifeorb"}], "again": [{"give": "rarecandy", "count": 3}, {"give": "nugget"}, {"give": "maxelixir", "count": 2}]
+  },
+  {
+   "id": "atomia", "name": "Coupe d’Atomia", "needs": {"flag": "ligue.victoires"}, "closed": "Et il y a la Coupe d’Atomia. Champions, Conseil 4, Maître… Elle n’invite que ceux qui ont vaincu la Ligue Pokémon.", "level": 70, "size": 6, "heal": true, "grows": true,
+   "rounds": ["Huitième de finale", "Quart de finale", "Demi-finale", "Grande finale"],
+   "pools": [["victoire-roxane", "victoire-edgar", "iles-marina", "canyon-cassien", "nageur-iwan", "abysses-nautile", "forge-vulcain", "gel-boreal"], ["cristallin", "salins", "alluvial", "gorges", "calcaires", "alcalins", "metallique", "aurore"], ["ligue-isaac", "ligue-maxine", "ligue-enrica", "ligue-hideki"], ["ligue-maitre", "ligue-hideki", "qg-uranie", "qg-thora"]],
+   "first": [{"money": 50000}, {"find": "masterball"}], "again": [{"give": "cometshard"}, {"give": "rarecandy", "count": 5}, {"give": "balmmushroom"}, {"give": "nugget", "count": 3}]
+  }
+ ]
+}

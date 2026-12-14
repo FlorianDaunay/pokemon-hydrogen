@@ -9,7 +9,5 @@
 | Combat entre joueurs : niveaux réels ou ramenés à 50 ? | Au choix au moment du défi, 50 proposé |
 | K.O. total : perte d'argent et retour au centre, ou plus dur ? | Règles classiques |
 | Le scénario proposé (tâche 010) te plaît-il : boss sincère, réacteur sous le Cratère, Isotopia ? | Proposition en place |
-| Métropole : que faire d’important ? (fiche 033) | Tournoi au Stade recommandé, rien de fait |
-| Légendaires : la liste et les lieux conviennent-ils ? (fiche 034) | Rien de placé |
-| Méga-évolutions : quelles images, de quels auteurs ? (fiche 035) | Rien de fait |
-| Team Atomic : infiltration ou vrai camp ? (fiche 036) | Infiltration recommandée, rien de fait |
+| Méga-évolutions : les sprites de la planche te conviennent-ils ? (fiche 035) | Rien de codé |
+| Conseil 4 (Isaac, Maxine, Enrica, Hideki) et Maître Marya : noms, allures et équipes te vont-ils ? (fiche 033) | Personnages provisoires en place |

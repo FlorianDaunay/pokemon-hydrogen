@@ -1,7 +1,7 @@
 /** Sac, boutique, evolutions et apprentissage d'attaques. */
 import { useState } from 'preact/hooks';
 import { ITEMS } from '../battle/session.ts';
-import { buy, give, holdable, pocket, price, sell, stock, usable, type Pocket, type Prompt } from '../game/bag.ts';
+import { buy, give, holdable, pocket, price, sell, SHELVES, stock, usable, type Pocket, type Prompt } from '../game/bag.ts';
 import type { Game } from '../game/game.ts';
 import type { Mon } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
@@ -75,12 +75,12 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
 }
 
 export function ShopView({ game, pack }: { game: Game; pack: Pack }) {
-  const { save } = game, [selling, setSelling] = useState(false), [note, setNote] = useState('Bienvenue ! Que veux-tu ?'), [wanted, setPocket] = useState<Pocket | null>(null), [seen, setSeen] = useState<string | null>(null);
-  const ids = selling ? Object.keys(save.bag).filter(id => price(id) > 0) : stock(save.badges.length), now = openPocket(ids, wanted), list = ids.filter(id => pocket(id) === now);
+  const { save } = game, shelf = typeof game.shop === 'string' ? SHELVES[game.shop] : null, [selling, setSelling] = useState(false), [note, setNote] = useState('Bienvenue ! Que veux-tu ?'), [wanted, setPocket] = useState<Pocket | null>(null), [seen, setSeen] = useState<string | null>(null);
+  const ids = selling ? Object.keys(save.bag).filter(id => price(id) > 0) : shelf?.items ?? stock(save.badges.length), now = openPocket(ids, wanted), list = ids.filter(id => pocket(id) === now);
   const deal = (id: string, n: number) => { setSeen(null); setNote(selling ? sell(save, id, n) : buy(save, id, n)); game.progressed(); };
   const close = () => { game.closeShop(); game.refreshFollower(); game.say('Merci et à bientôt !'); };
   return <div class="modal"><div class="window shop">
-    <header><Icon name="coin" /><h2>Boutique</h2><Money n={save.money} /><button class="shut" onClick={close}>Quitter</button></header>
+    <header><Icon name="coin" /><h2>{shelf?.name ?? 'Boutique'}</h2><Money n={save.money} /><button class="shut" onClick={close}>Quitter</button></header>
     <div class="body">
       <div class="tabs" role="group"><button aria-pressed={!selling} onClick={() => setSelling(false)}><Icon name="download" size={18} />Acheter</button><button aria-pressed={selling} onClick={() => setSelling(true)}><Icon name="upload" size={18} />Vendre</button></div>
       <Pockets ids={ids} now={now} onPick={setPocket} />

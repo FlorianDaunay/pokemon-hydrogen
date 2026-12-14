@@ -51,14 +51,7 @@
           "I..............UU",
           "........E...2..UU"
         ],
-        "keys": {
-          "r": "relief",
-          "C": "colonne",
-          "c": "roche",
-          "a": "cristal-ambre",
-          "v": "vitrine",
-          "w": "vitrine-haute"
-        },
+        "keys": {"r":"relief","C":"colonne","c":"roche","a":"cristal-ambre","v":"vitrine","w":"vitrine-haute"},
         "people": [
           {"char":"ss123","dir":"down","say":["Bienvenue ! L’entrée est gratuite. La sortie aussi, mais on apprécie les compliments.","La nouvelle salle est à l’étage. Si tu entends bourdonner, c’est normal. Enfin, c’est prévu."]},
           {"char":"bl13","dir":"left","say":["La maîtresse a dit de ne rien toucher. J’ai touché avec les yeux. Très fort."]}
@@ -85,13 +78,7 @@
           ".....1.......2..",
           "I..........BB..I"
         ],
-        "keys": {
-          "r": "relief",
-          "a": "cristal-rouge",
-          "b": "cristal-bleu",
-          "s": "sphere",
-          "v": "vitrine"
-        },
+        "keys": {"r":"relief","a":"cristal-rouge","b":"cristal-bleu","s":"sphere","v":"vitrine"},
         "people": [
           {"char":"ss126","dir":"down","script":[{"if":{"flag":"cahier.fin"},"then":[{"say":"Le cahier est complet, dans la vitrine du fond. Les visiteurs ressortent en silence."},{"say":"Je repense à cette femme, il y a dix ans. Je lui ai montré l’inscription. J’aurais dû lui montrer la dernière page."}],"else":[{"if":{"quest":"cahier","step":1},"then":[{"say":"Les cinq pages ! Attends... « Garde une couverture pour les autres. » Alors ils savaient. Ils ont choisi le froid, ensemble."},{"say":"Il y a dix ans, une femme a passé trois jours devant ces pierres. Un manteau bien trop léger pour l’hiver. Elle recopiait tout. Elle m’a seulement demandé : « Et la lumière, elle dort toujours ? »"},{"say":"Je n’avais pas la fin du cahier, à l’époque. Maintenant, si. Merci, {joueur}. Prends ceci."},{"set":"cahier.fin"},{"money":3000},{"find":"dawnstone"}],"else":[{"if":{"quest":"cahier"},"then":[{"say":"Les familles parties d’Isotopia ont gardé les pages sans savoir ce que c’était. Regarde dans les bibliothèques : Bourg Hydrogène, Plateau Cristallin, Covalence, Marais Salins, Gorges Anciennes."}],"else":[{"say":"Ces pierres viennent d’Isotopia. Elles bourdonnent plus fort depuis quelques mois. Nous ne savons pas pourquoi."},{"say":"Un enfant de là-bas tenait un cahier. Cinq pages, dispersées quand la ville s’est vidée. Elles dorment sûrement entre deux livres, chez des gens qui l’ignorent."},{"ask":"Tu pourrais chercher ces pages pour le Musée ?","options":[{"text":"Je m’en occupe","then":[{"quest":"cahier"},{"say":"Merci ! Bourg Hydrogène, Plateau Cristallin, Covalence, Marais Salins et Gorges Anciennes. Dans l’ordre que tu veux, et demande avant de fouiller. Ou pas."}]},{"text":"Pas maintenant","then":[{"say":"Elles attendent depuis mille ans. Elles attendront un peu plus."}]}]}]}]}]}]},
           {"pokemon":"munna","dir":"left","say":["Munna flotte devant la sphère, les yeux fermés. Il n’arrive pas à manger ce rêve-là."]}
@@ -124,7 +111,7 @@
           ".......E........"
         ],
         "people": [
-          {"char":"pl33","dir":"down","say":["Métropole TV, bonjour ! Le plateau est au troisième. Le direct commence dans une minute. Ou il y a une heure. Je ne sais jamais."]},
+          {"id":"tv.accueil","char":"pl33","dir":"down","script":[{"if":{"flag":"tv.fin"},"then":[{"say":"Métropole TV, bonjour ! Le direct a repris. Il n’avait jamais eu autant de public que pendant la panne."}],"else":[{"if":{"badges":3},"then":[{"quest":"direct"},{"say":"Chut ! La Team Atomic est dans les étages. Ils veulent passer un message dans toute la région. J’ai fait semblant d’être une plante."},{"say":"Prends l’ascenseur. La rédaction est au premier, la régie au deuxième, le plateau au troisième. Et tes Pokémon, ils vont bien ? Attends, j’ai une trousse de soins."},{"heal":true}],"else":[{"say":"Métropole TV, bonjour ! Le plateau est au troisième. Le direct commence dans une minute. Ou il y a une heure. Je ne sais jamais."}]}]}]},
           {"char":"bl62","dir":"right","say":["J’attends un autographe de l’idole. J’attends depuis mardi. Pas ce mardi-ci."]}
         ],
         "looks": {
@@ -140,17 +127,45 @@
           "=f=cc=AA=ee=f=",
           "OO.OO....OO.OO",
           "......1.......",
-          "OO.OO....OO.OO",
+          "OO.OO...4OO.OO",
           "..........2...",
-          "I.BB........PI"
+          "I.BB..3.....PI"
         ],
         "people": [
-          {"char":"pl20","dir":"down","say":["Un scoop par jour, c’est la règle. Aujourd’hui : « Un Ponchiot traverse la rue. » Demain : « Le Ponchiot revient. »"]},
-          {"char":"bl79","dir":"left","say":["J’avais un sujet sur la Tour Atomique. Le lendemain, la Tour achetait toute notre publicité. Mon sujet parle de confiture, maintenant."]}
+          {"char":"pl20","dir":"down","script":[{"if":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"then":[{"say":"Enfin un vrai scoop, et je suis dedans ! Ils ont coupé l’antenne. Écris « lâches » avec un s, ils sont plusieurs."}],"else":[{"say":"Un scoop par jour, c’est la règle. Aujourd’hui : « Un Ponchiot traverse la rue. » Demain : « Le Ponchiot revient. »"}]}]},
+          {"char":"bl79","dir":"left","script":[{"if":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"then":[{"say":"Ils cherchent mon dossier sur la Tour. Je leur ai donné celui sur la confiture. Ils lisent."}],"else":[{"say":"J’avais un sujet sur la Tour Atomique. Le lendemain, la Tour achetait toute notre publicité. Mon sujet parle de confiture, maintenant."}]}]},
+          {"id":"tv.sbire1","foe":"tv-sbire-encre","dir":"up","sight":{"range":3},"when":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}},
+          {"id":"tv.sbire2","foe":"tv-sbire-tableau","dir":"left","sight":{"range":4},"when":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}}
         ],
         "looks": {
           "B": [{"if":{"flag":"objet.metropole-tv.dossier"},"then":[{"say":"« TOUR, NE PAS DIFFUSER ». La photo montre le Cratère, la nuit. Il est bleu."}],"else":[{"say":"Un dossier barré de rouge : « TOUR, NE PAS DIFFUSER ». Dedans, une photo du Cratère, la nuit. Et une ceinture, va savoir pourquoi."},{"set":"objet.metropole-tv.dossier"},{"find":"expertbelt"}]}],
           "O": ["« Audience du journal : 12 personnes. Audience du Ponchiot : 48 000. »"]
+        }
+      },
+      "2": {
+        "name": "Métropole TV, régie",
+        "floor": "moquette-grise",
+        "wall": "nuit",
+        "needs": {"any":[{"flag":"tv.redaction"},{"not":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}}]},
+        "refuse": "L’ascenseur est bloqué par la Team Atomic. Il faut d’abord libérer la rédaction, au premier.",
+        "rows": [
+          "==ee==AA==ee==",
+          "oo..........oo",
+          "..............",
+          "..ttt....ttt..",
+          "..ttt....ttt..",
+          "......1.......",
+          "oo.......2..oo",
+          "I............I"
+        ],
+        "keys": {"o":"serveur","t":"pupitre"},
+        "people": [
+          {"id":"tv.regisseur","char":"pl21","dir":"down","script":[{"if":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"then":[{"say":"Ils passent le logo orange en boucle. Même la mire avait plus de charme."}],"else":[{"say":"La régie, c’est l’endroit où l’on voit tout et où personne ne te voit. J’adore."}]}]},
+          {"id":"tv.capitaine","foe":"tv-capitaine","dir":"left","sight":{"range":5},"when":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}}
+        ],
+        "looks": {
+          "t": [{"if":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"then":[{"say":"« MESSAGE D’IRIDA, 20 H. DIFFUSION GÉNÉRALE. » Le compte à rebours est arrêté sur 00:07."}],"else":[{"say":"Deux cents boutons et un mot collé dessus : « NE PAS APPUYER SUR CELUI-CI. » Il n’y a pas de flèche."}]}],
+          "o": ["Les archives de Métropole TV. Vingt ans de Ponchiots qui traversent la rue."]
         }
       },
       "3": {
@@ -164,17 +179,18 @@
           "....,,,,,...pp.",
           "....,,1,,......",
           "....,,,,,..2...",
-          "SS...........3.",
+          "SS....4......3.",
           "..............I"
         ],
-        "keys": {
-          "p": "appareil"
-        },
+        "keys": {"p":"appareil"},
         "people": [
-          {"duel":"metropole-nova","dir":"down","say":["Silence sur le plateau ! Oh, un vrai Dresseur. Le public adore les vrais Dresseurs."],"ask":"Combat en direct, devant toute la région ?","no":"On coupe ! On met la pub de la Tour à la place."},
-          {"char":"pl21","dir":"left","say":["La caméra tourne. Souris. Pas toi, le Pokémon."]},
-          {"find":"metronome"}
-        ]
+          {"duel":"metropole-nova","dir":"down","say":["Silence sur le plateau ! Oh, un vrai Dresseur. Le public adore les vrais Dresseurs."],"ask":"Combat en direct, devant toute la région ?","no":"On coupe ! On met la pub de la Tour à la place.","when":{"not":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}}},
+          {"char":"pl21","dir":"left","script":[{"if":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"then":[{"say":"La caméra tourne toujours. Je n’ai rien dit à personne. Toute la région te regarde."}],"else":[{"say":"La caméra tourne. Souris. Pas toi, le Pokémon."}]}]},
+          {"find":"metronome"},
+          {"id":"tv.thora","char":"thora","dir":"up","when":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]},"script":[{"say":"Toi. Évidemment. Le Lac Central, c’était une erreur. Aujourd’hui, toute la région est devant son écran."},{"say":"À vingt heures, ma sœur parle. Elle leur explique que plus personne n’aura froid. Tu comprends ce que tu coupes, là ?"},{"battle":"tv-thora","win":[{"say":"...Personne ne m’avait jamais battue en direct."},{"say":"Garde ton antenne. Les gens auront froid, cet hiver, et ils se souviendront de qui a éteint la télé."},{"set":"tv.fin"},{"say":"Thora et ses sbires quittent l’immeuble. L’antenne revient. Sur l’écran : toi, de dos, l’air de ne pas savoir où te mettre."},{"money":8000},{"find":"expertbelt"}]}]}
+        ],
+        "needs": {"any":[{"flag":"tv.regie"},{"not":{"all":[{"quest":"direct"},{"not":{"flag":"tv.fin"}}]}}]},
+        "refuse": "Le plateau est verrouillé depuis la régie, au deuxième."
       }
     }
   },
@@ -241,10 +257,7 @@
           "o........OO..2.",
           ".3............I"
         ],
-        "keys": {
-          "m": "machine-bleue",
-          "s": "serveur"
-        },
+        "keys": {"m":"machine-bleue","s":"serveur"},
         "people": [
           {"duel":"metropole-ysee","dir":"down","say":["Cet étage est ouvert au public par erreur. Je corrige l’erreur dès que j’ai fini mon café."],"ask":"Un combat, le temps du café ?","no":"Alors regarde, mais avec les yeux."},
           {"pokemon":"voltorb","dir":"left","say":["Voltorbe est branché à la machine. Il dort profondément. Trop profondément."]},
@@ -269,9 +282,7 @@
           ".k............1.",
           "I..............I"
         ],
-        "needs": {
-          "flag": "fission.fin"
-        },
+        "needs": {"flag":"fission.fin"},
         "refuse": "L’ascenseur demande un badge de direction. Pour monter là-haut, il faudrait d’abord en savoir plus sur le Cratère.",
         "people": [
           {"find":"lifeorb"}
@@ -450,9 +461,7 @@
           ".......1....",
           "I.o.......CC"
         ],
-        "keys": {
-          "o": "peluche-pikachu"
-        },
+        "keys": {"o":"peluche-pikachu"},
         "people": [
           {"pokemon":"misdreavus","dir":"left","say":["Feuforêve flotte au-dessus du lit. Elle borde les clients qui se découvrent la nuit."]}
         ],
@@ -464,50 +473,55 @@
     }
   },
   "metropole-magasin": {
-    "name": "Grand magasin (en travaux)",
+    "name": "Grand magasin",
     "floors": {
       "0": {
         "floor": "carrelage",
         "wall": "blanc",
         "rows": [
-          "=f=TT=AA=TT=f=",
-          "QQ.QQ....QQ.QQ",
-          "......1.......",
-          "QQ.QQ....xx.xx",
-          ".........xx.xx",
-          "..2.........jj",
-          "I.....E......P"
+          "=f=TT=AA=TT==f=",
+          "QQ.QQ.....QQ.QQ",
+          ".......1.......",
+          "QQ.QQ.....QQ.QQ",
+          "...............",
+          ".3aaa.....aaa4.",
+          "I......E...2..P"
         ],
         "people": [
-          {"char":"pl38","dir":"down","say":["Les travaux ? Ils seront finis dans six mois. On dit ça depuis six ans, on commence à être bons."]},
-          {"char":"ss130","dir":"right","say":["Moi, je viens pour les soldes. Il n’y a rien à vendre, mais c’est moins cher."]}
+          {"id":"magasin.directeur","char":"pl38","dir":"down","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Six ans de travaux. J’ai pleuré devant l’escalator. Les pierres et les Balls sont ici, les vitamines au premier, les objets à tenir au deuxième."}],"else":[{"if":{"quest":"magasin","step":1},"then":[{"say":"Les trois livraisons sont là ! Vite, les rayons, les étiquettes, la lumière... {joueur}, coupe le ruban, veux-tu ?"},{"say":"Mesdames, messieurs, le Grand magasin de Métropole est ouvert !"},{"set":"magasin.fin"},{"find":"luxuryball","count":5},{"find":"rarecandy","count":2}],"else":[{"if":{"quest":"magasin"},"then":[{"say":"Les pierres sont au Plateau Cristallin, chez celui qui taille les cristaux. Les Balls, chez l’artisan de Covalence. Et les flacons... on les a vus pour la dernière fois sur la jetée de Port Alluvial."}],"else":[{"say":"Les travaux sont finis. Depuis hier ! Il ne manque que la marchandise. Trois livraisons, et aucune n’est arrivée."},{"say":"Je ne peux pas laisser le magasin. Mes vendeurs non plus : ils n’ont rien à vendre, mais ils le vendent bien."},{"ask":"Tu retrouverais mes trois livraisons ?","options":[{"text":"J’y vais","then":[{"quest":"magasin"},{"say":"Les pierres au Plateau Cristallin, les Balls à Covalence, les flacons à Port Alluvial. Je garde le ruban et les ciseaux."}]},{"text":"Plus tard","then":[{"say":"Six ans et un jour, alors."}]}]}]}]}]}]},
+          {"char":"ss130","dir":"left","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Il y a enfin des choses à acheter. Du coup, je regarde."}],"else":[{"say":"Moi, je viens pour les soldes. Il n’y a rien à vendre, mais c’est moins cher."}]}]},
+          {"id":"magasin.pierres","char":"pl33","dir":"right","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Rayon des pierres ! Dix façons de changer de vie."},{"shop":"pierres"}],"else":[{"say":"Rayon des pierres. Enfin, rayon."}]}]},
+          {"id":"magasin.balls","char":"pl33","dir":"left","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Rayon des Balls ! Treize modèles, une seule taille."},{"shop":"balls"}],"else":[{"say":"Rayon des Balls. Il en manque treize modèles."}]}]}
         ],
         "looks": {
-          "Q": ["Un rayon vide. « Bientôt ici : quelque chose ! »"]
+          "Q": [{"if":{"flag":"magasin.fin"},"then":[{"say":"Un rayon plein à craquer. Tout brille."}],"else":[{"say":"Un rayon vide. « Bientôt ici : quelque chose ! »"}]}]
         }
       },
       "1": {
-        "name": "Grand magasin, chantier",
-        "floor": "beton",
-        "wall": "brique",
+        "name": "Grand magasin, vitamines",
+        "floor": "carrelage",
+        "wall": "blanc",
         "rows": [
           "=f=AA==f==f=",
-          "..........jj",
-          "xx..jj......",
-          "xx.....1....",
-          ".....xx.....",
-          "I....xx..2.."
+          "QQ......QQ..",
+          "............",
+          "QQ.....1QQ..",
+          ".........aaa",
+          "I..xx....3..",
+          "...xx..2...I"
         ],
         "people": [
           {"duel":"metropole-hector","dir":"down","say":["Casque obligatoire ! Tu n’en as pas ? Alors bats-moi, et je dirai que je n’ai rien vu."],"ask":"D’accord ?","no":"Dans ce cas, je t’ai vu. Redescends."},
-          {"find":"hyperpotion"}
+          {"find":"hyperpotion"},
+          {"id":"magasin.vitamines","char":"pl33","dir":"up","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Rayon des vitamines ! Une seule par repas. Enfin, c’est vous qui voyez."},{"shop":"vitamines"}],"else":[{"say":"Rayon des vitamines. On attend les flacons."}]}]}
         ],
         "looks": {
-          "x": ["Une caisse marquée « ESCALATOR ». Une autre, « ESCALATOR (LE RESTE) »."]
+          "x": ["Une caisse marquée « ESCALATOR ». Une autre, « ESCALATOR (LE RESTE) »."],
+          "Q": [{"if":{"flag":"magasin.fin"},"then":[{"say":"Un rayon plein à craquer. Tout brille."}],"else":[{"say":"Un rayon vide. « Bientôt ici : quelque chose ! »"}]}]
         }
       },
       "2": {
-        "name": "Grand magasin, jouets",
+        "name": "Grand magasin, jouets et objets",
         "floor": "moquette-verte",
         "wall": "rose",
         "rows": [
@@ -516,17 +530,15 @@
           "............",
           ".....1......",
           "QQ.QQ..QQ..2",
-          "I..........."
+          "............",
+          "I...aaa.....",
+          ".....3......"
         ],
-        "keys": {
-          "p": "peluche-pikachu",
-          "q": "peluche-mucuscule",
-          "r": "chat",
-          "s": "peluche-ronflex"
-        },
+        "keys": {"p":"peluche-pikachu","q":"peluche-mucuscule","r":"chat","s":"peluche-ronflex"},
         "people": [
           {"char":"bl48","dir":"down","say":["Le seul rayon ouvert, c’est le mien. Les peluches ne font pas de poussière. Enfin, si, mais elle leur va bien."]},
-          {"char":"pl1","dir":"left","say":["T’es venu pour la peluche Ronflex ? On peut pas l’acheter, elle passe pas dans l’ascenseur.","Tiens, j’ai gagné ça à la pêche à la ligne. J’en veux pas, c’est pas une peluche."],"gift":{"item":"luckypunch"},"after":["Quand je serai grande, j’aurai un ascenseur plus grand."]}
+          {"char":"pl1","dir":"left","say":["T’es venu pour la peluche Ronflex ? On peut pas l’acheter, elle passe pas dans l’ascenseur.","Tiens, j’ai gagné ça à la pêche à la ligne. J’en veux pas, c’est pas une peluche."],"gift":{"item":"luckypunch"},"after":["Quand je serai grande, j’aurai un ascenseur plus grand."]},
+          {"id":"magasin.objets","char":"pl33","dir":"up","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Objets à tenir ! Essayés sur de vrais Pokémon consentants."},{"shop":"objets"}],"else":[{"say":"Les objets à tenir arrivent avec le reste. Un jour."}]}]}
         ],
         "looks": {
           "s": ["Une peluche Ronflex, grandeur presque nature. Elle bloque le rayon depuis l’ouverture."]
@@ -613,10 +625,7 @@
           ".mm.....GGG",
           "I.......GGG"
         ],
-        "keys": {
-          "m": "machine-bleue",
-          "s": "serveur"
-        },
+        "keys": {"m":"machine-bleue","s":"serveur"},
         "people": [
           {"char":"bl79","dir":"down","say":["Mon panneau produit de quoi allumer une lampe. Une petite. Mais elle n’a jamais endormi personne.","Prends cette pierre, elle garde le soleil plus longtemps que moi."],"gift":{"item":"heatrock"},"after":["Le soleil est gratuit, il ne dort jamais, et il n’a pas de conseil d’administration."]}
         ],
@@ -766,7 +775,7 @@
           "........E........"
         ],
         "people": [
-          {"char":"pl33","dir":"down","say":["Bienvenue au Stade ! L’épreuve du jour : trois Dresseurs, l’un après l’autre, sur la piste. Personne ne t’y force, mais tout le monde regarde.","Le Centre Pokémon est à deux pas, entre deux combats."]},
+          {"char":"pl33","dir":"down","say":["Bienvenue au Stade ! Sur la piste, trois Dresseurs t’attendent pour l’épreuve du jour, et l’arbitre ouvre les coupes.","Une coupe, c’est plusieurs combats à la suite. Plus tu as de Badges, plus tu as le choix."]},
           {"char":"bl20","dir":"left","say":["J’ai vu un Champion perdre ici. Il a souri. Je n’ai toujours pas compris."]}
         ],
         "looks": {
@@ -785,13 +794,18 @@
           "...,,,,,,,,,,...",
           "...,1,,,2,,,3...",
           "...,,,,,,,,,,...",
-          "Y.............4Y"
+          "...,,,,5,,,,,...",
+          "...,,,,,,,,,,...",
+          "...,,,,,,,,,,...",
+          "Y..,,,,6,,,,..4Y"
         ],
         "people": [
           {"duel":"stade-rufus","dir":"down","say":["Premier adversaire ! Je suis l’échauffement. C’est ma mère qui m’a inscrit."],"ask":"Tu commences par moi ?","no":"Je reste là. De toute façon, ma mère vient me chercher à six heures."},
           {"duel":"stade-ingrid","dir":"down","say":["Deuxième adversaire. Je ne souris pas pendant l’effort. Ni après."],"ask":"Prêts pour le deuxième tour ?","no":"Hm."},
           {"duel":"stade-leonce","dir":"down","say":["Troisième et dernier ! Trente saisons, deux genoux en plastique, et toujours debout !"],"ask":"On offre un beau final au public ?","no":"Reprends ton souffle, va. Moi aussi, tiens."},
-          {"char":"pl80","dir":"left","script":[{"if":{"flag":"cadeau.stade"},"then":[{"say":"Ton nom est gravé sur le mur du Stade. Avec une petite faute, mais gravé."}],"else":[{"if":{"all":[{"flag":"battu.stade-rufus"},{"flag":"battu.stade-ingrid"},{"flag":"battu.stade-leonce"}]},"then":[{"say":"Trois sur trois ! Le public est debout ! Enfin, les deux qui étaient réveillés."},{"set":"cadeau.stade"},{"money":2500},{"find":"choiceband"}],"else":[{"say":"Bats les trois Dresseurs de la piste et le prix du Stade est à toi. Dans l’ordre que tu veux !"}]}]}]}
+          {"char":"pl80","dir":"left","script":[{"if":{"flag":"cadeau.stade"},"then":[{"say":"Ton nom est gravé sur le mur du Stade. Avec une petite faute, mais gravé."}],"else":[{"if":{"all":[{"flag":"battu.stade-rufus"},{"flag":"battu.stade-ingrid"},{"flag":"battu.stade-leonce"}]},"then":[{"say":"Trois sur trois ! Le public est debout ! Enfin, les deux qui étaient réveillés."},{"set":"cadeau.stade"},{"money":2500},{"find":"choiceband"}],"else":[{"say":"Bats les trois Dresseurs de la piste et le prix du Stade est à toi. Dans l’ordre que tu veux !"}]}]}]},
+          {"id":"stade.rival","char":"template","dir":"down","when":{"flag":"serie.rival"},"script":[{"say":"..."}]},
+          {"id":"stade.arbitre","char":"bl35","dir":"up","script":[{"cup":""}]}
         ]
       }
     }
@@ -842,9 +856,7 @@
           ".SS,,1,,,..2",
           "I..,,,,,,.D."
         ],
-        "keys": {
-          "s": "serveur"
-        },
+        "keys": {"s":"serveur"},
         "people": [
           {"duel":"metropole-pixel","dir":"down","say":["Je tiens le record de toutes les bornes sauf une. Quelqu’un signe « ??? ». Si je l’attrape..."],"ask":"Ce serait toi ? On règle ça en combat !","no":"C’est ce que dirait « ??? »."},
           {"find":"rarecandy"}

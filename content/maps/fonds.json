@@ -1007,10 +1007,43 @@
    "y": 96,
    "script": [
     {
-     "say": "Les portes du temple sont scellées par le corail. Un chant grave monte de dessous."
-    },
-    {
-     "say": "La gravure montre un Pokémon immense, les ailes repliées, endormi au fond d’une fosse."
+     "if": {
+      "flag": "chant.fin"
+     },
+     "then": [
+      {
+       "say": "Les portes sont ouvertes d’un souffle. Il n’y a plus que de l’eau noire, et une plume."
+      }
+     ],
+     "else": [
+      {
+       "say": "Les portes du temple sont scellées par le corail. Un chant grave monte de dessous."
+      },
+      {
+       "say": "La gravure montre un Pokémon immense, les ailes repliées, endormi au fond d’une fosse."
+      },
+      {
+       "if": {
+        "quest": "chant",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "{joueur} chante. Dans l’eau, la voix porte loin, très loin."
+        },
+        {
+         "say": "Le corail se brise. Une ombre immense déplie ses ailes devant le temple..."
+        },
+        {
+         "set": "chant.fin"
+        },
+        {
+         "find": "argentaile"
+        }
+       ],
+       "else": []
+      }
+     ]
     }
    ]
   },
@@ -1322,6 +1355,30 @@
     },
     {
      "say": "« Quand la tempête s’endort, il se couche. Quand il se lève, les îles se cachent. »"
+    },
+    {
+     "if": {
+      "quest": "mers"
+     },
+     "then": [
+      {
+       "if": {
+        "not": {
+         "flag": "mers.abysses"
+        }
+       },
+       "then": [
+        {
+         "say": "{joueur} recopie la gravure."
+        },
+        {
+         "set": "mers.abysses"
+        }
+       ],
+       "else": []
+      }
+     ],
+     "else": []
     }
    ]
   },
@@ -1580,10 +1637,89 @@
    "dir": "left",
    "script": [
     {
-     "say": "Hydra ! La ville existait donc. Les Gorges Anciennes n’ont pas été les premières."
-    },
-    {
-     "say": "On raconte qu’un gardien dort sous le temple. Il faudrait quelque chose pour le réveiller..."
+     "if": {
+      "not": {
+       "all": [
+        {
+         "flag": "legende.kyogre.vu"
+        },
+        {
+         "flag": "legende.groudon.vu"
+        }
+       ]
+      }
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "mers.orbes"
+       },
+       "then": [
+        {
+         "say": "L’Orbe Bleu au Temple des Abysses, la nuit. L’Orbe Rouge à la Chambre de Magma, en plein jour. Et pas l’inverse, s’il te plaît."
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "mers",
+          "step": 1
+         },
+         "then": [
+          {
+           "say": "Les deux gravures... Regarde, posées côte à côte : c’est le même dessin. L’un se lève quand l’autre se couche."
+          },
+          {
+           "say": "J’ai trouvé ces deux orbes ici, dans la même boîte. Je crois qu’il valait mieux qu’ils ne se touchent pas. Prends-les. Un dans chaque poche."
+          },
+          {
+           "set": "mers.orbes"
+          },
+          {
+           "find": "orbebleu"
+          },
+          {
+           "find": "orberouge"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "quest": "mers"
+           },
+           "then": [
+            {
+             "say": "Une gravure au Temple des Abysses, tout au nord. L’autre dans la Chambre de Magma, sous le Cratère."
+            }
+           ],
+           "else": [
+            {
+             "say": "Hydra ! La ville existait donc. Les Gorges Anciennes n’ont pas été les premières."
+            },
+            {
+             "say": "On raconte qu’un gardien dort sous ce temple. Mais la ville en craignait deux autres : un de la mer, un de la terre."
+            },
+            {
+             "say": "Leurs gravures existent encore. L’une au Temple des Abysses, l’autre sous terre, dans la Chambre de Magma. Tu me les recopierais ?"
+            },
+            {
+             "quest": "mers"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "Hydra ! La ville existait donc. Les Gorges Anciennes n’ont pas été les premières."
+      },
+      {
+       "say": "On raconte qu’un gardien dort sous le temple. Il faudrait quelque chose pour le réveiller..."
+      }
+     ]
     }
    ]
   },

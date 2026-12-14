@@ -18,6 +18,7 @@
   "galerie": {"name":"Galerie marchande","w":10,"h":6,"building":12,"offsetY":0.1},
   "ecole": {"interior":"maison","entry":[6],"name":"École de dresseurs","w":9,"h":4,"building":17,"offsetY":0.3},
   "grand-magasin": {"interior":"maison","entry":[2],"name":"Grand magasin","w":5,"h":5,"building":214,"offsetY":0.4},
+  "ligue": {"interior":"maison","entry":[5],"name":"Ligue Pokémon","w":11,"h":9,"building":452,"offsetY":0.1},
   "stade": {"interior":"maison","entry":[5],"name":"Stade","w":11,"h":9,"building":443,"offsetY":0.1},
   "temple": {"name":"Temple de pierre","w":10,"h":7,"building":227,"offsetY":0.4},
   "musee": {"interior":"maison","entry":[2,3],"name":"Musée","w":6,"h":8,"building":448,"offsetY":0.4},

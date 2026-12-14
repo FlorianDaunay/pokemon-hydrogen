@@ -1,19 +1,23 @@
 /** Sac, boutique et soins en dehors des combats. */
+import shelvesJson from '../../content/rayons.json';
 import shopJson from '../../content/shop.json';
 import { applyMedicine, ITEMS } from '../battle/session.ts';
 import { itemName, monName, moveName } from '../ui/names.ts';
-import { evolution, levelUp, type Surroundings } from './growth.ts';
-import { dex, learnable } from './mons.ts';
-import type { Mon, Save } from './types.ts';
+import { befriend, evolution, levelUp, type Surroundings } from './growth.ts';
+import { dex, learnable, maxHp } from './mons.ts';
+import type { Mon, Save, Stats } from './types.ts';
 
 export type Prompt = { t: 'evolve'; uid: string; to: string; when: { on: 'level' | 'trade' } | { on: 'item'; item: string } } | { t: 'learn'; uid: string; move: string };
+const STAT_NAMES: Record<keyof Stats, string> = { hp: 'PV', atk: 'Attaque', def: 'Défense', spa: 'Attaque Spéciale', spd: 'Défense Spéciale', spe: 'Vitesse' };
 export interface UseResult { text: string; prompts?: Prompt[] }
 const NONE: UseResult = { text: "Cela n'aurait aucun effet." };
 
 export const price = (id: string) => ITEMS[id]?.price || (dex.items.get(id).isBerry ? 80 : dex.items.get(id).exists ? 2000 : 0);
+/** Rayons du Grand magasin. */
+export const SHELVES = shelvesJson as Record<string, { name: string; items: string[] }>;
 export const stock = (badges: number) => (shopJson as { badges: number; items: string[] }[]).filter(s => s.badges <= badges).flatMap(s => s.items);
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
-export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.stone || i.rod || i.teach || i.bike); };
+export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.ev || i.stone || i.rod || i.teach || i.bike); };
 
 export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'cles';
 /** Poche du sac ou se range un objet. */
@@ -70,6 +74,16 @@ export function useItem(s: Save, id: string, m: Mon | undefined, move: string | 
   if (it.stone) {
     const to = evolution(m, { on: 'item', item: id }, at);
     return to ? spend('', [{ t: 'evolve', uid: m.uid, to, when: { on: 'item', item: id } }]) : NONE;
+  }
+  if (it.ev) {
+    // Une vitamine ne depasse pas 100 par caracteristique, ni 510 en tout.
+    const total = Object.values(m.evs).reduce((a, b) => a + b, 0), gain = Math.min(10, 100 - m.evs[it.ev], 510 - total);
+    if (gain <= 0) return NONE;
+    const before = maxHp(m);
+    m.evs[it.ev] += gain;
+    if (m.hp > 0) m.hp += maxHp(m) - before;
+    befriend(m, 5, 3, 2);
+    return spend(`${STAT_NAMES[it.ev]} de ${monName(m)} : la base augmente !`);
   }
   if (it.candy) {
     if (m.level >= 100) return NONE;

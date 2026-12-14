@@ -9,11 +9,11 @@ const curve = (badges: number) => LEVEL_CURVE[Math.min(Math.max(badges, 0), LEVE
  * Equipe reellement affrontee : le plus haut palier atteint, dont les niveaux suivent la courbe
  * si le joueur a plus de badges que ce palier. Un dresseur mineur peut donc n'avoir qu'un palier.
  */
-export function teamFor(trainer: Trainer, badges: number): TrainerMon[] {
+export function teamFor(trainer: Trainer, badges: number, count = 0): TrainerMon[] {
   const tiers = [...trainer.tiers].sort((a, b) => a.badges - b.badges);
   const tier = tiers.findLast(t => t.badges <= badges) ?? tiers[0];
   if (!tier) return [];
-  const bonus = Math.max(0, curve(badges) - curve(tier.badges));
+  const bonus = Math.max(0, curve(badges) - curve(tier.badges)) + Math.min(10, 2 * count);
   return tier.team.map(m => ({ ...m, level: Math.min(100, m.level + bonus) }));
 }
 
