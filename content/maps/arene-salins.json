@@ -226,7 +226,7 @@
   },
   {
    "id": "corail",
-   "char": "pl45",
+   "char": "pl46",
    "x": 21,
    "y": 26,
    "dir": "left",
@@ -260,7 +260,7 @@
   },
   {
    "id": "nemo",
-   "char": "pl44",
+   "char": "pl54",
    "x": 19,
    "y": 10,
    "dir": "left",

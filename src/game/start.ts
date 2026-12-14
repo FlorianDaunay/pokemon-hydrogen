@@ -1,5 +1,6 @@
 /** Debut de partie. */
-import type { Mon, Save } from './types.ts';
+import questsJson from '../../content/quests.json';
+import type { Mon, Quest, Save } from './types.ts';
 import { createMon } from './mons.ts';
 import { MAPS } from './places.ts';
 import { SAVE_VERSION } from '../save/schema.ts';
@@ -12,6 +13,6 @@ export function newGame({ name, look, colors, starter, spawn }: NewGame, now = D
   const s = SPAWNS[spawn], playerId = crypto.randomUUID(), pos = { map: START_MAP, x: s.x, y: s.y, dir: s.dir }, mon: Mon = createMon({ species: starter, level: 5 }, { id: playerId, name });
   return {
     version: SAVE_VERSION, playerId, name, look, colors, createdAt: now, updatedAt: now, playSeconds: 0, pos, home: { ...pos },
-    party: [mon], box: [], bag: { potion: 3, pokeball: 5 }, money: 3000, badges: [], flags: {}, quests: {}, trades: { pending: [], done: [] }, dex: { [starter]: 2 },
+    party: [mon], box: [], bag: { potion: 3, pokeball: 5 }, money: 3000, badges: [], flags: {}, quests: Object.fromEntries((questsJson as Quest[]).filter(q => q.auto).map(q => [q.id, 0])), trades: { pending: [], done: [] }, dex: { [starter]: 2 },
   };
 }

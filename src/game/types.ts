@@ -97,8 +97,11 @@ export interface Quest {
   id: string;
   title: string;
   main?: boolean;
+  /** Lancee d'office au debut d'une nouvelle partie. */
+  auto?: boolean;
   requires?: Condition;
-  steps: { text: string; done: Condition }[];
+  /** `hint` : objectif en quelques mots, affiche en permanence a l'ecran. */
+  steps: { text: string; hint?: string; done: Condition }[];
 }
 
 export interface TrainerMon {

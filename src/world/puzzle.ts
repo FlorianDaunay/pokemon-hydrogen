@@ -266,10 +266,11 @@ export class Puzzle {
 
   /** Cases surveillees par un dresseur tourne vers `dir`. Un rocher, un mur, un vide ou un denivele bouche la vue. */
   seen(n: Npc, dir: Dir): [number, number][] {
-    const [dx, dy] = DELTA[dir], out: [number, number][] = [];
+    // Un nageur regarde au ras de l'eau.
+    const [dx, dy] = DELTA[dir], wet = this.world.wet(n.x, n.y), out: [number, number][] = [];
     for (let i = 1; i <= (n.sight?.range ?? 0); i++) {
       const x = n.x + dx * i, y = n.y + dy * i;
-      if (!this.world.open(x, y) || this.boulderAt(x, y) || this.world.level(x, y) !== this.world.level(n.x, n.y)) break;
+      if (!(wet ? this.world.wet(x, y) : this.world.open(x, y)) || this.boulderAt(x, y) || this.world.level(x, y) !== this.world.level(n.x, n.y)) break;
       out.push([x, y]);
     }
     return out;

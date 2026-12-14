@@ -11,10 +11,11 @@ page.on('console', m => { if (m.type() === 'error' && !m.text().includes('404'))
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=combat-${Math.random().toString(36).slice(2)}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Solo');
-await page.getByText('Salamèche').click();
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 
+// Le scenario est ecrit pour Salameche, quel que soit le premier Pokemon propose.
+await page.evaluate(() => { const g = (window as any).game; g.receive('charmander', 5); g.save.party.shift(); g.refreshFollower(); g.save.dex = { charmander: 2 }; });
 const shot = (n: string) => page.screenshot({ path: `${shots}/c-${n}.png` });
 const set = (f: string) => page.evaluate(`(() => { const g = window.game, s = g.save; ${f} })()`);
 const save = () => page.evaluate(() => JSON.parse(JSON.stringify((window as any).game.save)));

@@ -1,5 +1,17 @@
 [
   {
+    "id": "premiers-pas",
+    "title": "Premiers pas",
+    "auto": true,
+    "steps": [
+      {"text":"Les veilleuses sont des lanternes anciennes. S’en approcher les rallume et dessine la région sur ta carte. Celle des prairies est au nord-ouest de Bourg Hydrogène, celle des quartiers sud est au nord-est du Quartier Atome-Sud.","hint":"Rallume une veilleuse : ouvre la Carte pour la trouver","done":{"flag":"debut.veilleuse"}},
+      {"text":"Agrandir l’équipe : approche un Pokémon sauvage ou marche dans les hautes herbes, affaiblis-le, puis lance une Poké Ball depuis le sac.","hint":"Attrape un Pokémon : affaiblis-le, puis Sac, Poké Ball","done":{"flag":"debut.capture"}},
+      {"text":"Battre un premier Dresseur. Ceux des Routes 1 et 3, juste à côté de Bourg Hydrogène, sont de bons partenaires pour débuter. Un Centre Pokémon soigne l’équipe gratuitement.","hint":"Bats un Dresseur sur la Route 1, 2 ou 3","done":{"flag":"debut.dresseur"}},
+      {"text":"La professeure du Quartier Atome-Sud a des ennuis avec la Team Atomic. Son laboratoire est au sud-est de Bourg Hydrogène, au bout de la Route 3.","hint":"Va voir la professeure, au Quartier Atome-Sud","done":{"quest":"reaction"}},
+      {"text":"Décrocher un premier Badge. Les Arènes se font dans l’ordre que tu veux : Port Alluvial, au bout de la Route 2, est la plus proche ; le Plateau Cristallin est à l’ouest, par la Route 4.","hint":"Gagne un Badge : Port Alluvial ou Plateau Cristallin","done":{"badges":1}}
+    ]
+  },
+  {
     "id": "reperage",
     "title": "Repérage des lieux",
     "steps": [

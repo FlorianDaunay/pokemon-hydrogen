@@ -11,9 +11,23 @@ export function check(c: Condition, s: Save): boolean {
   return !check(c.not, s);
 }
 
+/** Etapes que le jeu note lui-meme, sans script. */
+export const MILESTONES: Record<string, { what: string; done: (s: Save) => boolean }> = {
+  'debut.veilleuse': { what: 'première veilleuse rallumée', done: s => Object.keys(s.flags).some(f => f.startsWith('veilleuse.')) },
+  'debut.capture': { what: 'premier Pokémon attrapé ou reçu', done: s => (s.party?.length ?? 0) + (s.box?.length ?? 0) > 1 },
+  'debut.dresseur': { what: 'premier Dresseur battu', done: s => Object.keys(s.flags).some(f => f.startsWith('battu.')) },
+};
+
+/** Objectif a garder sous les yeux : premiere quete en cours qui en propose un. */
+export function objective(quests: Quest[], s: Save): string | null {
+  for (const q of quests) { const step = q.steps[s.quests[q.id] ?? -1]; if (step?.hint) return step.hint; }
+  return null;
+}
+
 /** Fait avancer les quetes commencees. Les etapes deja remplies sont franchies d'un coup : aucun ordre n'est impose au joueur. */
 export function advanceQuests(quests: Quest[], s: Save): Quest[] {
   const changed: Quest[] = [];
+  for (const [flag, m] of Object.entries(MILESTONES)) if (!s.flags[flag] && m.done(s)) s.flags[flag] = 1;
   for (const q of quests) {
     const from = s.quests[q.id];
     if (from === undefined) continue;

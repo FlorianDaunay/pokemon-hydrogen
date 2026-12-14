@@ -4,6 +4,7 @@ import itemsJson from '../../content/items.json';
 import trainersJson from '../../content/trainers.json';
 import { CHAMPIONS } from '../game/champions.ts';
 import { MAPS } from '../game/places.ts';
+import { MILESTONES } from '../game/quests.ts';
 import type { Command, Condition, Quest, Trainer } from '../game/types.ts';
 import { itemName } from '../ui/names.ts';
 import { Bar, Find, Num, plain, Text, useDoc, type Option } from './kit.tsx';
@@ -26,6 +27,7 @@ export function sources(): Sources {
     for (const p of m.props) read(p.script, `${p.model} (${m.name}, ${p.x},${p.y})`);
   }
   for (const t of trainersJson as Trainer[]) { note(flags, `battu.${t.id}`, `victoire contre ${t.class} ${t.name}`); read(t.win, `victoire contre ${t.class} ${t.name}`); }
+  for (const [id, m] of Object.entries(MILESTONES)) note(flags, id, m.what);
   return { flags, starts };
 }
 
@@ -64,7 +66,7 @@ export function QuestEditor() {
   const doc = useDoc<Quest[]>('quests.json'), [id, setId] = useState(''), [search, setSearch] = useState(''), src = useMemo(sources, []);
   if (typeof doc === 'string') return <p>{doc}</p>;
   const list = doc.value, q = list.find(x => x.id === id) ?? list[0], at = list.indexOf(q), ids = list.map(x => x.id), edit = (f: (q: Quest) => void) => doc.edit(d => f(d[at]));
-  const problems = (x: Quest) => [...x.steps.flatMap((s, i) => faults(s.done, src, ids).map(t => `Étape ${i + 1} : ${t}`)), ...src.starts.has(x.id) ? [] : [`Aucun personnage ne lance cette quête : il faut la commande {"quest":"${x.id}"} dans un script, à ajouter depuis l’onglet Carte.`]];
+  const problems = (x: Quest) => [...x.steps.flatMap((s, i) => faults(s.done, src, ids).map(t => `Étape ${i + 1} : ${t}`)), ...x.auto || src.starts.has(x.id) ? [] : [`Aucun personnage ne lance cette quête : il faut la commande {"quest":"${x.id}"} dans un script, à ajouter depuis l’onglet Carte.`]];
   const add = () => { let n = 1; while (ids.includes(`quete-${n}`)) n++; doc.edit(d => { d.push({ id: `quete-${n}`, title: 'Nouvelle quête', steps: [{ text: 'À écrire.', done: { flag: `quete-${n}.fin` } }] }); }); setId(`quete-${n}`); };
   const move = (by: number) => doc.edit(d => { const [x] = d.splice(at, 1); d.splice(at + by, 0, x); });
   return <><Bar doc={doc}><button onClick={add}>Nouvelle quête</button>{q && <><button disabled={at === 0} onClick={() => move(-1)}>Monter</button><button disabled={at === list.length - 1} onClick={() => move(1)}>Descendre</button>
@@ -75,10 +77,12 @@ export function QuestEditor() {
         {problems(q).length > 0 && <ul class="problems">{problems(q).map(p => <li key={p}>{p}</li>)}</ul>}
         <section class="fields"><label style={{ flex: '1 1 20rem' }}>Titre<Text label="Titre" value={q.title} onSet={v => edit(d => { d.title = v; })} /></label>
           <label>Identifiant<Text label="Identifiant" value={q.id} title="Les sauvegardes et les scripts retrouvent la quête par cet identifiant" onSet={v => { const n = slug(v); if (n && !ids.includes(n) && (!src.starts.has(q.id) || confirm('Des scripts ou des sauvegardes utilisent déjà cet identifiant. Le changer quand même ?'))) { edit(d => { d.id = n; }); setId(n); } }} /></label>
-          <label class="check"><input type="checkbox" checked={!!q.main} onChange={e => { const on = e.currentTarget.checked; edit(d => { if (on) d.main = true; else delete d.main; }); }} />Quête de l’histoire</label></section>
+          <label class="check"><input type="checkbox" checked={!!q.main} onChange={e => { const on = e.currentTarget.checked; edit(d => { if (on) d.main = true; else delete d.main; }); }} />Quête de l’histoire</label>
+          <label class="check"><input type="checkbox" checked={!!q.auto} onChange={e => { const on = e.currentTarget.checked; edit(d => { if (on) d.auto = true; else delete d.auto; }); }} />Lancée au début de la partie</label></section>
         {src.starts.has(q.id) && <p><small>Lancée par : {src.starts.get(q.id)!.join(' ; ')}</small></p>}
         {q.steps.map((s, i) => <section class="tier" key={i}><header><h2>Étape {i + 1}</h2><button disabled={!i} onClick={() => edit(d => { [d.steps[i - 1], d.steps[i]] = [d.steps[i], d.steps[i - 1]]; })}>Avancer</button><button disabled={q.steps.length < 2} onClick={() => edit(d => { d.steps.splice(i, 1); })}>Supprimer</button></header>
           <label>Ce que lit le joueur<Text label={`Texte de l’étape ${i + 1}`} rows={2} value={s.text} onSet={v => edit(d => { d.steps[i].text = v; })} /></label>
+          <label>Objectif affiché à l’écran (facultatif)<Text label={`Objectif de l’étape ${i + 1}`} value={s.hint ?? ''} onSet={v => edit(d => { if (v.trim()) d.steps[i].hint = v.trim(); else delete d.steps[i].hint; })} /></label>
           <p style={{ margin: '.6rem 0 .2rem' }}>Remplie quand :</p><Cond c={s.done} src={src} quests={list} set={c => edit(d => { d.steps[i].done = c; })} /></section>)}
         <p><button onClick={() => edit(d => { d.steps.push({ text: 'À écrire.', done: { flag: '' } }); })}>Ajouter une étape</button></p></main>}</div></>;
 }

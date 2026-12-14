@@ -130,6 +130,7 @@ form.create { display: grid; gap: 1.1rem; background: var(--paper); border-radiu
 .strip small { font-size: .7rem; line-height: 1.1; } .strip .hp { height: 6px; }
 .strip .status { position: absolute; right: 0; top: -1px; font-size: .55rem; padding: 0 .2rem; }
 .almanac { position: absolute; left: .7rem; bottom: .7rem; display: flex; flex-direction: column; gap: .15rem; color: #fff; background: rgb(20 35 40 / .68); border-radius: var(--r); padding: .4rem .8rem .45rem .6rem; font-size: .85rem; line-height: 1.35; pointer-events: none; }
+.almanac .goal { max-width: 19rem; margin-top: .2rem; padding-top: .25rem; border-top: 1px solid rgb(255 255 255 / .25); color: #ffe9a8; line-height: 1.2; } .almanac .goal .icon { flex: none; }
 .almanac span, .almanac .area { display: flex; align-items: center; gap: .4rem; }
 .almanac [data-part=Jour] .icon, .almanac [data-season=ete] .icon { color: #ffd75a; } .almanac [data-part=Nuit] .icon { color: #b9c8ff; } .almanac [data-part=Aube] .icon, .almanac [data-part=Crépuscule] .icon, .almanac [data-season=automne] .icon { color: #ffac6b; }
 .almanac [data-season=printemps] .icon { color: #ffb3cf; } .almanac [data-season=hiver] .icon { color: #bfe6ff; }

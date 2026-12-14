@@ -669,7 +669,7 @@
   "id": "salins-corail",
   "name": "Corail",
   "class": "Nageuse",
-  "char": "pl45",
+  "char": "pl46",
   "money": 28,
   "lines": {
    "intro": "Une impasse ? Pas du tout : c’est mon transat ! Et tu me fais de l’ombre.",
@@ -905,8 +905,8 @@
  {
   "id": "salins-ondin",
   "name": "Ondin",
-  "class": "Nageur",
-  "char": "pl44",
+  "class": "Marin",
+  "char": "pl54",
   "money": 28,
   "lines": {
    "intro": "L’eau est toxique ? Bah ! Moi, j’y fais mes longueurs.",
@@ -11597,7 +11597,7 @@
   "id": "crique-mireille",
   "name": "Mireille",
   "class": "Voleur",
-  "char": "pl46",
+  "char": "bl77",
   "money": 36,
   "lines": {
    "intro": "Ce qui est échoué appartient à qui le trouve. Tes Poké Dollars aussi !",
@@ -12418,6 +12418,213 @@
      },
      {
       "species": "cloyster",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cite-neptune",
+  "name": "Neptune",
+  "class": "Plongeur",
+  "char": "pl63",
+  "money": 32,
+  "lines": {
+   "intro": "Tu respires bien sous l’eau, toi ! Voyons si tu combats aussi bien.",
+   "lose": "Glou...",
+   "after": "Hydra avait trois puits. Le troisième est sous le temple."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "horsea",
+      "level": 18,
+      "moves": []
+     },
+     {
+      "species": "staryu",
+      "level": 19,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "seadra",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "relicanth",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "seadra",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "starmie",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "relicanth",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cite-corine",
+  "name": "Corine",
+  "class": "Plongeuse",
+  "char": "pl63",
+  "money": 32,
+  "lines": {
+   "intro": "Ces ruines sont mon jardin secret. On ne passe pas sans combattre !",
+   "lose": "Garde le secret, au moins.",
+   "after": "Les amphores sont vides. J’ai vérifié. Toutes."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "corsola",
+      "level": 19,
+      "moves": []
+     },
+     {
+      "species": "chinchou",
+      "level": 18,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "corsola",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "lanturn",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "gorebyss",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "corsola",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "lanturn",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "gorebyss",
+      "level": 47,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "abysses-nautile",
+  "name": "Nautile",
+  "class": "Plongeur",
+  "char": "pl63",
+  "money": 40,
+  "lines": {
+   "intro": "Personne ne descend jusqu’ici par hasard. Que cherches-tu ?",
+   "lose": "La réponse était donc : ça.",
+   "after": "Les nuits de tempête, la statue est tiède."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "omanyte",
+      "level": 20,
+      "moves": []
+     },
+     {
+      "species": "wailmer",
+      "level": 20,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "omastar",
+      "level": 37,
+      "moves": []
+     },
+     {
+      "species": "wailord",
+      "level": 40,
+      "moves": []
+     },
+     {
+      "species": "huntail",
+      "level": 37,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "omastar",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "wailord",
+      "level": 50,
+      "moves": []
+     },
+     {
+      "species": "huntail",
       "level": 47,
       "moves": []
      }

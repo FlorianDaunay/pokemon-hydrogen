@@ -5,7 +5,8 @@ import questsJson from '../content/quests.json';
 import trainersJson from '../content/trainers.json';
 import { dex } from '../src/game/mons.ts';
 import { doorOf, KINDS, MAPS } from '../src/game/places.ts';
-import { advanceQuests, check, runScript } from '../src/game/quests.ts';
+import { newGame } from '../src/game/start.ts';
+import { advanceQuests, check, MILESTONES, objective, runScript } from '../src/game/quests.ts';
 import { scriptFor } from '../src/game/trainers.ts';
 import type { Command, Condition, Quest, Save, Trainer } from '../src/game/types.ts';
 import { DELTA, reachable, World } from '../src/world/map.ts';
@@ -35,9 +36,21 @@ async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
   }
   return { save, gifts };
 }
+const given = quests.filter(q => !q.auto).map(q => q.id);
 const done = (s: Save) => quests.filter(q => (s.quests[q.id] ?? -1) >= q.steps.length).map(q => q.id).sort();
 
 describe('contenu', () => {
+  it('une nouvelle partie commence par « Premiers pas », dont chaque étape se franchit en jouant', () => {
+    const s = newGame({ name: 'Flo', look: 'pt-m', colors: {}, starter: 'shinx', spawn: 0 }), seen: (string | null)[] = [], next = () => { advanceQuests(quests, s); seen.push(objective(quests, s)); };
+    next();
+    s.flags['veilleuse.prairies'] = 1; next();
+    s.party.push(s.party[0]); next();
+    s.flags['battu.route1-tom'] = 1; next();
+    s.quests.reaction = 0; next();
+    s.badges.push('alluvial'); next();
+    expect(seen.slice(0, 5).every(Boolean) && new Set(seen).size).toBe(6);
+    expect([seen[5], s.quests['premiers-pas']]).toEqual([null, 5]);
+  });
   it('toutes les quêtes commencées sans badge se finissent sans badge', async () => {
     const { save } = await play(0);
     expect(done(save)).toEqual(Object.keys(save.quests).sort());
@@ -46,17 +59,17 @@ describe('contenu', () => {
   });
   it('avec 4 badges, toutes les quêtes se finissent et les Pokémon offerts ne le sont qu’une fois', async () => {
     const { save, gifts } = await play(4);
-    expect(done(save)).toEqual(quests.map(q => q.id).filter(id => id !== 'noyau').sort());
+    expect(done(save)).toEqual(given.filter(id => id !== 'noyau').sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee']);
   });
   it('avec 7 badges, le quartier général s’ouvre et l’histoire se finit', async () => {
     const { save, gifts } = await play(7);
-    expect(done(save)).toEqual(quests.map(q => q.id).sort());
+    expect(done(save)).toEqual([...given].sort());
     expect(gifts.sort()).toEqual(['archen', 'eevee', 'larvesta']);
     expect(save.bag.masterball).toBe(1);
   });
   it('chaque drapeau attendu est posé quelque part', () => {
-    const all = [...npcs.flatMap(n => flat(script(n))), ...flat(things)], set = new Set([...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
+    const all = [...npcs.flatMap(n => flat(script(n))), ...flat(things)], set = new Set([...Object.keys(MILESTONES), ...all.flatMap(c => 'set' in c ? [c.set] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
     const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
     for (const c of wanted) if ('flag' in c) expect(set.has(c.flag), c.flag).toBe(true); else if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
     for (const c of all) {

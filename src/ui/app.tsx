@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../game/champions.ts';
 import { Game, QUESTS, TRAINERS } from '../game/game.ts';
-import { check } from '../game/quests.ts';
+import { check, objective } from '../game/quests.ts';
 import type { Condition, Mon, Quest, Save } from '../game/types.ts';
 import { isLocked } from '../net/trade.ts';
 import type { Store } from '../save/store.ts';
@@ -129,8 +129,9 @@ function Almanac({ game }: { game: Game }) {
   useEffect(() => { const id = setInterval(() => tick(), 1000); return () => clearInterval(id); }, []);
   const now = Date.now(), hour = hourAt(now), { x, y } = game.save.pos, part = phase(hour), season = seasonAt(now);
   const w = game.world.outdoors ? weatherAt(now, game.world.biome(x, y)) : null;
+  const goal = objective(QUESTS, game.save);
   return <div class="almanac"><b class="area"><Icon name="pin" size={16} />{game.world.area(x, y)}</b>
-    {w && <><span data-part={part}><Icon name={PHASES[part]} size={18} /><b>{String(Math.floor(hour)).padStart(2, '0')} h</b> <em>{part}</em></span> <span data-season={season}><Icon name={SEASON_ICONS[season]} size={18} /><em>{SEASON_NAMES[season]}</em></span> <span><Icon name={w === 'clair' && part === 'Nuit' ? 'nuit' : SKY[w]} size={18} /><em>{CLIMATE.weathers[w].name}</em></span></>}</div>;
+    {w && <><span data-part={part}><Icon name={PHASES[part]} size={18} /><b>{String(Math.floor(hour)).padStart(2, '0')} h</b> <em>{part}</em></span> <span data-season={season}><Icon name={SEASON_ICONS[season]} size={18} /><em>{SEASON_NAMES[season]}</em></span> <span><Icon name={w === 'clair' && part === 'Nuit' ? 'nuit' : SKY[w]} size={18} /><em>{CLIMATE.weathers[w].name}</em></span></>}{goal && <span class="goal" role="note" aria-label="Objectif"><Icon name="quest" size={16} />{goal}</span>}</div>;
 }
 
 /** Noms au-dessus des autres joueurs. */
