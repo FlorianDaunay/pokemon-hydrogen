@@ -1,4 +1,4 @@
-# Avancement (14/12/2026)
+# Avancement (15/12/2026)
 
 | Tâche | Statut | Modèle |
 |---|---|---|
@@ -36,11 +36,12 @@
 | [033 Métropole](tasks/033-metropole.md) | **faite** : coupes du Stade, Ligue, Grand magasin, Métropole TV, à jouer par Florian | opus |
 | [034 Légendaires](tasks/034-legendaires.md) | **faite en première version** : 14 gardiens, 5 fuyards sur la carte, à jouer par Florian | opus |
 | [035 Méga-évolutions](tasks/035-mega-evolutions.md) | **faite en première version** : règles 6G, type Fée, 46 gemmes, à jouer par Florian | opus |
+| [037 Ligue, allées, Route Victoire, starters, Câble Link](tasks/037-ligue-route-victoire-starters.md) | **faite en première version**, à jouer par Florian | opus |
 | [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | plus tard | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 163 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 170 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -57,6 +58,8 @@
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
+- Route Victoire (037) : jamais parcourue à pied de bout en bout, Topdresseurs jamais combattus. Nouvelle Ligue vue à l’écran et traversée au clavier par `legends.ts`.
+- Cris et bruitages (037) : jamais écoutés par un humain.
 - Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
 - Difficulté de la Ligue, des coupes et des légendaires : jamais éprouvée avec une équipe normale. Les légendaires autres que Raikou et Celebi n’ont pas été joués à l’écran.
 - Le pack reconstruit le 14/12 doit être redonné aux joueurs ; l'import par quelqu'un qui a l'ancien n'a pas été essayé.
@@ -73,5 +76,5 @@
 
 ## Dette connue
 - JavaScript de 8,5 Mo (1,3 Mo compressé) avant compression : `@pkmn/sim` embarque toutes les générations. À alléger ou charger à la demande.
-- Absents : combats doubles, CT, bruitages et cris.
+- Absents : combats doubles, CT.
 - vitest échoue en entier (« reading 'config' ») si le dossier courant est `c:` en minuscule : lancer depuis `C:`.

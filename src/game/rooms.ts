@@ -26,7 +26,7 @@ export interface Resident extends Partial<Omit<Npc, 'x' | 'y' | 'trainer'>> {
   find?: string; count?: number;
   /** Dresseur hostile : il attaque qui passe devant lui. Vue de 4 cases sans `sight`. */
   foe?: string;
-  /** Porte blindee, ouverte quand la condition est remplie. `say` : ce qu'elle affiche avant. */
+  /** Porte blindee (ou `char` : grille), ouverte quand la condition est remplie. `say` : ce qu'elle affiche avant. */
   door?: Condition;
 }
 export interface Floor {
@@ -40,8 +40,10 @@ export interface Floor {
   extra?: [string, number, number, number][];
   /** Etage ferme a l'ascenseur tant que la condition n'est pas remplie. */
   needs?: Condition; refuse?: string;
+  /** Salle obscure : seuls les meubles qui brillent (`glow`) et les abords des personnages sont eclaires. */
+  dark?: boolean;
   /** Mecanismes d'arene dans la piece : voir world/puzzle.ts. */
-  works?: Partial<Pick<GameMap, 'arcs' | 'coils' | 'sinks' | 'gates' | 'lamps'>>;
+  works?: Partial<Pick<GameMap, 'arcs' | 'coils' | 'sinks' | 'gates' | 'lamps' | 'decor'>>;
 }
 export interface Building { name: string; floors: Record<string, Floor> }
 
@@ -56,7 +58,7 @@ function person(map: string, key: string, r: Resident, x: number, y: number): Np
     const flag = `objet.${map}.${find}`;
     return { ...base, char: 'pl85', when: { not: { flag } }, script: [{ set: flag }, { find, ...count ? { count } : {} }] };
   }
-  if (door) return { ...base, char: 'porte', when: { not: door }, script: lines(say) };
+  if (door) return { ...base, char: r.char ?? 'porte', when: { not: door }, script: lines(say) };
   if (foe) return { ...base, char: r.char ?? (trainersJson as Trainer[]).find(t => t.id === foe)?.char ?? 'template', trainer: foe, sight: r.sight ?? { range: 4 } };
   if (duel) {
     const t = (trainersJson as Trainer[]).find(o => o.id === duel), after = { flag: `battu.${duel}` };
@@ -86,7 +88,7 @@ export function build(id: string, b: Building): GameMap[] {
       for (let b = y; b < y + k.h; b++) for (let a = x; a < x + k.w; a++) {
         if (rows[b]?.[a] !== c) fail(`${k.name} (${c}) incomplet en ${x},${y}`);
         used.add(`${a},${b}`);
-        plan[b][a] = k.lift ? 'A' : k.wall ? '=' : k.stairs === -1 ? ' ' : '';
+        plan[b][a] = k.lift ? 'A' : k.way === 'up' ? 'P' : k.wall ? '=' : k.stairs === -1 ? ' ' : '';
       }
       props.push({ model, x, y, ...look ? { script: typeof look[0] === 'string' ? lines(look as string[]) : look as Command[] } : {} });
     }));
@@ -94,7 +96,7 @@ export function build(id: string, b: Building): GameMap[] {
     for (const [model, x, y, z] of f.extra ?? []) { const s = (FURNITURE[model] ?? fail(`meuble ${model} inconnu`)).shift ?? [0, 0, 0]; props.push({ model, x, y, shift: [s[0], s[1] + z, s[2]], top: true }); }
     // Sous un meuble ou un habitant, le sol de la case voisine.
     plan.forEach((r, y) => r.forEach((c, x) => { if (!c) { const near = [r[x - 1], plan[y - 1]?.[x], rows[y][x + 1], rows[y + 1]?.[x]].filter(isFloor); r[x] = near.filter(n => n === ',').length * 2 > near.length ? ',' : near.length ? near.includes('.') ? '.' : ',' : '.'; } }));
-    const same = (c: string) => Array<string>(height).fill(c.repeat(width)), up = props.find(p => FURNITURE[p.model].stairs), lift = props.find(p => FURNITURE[p.model].lift);
+    const same = (c: string) => Array<string>(height).fill(c.repeat(width)), up = props.find(p => FURNITURE[p.model].stairs === -1) ?? props.find(p => FURNITURE[p.model].stairs), lift = props.find(p => FURNITURE[p.model].lift);
     const start = level === 0 ? exits[0] && { ...exits[0], dir: 'up' as Dir } : up ? landing(up) : lift && landing(lift);
     if (!start) return fail('aucune entrée');
     const out: GameMap = {
@@ -102,9 +104,10 @@ export function build(id: string, b: Building): GameMap[] {
       props, npcs, exits, spawns: [{ id: 'entree', name: 'Entrée', description: '', ...start }], arena: 'interieur', house: { floor: f.floor, floor2: f.floor2 ?? f.floor, wall: f.wall, rows: plan.map(r => r.join('')) },
       ...f.works,
     };
-    // L'ascenseur dessert tous les etages qui en ont un.
-    if (lift) {
-      const stops = levels.filter(n => n !== level && b.floors[n].rows.some(r => r.includes('A')));
+    if (f.dark) out.lamps = [...f.works?.lamps ?? [], ...props.flatMap(p => { const g = FURNITURE[p.model].glow; return g ? [{ x: p.x, y: p.y, r: g }] : []; })];
+    // L'ascenseur dessert tous les etages qui en ont un. Une piece peut en avoir deux, de part et d'autre.
+    const stops = levels.filter(n => n !== level && b.floors[n].rows.some(r => r.includes('A')));
+    for (const lift of props.filter(p => FURNITURE[p.model].lift)) {
       lift.script = [{ ask: 'Quel étage ?', options: [...stops.map(n => { const { needs, refuse } = b.floors[n], go: Command[] = [{ go: floorId(id, n) }]; return { text: label(n), then: needs ? [{ if: needs, then: go, else: lines([refuse ?? 'Cet étage est fermé.']) }] : go }; }), { text: 'Rester ici', then: [] }] }];
     }
     return out;
@@ -113,6 +116,8 @@ export function build(id: string, b: Building): GameMap[] {
 
 /** Case ou l'on arrive par un escalier ou un ascenseur. */
 export function landing(p: Prop): { x: number; y: number; dir: Dir } {
-  const { stairs } = FURNITURE[p.model];
+  const { stairs, way, w, h } = FURNITURE[p.model];
+  // Portail du fond : on arrive devant, face a la piece. Escalier d'honneur du bas : juste au-dessus, face au fond.
+  if (way) return way === 'up' ? { x: p.x + (w - 1 >> 1), y: p.y + h, dir: 'down' } : { x: p.x + (w - 1 >> 1), y: p.y - 1, dir: 'up' };
   return stairs === 1 ? { x: p.x - 1, y: p.y + 1, dir: 'left' } : stairs ? { x: p.x + 2, y: p.y + 1, dir: 'right' } : { x: p.x, y: p.y + 1, dir: 'down' };
 }

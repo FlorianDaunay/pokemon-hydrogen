@@ -103,6 +103,9 @@ export function standing(b: Builder, w: World, x: number, y: number, k: PropKind
   cover(b, k.tile!, x, y, w.level(x, y) - sunk, [[mid - t.w / 2, mid + t.w / 2, 1, foot, t.h * 0.8, foot - t.h * 0.7, 0, t.w, t.h, 0]]);
 }
 
+/** Decor dessine, pose a plat sur sa case. */
+export function lying(b: Builder, w: World, x: number, y: number, k: PropKind): void { flat(b, k.tile!, x, w.level(x, y) * CELL + 0.3, y); }
+
 /** Eau et vide propres a une arene. */
 const WATERS: Record<string, string> = { 'arene-maree': 'toxique' }, VOIDS: Record<string, string> = { 'arene-reflets': 'abime', 'arene-aimants': 'ether', 'arene-glaciale': 'aurore' };
 
@@ -147,12 +150,13 @@ export function chamber(w: World): Builder {
   const b = new Builder(), { floor, floor2, wall, rows } = w.map.house!, at = (x: number, y: number) => rows[y]?.[x] ?? ' ', ground = (x: number, y: number) => '.,'.includes(at(x, y));
   for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
     const X = x * CELL, Z = y * CELL, c = at(x, y);
-    if ((c === '=' || c === 'A') && at(x, y + 1) !== '=') {
+    if ((c === '=' || c === 'A' || c === 'P') && at(x, y + 1) !== '=') {
       // Une cloison entre deux pieces est plus basse que le mur du fond.
       const z = Z + CELL, between = ground(x, y - 1), top = between ? 20 : 34;
       // Les portes de l'ascenseur tiennent sur deux cases.
-      const u = c === 'A' ? at(x - 1, y) === 'A' ? CELL : 0 : X;
-      b.quad(c === 'A' ? 'mur-ascenseur' : `mur-${wall}`, [[X, top, z], [X, 0, z], [X + CELL, 0, z], [X + CELL, top, z]], [[u, 34 - top], [u, 34], [u + CELL, 34], [u + CELL, 34 - top]]);
+      // Le portail, sur trois cases.
+      const u = c === 'A' ? at(x - 1, y) === 'A' ? CELL : 0 : c === 'P' ? (at(x - 1, y) === 'P' ? at(x - 2, y) === 'P' ? 2 : 1 : 0) * CELL : X;
+      b.quad(c === 'A' ? 'mur-ascenseur' : c === 'P' ? 'mur-portail' : `mur-${wall}`, [[X, top, z], [X, 0, z], [X + CELL, 0, z], [X + CELL, top, z]], [[u, 34 - top], [u, 34], [u + CELL, 34], [u + CELL, 34 - top]]);
       b.quad('mur-bord', [[X, top, Z + (between ? 0 : 12)], [X, top, z], [X + CELL, top, z], [X + CELL, top, Z + (between ? 0 : 12)]], [[0, 0], [0, 8], [8, 8], [8, 0]]);
     }
     ornament(b, w, x, y);

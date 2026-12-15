@@ -535,6 +535,23 @@
    {"species":"aipom","rate":6},
    {"species":"dwebble","rate":4}
   ] },
+  "Route Victoire": { "levels": [48,54], "mons": [
+   {"species":"machoke","rate":12},
+   {"species":"golem","rate":8},
+   {"species":"boldore","rate":10},
+   {"species":"lairon","rate":10},
+   {"species":"ursaring","rate":8},
+   {"species":"medicham","rate":8},
+   {"species":"sneasel","rate":8,"time":"nuit"},
+   {"species":"durant","rate":8},
+   {"species":"hariyama","rate":6},
+   {"species":"magneton","rate":6},
+   {"species":"steelix","rate":4},
+   {"species":"druddigon","rate":4},
+   {"species":"gabite","rate":3},
+   {"species":"zweilous","rate":3},
+   {"species":"fraxure","rate":3}
+  ]},
   "Forge du Volcan": { "levels": [20,25], "mons": [
    {"species":"slugma","rate":16},
    {"species":"numel","rate":14},

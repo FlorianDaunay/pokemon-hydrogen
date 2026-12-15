@@ -78,5 +78,14 @@
   "peluche-ronflex": {"name":"Peluche Ronflex","w":2,"h":1,"building":412,"say":["Une peluche Ronflex, grandeur presque nature."]},
   "peluche-mucuscule": {"name":"Peluche Wailmer","w":1,"h":1,"building":398,"shift":[0,0,9.3],"say":["Une peluche toute ronde."]},
   "chat": {"name":"Statuette","w":1,"h":1,"building":572,"shift":[0,0,9],"say":["Une statuette de Chaglam. Son regard suit."]},
-  "poele": {"name":"Vieux poêle","w":3,"h":2,"building":524,"say":["Le poêle ronfle."]}
+  "poele": {"name":"Vieux poêle","w":3,"h":2,"building":524,"say":["Le poêle ronfle."]},
+  "portail": {"name":"Grand portail","w":3,"h":1,"wall":true,"stairs":1,"way":"up","say":["Au-delà du portail, une lumière dorée."]},
+  "escalier-honneur": {"name":"Escalier d’honneur","w":1,"h":1,"tile":"retour","lie":true,"stairs":-1,"way":"down"},
+  "brasero": {"name":"Brasero","w":1,"h":1,"tile":"brasero","glow":70,"say":["Le feu ne s’éteint jamais. On dit qu’il a été allumé par le premier Maître."]},
+  "flamme-verte": {"name":"Flamme verte","w":1,"h":1,"tile":"flamme-verte","glow":64,"say":["Une flamme verte, froide au toucher."]},
+  "pilier": {"name":"Pilier de marbre","w":1,"h":1,"tile":"pilier","say":["Du marbre blanc, veiné d’or. Il n’y a pas une éraflure."]},
+  "monolithe": {"name":"Monolithe","w":1,"h":1,"tile":"monolithe","glow":40,"say":["Un rocher flotte au-dessus du pilier. Il ne tombe pas. Il n’en a jamais eu l’intention."]},
+  "bobine": {"name":"Bobine","w":1,"h":1,"tile":"bobine","glow":56,"say":["Ça grésille. Les cheveux se dressent sur la tête."]},
+  "lanterne": {"name":"Lanterne","w":1,"h":1,"tile":"lanterne","glow":56,"say":["Une lanterne de papier rouge. Elle se balance sans vent."]},
+  "cristal-ciel": {"name":"Cristal d’étoile","w":1,"h":1,"tile":"cristal-ciel","glow":56,"say":["Un cristal clair comme une nuit d’hiver."]}
 }

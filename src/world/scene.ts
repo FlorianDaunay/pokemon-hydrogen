@@ -8,7 +8,7 @@ import { Effects } from './effects.ts';
 import { flat, PITCH, view } from './flat.ts';
 import { Sky } from './sky.ts';
 import { drawn } from './tiles.ts';
-import { chamber, buildTerrain, mouth, CELL, sky, standing, WATER_DROP, type Builder } from './terrain.ts';
+import { chamber, buildTerrain, lying, mouth, CELL, sky, standing, WATER_DROP, type Builder } from './terrain.ts';
 export { CELL };
 
 const CHUNK = 32;
@@ -448,7 +448,7 @@ export class Scene {
     const b = house ? chamber(w) : buildTerrain(w, cx * CHUNK, cy * CHUNK, Math.min((cx + 1) * CHUNK, w.map.width), Math.min((cy + 1) * CHUNK, w.map.height));
     const models = (this.props.get(key) ?? []).flatMap(p => {
       const k = this.kinds[p.model];
-      if (k.tile) { standing(b, w, p.x, p.y, k); return []; }
+      if (k.tile) { (k.lie ? lying : standing)(b, w, p.x, p.y, k); return []; }
       if (k.building === undefined) { if (!house) mouth(b, w, p.x, p.y, k.texture); return []; }
       const [sx, sy, sz] = p.shift ?? k.shift ?? [0, 0, 0], X = (p.x + k.w / 2) * CELL + sx, Y = w.level(p.x, p.y) * CELL + sy - (k.afloat ? w.drop : 0), Z = (k.wall ? p.y + 1 : p.y + k.h / 2 + (k.offsetY ?? 0)) * CELL + sz;
       return [this.model(`building/${k.building}`, X, Y, Z, group, k.shaded), ...k.door ? [this.model(`building/${k.door[0]}`, X + k.door[1], Y + k.door[2], Z + k.door[3], group)] : []];

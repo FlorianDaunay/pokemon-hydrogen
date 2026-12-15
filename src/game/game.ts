@@ -828,7 +828,7 @@ export class Game {
       if (out) return void this.travel(out);
     }
     const ahead = this.world.map.house && this.world.propAt(x + DELTA[dir][0], y + DELTA[dir][1]);
-    if (ahead && KINDS[ahead.model].stairs && dir === (KINDS[ahead.model].stairs === 1 ? 'right' : 'left')) {
+    if (ahead && KINDS[ahead.model].stairs && dir === (KINDS[ahead.model].way ?? (KINDS[ahead.model].stairs === 1 ? 'right' : 'left'))) {
       const to = stairsOf(this.world.map.id, ahead);
       if (to) return void this.travel(to);
     }

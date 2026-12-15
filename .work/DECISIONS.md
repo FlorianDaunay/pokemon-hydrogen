@@ -81,3 +81,7 @@
 | 77 | Allure du Conseil 4 et de Marya validée | Florian, 14/12/2026 |
 | 78 | Ligue : six Pokémon et une Méga pour chacun | Demande de Florian, 14/12/2026 |
 | 79 | Pack complet, dessins des Méga compris, donné seulement à quelques amis, en privé ; Smogon non contacté | Florian, 14/12/2026 |
+| 80 | Allées impaires : 1 ou 3 cases centrées sur la porte, décor symétrique. Les escaliers de 2 cases taillés en tranchée restent | Demande de Florian, 15/12/2026 |
+| 81 | Route Victoire : massif au sud de l'île de la Ligue, montée en spirale sans raccourci, 8 Topdresseurs à thème, Pont des Champions vers la Ligue | Demande de Florian, 15/12/2026 |
+| 82 | Ligue : on monte par un portail doré au fond de chaque salle, on redescend par un escalier d'honneur ; plus de porte blindée | Demande de Florian, 15/12/2026 |
+| 83 | Starters : 27 (tous les starters 1G-5G, Pikachu, Évoli et des icônes), ni pseudo-légendaire ni dragon, choix cachés jusqu'à la dernière question | Demande de Florian, 15/12/2026 |

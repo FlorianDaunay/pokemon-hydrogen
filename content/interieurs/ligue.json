@@ -4,170 +4,612 @@
     "floors": {
       "0": {
         "name": "Ligue Pokémon, hall",
-        "floor": "marbre",
-        "floor2": "moquette-rouge",
-        "wall": "creme",
+        "floor": "marbre-royal",
+        "floor2": "tapis-royal",
+        "wall": "palais",
         "rows": [
-          "=f=ee==VVV=ee=f===",
-          "................UU",
-          "................UU",
-          "=======AA=====4===",
-          "I......,,,,......I",
-          ".......,,,,.......",
-          "Y..1...,,,,...2..Y",
-          "..aaa..,,,,..aaa..",
-          ".......,,,,.......",
-          "SS.....,,,,..3..SS",
-          "I......,,,,......I",
-          "........E........."
+          "==AA===ttPPPtt===AA==",
+          "I.......5b4b3.......I",
+          "I........,,,........I",
+          "...p.....,,,.....p...",
+          "..1......,,,......2..",
+          ".aaa.....,,,.....aaa.",
+          ".........,,,.........",
+          "...p.....,,,.....p...",
+          ".........,,,.........",
+          "......Y..,,,..Y......",
+          "...p.....,,,.....p...",
+          "I........,,,........I",
+          "b........,,,........b",
+          "..........E.........."
         ],
+        "keys": {
+          "P": "portail",
+          "b": "brasero",
+          "p": "pilier"
+        },
         "people": [
-          {"id":"ligue.soins","char":"pl24","dir":"down","script":[{"if":{"flag":"serie.ligue.0"},"then":[{"say":"Le défi est lancé : je n’ai plus le droit de soigner ton équipe. Courage !"}],"else":[{"say":"Bienvenue à la Ligue Pokémon. Je m’occupe de ton équipe."},{"heal":true},{"say":"Voilà ! Tes Pokémon sont en pleine forme."}]}]},
-          {"id":"ligue.boutique","char":"pl22","dir":"down","script":[{"say":"Dernière boutique avant le sommet."},{"shop":true}]},
-          {"id":"ligue.accueil","char":"pl33","dir":"left","script":[{"if":{"flag":"serie.ligue.0"},"then":[{"say":"Quatre gardiens, puis Marya, la Maître. Si tu quittes le bâtiment ou si tu perds, il faudra tout recommencer."}],"else":[{"say":"Voici la Ligue Pokémon. Quatre gardiens, un par force de la nature. Puis la Maître d’Atomia."},{"quest":"ligue"},{"say":"Cinq combats, sans aucun soin offert. Tu peux utiliser ton sac. Si tu sors ou si tu perds, tu recommences depuis le début."},{"ask":"Lancer le défi ?","options":[{"text":"Je suis là pour ça","then":[{"set":"serie.ligue.0"},{"say":"La porte est ouverte. Bonne chance, {joueur}."}]},{"text":"Pas encore","then":[{"say":"Prends ton temps. La Ligue n’a pas bougé depuis cent ans."}]}]}]}]},
-          {"door":{"flag":"serie.ligue.0"},"say":["La porte des gardiens. Le défi se lance auprès de l’hôtesse, dans le hall."]}
+          {
+            "id": "ligue.soins",
+            "char": "pl24",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.0"
+                },
+                "then": [
+                  {
+                    "say": "Le défi est lancé : je n’ai plus le droit de soigner ton équipe. Courage !"
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "Bienvenue à la Ligue Pokémon. Je m’occupe de ton équipe."
+                  },
+                  {
+                    "heal": true
+                  },
+                  {
+                    "say": "Voilà ! Tes Pokémon sont en pleine forme."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ligue.boutique",
+            "char": "pl22",
+            "dir": "down",
+            "script": [
+              {
+                "say": "Dernière boutique avant le sommet."
+              },
+              {
+                "shop": true
+              }
+            ]
+          },
+          {
+            "id": "ligue.accueil",
+            "char": "pl33",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.0"
+                },
+                "then": [
+                  {
+                    "say": "Quatre gardiens, puis Marya, la Maître. Si tu quittes le bâtiment ou si tu perds, il faudra tout recommencer."
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "Voici la Ligue Pokémon. Quatre gardiens, un par force de la nature. Puis la Maître d’Atomia."
+                  },
+                  {
+                    "quest": "ligue"
+                  },
+                  {
+                    "say": "Cinq combats, sans aucun soin offert. Tu peux utiliser ton sac. Si tu sors ou si tu perds, tu recommences depuis le début."
+                  },
+                  {
+                    "ask": "Lancer le défi ?",
+                    "options": [
+                      {
+                        "text": "Je suis là pour ça",
+                        "then": [
+                          {
+                            "set": "serie.ligue.0"
+                          },
+                          {
+                            "say": "La porte est ouverte. Bonne chance, {joueur}."
+                          }
+                        ]
+                      },
+                      {
+                        "text": "Pas encore",
+                        "then": [
+                          {
+                            "say": "Prends ton temps. La Ligue n’a pas bougé depuis cent ans."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "door": {
+              "flag": "serie.ligue.0"
+            },
+            "char": "grille",
+            "say": [
+              "Une grille dorée ferme le portail des gardiens. Le défi se lance auprès de l’hôtesse, juste à côté."
+            ]
+          },
+          {
+            "id": "ligue.huissier",
+            "char": "ss225",
+            "dir": "down",
+            "say": [
+              "Derrière cette grille, quatre gardiens et la Maître d’Atomia.",
+              "L’hôtesse, là, juste à côté, inscrit les Dresseurs. Moi, je surveille les braseros. Ils ne s’éteignent jamais, mais on ne sait jamais."
+            ]
+          }
         ],
         "looks": {
-          "e": ["« Maître d’Atomia : Marya. Dernière défaite : jamais. »"],
-          "Y": ["Une statue de Dresseur. Le socle est vide de nom."]
+          "t": [
+            "Les portraits des Maîtres d’Atomia. Le dernier cadre : « Marya. Dernière défaite : jamais. »"
+          ],
+          "Y": [
+            "Une statue de Dresseur. Le socle est vide de nom."
+          ]
         }
       },
       "1": {
         "name": "Ligue Pokémon, la Gravité",
-        "floor": "pierre",
-        "floor2": "beton",
-        "wall": "pierre",
+        "floor": "basalte",
+        "floor2": "tapis-bronze",
+        "wall": "obsidienne",
+        "dark": true,
         "rows": [
-          "=f==f==VVV==f==f",
-          "..............UU",
-          "..............UU",
-          "=======2========",
-          "................",
-          ".kk.,,,,,,,.kk..",
-          ".kk.,,,1,,,.kk..",
-          "....,,,,,,,.....",
-          ".kk.,,,,,,,.kk..",
-          ".kk.,,,,,,,.kk..",
-          "WW..,,,,,,,.....",
-          "WW.............."
+          "=========PPP=========",
+          "......X..b2b..X......",
+          ".....................",
+          ".........,,,.........",
+          ".........,1,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          ".........._.........."
         ],
-        "keys": {"k":"colonne"},
+        "keys": {
+          "P": "portail",
+          "_": "escalier-honneur",
+          "X": "monolithe",
+          "b": "brasero"
+        },
         "people": [
-          {"id":"ligue.1","char":"isaac","dir":"down","script":[{"if":{"flag":"serie.ligue.1"},"then":[{"say":"L’escalier est derrière moi. Monte. Pour une fois, ça ne me dérange pas."}],"else":[{"say":"Je suis Isaac. Je garde la gravité. Tout ce qui monte finit par retomber, même les grands Dresseurs."},{"battle":"ligue-isaac","win":[{"say":"Tu ne retombes pas. C’est contrariant. Et très beau."},{"set":"serie.ligue.1"},{"say":"La porte s’ouvre."}]}]}]},
-          {"door":{"flag":"serie.ligue.1"},"say":["La porte de l’étage suivant. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."]}
+          {
+            "id": "ligue.1",
+            "char": "isaac",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.1"
+                },
+                "then": [
+                  {
+                    "say": "L’escalier est derrière moi. Monte. Pour une fois, ça ne me dérange pas."
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "Je suis Isaac. Je garde la gravité. Tout ce qui monte finit par retomber, même les grands Dresseurs."
+                  },
+                  {
+                    "battle": "ligue-isaac",
+                    "win": [
+                      {
+                        "say": "Tu ne retombes pas. C’est contrariant. Et très beau."
+                      },
+                      {
+                        "set": "serie.ligue.1"
+                      },
+                      {
+                        "say": "La porte s’ouvre."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "door": {
+              "flag": "serie.ligue.1"
+            },
+            "char": "grille",
+            "say": [
+              "Une grille dorée ferme le portail. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."
+            ]
+          }
         ],
         "looks": {
-          "k": ["Une colonne énorme. Elle penche un peu. Isaac dit que c’est exprès."]
+          "X": [
+            "Un rocher flotte au-dessus du monolithe. Isaac dit qu’il le tient du regard."
+          ]
         }
       },
       "2": {
         "name": "Ligue Pokémon, l’Électromagnétisme",
-        "floor": "metal",
-        "floor2": "damier",
-        "wall": "acier",
+        "floor": "circuit",
+        "floor2": "tapis-cyan",
+        "wall": "circuit",
+        "dark": true,
         "rows": [
-          "=f==f==VVV==f==f",
-          "..............UU",
-          "..............UU",
-          "=======2========",
-          "kkkk........kkkk",
-          "kkkk,,,,,,,.kkkk",
-          "....,,,1,,,.....",
-          "....,,,,,,,.....",
-          "..o.,,,,,,,.o...",
-          "....,,,,,,,.....",
-          "WW..,,,,,,,...kk",
-          "WW............kk"
+          "=========PPP=========",
+          "......X..b2b..X......",
+          ".....................",
+          ".........,,,.........",
+          ".........,1,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          ".........._.........."
         ],
-        "keys": {"k":"machine-bleue"},
+        "keys": {
+          "P": "portail",
+          "_": "escalier-honneur",
+          "X": "bobine",
+          "b": "bobine"
+        },
         "people": [
-          {"id":"ligue.2","char":"maxine","dir":"down","script":[{"if":{"flag":"serie.ligue.2"},"then":[{"say":"Ne touche pas la rampe de l’escalier. Je dis ça pour toi."}],"else":[{"say":"Salut ! Maxine, électromagnétisme. Les contraires s’attirent, les pareils se repoussent, et moi je vais très, très vite."},{"battle":"ligue-maxine","win":[{"say":"Court-circuit ! J’adore. On recommence ? Non ? Dommage."},{"set":"serie.ligue.2"},{"say":"La porte s’ouvre."}]}]}]},
-          {"door":{"flag":"serie.ligue.2"},"say":["La porte de l’étage suivant. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."]}
+          {
+            "id": "ligue.2",
+            "char": "maxine",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.2"
+                },
+                "then": [
+                  {
+                    "say": "Ne touche pas la rampe de l’escalier. Je dis ça pour toi."
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "Salut ! Maxine, électromagnétisme. Les contraires s’attirent, les pareils se repoussent, et moi je vais très, très vite."
+                  },
+                  {
+                    "battle": "ligue-maxine",
+                    "win": [
+                      {
+                        "say": "Court-circuit ! J’adore. On recommence ? Non ? Dommage."
+                      },
+                      {
+                        "set": "serie.ligue.2"
+                      },
+                      {
+                        "say": "La porte s’ouvre."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "door": {
+              "flag": "serie.ligue.2"
+            },
+            "char": "grille",
+            "say": [
+              "Une grille dorée ferme le portail. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."
+            ]
+          }
         ],
         "looks": {
-          "o": ["« Tension : 2 000 volts. Humeur : 2 000 volts. »"]
+          "X": [
+            "« Tension : 2 000 volts. Humeur : 2 000 volts. »"
+          ]
         }
       },
       "3": {
         "name": "Ligue Pokémon, la Force faible",
-        "floor": "parquet-sombre",
-        "floor2": "moquette-verte",
-        "wall": "nuit",
+        "floor": "crypte",
+        "floor2": "tapis-poison",
+        "wall": "crypte",
+        "dark": true,
         "rows": [
-          "=f==f==VVV==f==f",
-          "..............UU",
-          "..............UU",
-          "=======2========",
-          "kk............kk",
-          "kk..,,,,,,,...kk",
-          "....,,,1,,,.....",
-          "kk..,,,,,,,...kk",
-          "kk..,,,,,,,...kk",
-          "....,,,,,,,.....",
-          "WW..,,,,,,,....I",
-          "WW.............I"
+          "=========PPP=========",
+          "......X..b2b..X......",
+          ".....................",
+          ".........,,,.........",
+          ".........,1,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          ".........._.........."
         ],
-        "keys": {"k":"cristal-bleu"},
+        "keys": {
+          "P": "portail",
+          "_": "escalier-honneur",
+          "X": "flamme-verte",
+          "b": "flamme-verte"
+        },
         "people": [
-          {"id":"ligue.3","char":"enrica","dir":"down","script":[{"if":{"flag":"serie.ligue.3"},"then":[{"say":"Les gens ont peur de ce qui se transforme. Toi, tu as traversé toute une région pour le faire."}],"else":[{"say":"On m’appelle la force faible. C’est elle qui change les choses en d’autres choses. Lentement. Puis d’un coup."},{"battle":"ligue-enrica","win":[{"say":"Tu vois ? Quelque chose vient de changer."},{"set":"serie.ligue.3"},{"say":"La porte s’ouvre."}]}]}]},
-          {"door":{"flag":"serie.ligue.3"},"say":["La porte de l’étage suivant. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."]}
+          {
+            "id": "ligue.3",
+            "char": "enrica",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.3"
+                },
+                "then": [
+                  {
+                    "say": "Les gens ont peur de ce qui se transforme. Toi, tu as traversé toute une région pour le faire."
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "On m’appelle la force faible. C’est elle qui change les choses en d’autres choses. Lentement. Puis d’un coup."
+                  },
+                  {
+                    "battle": "ligue-enrica",
+                    "win": [
+                      {
+                        "say": "Tu vois ? Quelque chose vient de changer."
+                      },
+                      {
+                        "set": "serie.ligue.3"
+                      },
+                      {
+                        "say": "La porte s’ouvre."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "door": {
+              "flag": "serie.ligue.3"
+            },
+            "char": "grille",
+            "say": [
+              "Une grille dorée ferme le portail. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."
+            ]
+          }
         ],
         "looks": {
-          "k": ["Un cristal. Il était vert hier, paraît-il."]
+          "X": [
+            "Une flamme verte. Elle était bleue hier, paraît-il."
+          ]
         }
       },
       "4": {
         "name": "Ligue Pokémon, la Force forte",
-        "floor": "tatami",
-        "floor2": "moquette-rouge",
-        "wall": "bois",
+        "floor": "dalle-temple",
+        "floor2": "tapis-or",
+        "wall": "temple",
+        "dark": true,
         "rows": [
-          "=f==f==VVV==f==f",
-          "..............UU",
-          "..............UU",
-          "=======2========",
-          "dd............Y.",
-          "....,,,,,,,.....",
-          "....,,,1,,,.....",
-          "....,,,,,,,.....",
-          "....,,,,,,,.....",
-          "....,,,,,,,.....",
-          "WW..,,,,,,,.....",
-          "WW............Y."
+          "=========PPP=========",
+          "......X..b2b..X......",
+          ".....................",
+          ".........,,,.........",
+          ".........,1,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          ".........._.........."
         ],
-        "keys": {"d":"peluche-ronflex"},
+        "keys": {
+          "P": "portail",
+          "_": "escalier-honneur",
+          "X": "lanterne",
+          "b": "brasero"
+        },
         "people": [
-          {"id":"ligue.4","char":"hideki","dir":"down","script":[{"if":{"flag":"serie.ligue.4"},"then":[{"say":"Une dernière porte. Derrière, il n’y a plus de force à vaincre, seulement quelqu’un."}],"else":[{"say":"Quatre forces tiennent le monde. La mienne est la plus courte et la plus solide. Elle ne lâche pas ce qu’elle aime."},{"battle":"ligue-hideki","win":[{"say":"Elle a lâché. Alors ton lien est plus fort que le mien."},{"set":"serie.ligue.4"},{"say":"La porte s’ouvre."}]}]}]},
-          {"door":{"flag":"serie.ligue.4"},"say":["La porte de l’étage suivant. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."]}
+          {
+            "id": "ligue.4",
+            "char": "hideki",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.4"
+                },
+                "then": [
+                  {
+                    "say": "Une dernière porte. Derrière, il n’y a plus de force à vaincre, seulement quelqu’un."
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "Quatre forces tiennent le monde. La mienne est la plus courte et la plus solide. Elle ne lâche pas ce qu’elle aime."
+                  },
+                  {
+                    "battle": "ligue-hideki",
+                    "win": [
+                      {
+                        "say": "Elle a lâché. Alors ton lien est plus fort que le mien."
+                      },
+                      {
+                        "set": "serie.ligue.4"
+                      },
+                      {
+                        "say": "La porte s’ouvre."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "door": {
+              "flag": "serie.ligue.4"
+            },
+            "char": "grille",
+            "say": [
+              "Une grille dorée ferme le portail. Elle ne s’ouvre qu’à qui a vaincu le gardien des lieux."
+            ]
+          }
         ],
         "looks": {
-          "d": ["Une peluche Ronflex, assise bien droite. Hideki la salue chaque matin."]
+          "X": [
+            "Une lanterne de papier rouge. Hideki en rallume une par victoire."
+          ]
         }
       },
       "5": {
         "name": "Ligue Pokémon, salle du Maître",
-        "floor": "marbre",
-        "floor2": "moquette-bleue",
-        "wall": "nuit",
-        "needs": {"flag":"ligue.victoires"},
+        "floor": "ciel",
+        "floor2": "tapis-aurore",
+        "wall": "vitrail",
+        "dark": true,
+        "needs": {
+          "flag": "ligue.victoires"
+        },
         "refuse": "Le dernier étage ne s’ouvre qu’aux Maîtres.",
         "rows": [
-          "=VVV==AA==VVV=",
-          "..............",
-          "k....,,,,....k",
-          ".....,,,,.....",
-          "k....,1,,....k",
-          ".....,,,,.....",
-          "k....,,,,....k",
-          "WW...,,,,.....",
-          "WW............"
+          "==AA=============AA==",
+          "......p..b.b..p......",
+          ".....................",
+          ".........,,,.........",
+          ".........,1,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          "...X.....,,,.....X...",
+          ".........,,,.........",
+          ".........,,,.........",
+          ".........._.........."
         ],
-        "keys": {"k":"statue"},
+        "keys": {
+          "_": "escalier-honneur",
+          "X": "cristal-ciel",
+          "b": "brasero",
+          "p": "pilier"
+        },
         "people": [
-          {"id":"ligue.maitre","char":"marya","dir":"down","script":[{"if":{"flag":"serie.ligue.5"},"then":[{"say":"Les veilleuses brillent pour toi, ce soir."},{"say":"Reviens me défier. Nous aurons changé, mon équipe et moi."}],"else":[{"if":{"flag":"serie.ligue.4"},"then":[{"if":{"flag":"ligue.victoires"},"then":[{"say":"{joueur} ! Je me demandais si tu reviendrais. Mon équipe, elle, n’en doutait pas."}],"else":[{"say":"{joueur}. J’ai suivi ton voyage depuis cette fenêtre : les veilleuses qui se rallument, une par une."},{"say":"Tu as remis la lumière sur toute ma région. Montre-moi la tienne."}]},{"battle":"ligue-maitre","win":[{"say":"Voilà. C’était ça, la lumière que je cherchais d’ici."},{"set":"serie.ligue.5"},{"if":{"flag":"ligue.victoires"},"then":[{"say":"Encore toi. La plaque commence à manquer de place."},{"find":"rarecandy","count":3}],"else":[{"say":"Regarde, en bas : toutes les veilleuses d’Atomia brillent en même temps. Ça n’était pas arrivé depuis Isotopia."},{"say":"{joueur} devient Maître d’Atomia !"},{"money":30000},{"find":"amuletcoin"},{"say":"Le Stade de Métropole organise une coupe pour les gens comme nous. J’y serai. Les autres aussi."}]},{"add":"ligue.victoires"},{"heal":true},{"say":"On raconte que les Pokémon des légendes se réveillent quand la Ligue trouve son Maître. Garde l’œil ouvert. L’ascenseur te ramènera au hall."}]}],"else":[{"say":"Les gardiens d’abord. Je ne bouge pas."}]}]}]}
+          {
+            "id": "ligue.maitre",
+            "char": "marya",
+            "dir": "down",
+            "script": [
+              {
+                "if": {
+                  "flag": "serie.ligue.5"
+                },
+                "then": [
+                  {
+                    "say": "Les veilleuses brillent pour toi, ce soir."
+                  },
+                  {
+                    "say": "Reviens me défier. Nous aurons changé, mon équipe et moi."
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "flag": "serie.ligue.4"
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "flag": "ligue.victoires"
+                        },
+                        "then": [
+                          {
+                            "say": "{joueur} ! Je me demandais si tu reviendrais. Mon équipe, elle, n’en doutait pas."
+                          }
+                        ],
+                        "else": [
+                          {
+                            "say": "{joueur}. J’ai suivi ton voyage depuis cette fenêtre : les veilleuses qui se rallument, une par une."
+                          },
+                          {
+                            "say": "Tu as remis la lumière sur toute ma région. Montre-moi la tienne."
+                          }
+                        ]
+                      },
+                      {
+                        "battle": "ligue-maitre",
+                        "win": [
+                          {
+                            "say": "Voilà. C’était ça, la lumière que je cherchais d’ici."
+                          },
+                          {
+                            "set": "serie.ligue.5"
+                          },
+                          {
+                            "if": {
+                              "flag": "ligue.victoires"
+                            },
+                            "then": [
+                              {
+                                "say": "Encore toi. La plaque commence à manquer de place."
+                              },
+                              {
+                                "find": "rarecandy",
+                                "count": 3
+                              }
+                            ],
+                            "else": [
+                              {
+                                "say": "Regarde, en bas : toutes les veilleuses d’Atomia brillent en même temps. Ça n’était pas arrivé depuis Isotopia."
+                              },
+                              {
+                                "say": "{joueur} devient Maître d’Atomia !"
+                              },
+                              {
+                                "money": 30000
+                              },
+                              {
+                                "find": "amuletcoin"
+                              },
+                              {
+                                "say": "Le Stade de Métropole organise une coupe pour les gens comme nous. J’y serai. Les autres aussi."
+                              }
+                            ]
+                          },
+                          {
+                            "add": "ligue.victoires"
+                          },
+                          {
+                            "heal": true
+                          },
+                          {
+                            "say": "On raconte que les Pokémon des légendes se réveillent quand la Ligue trouve son Maître. Garde l’œil ouvert. L’ascenseur te ramènera au hall."
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "say": "Les gardiens d’abord. Je ne bouge pas."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         ],
         "looks": {
-          "k": ["Une statue par Maître. La dernière n’a pas encore de visage."]
+          "X": [
+            "Une étoile par Maître. La dernière n’a pas encore de nom."
+          ]
         }
       }
     }

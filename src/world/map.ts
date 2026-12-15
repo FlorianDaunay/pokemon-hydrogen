@@ -145,6 +145,10 @@ export interface PropKind {
   door?: number[];
   /** Meuble : decalage du modele en unites, pose a plat, accroche au mur, escalier (1 monte, -1 descend), ascenseur, repliques quand on l'examine. */
   shift?: [number, number, number]; flat?: boolean; wall?: boolean; /** Meuble uni : faces assombries selon leur orientation. */ shaded?: boolean; stairs?: 1 | -1; lift?: boolean; say?: string[];
+  /** Escalier qu'on prend en marchant dans cette direction (sinon : a droite pour monter, a gauche pour descendre). Dessin pose a plat. */
+  way?: Dir; lie?: boolean;
+  /** Eclaire autour de lui dans une salle obscure : rayon en pixels. */
+  glow?: number;
 }
 
 export const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };

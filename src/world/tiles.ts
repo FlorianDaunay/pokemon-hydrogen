@@ -180,8 +180,105 @@ const slabs = (c: number): Tile => tile(32, 32, (x, y) => { const row = y >> 4, 
 const papered = (c: number, base: number, at: (x: number, y: number) => number | null = () => null): Tile => tile(32, 34, (x, y) => y < 3 ? tone(base, [1.25, 1.05, 0.75][y]) : y > 28 ? tone(base, y === 29 ? 1.3 : y === 33 ? 0.7 : 1) : y === 28 ? tone(c, 0.82) : at(x, y) ?? c);
 const striped = (c: number, base: number) => papered(c, base, (x, y) => x % 8 < 2 ? tone(c, 0.94) : x % 8 === 5 && y % 8 === 4 ? tone(c, 1.07) : null);
 
+// --- Ligue Pokemon : marbre, or et lumiere, une ambiance par gardien ---
+const GOLD = [0x6e4612, 0xa8741e, 0xd4a640, 0xf2c94c, 0xfff0a0];
+const gold = (t: number): number => pick(GOLD, t);
+/** Dalles a joints dores, losange incruste au centre de chaque case. */
+const inlaid = (c: number, line: number, vein: number): Tile => tile(32, 32, (x, y) => {
+  const a = x % 16, b = y % 16;
+  if (!a || !b) return !a && !b ? tone(line, 1.3) : line;
+  if (Math.abs(a - 8) + Math.abs(b - 8) === 6) return tone(line, 0.92);
+  if (Math.abs(a - 8) + Math.abs(b - 8) < 2) return tone(line, 1.15);
+  const v = Math.abs(Math.sin(x * 0.31 + y * 0.83 + Math.sin(y * 0.27 + x * 0.05) * 2.4));
+  return v < 0.05 ? vein : v < 0.11 ? tone(c, 0.96) : rnd(x, y, 60) > 0.93 ? tone(c, 1.03) : c;
+});
+/** Tapis de velours a motif dore. */
+const velvet = (c: number, motif: number): Tile => tile(32, 32, (x, y) => {
+  const a = x % 8, b = y % 8;
+  if (Math.abs(a - 4) + Math.abs(b - 4) === 2) return motif;
+  if (a === 4 && b === 4) return tone(motif, 1.2);
+  return (x + y) & 1 ? c : tone(c, rnd(x, y, 61) > 0.85 ? 0.9 : 1.05);
+});
+/** Mur noble : pilastre dore toutes les deux cases, frise, panneau en creux. */
+const hall = (c: number, trim: number, inner: (x: number, y: number) => number | null = () => null): Tile => tile(32, 34, (x, y) => {
+  if (y < 2) return tone(trim, y ? 1 : 1.3);
+  if (y === 2 || y === 31) return tone(trim, 0.6);
+  if (y > 31) return tone(trim, 0.85);
+  const p = x % 32;
+  if (p < 3) return p === 1 ? tone(trim, 1.25) : tone(trim, 0.85);
+  if (y < 6) return (x + (y & 1) * 2) % 4 < 2 ? trim : tone(trim, 0.7);
+  if (y === 6) return tone(trim, 0.6);
+  if ((p === 6 || p === 29) && y > 9 && y < 28 || (y === 10 || y === 27) && p > 5 && p < 30) return tone(trim, 0.95);
+  return inner(x, y) ?? (rnd(x, y, 62) > 0.92 ? tone(c, 0.96) : c);
+});
+const LIGUE: Record<string, Tile> = {
+  'piece-marbre-royal': inlaid(0xf1ece4, 0xc9a24a, 0xcfc6c0),
+  'piece-tapis-royal': velvet(0x8e1a2a, 0xd4a640),
+  'piece-basalte': tile(32, 32, (x, y) => { const d = Math.hypot(x % 32 - 15.5, y % 32 - 15.5); return Math.abs(d - 12) < 0.6 || Math.abs(d - 6.5) < 0.5 ? 0x8c6a3c : !(x % 16) || !(y % 16) ? 0x1a171c : rnd(x, y, 63) > 0.9 ? 0x3a3438 : 0x2e2a2e; }),
+  'piece-tapis-bronze': velvet(0x5a3a1e, 0xc08a40),
+  'piece-circuit': tile(32, 32, (x, y) => { const a = x % 32, b = y % 32; if ((b === 6 && a < 22) || (a === 21 && b > 6 && b < 26) || (b === 25 && a > 21) || (a === 9 && b > 14)) return 0x3fe0ff; if (Math.hypot(a - 21, b - 6) < 2.2 || Math.hypot(a - 9, b - 14) < 2.2) return 0xb8f6ff; return !(x % 16) || !(y % 16) ? 0x1e2a4c : 0x121a32; }),
+  'piece-tapis-cyan': velvet(0x154a86, 0x6fe8ff),
+  'piece-crypte': tile(32, 32, (x, y) => { const a = x % 16, b = y % 16, rune = rnd(x >> 4, y >> 4, 64) > 0.55; if (!a || !b) return 0x16121c; if (rune && ((Math.abs(Math.hypot(a - 8, b - 8) - 4) < 0.6 && (a + b) % 3) || (a === 8 && b > 4 && b < 12))) return 0x6dff9a; return rnd(x, y, 65) > 0.9 ? 0x3a3046 : 0x2c2436; }),
+  'piece-tapis-poison': velvet(0x3c1f56, 0x6dff9a),
+  'piece-dalle-temple': inlaid(0x7a2c22, 0xd4a640, 0x5e1e18),
+  'piece-tapis-or': velvet(0xb07a1e, 0xfff0a0),
+  'piece-ciel': tile(32, 32, (x, y) => { const r = rnd(x, y, 66); return r > 0.985 ? 0xffffff : r > 0.97 ? 0xa8b8ff : r > 0.955 ? 0x4a5aa8 : (x + y) % 32 === 0 ? 0x1c2a5c : 0x0e1638; }),
+  'piece-tapis-aurore': velvet(0xd8dcef, 0x8fa8ff),
+  'mur-palais': hall(0xf2ead8, 0xd4a640),
+  'mur-obsidienne': hall(0x2a2430, 0x9a7440, (x, y) => y === 18 ? 0x5a4630 : null),
+  'mur-circuit': hall(0x18223e, 0x3fa8d0, (x, y) => (y === 18 && x % 32 > 6 && x % 32 < 29) || (x % 32 === 18 && y > 10 && y < 27) ? 0x3fe0ff : null),
+  'mur-crypte': hall(0x2e2638, 0x6a5a7a, (x, y) => { const d = Math.hypot(x % 32 - 17.5, y - 17); return d < 2 ? 0xd8ffe0 : d < 4 ? 0x6dff9a : d < 7 && (x + y) % 2 ? 0x2f5a44 : null; }),
+  'mur-temple': hall(0x8a1a1a, 0xd4a640, (x, y) => (x % 32 > 8 && x % 32 < 27 && y > 12 && y < 25 && (x + y) % 6 === 0) ? 0xd4a640 : null),
+  'mur-vitrail': hall(0xece6f6, 0xb8c4e8, (x, y) => {
+    const a = x % 32 - 17.5, top = y - 14;
+    if (y < 9 || y > 26 || Math.abs(a) > 8 || (top < 0 && Math.hypot(a, top) > 8)) return null;
+    if (Math.abs(a) > 7 || y === 26 || (top < 0 && Math.hypot(a, top) > 7)) return 0x2a2a44;
+    const cell = Math.floor((a + 8) / 4) * 7 + Math.floor(y / 4), lead = (Math.round(a + 8) % 4 === 0) || y % 4 === 0;
+    return lead ? 0x2a2a44 : [0x3f6fd8, 0xd83f5f, 0xf2c94c, 0x3fbf7f, 0x9f5fd8, 0x6fd8f2][Math.floor(rnd(cell, 1, 67) * 6)];
+  }),
+  /** Grand portail dans le mur du fond, sur trois cases : arche doree, lumiere au-dela. */
+  'mur-portail': tile(48, 34, (x, y) => {
+    const a = x - 23.5, top = y - 15, d = top < 0 ? Math.hypot(a, top) : Math.abs(a);
+    if (d < 9) { const k = 1 - d / 9; return k > 0.7 ? 0xffffff : k > 0.45 ? 0xfff6d0 : k > 0.25 ? 0xffe8a0 : 0xf2c94c; }
+    if (d < 10) return 0x6e4612;
+    if (d < 13) return gold(0.35 + (13 - d) / 6 - (y > 28 ? 0.2 : 0));
+    if (d < 14) return 0x6e4612;
+    if (x < 3 || x > 44) return x === 1 || x === 46 ? 0xfff0a0 : 0xa8741e;
+    if (y < 3) return gold(0.6);
+    if (y > 30) return 0x8a6a3c;
+    return Math.abs(a) < 2 && y < 4 ? 0xfff0a0 : rnd(x, y, 68) > 0.92 ? 0xe4dccc : 0xf2ead8;
+  }),
+  /** Escalier d'honneur qui redescend a l'etage du dessous, vu d'en haut. */
+  retour: tile(16, 16, (x, y) => x < 2 || x > 13 ? (x === 0 || x === 15 ? 0x6e4612 : 0xd4a640) : y % 4 === 0 ? tone(0xf2ead8, 1 - y * 0.03) : tone(0x8e1a2a, 1 - y * 0.035)),
+  // Decors debout, dessines.
+  brasero: art({ f: 0xfff2a8, F: 0xffa640, r: 0xe0502a, g: 0xf2c94c, G: 0xa8741e, k: 0x3a2a14 }, ['.......f........', '......fFf.......', '.....fFrFf..f...', '...f.FrrrF.fF...', '..fFFrrrrrFFFf..', '..FrrrrrrrrrrF..', '.kgggggggggggggk', '..kGGGGGGGGGGGk.', '...kGGgggggGGk..', '....kkGGGGGkk...', '......kGGk......', '......kGgk......', '.....kG..gk.....', '....kG....gk....', '...kG......gk...', '..kG........gk..', '.kkk........kkk.']),
+  'flamme-verte': art({ f: 0xe8fff0, F: 0x6dff9a, r: 0x2fbf6a, g: 0x8a7fae, G: 0x4a4060, k: 0x1c1626 }, ['.......f........', '......fFf.......', '.....fFrFf..f...', '...f.FrrrF.fF...', '..fFFrrrrrFFFf..', '..FrrrrrrrrrrF..', '.kgggggggggggggk', '..kGGGGGGGGGGGk.', '...kGGgggggGGk..', '....kkGGGGGkk...', '......kGGk......', '......kGgk......', '.....kG..gk.....', '....kG....gk....', '...kG......gk...', '..kG........gk..', '.kkk........kkk.']),
+  pilier: tile(16, 44, (x, y) => {
+    if (y < 6) return x < 1 || x > 14 ? null : y === 0 || y === 5 ? 0x6e4612 : gold(0.4 + ((x + y) % 4) * 0.15);
+    if (y > 38) return x < 1 || x > 14 ? null : y === 39 || y === 43 ? 0x6e4612 : gold(0.5);
+    if (x < 3 || x > 12) return null;
+    return x === 3 || x === 12 ? 0xa89c8c : x % 3 === 0 ? 0xd4ccc0 : x % 3 === 1 ? 0xfaf6ee : 0xeae4da;
+  }),
+  monolithe: tile(16, 40, (x, y) => {
+    const rock = Math.hypot((x - 7.5) / 6, (y - 4.5) / 4.5);
+    if (y < 10) return rock < 1 ? (rock > 0.8 ? 0x3a3034 : rnd(x, y, 69) > 0.7 ? 0x8a7a6c : 0x6a5c52) : null;
+    if (y < 14) return (x === 3 || x === 12) && y === 12 ? 0xf2c94c : null;
+    if (x < 3 || x > 12) return null;
+    return y === 20 || y === 32 ? 0x9a7440 : x === 3 || x === 12 ? 0x141016 : rnd(x, y, 70) > 0.9 ? 0x3a3440 : 0x262230;
+  }),
+  bobine: tile(16, 40, (x, y) => {
+    const s = Math.hypot(x - 7.5, y - 5);
+    if (y < 11) return s < 4.5 ? (s < 2 ? 0xffffff : 0xc8d4e8) : (s < 7 && (x * 3 + y * 5) % 7 === 0) ? 0x7fe8ff : null;
+    if (y < 31) return x < 4 || x > 11 ? ((x + y * 2) % 9 === 0 && y < 20 ? 0x7fe8ff : null) : y % 3 === 0 ? 0x6a3a1a : 0xc87a3a;
+    return x < 2 || x > 13 ? null : y === 31 || y === 39 ? 0x0e1426 : 0x2a3654;
+  }),
+  lanterne: art({ r: 0xd8302a, R: 0x8a1a1a, g: 0xf2c94c, G: 0xa8741e, y: 0xfff2a8, k: 0x2a1410 }, ['......gg........', '.....gGGg.......', '....kkkkkk......', '...rrrrrrrr.....', '..rRryyyyRrr....', '..rRyyyyyyRr....', '..rRyyyyyyRr....', '..rRryyyyRrr....', '...rrrrrrrr.....', '....kkkkkk......', '......kk........', '......kG........', '......kG........', '......kG........', '......kG........', '......kG........', '......kG........', '......kG........', '......kG........', '....kkGGkk......', '...kGGGGGGk.....'].map(r => ('..' + r).slice(0, 16))),
+  'cristal-ciel': art({ w: 0xffffff, b: 0xd8e8ff, B: 0x8fa8ff, d: 0x4a5aa8, g: 0xd4a640, k: 0x2a2a44 }, ['.......w........', '.......wb.......', '......wbbB......', '......wbbB......', '.....wbbbBB.....', '.....wbbbBB..w..', '..b..wbbbBB.wbB.', '.wbB.wbbbBB.wbB.', '.wbB.wbbbBBdwbB.', '.wbBdwbbbBBdwbBd', '.wbBdwbbbBBdwbBd', '.wbBdwbbbBBdwbBd', '.kgggggggggggggk', '..kggggggggggk..', '...kkkkkkkkkk...']),
+};
+
 export const TILES: Record<string, Tile> = {
   ...NATURE,
+  ...LIGUE,
   'piece-parquet': planks(0xd8a868), 'piece-parquet-sombre': planks(0x9a6a48), 'piece-parquet-clair': planks(0xe6cfa2), 'piece-carrelage': tiles(0xe9eef0, 0xd3dee6), 'piece-damier': tiles(0xf0ead8, 0x9fb4a8), 'piece-marbre': tiles(0xeeeaf2, 0xe0dae8),
   'piece-moquette-rouge': carpet(0xb44e4e), 'piece-moquette-bleue': carpet(0x5877b0), 'piece-moquette-verte': carpet(0x5f9070), 'piece-moquette-grise': carpet(0x8f93a2), 'piece-pierre': slabs(0xb0a898), 'piece-metal': tile(32, 32, steel), 'piece-beton': slabs(0x9a9ca4), 'piece-tatami': tile(32, 32, tatami),
   'mur-creme': striped(0xf3e6c6, 0xa8764a), 'mur-bleu': striped(0xbcd4ea, 0x6a7fa8), 'mur-vert': striped(0xc6dfc0, 0x6f8f62), 'mur-rose': striped(0xf2cfd2, 0xb07882), 'mur-blanc': papered(0xe8eef2, 0x8fa4b6, (x, y) => x % 16 === 0 ? 0xcfdae2 : y === 16 ? 0x9fc4dc : null),
@@ -260,6 +357,16 @@ export const TILES: Record<string, Tile> = {
   'dalle-lune': seal(true, false), 'dalle-lune-prise': seal(true, true), 'dalle-nuit': seal(false, false), 'dalle-nuit-prise': seal(false, true),
   grille: art(IRON, ['.......b........', '......bBb.......', '.......b........', '.kkkkkkkkkkkkkk.', '.kmmmmmmmmmmmMk.', '.kkkkkkkkkkkkkk.', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kMk.kMk.kMk...', '.kkkkkkkkkkkkkk.', '.kmmmmbBbmmmmMk.', '.kkkkkkbkkkkkkk.', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kmk.kmk.kmk...', '..kMk.kMk.kMk...', '..kMk.kMk.kMk...', '.kkkkkkkkkkkkkk.', '.kMMMMMMMMMMMMk.', '.kkkkkkkkkkkkkk.']),
   // Porte blindee du quartier general : deux battants, une bande orange et un voyant rouge.
+  /** Grille doree de la Ligue, devant le portail d'un gardien : un voile de lumiere entre les barreaux. */
+  'grille-ligue': tile(16, 28, (x, y) => {
+    const top = Math.hypot(x - 7.5, y - 4);
+    if (y < 8) return top < 3 ? (top < 1.5 ? 0xfff0a0 : 0xd83f5f) : top < 4.2 ? 0x6e4612 : y > 4 && top < 8.5 ? (top > 7.4 ? 0x6e4612 : 0xd4a640) : null;
+    if (y === 8 || y === 26 || y === 27) return x < 1 || x > 14 ? null : y === 27 ? 0x6e4612 : 0xf2c94c;
+    if (x < 1 || x > 14) return null;
+    if (x % 3 === 1) return x === 1 || x === 13 ? 0xa8741e : 0xf2c94c;
+    if (x % 3 === 2 && (y === 14 || y === 20)) return 0xd4a640;
+    return (x + y) % 5 === 0 ? 0xe8f6ff : 0x9fd0ff;
+  }),
   'porte-blindee': tile(16, 24, (x, y) => x === 0 || x === 15 || y === 0 || y === 23 ? 0x171a24 : y < 4 ? (x > 5 && x < 10 && y > 0 ? (y === 2 ? 0xff6a5a : 0xc8322e) : 0x4a5266) : x === 7 || x === 8 ? 0x1c202c : y === 4 || y === 22 ? 0x2c3242 : y > 11 && y < 16 ? ((x + y) % 6 < 3 ? 0xf08a2c : 0x262a38) : x === 1 || x === 9 ? 0xa5b0c6 : x === 6 || x === 14 ? 0x59637a : 0x7a86a0),
   /** Entree du quartier general, creusee dans la roche : porte ronde, anneau orange et atome. */
   'porte-qg': tile(64, 56, (x, y) => {

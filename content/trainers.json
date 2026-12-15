@@ -13417,5 +13417,605 @@
     ]
    }
   ]
+ },
+ {
+  "id": "victoire-pluie",
+  "name": "Ondine",
+  "class": "Topdresseuse",
+  "char": "ss212",
+  "money": 64,
+  "lines": {
+   "intro": "Ici, il pleut quand je le décide. Et je l’ai décidé.",
+   "lose": "Une éclaircie... Elle était méritée.",
+   "after": "Sous la pluie, mes Pokémon nagent dans les airs. Enfin, presque."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "politoed",
+      "level": 57,
+      "moves": [
+       "hydropump",
+       "icebeam",
+       "hypnosis",
+       "focusblast"
+      ],
+      "ability": "drizzle",
+      "item": "damprock"
+     },
+     {
+      "species": "ludicolo",
+      "level": 57,
+      "moves": [
+       "surf",
+       "energyball",
+       "icebeam",
+       "fakeout"
+      ],
+      "ability": "swiftswim"
+     },
+     {
+      "species": "omastar",
+      "level": 57,
+      "moves": [
+       "hydropump",
+       "ancientpower",
+       "icebeam",
+       "spikes"
+      ],
+      "ability": "swiftswim"
+     },
+     {
+      "species": "kabutops",
+      "level": 58,
+      "moves": [
+       "waterfall",
+       "stoneedge",
+       "xscissor",
+       "swordsdance"
+      ],
+      "ability": "swiftswim"
+     },
+     {
+      "species": "kingdra",
+      "level": 59,
+      "moves": [
+       "hydropump",
+       "dracometeor",
+       "icebeam",
+       "raindance"
+      ],
+      "ability": "swiftswim",
+      "item": "mysticwater"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-soleil",
+  "name": "Hélio",
+  "class": "Topdresseur",
+  "char": "bl35",
+  "money": 64,
+  "lines": {
+   "intro": "Tu sens cette chaleur ? C’est mon équipe qui se réveille.",
+   "lose": "Coucher de soleil. Déjà ?",
+   "after": "Le soleil revient toujours. Moi aussi."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "ninetales",
+      "level": 57,
+      "moves": [
+       "flamethrower",
+       "solarbeam",
+       "willowisp",
+       "extrasensory"
+      ],
+      "ability": "drought",
+      "item": "heatrock"
+     },
+     {
+      "species": "venusaur",
+      "level": 57,
+      "moves": [
+       "solarbeam",
+       "sludgebomb",
+       "growth",
+       "earthquake"
+      ],
+      "ability": "chlorophyll"
+     },
+     {
+      "species": "exeggutor",
+      "level": 57,
+      "moves": [
+       "solarbeam",
+       "psychic",
+       "sleeppowder",
+       "eggbomb"
+      ],
+      "ability": "chlorophyll"
+     },
+     {
+      "species": "houndoom",
+      "level": 58,
+      "moves": [
+       "flamethrower",
+       "darkpulse",
+       "sludgebomb",
+       "nastyplot"
+      ]
+     },
+     {
+      "species": "charizard",
+      "level": 59,
+      "moves": [
+       "flareblitz",
+       "airslash",
+       "solarbeam",
+       "dragonpulse"
+      ],
+      "ability": "solarpower",
+      "item": "charcoal"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-sable",
+  "name": "Sahra",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 64,
+  "lines": {
+   "intro": "Ferme les yeux si tu veux. Ça ne changera rien au sable.",
+   "lose": "Le vent a tourné.",
+   "after": "Le désert garde tout. Même les défaites."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "cacturne",
+      "level": 57,
+      "moves": [
+       "needlearm",
+       "suckerpunch",
+       "spikes",
+       "destinybond"
+      ],
+      "ability": "sandveil"
+     },
+     {
+      "species": "gliscor",
+      "level": 57,
+      "moves": [
+       "earthquake",
+       "acrobatics",
+       "xscissor",
+       "swordsdance"
+      ],
+      "ability": "sandveil"
+     },
+     {
+      "species": "krookodile",
+      "level": 58,
+      "moves": [
+       "earthquake",
+       "crunch",
+       "stoneedge",
+       "bulkup"
+      ]
+     },
+     {
+      "species": "excadrill",
+      "level": 58,
+      "moves": [
+       "earthquake",
+       "ironhead",
+       "rockslide",
+       "swordsdance"
+      ],
+      "ability": "sandrush"
+     },
+     {
+      "species": "tyranitar",
+      "level": 60,
+      "moves": [
+       "stoneedge",
+       "crunch",
+       "earthquake",
+       "dragondance"
+      ],
+      "ability": "sandstream",
+      "item": "smoothrock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-grele",
+  "name": "Boréal",
+  "class": "Topdresseur",
+  "char": "ss116",
+  "money": 64,
+  "lines": {
+   "intro": "Il fait froid, là-haut. Il va faire encore plus froid.",
+   "lose": "Le dégel. Déjà ?",
+   "after": "Couvre-toi. La Ligue, c’est un courant d’air."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "abomasnow",
+      "level": 58,
+      "moves": [
+       "blizzard",
+       "woodhammer",
+       "iceshard",
+       "earthquake"
+      ],
+      "ability": "snowwarning",
+      "item": "icyrock"
+     },
+     {
+      "species": "walrein",
+      "level": 57,
+      "moves": [
+       "blizzard",
+       "surf",
+       "bodyslam",
+       "sheercold"
+      ]
+     },
+     {
+      "species": "froslass",
+      "level": 57,
+      "moves": [
+       "blizzard",
+       "shadowball",
+       "thunderbolt",
+       "destinybond"
+      ],
+      "ability": "snowcloak"
+     },
+     {
+      "species": "weavile",
+      "level": 58,
+      "moves": [
+       "iceshard",
+       "nightslash",
+       "icepunch",
+       "brickbreak"
+      ]
+     },
+     {
+      "species": "mamoswine",
+      "level": 59,
+      "moves": [
+       "earthquake",
+       "iceshard",
+       "stoneedge",
+       "iciclecrash"
+      ],
+      "item": "nevermeltice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-vitesse",
+  "name": "Célérine",
+  "class": "Topdresseuse",
+  "char": "ss212",
+  "money": 64,
+  "lines": {
+   "intro": "Un, deux... Trop tard, c’est déjà commencé !",
+   "lose": "Plus vite que moi ? Ça existe ?",
+   "after": "J’ai perdu en un clin d’œil. Littéralement."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "ninjask",
+      "level": 57,
+      "moves": [
+       "xscissor",
+       "aerialace",
+       "swordsdance",
+       "protect"
+      ],
+      "ability": "speedboost"
+     },
+     {
+      "species": "electrode",
+      "level": 57,
+      "moves": [
+       "thunderbolt",
+       "signalbeam",
+       "taunt",
+       "explosion"
+      ]
+     },
+     {
+      "species": "accelgor",
+      "level": 58,
+      "moves": [
+       "bugbuzz",
+       "focusblast",
+       "gigadrain",
+       "encore"
+      ]
+     },
+     {
+      "species": "aerodactyl",
+      "level": 58,
+      "moves": [
+       "stoneedge",
+       "earthquake",
+       "crunch",
+       "aerialace"
+      ]
+     },
+     {
+      "species": "starmie",
+      "level": 60,
+      "moves": [
+       "surf",
+       "thunderbolt",
+       "icebeam",
+       "psychic"
+      ],
+      "item": "expertbelt"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-distorsion",
+  "name": "Inverso",
+  "class": "Topdresseur",
+  "char": "bl35",
+  "money": 64,
+  "lines": {
+   "intro": "Ici, les lents passent devant. Bienvenue dans la Distorsion.",
+   "lose": "Le monde se remet à l’endroit...",
+   "after": "Prends ton temps. Tout le monde finit par arriver."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "bronzong",
+      "level": 58,
+      "moves": [
+       "trickroom",
+       "gyroball",
+       "earthquake",
+       "psychic"
+      ],
+      "ability": "levitate"
+     },
+     {
+      "species": "musharna",
+      "level": 57,
+      "moves": [
+       "trickroom",
+       "psychic",
+       "shadowball",
+       "yawn"
+      ]
+     },
+     {
+      "species": "slowking",
+      "level": 57,
+      "moves": [
+       "trickroom",
+       "surf",
+       "psychic",
+       "icebeam"
+      ]
+     },
+     {
+      "species": "camerupt",
+      "level": 58,
+      "moves": [
+       "eruption",
+       "earthpower",
+       "flamethrower",
+       "yawn"
+      ]
+     },
+     {
+      "species": "reuniclus",
+      "level": 60,
+      "moves": [
+       "trickroom",
+       "psychic",
+       "focusblast",
+       "shadowball"
+      ],
+      "ability": "magicguard",
+      "item": "lifeorb"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-fees",
+  "name": "Féeline",
+  "class": "Topdresseuse",
+  "char": "bl36",
+  "money": 64,
+  "lines": {
+   "intro": "Les fées ont l’air gentilles. Les dragons de la Ligue, eux, ne rient pas.",
+   "lose": "Joli. Même mes fées applaudissent.",
+   "after": "Contre les dragons, pense à elles. Je dis ça, je dis rien."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "whimsicott",
+      "level": 58,
+      "moves": [
+       "moonblast",
+       "energyball",
+       "tailwind",
+       "encore"
+      ],
+      "ability": "prankster"
+     },
+     {
+      "species": "granbull",
+      "level": 58,
+      "moves": [
+       "playrough",
+       "crunch",
+       "earthquake",
+       "thunderwave"
+      ],
+      "ability": "intimidate"
+     },
+     {
+      "species": "azumarill",
+      "level": 58,
+      "moves": [
+       "playrough",
+       "waterfall",
+       "aquajet",
+       "superpower"
+      ],
+      "ability": "hugepower"
+     },
+     {
+      "species": "clefable",
+      "level": 59,
+      "moves": [
+       "moonblast",
+       "flamethrower",
+       "calmmind",
+       "softboiled"
+      ],
+      "ability": "magicguard"
+     },
+     {
+      "species": "togekiss",
+      "level": 60,
+      "moves": [
+       "dazzlinggleam",
+       "airslash",
+       "aurasphere",
+       "roost"
+      ],
+      "ability": "serenegrace"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "victoire-veilleur",
+  "name": "Aurèle",
+  "class": "Gardien du Sanctuaire",
+  "char": "ss137",
+  "money": 120,
+  "lines": {
+   "intro": "Quatre statues, quatre gardiens, quatre forces. Avant de les affronter, montre-moi que tu les comprends.",
+   "lose": "La gravité, le magnétisme, la force faible, la force forte... Tu es prêt. La Ligue est au bout du grand escalier.",
+   "after": "Le Pont des Champions mène droit à la porte. Personne ne s’est jamais perdu en chemin."
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "aggron",
+      "level": 60,
+      "moves": [
+       "heavyslam",
+       "earthquake",
+       "stoneedge",
+       "rockpolish"
+      ],
+      "ability": "rockhead"
+     },
+     {
+      "species": "electivire",
+      "level": 60,
+      "moves": [
+       "thunderpunch",
+       "crosschop",
+       "icepunch",
+       "earthquake"
+      ],
+      "ability": "motordrive"
+     },
+     {
+      "species": "nidoking",
+      "level": 60,
+      "moves": [
+       "earthpower",
+       "sludgewave",
+       "icebeam",
+       "thunderbolt"
+      ],
+      "ability": "sheerforce"
+     },
+     {
+      "species": "machamp",
+      "level": 60,
+      "moves": [
+       "dynamicpunch",
+       "stoneedge",
+       "bulletpunch",
+       "icepunch"
+      ],
+      "ability": "noguard"
+     },
+     {
+      "species": "flygon",
+      "level": 61,
+      "moves": [
+       "earthquake",
+       "dragonclaw",
+       "uturn",
+       "firepunch"
+      ]
+     },
+     {
+      "species": "alakazam",
+      "level": 61,
+      "moves": [
+       "psychic",
+       "focusblast",
+       "shadowball",
+       "energyball"
+      ],
+      "ability": "magicguard",
+      "item": "twistedspoon"
+     }
+    ]
+   }
+  ]
  }
 ]

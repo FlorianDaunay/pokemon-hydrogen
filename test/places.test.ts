@@ -135,7 +135,7 @@ describe('maisons et immeubles', () => {
   it('on peut parler à chacun, ramasser chaque objet, examiner chaque meuble et emprunter chaque escalier', () => {
     const hidden: string[] = [];
     for (const m of rooms) {
-      const w = new World(m, KINDS), busy = new Set(m.npcs.filter(n => n.char !== 'porte').map(n => `${n.x},${n.y}`)), s = m.spawns[0], seen = reachable(w, s.x, s.y, (x, y) => busy.has(`${x},${y}`));
+      const w = new World(m, KINDS), busy = new Set(m.npcs.filter(n => !['porte', 'grille'].includes(n.char)).map(n => `${n.x},${n.y}`)), s = m.spawns[0], seen = reachable(w, s.x, s.y, (x, y) => busy.has(`${x},${y}`));
       const at = (x: number, y: number) => !!seen[y * m.width + x], near = (x: number, y: number) => DIRS.some(d => at(x + DELTA[d][0], y + DELTA[d][1]));
       expect(new Set(m.npcs.map(n => `${n.x},${n.y}`)).size, m.id).toBe(m.npcs.length);
       if (!w.open(s.x, s.y) || busy.has(`${s.x},${s.y}`)) { hidden.push(`${m.id} : entrée`); continue; }
@@ -146,7 +146,8 @@ describe('maisons et immeubles', () => {
         if (!k.stairs && !k.lift) continue;
         const l = landing(p);
         if (!at(l.x, l.y) || busy.has(`${l.x},${l.y}`)) hidden.push(`${m.id} : ${k.name}`);
-        if (k.lift) { expect(liftOf(m.id)).toMatchObject(l); continue; }
+        // Deux ascenseurs de part et d'autre d'une piece : on arrive devant le premier.
+        if (k.lift) { const { map: _, ...to } = liftOf(m.id)!; expect(m.props.filter(q => KINDS[q.model].lift).map(landing)).toContainEqual(to); continue; }
         const there = stairsOf(m.id, p)!;
         expect(there, `${m.id} : ${k.name} sans étage`).toBeTruthy();
         const back = MAPS[there.map].props.find(q => KINDS[q.model].stairs === -k.stairs!)!;

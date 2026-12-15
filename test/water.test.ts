@@ -44,7 +44,7 @@ describe('ponts suspendus', () => {
   });
   it('la Dorsale se parcourt d’un bout à l’autre sans badge, sans ouvrir la partie 2', () => {
     const m = MAPS.atomia, r = new World(m, KINDS), seen = reachable(r, m.spawns[0].x, m.spawns[0].y, busyFor(m, 0), false, { badges: 0 }), on = (x: number, y: number) => seen[y * m.width + x];
-    expect(m.decks).toHaveLength(3);
+    expect(m.decks!.filter(d => d.x < 540), 'les ponts de la Dorsale').toHaveLength(3);
     for (const name of ['Pointe du Couchant', 'Cime d’Atomia', 'Nid des Rapaces', 'Cap des Embruns']) { const p = m.places.find(q => q.name === name)!; expect([0, 1, 2].some(k => on(p.x + k, p.y)), name).toBe(true); }
     for (const name of ['Valence', 'Monts Métalliques', 'Cimes d’Aurore', 'Sources d’Alkali']) { const p = m.places.find(q => q.name === name)!; expect([0, 1, 2, 3].some(k => on(p.x + k, p.y)), name).toBe(false); }
   });

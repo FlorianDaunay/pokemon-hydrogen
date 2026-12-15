@@ -14,7 +14,7 @@ export function portrait(look: Partial<Look>): string {
 export const dress = (pack: Pack, id: string, c: Character): void => pack.put(id, { name: c.name, w: 32, h: 32, frames: FRAMES }, () => portrait(c.look));
 
 /** Objets dresses qui disparaissent quand une condition est remplie : portes du quartier general. */
-export const THINGS: Record<string, string> = { porte: 'porte-blindee' };
+export const THINGS: Record<string, string> = { porte: 'porte-blindee', grille: 'grille-ligue' };
 
 export function cast(pack: Pack): void {
   for (const [id, c] of Object.entries(characters as Record<string, Character>)) dress(pack, id, c);

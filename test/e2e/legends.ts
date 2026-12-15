@@ -81,23 +81,23 @@ await page.keyboard.down('ArrowUp'); await page.waitForTimeout(1800); await page
 await page.waitForTimeout(1500);
 assert.equal(await run(g => g.save.pos.map), 'ligue');
 await shot('ligue-0');
-await go('ligue', 12, 9, 'right');
+await go('ligue', 12, 2, 'up');
 await page.keyboard.press('Space');
 await play(`g.save.flags['serie.ligue.0'] === 1 && !g.engaged`);
 for (const n of [1, 2, 3, 4]) {
   await heal();
-  await go(`ligue/${n}`, 7, 7);
+  await go(`ligue/${n}`, 10, 5);
   await shot(`ligue-${n}`);
   await page.keyboard.press('Space');
   await play(`g.save.flags['serie.ligue.${n}'] === 1 && !g.engaged`, `ligue-${n}-combat`);
 }
 // La porte s'est ouverte : on monte au clavier.
-await go('ligue/4', 12, 2, 'right');
-await page.keyboard.down('ArrowRight'); await page.waitForTimeout(1500); await page.keyboard.up('ArrowRight');
+await go('ligue/4', 10, 2, 'up');
+await page.keyboard.down('ArrowUp'); await page.waitForTimeout(1500); await page.keyboard.up('ArrowUp');
 await page.waitForTimeout(1200);
 assert.equal(await run(g => g.save.pos.map), 'ligue/5');
 await heal();
-await go('ligue/5', 6, 5);
+await go('ligue/5', 10, 5);
 await shot('ligue-5');
 await page.keyboard.press('Space');
 await play(`g.save.flags['ligue.victoires'] === 1 && !g.engaged`, 'ligue-5-combat');
