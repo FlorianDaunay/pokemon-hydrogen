@@ -1,3 +1,5 @@
+import { ATOMIC, dayOf, deliveredToday, FLAGS, fits, ordersOf, part, points, price, rankName, reward, score, spare } from './atomic.ts';
+import { monName, speciesName } from '../ui/names.ts';
 import type { Command, Condition, Quest, Save } from './types.ts';
 
 export function check(c: Condition, s: Save): boolean {
@@ -67,7 +69,7 @@ export interface ScriptHost {
 export async function runScript(commands: Command[], host: ScriptHost): Promise<void> {
   const s = host.save;
   for (const c of commands) {
-    if ('say' in c) { await host.say(c.say.replaceAll('{joueur}', s.name)); continue; }
+    if ('say' in c) { await host.say(fill(c.say, s)); continue; }
     if ('if' in c) { await runScript((check(c.if, s) ? c.then : c.else) ?? [], host); continue; }
     if ('battle' in c) {
       if (!(await host.battle(c.battle))) return;
@@ -79,8 +81,10 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     if ('legend' in c) { if (!(await host.legend?.(c.legend))) return; host.changed(); continue; }
     if ('cup' in c) { await runScript(host.cup?.(c.cup) ?? [], host); continue; }
     if ('shop' in c) { await host.shop(c.shop === true ? undefined : c.shop); continue; }
-    if ('ask' in c) { const n = await host.ask?.(c.ask.replaceAll('{joueur}', s.name), c.options.map(o => o.text)) ?? 0; await runScript(c.options[n]?.then ?? [], host); continue; }
+    if ('ask' in c) { const n = await host.ask?.(fill(c.ask, s), c.options.map(o => o.text)) ?? 0; await runScript(c.options[n]?.then ?? [], host); continue; }
     if ('go' in c) { await host.go?.(c.go); continue; }
+    if ('order' in c) { await deliver(host); continue; }
+    if ('sell' in c) { await resell(host); continue; }
     if ('find' in c) {
       const n = c.count ?? 1;
       s.bag[c.find] = (s.bag[c.find] ?? 0) + n;
@@ -101,4 +105,52 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     else host.heal();
     host.changed();
   }
+}
+
+const fill = (text: string, s: Save) => text.replaceAll('{joueur}', s.name).replaceAll('{rang}', rankName(s)).replaceAll('{points}', String(points(s)));
+const sex = { M: ' mâle', F: ' femelle' } as const;
+
+/** Commandes du jour : une par palier, livrable une fois. On ne cede jamais son dernier Pokemon en forme. */
+async function deliver(host: ScriptHost): Promise<void> {
+  const s = host.save, ask = host.ask;
+  if (!ask) return;
+  const day = dayOf(), list = ordersOf(day), done = deliveredToday(s, day);
+  const n = await ask('Les commandes du jour. Les mêmes pour toute la Team. Demain, il y en aura d’autres.', [...list.map(({ tier, order, index }) => `${done & 1 << index ? '✓ ' : ''}${tier.name} : ${speciesName(order.species)}${order.gender ? sex[order.gender] : ''}, N. ${order.level} ou plus`), 'Rien']);
+  const pick = list[n];
+  if (!pick) return;
+  if (done & 1 << pick.index) { await host.say('Celle-là est déjà livrée. Reviens demain.'); return; }
+  const pay = reward(pick.tier, s);
+  await host.say(pick.order.by);
+  await host.say(`Paye : ${pay} ₽ et ${pick.tier.points} points de confiance.`);
+  const ok = spare(s).filter(m => fits(pick.order, m));
+  if (!ok.length) { await host.say('Tu n’as rien de tel dans ton équipe. Reviens avec, avant minuit.'); return; }
+  const m = ok[await ask('Lequel tu livres ?', [...ok.map(m => `${monName(m)}, N. ${m.level}`), 'Je garde mon équipe'])];
+  if (!m || await ask(`${monName(m)} partira pour de bon. Tu es sûr ?`, ['Non, je le garde', 'Oui, je le livre']) !== 1) { await host.say('Comme tu veux. La commande attend jusqu’à minuit.'); return; }
+  part(s, m);
+  s.money += pay;
+  score(s, pick.tier.points);
+  s.flags[FLAGS.day] = day;
+  s.flags[FLAGS.done] = done | 1 << pick.index;
+  s.flags[FLAGS.delivered] = (s.flags[FLAGS.delivered] ?? 0) + 1;
+  host.got?.('item');
+  host.changed();
+  await host.say(`${monName(m)} monte dans une caisse. Tu reçois ${pay} ₽.`);
+}
+
+/** Revente : le prix depend de l'espece, du niveau et des IV. */
+async function resell(host: ScriptHost): Promise<void> {
+  const s = host.save, ask = host.ask, list = spare(s);
+  if (!ask) return;
+  if (!list.length) { await host.say('Rien à vendre. Ton dernier Pokémon, je n’en veux pas : sans lui, tu ne repartirais pas.'); return; }
+  const m = list[await ask('Montre-moi ce que tu as.', [...list.map(m => `${monName(m)}, N. ${m.level} : ${price(m, s)} ₽`), 'Rien'])];
+  if (!m) return;
+  const gain = price(m, s);
+  if (await ask(`${gain} ₽ pour ${monName(m)}. Tu ne le reverras pas. On fait affaire ?`, ['Non, je le garde', 'Oui, je le vends']) !== 1) { await host.say('Les sentiments, ça ne paie pas. Mais je comprends.'); return; }
+  part(s, m);
+  s.money += gain;
+  score(s, ATOMIC.sale.points);
+  s.flags[FLAGS.sold] = (s.flags[FLAGS.sold] ?? 0) + 1;
+  host.got?.('item');
+  host.changed();
+  await host.say(`Marché conclu : ${gain} ₽. ${monName(m)} s’en va dans une caisse percée de trous.`);
 }

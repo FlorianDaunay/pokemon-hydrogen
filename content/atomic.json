@@ -1,0 +1,56 @@
+{
+  "ranks": [
+    { "name": "Recrue", "points": 0 },
+    { "name": "Sbire", "points": 10 },
+    { "name": "Capitaine", "points": 30 },
+    { "name": "Lieutenant", "points": 60 }
+  ],
+  "tiers": [
+    { "name": "Petite commande", "points": 2, "money": 900, "orders": [
+      { "species": "zubat", "level": 15, "by": "Pour le labo : « ils voient sans les yeux, on veut savoir comment »." },
+      { "species": "magikarp", "level": 15, "by": "Un pêcheur ruiné. Il dit qu’il a un plan. Il a toujours un plan." },
+      { "species": "bidoof", "level": 14, "gender": "F", "by": "Pour le barrage clandestin du Lac Central. Ne pose pas de questions." },
+      { "species": "rattata", "level": 12, "by": "Des cobayes. Le labo en consomme beaucoup." },
+      { "species": "koffing", "level": 16, "by": "Pour « tester les filtres » du réacteur. Ça sent mauvais, et pas qu’au sens propre." },
+      { "species": "grimer", "level": 16, "by": "Pour nettoyer les fuites du réacteur. Il mange tout ce qui coule." },
+      { "species": "shinx", "level": 15, "by": "Il recharge les batteries de secours. Un Lixy, une nuit de courant." },
+      { "species": "trubbish", "level": 15, "by": "Pour la décharge du QG. Personne ne veut le faire à la main." },
+      { "species": "woobat", "level": 15, "by": "Pour écouter derrière les murs. Ses ultrasons traversent tout." },
+      { "species": "meowth", "level": 15, "by": "Pour le casino de Métropole. Il ramasse les jetons tombés." },
+      { "species": "geodude", "level": 16, "by": "Pour creuser sous la Dorsale. On paie au rocher." },
+      { "species": "poochyena", "level": 15, "by": "Un chien de garde pour l’entrepôt. Qui mord, de préférence." },
+      { "species": "magnemite", "level": 15, "by": "Pour les compteurs. Il fait tourner les aiguilles à l’envers." }
+    ] },
+    { "name": "Grosse commande", "points": 4, "money": 2800, "orders": [
+      { "species": "golbat", "level": 26, "by": "Le labo veut savoir ce qu’il boit, et combien." },
+      { "species": "gyarados", "level": 25, "by": "Le pêcheur ruiné. Il avait vraiment un plan." },
+      { "species": "luxio", "level": 25, "by": "Pour la salle des générateurs. Deux Luxio, deux nuits." },
+      { "species": "kirlia", "level": 24, "gender": "F", "by": "Un client discret veut « une Kirlia qui sent les émotions ». Il paie bien, ne demande pas pourquoi." },
+      { "species": "haunter", "level": 25, "by": "Pour hanter le chantier d’un concurrent. Juste quelques nuits." },
+      { "species": "graveler", "level": 28, "by": "Pour casser la roche sous le Cratère. Il en faut toujours plus." },
+      { "species": "machoke", "level": 28, "by": "Pour porter les caisses. Ça ne se plaint jamais, un Machopeur." },
+      { "species": "murkrow", "level": 22, "by": "Pour le courrier de la boss. Il ne perd jamais une lettre, il les vole." },
+      { "species": "absol", "level": 28, "by": "Il sent les catastrophes. Au réacteur, on aimerait être prévenus." },
+      { "species": "pawniard", "level": 28, "by": "Pour la garde rapprochée d’un capitaine. Coupant, discipliné." },
+      { "species": "skorupi", "level": 24, "by": "Pour le venin. Le labo en distille, pour quoi faire, je n’en sais rien." },
+      { "species": "ekans", "level": 22, "gender": "M", "by": "Pour l’élevage de la Crique. Il nous faut un mâle, le précédent s’est enfui." },
+      { "species": "magneton", "level": 30, "by": "Trois têtes, trois fois plus de courant. Pour le réacteur." }
+    ] },
+    { "name": "Commande spéciale", "points": 8, "money": 9000, "orders": [
+      { "species": "garchomp", "level": 48, "gender": "F", "by": "Une collectionneuse de Métropole. Elle a déjà le mâle." },
+      { "species": "tyranitar", "level": 55, "by": "Pour garder le cœur du réacteur. Rien ne passe devant un Tyranocif." },
+      { "species": "gardevoir", "level": 30, "gender": "F", "by": "Le même client discret. Il veut maintenant « qu’elle le protège »." },
+      { "species": "weavile", "level": 40, "by": "Pour un cambriolage au Grand magasin. On ne t’en dira pas plus." },
+      { "species": "drapion", "level": 40, "by": "Le labo veut tout le venin, cette fois." },
+      { "species": "bisharp", "level": 52, "by": "Un capitaine veut monter en grade. Il a besoin d’un chef de troupe." },
+      { "species": "lucario", "level": 30, "by": "Il lit l’aura. Pour démasquer les traîtres. Rassure-toi, on te fait confiance." },
+      { "species": "scizor", "level": 30, "by": "La boss veut un Cizayox d’acier. Un cadeau, paraît-il." },
+      { "species": "gengar", "level": 38, "by": "Pour les couloirs du QG la nuit. Les gardes ne dorment plus. C’était le but." },
+      { "species": "salamence", "level": 50, "by": "Pour survoler la Dorsale sans passer les cols. Ni vu ni connu." },
+      { "species": "metagross", "level": 45, "by": "Pour calculer la puissance du réacteur. Les ordinateurs ont fondu." },
+      { "species": "milotic", "level": 40, "by": "Une cliente très riche. Elle dit que c’est pour sa piscine." }
+    ] }
+  ],
+  "sale": { "perBase": 30, "perLevel": 40, "shiny": 4, "points": 1, "bonus": 0.25 },
+  "shelf": "atomic"
+}

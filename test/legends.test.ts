@@ -143,7 +143,7 @@ describe('coupes et Ligue', () => {
     for (let i = 0; i < 12; i++) useItem(s, 'hpup', m, undefined, at);
     expect([m.evs.hp, s.bag.hpup]).toEqual([100, 2]);
     expect(maxHp(m)).toBeGreaterThanOrEqual(hp);
-    expect(Object.keys(SHELVES)).toHaveLength(5);
+    expect(Object.keys(SHELVES)).toHaveLength(6);
     expect(levelMoves('lugia', 65).length).toBe(4);
   });
 });

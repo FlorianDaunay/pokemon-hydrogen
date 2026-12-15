@@ -1,5 +1,6 @@
 # 036 Rejoindre la Team Atomic
-Statut : **plus tard**, décision de Florian du 14/12/2026
+Statut : **faite en première version** le 15/12/2026, à jouer par Florian (reportée le 14/12, lancée le 15/12)
+Modèle : opus
 
 ## À quel point est-ce compliqué ?
 - **Faisable sans tout casser** si l'on rejoint la Team comme *infiltré* : l'histoire principale ne change pas, la fin reste la même. Moyen.
@@ -16,3 +17,21 @@ Recommandation : l'infiltration, avec un choix moral à la fin (livrer Irida, ou
 
 ## Ordre conseillé
 Les demandes d'abord : utiles seules, sans toucher à l'histoire. Puis la vente, puis les rangs et les missions.
+
+## Fait (15/12/2026)
+Version infiltrée : la trame principale ne change pas.
+- **Le Masque** (Silas), à la Crique des Contrebandiers (438,293), recrute après « Réaction en chaîne ». Son comptoir : commandes du jour, revente, marché noir (Sbire et plus), missions.
+- **Commandes du jour** (`content/atomic.json`) : une par palier (petite, grosse, spéciale ; 2, 4 ou 8 points ; 900, 2 800 ou 9 000 ₽), tirées selon la date locale, les mêmes pour tous les amis. Une livraison par palier et par jour.
+- **Revente** : prix selon le cube du total des stats de base, le niveau, les IV, ×4 si chromatique, +25 % pour un Capitaine. 1 point.
+- **Garde-fous** : jamais le dernier Pokémon en forme, jamais celui promis dans un échange, double confirmation (« Non » en premier), l'objet tenu revient dans le sac. Les copies de secours quotidiennes de la sauvegarde restent la seule façon de revenir en arrière.
+- **Rangs** (drapeaux `atomic.points` et `atomic.rang`, pas de changement de format) : Recrue, Sbire (10 points + voler le relevé de la professeure, ou tout lui avouer et rapporter un faux), Capitaine (30 points + battre Vesna), Lieutenant (60 points).
+- **Fin** : Silas avoue financer le réacteur d'Irida à son insu. Si le relevé était faux, il se bat. Choix : garder le réseau (commandes +50 %) ou le livrer à la police (prime de 15 000 ₽, le Masque disparaît).
+- Irida reconnaît la recrue du Masque au quartier général.
+- Moteur : commandes de script `order` et `sell`, `{rang}` et `{points}` dans les textes, suiveur rafraîchi quand l'équipe change.
+- Fichiers : `src/game/atomic.ts`, `content/atomic.json`, `tools/atomia/infiltre.ts` (une seule fois), `test/atomic.test.ts`, `test/e2e/atomic.ts`.
+
+## Pas encore fait
+- Missions « escorter une caisse » et « voler un relevé » ailleurs que chez la professeure.
+- Uniforme de la Team pour le joueur.
+- Vendre un Pokémon des boîtes (seule l'équipe est proposée).
+- Équilibrage : revendre des Rattata attrapés rapporte plus que la Poké Ball. Voulu (côté obscur), à surveiller.

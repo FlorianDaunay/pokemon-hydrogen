@@ -102,6 +102,9 @@ export type Command =
   | { find: string; count?: number }
   /** Emmene a un autre etage, devant l'ascenseur. */
   | { go: string }
+  /** Team Atomic : livrer une commande du jour, ou revendre un Pokemon de l'equipe (content/atomic.json). */
+  | { order: true }
+  | { sell: true }
   | { if: Condition; then: Command[]; else?: Command[] };
 
 export interface Quest {

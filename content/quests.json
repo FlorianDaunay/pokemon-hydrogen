@@ -240,5 +240,16 @@
       {"text":"Reprendre les éclats de la chercheuse à Tesla et à Luce, près du Cratère de l’Atome.","done":{"all":[{"flag":"battu.irradie-tesla"},{"flag":"battu.irradie-luce"}]}},
       {"text":"Rapporter les éclats à la chercheuse.","done":{"flag":"mega.fin"}}
     ]
+  },
+  {
+    "id": "infiltre",
+    "title": "Dans la gueule du loup",
+    "steps": [
+      {"text":"Gagner la confiance du Masque, à la Crique des Contrebandiers : livrer ses commandes du jour ou lui revendre des Pokémon (10 points).","hint":"Gagne 10 points de confiance auprès du Masque","done":{"flag":"atomic.points","min":10}},
+      {"text":"Mission du Masque : rapporter le relevé du Cratère de la professeure d’Atome-Sud. Le voler, ou tout lui avouer.","done":{"flag":"atomic.rang"}},
+      {"text":"Atteindre 30 points, puis battre Vesna pour le poste de Capitaine.","done":{"flag":"atomic.rang","min":2}},
+      {"text":"Atteindre 60 points : le Masque veut te parler seul à seul.","done":{"flag":"atomic.points","min":60}},
+      {"text":"Décider du sort du réseau de la Crique.","done":{"flag":"atomic.fin"}}
+    ]
   }
 ]

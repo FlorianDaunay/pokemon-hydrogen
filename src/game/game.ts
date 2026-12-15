@@ -1132,7 +1132,8 @@ export class Game {
         cup: id => cupScript(id, this.save),
         shop: shelf => new Promise(ok => { this.dialog = null; this.shop = shelf ?? true; this.shopDone = ok; this.emit(); }),
         battle: id => { this.dialog = null; return this.meetTrainer(id); },
-        changed: () => this.progressed(),
+        // Un Pokemon livre ou revendu peut etre le suiveur.
+        changed: () => { this.progressed(); this.refreshFollower(); },
         receive: (species, level) => this.receive(species, level),
         got: what => this.jingle(what),
         found: (item, n) => new Promise(ok => { this.dialog = `${this.save.name} obtient : ${itemName(item)}${n > 1 ? ` × ${n}` : ''} !`; this.next = ok; this.emit(); }),

@@ -85,3 +85,4 @@
 | 81 | Route Victoire : massif au sud de l'île de la Ligue, montée en spirale sans raccourci, 8 Topdresseurs à thème, Pont des Champions vers la Ligue | Demande de Florian, 15/12/2026 |
 | 82 | Ligue : on monte par un portail doré au fond de chaque salle, on redescend par un escalier d'honneur ; plus de porte blindée | Demande de Florian, 15/12/2026 |
 | 83 | Starters : 27 (tous les starters 1G-5G, Pikachu, Évoli et des icônes), ni pseudo-légendaire ni dragon, choix cachés jusqu'à la dernière question | Demande de Florian, 15/12/2026 |
+| 84 | Team Atomic : on l'infiltre, la trame principale ne change pas ; commandes du jour tirées selon la date, revente jamais du dernier Pokémon, choix final garder ou livrer le réseau | Demande de Florian, 15/12/2026 |

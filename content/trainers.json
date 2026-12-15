@@ -14017,5 +14017,263 @@
     ]
    }
   ]
+ },
+ {
+  "id": "atomic-vesna",
+  "name": "Vesna",
+  "class": "Sbire Atomic",
+  "char": "atomic-sbire-f",
+  "money": 50,
+  "lines": {
+   "intro": "Capitaine, c’est moi. Ça fait deux ans que je porte des caisses pour ce poste.",
+   "lose": "Deux ans... Et toi, tu arrives, et tu gagnes.",
+   "after": "Prends-le, ton poste. Mais méfie-toi du Masque : il ne fait confiance à personne. Surtout pas à ceux qui gagnent."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "poochyena",
+      "level": 14,
+      "moves": []
+     },
+     {
+      "species": "koffing",
+      "level": 15,
+      "moves": []
+     },
+     {
+      "species": "zubat",
+      "level": 15,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 22,
+      "moves": []
+     },
+     {
+      "species": "koffing",
+      "level": 22,
+      "moves": []
+     },
+     {
+      "species": "golbat",
+      "level": 23,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 32,
+      "moves": []
+     },
+     {
+      "species": "golbat",
+      "level": 33,
+      "moves": []
+     },
+     {
+      "species": "sneasel",
+      "level": 33,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "weavile",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "mightyena",
+      "level": 54,
+      "moves": []
+     },
+     {
+      "species": "weezing",
+      "level": 54,
+      "moves": []
+     },
+     {
+      "species": "crobat",
+      "level": 55,
+      "moves": []
+     },
+     {
+      "species": "weavile",
+      "level": 56,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 56,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atomic-masque",
+  "name": "Silas",
+  "class": "Le Masque",
+  "char": "atomic-capitaine-h",
+  "money": 100,
+  "lines": {
+   "intro": "Montre-moi qui tu es vraiment.",
+   "lose": "Isotopia aussi, on croyait qu’elle tiendrait.",
+   "after": "Décide, maintenant. Moi, j’ai fini de décider pour les autres."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "houndour",
+      "level": 20,
+      "moves": []
+     },
+     {
+      "species": "murkrow",
+      "level": 20,
+      "moves": []
+     },
+     {
+      "species": "sableye",
+      "level": 21,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "houndoom",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "sableye",
+      "level": 38,
+      "moves": []
+     },
+     {
+      "species": "drapion",
+      "level": 40,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "houndoom",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "sableye",
+      "level": 48,
+      "moves": []
+     },
+     {
+      "species": "drapion",
+      "level": 49,
+      "moves": []
+     },
+     {
+      "species": "bisharp",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "houndoom",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "honchkrow",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "sableye",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "drapion",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "bisharp",
+      "level": 60,
+      "moves": []
+     },
+     {
+      "species": "absol",
+      "level": 60,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

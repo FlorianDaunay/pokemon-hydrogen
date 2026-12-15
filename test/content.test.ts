@@ -7,6 +7,7 @@ import { dex } from '../src/game/mons.ts';
 import { doorOf, KINDS, MAPS } from '../src/game/places.ts';
 import { newGame } from '../src/game/start.ts';
 import { advanceQuests, check, MILESTONES, objective, runScript } from '../src/game/quests.ts';
+import { FLAGS } from '../src/game/atomic.ts';
 import { scriptFor } from '../src/game/trainers.ts';
 import { CUPS } from '../src/game/cups.ts';
 import { conclude, free, GUARDIANS, legend, RUNAWAYS } from '../src/game/legends.ts';
@@ -44,7 +45,8 @@ async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
 }
 /** Quetes de legendaires : il faut descendre sous terre ou sous l'eau, ou attendre la fin d'une autre. */
 const DEEP = ['eclairs', 'freres', 'geants', 'forge', 'temps', 'chant', 'mers', 'nuits', 'coeur'];
-const given = quests.filter(q => !q.auto).map(q => q.id);
+/** L'infiltration de la Team Atomic demande des Pokemon a livrer : jouee a part, dans atomic.test.ts. */
+const given = quests.filter(q => !q.auto && q.id !== 'infiltre').map(q => q.id);
 const done = (s: Save) => quests.filter(q => (s.quests[q.id] ?? -1) >= q.steps.length).map(q => q.id).sort();
 
 describe('contenu', () => {
@@ -61,7 +63,7 @@ describe('contenu', () => {
   });
   it('toutes les quêtes commencées sans badge se finissent sans badge', async () => {
     const { save } = await play(0);
-    expect(done(save)).toEqual(Object.keys(save.quests).sort());
+    expect(done(save)).toEqual(Object.keys(save.quests).filter(q => q !== 'infiltre').sort());
     expect(done(save)).toEqual(['cahier', 'camp', 'colis', 'fossile', 'magasin', 'peluche', 'reaction', 'remede', 'reperage', 'reportage']);
     expect(save.bag.antidote).toBeUndefined();
   });
@@ -82,7 +84,7 @@ describe('contenu', () => {
     expect(save.flags['ligue.victoires']).toBeGreaterThan(0);
   });
   it('chaque drapeau attendu est posé quelque part', () => {
-    const cups = CUPS.flatMap(c => [...c.first, ...c.again]), all = [...npcs.flatMap(n => flat(script(n))), ...flat(things), ...flat(cups), ...trainers.flatMap(t => flat(t.win ?? []))], set = new Set(['serie.rival', ...[...GUARDIANS, ...RUNAWAYS].map(l => `legende.${l.id}.vu`), ...Object.keys(MILESTONES), ...all.flatMap(c => 'set' in c ? [c.set] : 'add' in c ? [c.add] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
+    const cups = CUPS.flatMap(c => [...c.first, ...c.again]), all = [...npcs.flatMap(n => flat(script(n))), ...flat(things), ...flat(cups), ...trainers.flatMap(t => flat(t.win ?? []))], set = new Set(['serie.rival', ...Object.values(FLAGS), ...[...GUARDIANS, ...RUNAWAYS].map(l => `legende.${l.id}.vu`), ...Object.keys(MILESTONES), ...all.flatMap(c => 'set' in c ? [c.set] : 'add' in c ? [c.add] : 'battle' in c ? [`battu.${c.battle}`] : [])]);
     const wanted = [...quests.flatMap(q => q.steps.map(s => s.done)), ...npcs.flatMap(n => n.when ? [n.when] : []), ...CUPS.map(c => c.needs), ...[...GUARDIANS, ...RUNAWAYS].flatMap(g => [g.when, 'wake' in g ? g.wake : undefined].flatMap(x => x ? [x] : [])), ...all.flatMap(c => 'if' in c ? [c.if] : [])].flatMap(conditions);
     for (const c of wanted) if ('flag' in c) expect(set.has(c.flag), c.flag).toBe(true); else if ('quest' in c) expect(quests.some(q => q.id === c.quest), c.quest).toBe(true);
     for (const c of all) {

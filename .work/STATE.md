@@ -37,11 +37,11 @@
 | [034 Légendaires](tasks/034-legendaires.md) | **faite en première version** : 14 gardiens, 5 fuyards sur la carte, à jouer par Florian | opus |
 | [035 Méga-évolutions](tasks/035-mega-evolutions.md) | **faite en première version** : règles 6G, type Fée, 46 gemmes, à jouer par Florian | opus |
 | [037 Ligue, allées, Route Victoire, starters, Câble Link](tasks/037-ligue-route-victoire-starters.md) | **faite en première version**, à jouer par Florian | opus |
-| [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | plus tard | opus |
+| [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | **faite en première version** : infiltré, commandes du jour, revente, 4 rangs, choix final, à jouer par Florian | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 170 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 176 tests, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -51,6 +51,7 @@
 - `test/e2e/gyms.ts` : un passage clé de chaque mécanisme au clavier dans les sept arènes de `tools/arenes.ts`, puis le badge. Les salles entières sont résolues par `npm test`, pas au clavier.
 - `test/e2e/houses.ts` : maisons et immeubles au clavier (escaliers, ascenseur, objets, combat refusé ou accepté). `test/e2e/rooms.ts` : photos des 84 pièces.
 - `test/e2e/legends.ts` : fuyards sur la carte, Raikou, Celebi attrapé, Ligue entière, Coupe d’Atomia, Grand magasin, Métropole TV (équipe de niveau 100).
+- `test/e2e/atomic.ts` : recrutement par le Masque, commande du jour livrée, revente.
 - `test/e2e/mega.ts` : quête du bracelet, bouton Méga, formes de face et de dos.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
@@ -58,6 +59,7 @@
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
 
 ## Pas encore vérifié
+- Team Atomic (036) : rangs et choix final joués seulement par `test/atomic.test.ts`, Vesna et Silas jamais combattus à l’écran.
 - Route Victoire (037) : jamais parcourue à pied de bout en bout, Topdresseurs jamais combattus. Nouvelle Ligue vue à l’écran et traversée au clavier par `legends.ts`.
 - Cris et bruitages (037) : jamais écoutés par un humain.
 - Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
