@@ -1,5 +1,7 @@
 /** Choix de la musique d'apres la situation. Les morceaux sont listes dans content/music.json. */
 export type Jingle = 'level' | 'item' | 'quest' | 'caught' | 'evolved' | 'badge' | 'heal';
+/** Bruitages joues par-dessus la musique. */
+export type Effect = 'hit' | 'hitStrong' | 'hitWeak' | 'throw' | 'open' | 'shake' | 'click' | 'absorb' | 'faint' | 'flee' | 'statUp' | 'statDown' | 'heal' | 'status' | 'sparkle';
 export type Foe = 'wild' | 'trainer' | 'leader' | 'duel' | 'elite' | 'master' | 'legend';
 /** Morceau : `pl.` (Platine) ou `ss.` (SoulSilver) puis le nom d'origine sans `SEQ_`. `*` final : D le jour, N la nuit. */
 export interface MusicTable {
@@ -8,6 +10,9 @@ export interface MusicTable {
   /** Combats contre un legendaire precis. Les autres prennent `battle.legend`. */
   legends: Record<string, string>; spotted: Record<string, string>;
   evolution: string; trade: string; surf: string; lava: string; bike: string; jingles: Record<Jingle, string>;
+  effects: Record<Effect, string>;
+  /** Bruitage d'une attaque qui n'a pas le sien, par type. Celles qui en ont un sont dans le pack (`data/move-sounds.json`). */
+  typeSounds: Record<string, string>;
 }
 export interface Moment {
   map: string; area: string; night: boolean;
@@ -45,6 +50,6 @@ export function eventTrack(t: MusicTable, m: Moment): string | null {
 
 /** Tous les morceaux a mettre dans le pack. */
 export function allTracks(t: MusicTable): string[] {
-  const list = [t.title, t.default, t.evolution, t.trade, t.surf, t.lava, t.bike, ...[t.places, t.interiors, t.battle, t.victory, t.legends, t.spotted, t.jingles].flatMap(g => Object.values(g))];
+  const list = [t.title, t.default, t.evolution, t.trade, t.surf, t.lava, t.bike, ...[t.places, t.interiors, t.battle, t.victory, t.legends, t.spotted, t.jingles, t.effects, t.typeSounds].flatMap(g => Object.values(g))];
   return [...new Set(list.flatMap(id => [variant(id, false), variant(id, true)]))].sort();
 }

@@ -1,22 +1,64 @@
 {
+  "intro": "Quelques questions avant de partir. Il n’y a pas de mauvaise réponse : réponds sans réfléchir.",
   "questions": [
-    { "id": "caractere", "text": "Une panne plonge la ville dans le noir. Que fais-tu ?", "answers": { "douceur": "Je rassure les voisins", "audace": "J’entre voir ce qui se passe", "malice": "Je cherche qui a fait le coup" } },
-    { "id": "lieu", "text": "Où te sens-tu le mieux ?", "answers": { "nature": "En forêt, dans les herbes", "eau": "Au bord de l’eau ou dans la neige", "hauteur": "Sur une crête, en plein vent", "nuit": "En ville, la nuit tombée", "chaleur": "Au soleil ou près d’un feu" } },
-    { "id": "style", "text": "En combat, tu préfères...", "answers": { "endurance": "Tenir bon", "force": "Frapper fort", "vitesse": "Frapper d’abord" } }
+    { "id": "fete", "text": "Le soir de ton anniversaire, tu rêves...", "answers": [
+      { "text": "d’une grande fête où tout le monde danse", "traits": ["flamme", "eclair"] },
+      { "text": "d’un dîner avec deux ou trois proches", "traits": ["coeur", "terre"] },
+      { "text": "que personne ne s’en souvienne", "traits": ["ombre", "givre"] },
+      { "text": "de partir quelque part où tu n’es jamais allé", "traits": ["esprit", "onde"] }
+    ] },
+    { "id": "bouscule", "text": "Un inconnu te bouscule sans s’excuser.", "answers": [
+      { "text": "Je le rattrape pour lui dire deux mots", "traits": ["poing", "flamme"] },
+      { "text": "Je laisse couler, il a sûrement ses raisons", "traits": ["onde", "seve"] },
+      { "text": "Je souris. Je m’en souviendrai", "traits": ["ombre", "eclair"] },
+      { "text": "Je regarde s’il n’a rien fait tomber", "traits": ["coeur", "terre"] }
+    ] },
+    { "id": "argent", "text": "Tu gagnes une grosse somme d’argent.", "answers": [
+      { "text": "Je la mets de côté, on ne sait jamais", "traits": ["terre", "givre"] },
+      { "text": "J’invite tout le monde", "traits": ["coeur", "flamme"] },
+      { "text": "Je pars demain, sans dire où", "traits": ["eclair", "esprit"] },
+      { "text": "Je m’achète un bout de terrain et je le laisse pousser", "traits": ["seve", "onde"] }
+    ] },
+    { "id": "groupe", "text": "Dans une bande d’amis, tu es plutôt...", "answers": [
+      { "text": "celui ou celle qui décide", "traits": ["poing", "flamme"] },
+      { "text": "celui ou celle qui écoute", "traits": ["onde", "coeur"] },
+      { "text": "celui ou celle qui a les idées bizarres", "traits": ["esprit", "ombre"] },
+      { "text": "celui ou celle qu’on remarque peu, mais qui a tout vu", "traits": ["givre", "seve"] }
+    ] },
+    { "id": "heure", "text": "Quelle heure te ressemble ?", "answers": [
+      { "text": "Six heures, quand rien n’a encore commencé", "traits": ["seve", "terre"] },
+      { "text": "Midi pile", "traits": ["eclair", "poing"] },
+      { "text": "L’heure où les lampadaires s’allument", "traits": ["onde", "esprit"] },
+      { "text": "Trois heures du matin", "traits": ["ombre", "givre"] }
+    ] }
   ],
   "pool": [
-    { "species": "bulbasaur", "tags": ["douceur", "nature", "endurance"] }, { "species": "charmander", "tags": ["audace", "chaleur", "vitesse"] }, { "species": "squirtle", "tags": ["douceur", "eau", "endurance"] },
-    { "species": "chikorita", "tags": ["douceur", "nature", "vitesse"] }, { "species": "cyndaquil", "tags": ["douceur", "chaleur", "vitesse"] }, { "species": "totodile", "tags": ["audace", "eau", "force"] },
-    { "species": "treecko", "tags": ["malice", "nature", "vitesse"] }, { "species": "torchic", "tags": ["audace", "chaleur", "force"] }, { "species": "mudkip", "tags": ["douceur", "eau", "force"] },
-    { "species": "turtwig", "tags": ["douceur", "nature", "force"] }, { "species": "chimchar", "tags": ["malice", "chaleur", "vitesse"] }, { "species": "piplup", "tags": ["audace", "eau", "endurance"] },
-    { "species": "snivy", "tags": ["malice", "nature", "force"] }, { "species": "tepig", "tags": ["audace", "chaleur", "endurance"] }, { "species": "oshawott", "tags": ["audace", "eau", "vitesse"] },
-    { "species": "shinx", "tags": ["audace", "nuit", "force"] }, { "species": "mareep", "tags": ["douceur", "hauteur", "endurance"] }, { "species": "machop", "tags": ["audace", "hauteur", "force"] },
-    { "species": "starly", "tags": ["audace", "hauteur", "vitesse"] }, { "species": "geodude", "tags": ["audace", "hauteur", "endurance"] }, { "species": "nidoranm", "tags": ["audace", "nature", "force"] },
-    { "species": "nidoranf", "tags": ["douceur", "nature", "endurance"] }, { "species": "gastly", "tags": ["malice", "nuit", "vitesse"] }, { "species": "sandile", "tags": ["malice", "chaleur", "force"] },
-    { "species": "trapinch", "tags": ["malice", "chaleur", "endurance"] }, { "species": "poliwag", "tags": ["malice", "eau", "vitesse"] }, { "species": "spheal", "tags": ["douceur", "eau", "endurance"] },
-    { "species": "swinub", "tags": ["douceur", "eau", "force"] }, { "species": "klink", "tags": ["malice", "nuit", "endurance"] }, { "species": "timburr", "tags": ["audace", "nuit", "force"] },
-    { "species": "litwick", "tags": ["malice", "nuit", "force"] }, { "species": "pidove", "tags": ["douceur", "hauteur", "vitesse"] }, { "species": "zubat", "tags": ["malice", "hauteur", "vitesse"] },
-    { "species": "venipede", "tags": ["malice", "nature", "endurance"] }, { "species": "aron", "tags": ["audace", "hauteur", "endurance"] }, { "species": "gothita", "tags": ["malice", "nuit", "endurance"] },
-    { "species": "whismur", "tags": ["douceur", "nuit", "force"] }, { "species": "lillipup", "tags": ["douceur", "nuit", "vitesse"] }, { "species": "vanillite", "tags": ["malice", "eau", "endurance"] }
+    { "species": "bulbasaur", "traits": ["seve", "coeur", "terre"] },
+    { "species": "chikorita", "traits": ["seve", "coeur", "onde"] },
+    { "species": "treecko", "traits": ["seve", "ombre", "eclair"] },
+    { "species": "turtwig", "traits": ["seve", "terre", "poing"] },
+    { "species": "snivy", "traits": ["seve", "esprit", "givre"] },
+    { "species": "charmander", "traits": ["flamme", "poing", "coeur"] },
+    { "species": "cyndaquil", "traits": ["flamme", "onde", "ombre"] },
+    { "species": "torchic", "traits": ["flamme", "poing", "eclair"] },
+    { "species": "chimchar", "traits": ["flamme", "eclair", "esprit"] },
+    { "species": "tepig", "traits": ["flamme", "coeur", "terre"] },
+    { "species": "squirtle", "traits": ["onde", "eclair", "coeur"] },
+    { "species": "totodile", "traits": ["onde", "poing", "flamme"] },
+    { "species": "mudkip", "traits": ["onde", "terre", "coeur"] },
+    { "species": "piplup", "traits": ["onde", "givre", "poing"] },
+    { "species": "oshawott", "traits": ["onde", "eclair", "poing"] },
+    { "species": "pikachu", "traits": ["eclair", "coeur", "flamme"] },
+    { "species": "eevee", "traits": ["coeur", "esprit", "onde"] },
+    { "species": "riolu", "traits": ["poing", "esprit", "terre"] },
+    { "species": "growlithe", "traits": ["flamme", "poing", "terre"] },
+    { "species": "vulpix", "traits": ["flamme", "esprit", "givre"] },
+    { "species": "ralts", "traits": ["esprit", "ombre", "onde"], "moves": ["confusion", "growl"] },
+    { "species": "gastly", "traits": ["ombre", "eclair", "esprit"] },
+    { "species": "zorua", "traits": ["ombre", "esprit", "flamme"] },
+    { "species": "shinx", "traits": ["eclair", "ombre", "poing"] },
+    { "species": "munchlax", "traits": ["terre", "seve", "onde"] },
+    { "species": "snorunt", "traits": ["givre", "ombre", "onde"] },
+    { "species": "cubone", "traits": ["givre", "terre", "ombre"], "moves": ["boneclub", "growl", "tailwhip"] }
   ]
 }

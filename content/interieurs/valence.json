@@ -98,7 +98,7 @@
           "OO.ssaaa...I",
           "............",
           ".mm...1...oo",
-          ".mm.........",
+          ".mm.......2.",
           "j....E....OO"
         ],
         "keys": {
@@ -106,7 +106,8 @@
           "s": "serveur"
         },
         "people": [
-          {"duel":"valence-zelie","dir":"left","say":["Ne touche à rien ! Surtout pas au bouton rouge. Ni au vert. Ni à la poignée de la porte."],"ask":"Mes machines ont besoin d’un cobaye. Un combat ?","no":"Sage décision. Le dernier cobaye clignote encore."}
+          {"duel":"valence-zelie","dir":"left","say":["Ne touche à rien ! Surtout pas au bouton rouge. Ni au vert. Ni à la poignée de la porte."],"ask":"Mes machines ont besoin d’un cobaye. Un combat ?","no":"Sage décision. Le dernier cobaye clignote encore."},
+          {"char":"pl55","dir":"left","say":["Je suis l’assistant de Zélie. Elle a inventé un câble qui fait croire à un Pokémon qu’il vient d’être échangé.","Kadabra, Machopeur, Spectrum... et ceux qui doivent tenir un objet, comme Porygon avec l’Améliorator. Tiens, garde celui-là."],"gift":{"item":"linkcable"},"after":["Le Câble Link sert autant de fois que tu veux. Pense à faire tenir l’objet avant de brancher."]}
         ],
         "looks": {
           "m": ["Une étiquette : « Grille-pain, version 43. Toujours trop de grille, pas assez de pain. »"]

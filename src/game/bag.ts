@@ -17,7 +17,7 @@ export const price = (id: string) => ITEMS[id]?.price || (dex.items.get(id).isBe
 export const SHELVES = shelvesJson as Record<string, { name: string; items: string[] }>;
 export const stock = (badges: number) => (shopJson as { badges: number; items: string[] }[]).filter(s => s.badges <= badges).flatMap(s => s.items);
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
-export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.ev || i.stone || i.rod || i.teach || i.bike); };
+export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.ev || i.stone || i.rod || i.teach || i.bike || i.link); };
 
 export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'cles';
 /** Poche du sac ou se range un objet. */
@@ -27,7 +27,7 @@ export function pocket(id: string): Pocket {
   if (i.ball) return 'balls';
   if (i.heal || i.cure || i.revive || i.pp) return 'soins';
   if (i.boost || i.focus) return 'combat';
-  if (i.rod || i.teach || i.bike || i.key) return 'cles';
+  if (i.rod || i.teach || i.bike || i.key || i.link) return 'cles';
   return i.held ? 'tenus' : i.sell ? 'tresors' : 'outils';
 }
 
@@ -70,6 +70,12 @@ export function useItem(s: Save, id: string, m: Mon | undefined, move: string | 
     if (m.moves.some(x => x.id === move)) return { text: `${monName(m)} connaît déjà ${moveName(move)}.` };
     if (!learnable(m.species).has(move)) return { text: `${monName(m)} ne peut pas apprendre ${moveName(move)}.` };
     return { text: m.moves.length < 4 ? `${monName(m)} apprend ${moveName(move)} !` : '', prompts: [{ t: 'learn', uid: m.uid, move }] };
+  }
+  if (it.link) {
+    // Le partenaire d'un Carabing ou d'un Escargaume est cherche dans l'equipe. Le cable ne s'use pas.
+    const partner = s.party.find(x => x.uid !== m.uid && ['karrablast', 'shelmet'].includes(x.species))?.species;
+    const to = evolution(m, { on: 'trade', partner }, at);
+    return to ? { text: '', prompts: [{ t: 'evolve', uid: m.uid, to, when: { on: 'trade' } }] } : { text: `Le Câble Link ne fait rien à ${monName(m)}.` };
   }
   if (it.stone) {
     const to = evolution(m, { on: 'item', item: id }, at);

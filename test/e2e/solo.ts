@@ -1,6 +1,7 @@
 /** Parcours solo dans Edge : quete dans le desordre, captures des lieux. Meme usage que two-players.ts. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2];
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -9,6 +10,7 @@ page.on('pageerror', e => { console.log('ERREUR', e.message); process.exitCode =
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=solo-${Math.random().toString(36).slice(2)}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Solo');
+await quiz(page);
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${shots}/s1-creation.png` });
 await page.getByText('Bourg Hydrogène').click();

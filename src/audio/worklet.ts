@@ -1,7 +1,9 @@
 /** Tourne dans le fil audio du navigateur : la musique ne saccade pas quand le jeu travaille. */
 import { Player, type Song } from './synth.ts';
 
-export type AudioOrder = { slot: 'music' | 'jingle'; song: Song | null; gain: number; /** Extinction du morceau precedent, en secondes. */ fade: number };
+export type AudioOrder = { slot: 'music' | 'jingle' | 'effect'; song: Song | null; gain: number; /** Extinction du morceau precedent, en secondes. */ fade: number };
+/** Un bruitage ne dure jamais plus que ca, meme s'il boucle. */
+const EFFECT_SECONDS = 3;
 
 declare const sampleRate: number;
 declare function registerProcessor(name: string, c: unknown): void;
@@ -13,6 +15,8 @@ const limit = (x: number) => { const a = Math.abs(x); return a < 0.7 ? x : Math.
 class Deck extends AudioWorkletProcessor {
   private music: Player | null = null;
   private jingle: Player | null = null;
+  /** Bruitages en cours, par-dessus la musique : lecteur, volume, echantillons restants. */
+  private effects: { p: Player; gain: number; left: number }[] = [];
   private next: AudioOrder | null = null;
   private gain = 1;
   private jingleGain = 1;
@@ -25,6 +29,7 @@ class Deck extends AudioWorkletProcessor {
   constructor() {
     super();
     this.port.onmessage = ({ data }: MessageEvent<AudioOrder>) => {
+      if (data.slot === 'effect') { if (data.song && this.effects.length < 6) this.effects.push({ p: new Player(data.song, sampleRate), gain: data.gain, left: EFFECT_SECONDS * sampleRate }); return; }
       if (data.slot === 'jingle') { this.jingle = data.song && new Player(data.song, sampleRate); this.jingleGain = data.gain; return; }
       this.next = data;
       if (!this.music || this.music.ended) this.swap();
@@ -59,6 +64,11 @@ class Deck extends AudioWorkletProcessor {
       if (this.level === 1 && this.slope > 0) this.slope = 0;
       if (this.next && (this.level === 0 || this.music.ended)) this.swap();
     } else if (this.next) this.swap();
+    for (const e of this.effects) {
+      e.p.render(l, r, n, e.gain * Math.min(1, e.left / (0.2 * sampleRate)));
+      e.left -= n;
+    }
+    this.effects = this.effects.filter(e => !e.p.ended && e.left > 0);
     for (let i = 0; i < n; i++) { left[i] = limit(l[i]); if (right) right[i] = limit(r[i]); }
     return true;
   }

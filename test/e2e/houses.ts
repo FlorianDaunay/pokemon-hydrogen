@@ -1,6 +1,7 @@
 /** Maisons et immeubles au clavier : porte, escalier, objet au sol, fouille, combat refuse puis accepte, ascenseur, etage ferme, reprise. Meme usage que two-players.ts. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2];
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -11,6 +12,7 @@ page.on('console', m => { if (m.type() === 'error' && !m.text().includes('404'))
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=maisons-${Math.random().toString(36).slice(2)}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Solo');
+await quiz(page);
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 

@@ -22,6 +22,19 @@ export class Sdat {
     }
   }
 
+  /** Noms de la rubrique `kind` (0 partitions, 2 banques, 3 archives d'ondes), par numero. */
+  list(kind: number): string[] {
+    const symb = this.b.readUInt32LE(0x10), rec = symb + this.b.readUInt32LE(symb + 8 + kind * 4), out: string[] = [];
+    for (let i = 0, n = this.b.readUInt32LE(rec); i < n; i++) { const p = this.b.readUInt32LE(rec + 4 + i * 4); out.push(p ? this.b.toString('latin1', symb + p, this.b.indexOf(0, symb + p)) : ''); }
+    return out;
+  }
+
+  /** Premier echantillon de l'archive d'ondes n° `i` : pour les cris, il n'y en a qu'un. */
+  firstWave(i: number): Buffer {
+    const a = this.file(this.b.readUInt32LE(this.record(3, i)) & 0xffffff), at = a.readUInt32LE(0x3c);
+    return Buffer.from(a.subarray(at, at + 12 + (a.readUInt16LE(at + 6) + a.readUInt32LE(at + 8)) * 4));
+  }
+
   /** Noms des musiques, sans les bruitages ni les reglages internes. */
   get songs(): string[] { return [...this.names.keys()].filter(n => n.startsWith('SEQ_') && !/^SEQ_(SE|PV|GS_P_|PL_P_)/.test(n)).map(n => n.slice(4)); }
 

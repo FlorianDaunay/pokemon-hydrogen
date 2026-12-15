@@ -20,6 +20,8 @@ export interface ItemDef {
   teach?: string;
   /** Velo. Simple objet cle, qui sert en l'ayant sur soi. */
   bike?: boolean; key?: boolean;
+  /** Cable Link : declenche une evolution par echange, sans echange. */
+  link?: boolean;
   /** Objet propre au jeu : nom, description, et objet dont il prend l'icone. */
   name?: string; desc?: string; icon?: number;
   /** A faire tenir, a revendre, pour toute l'equipe. */
@@ -93,6 +95,8 @@ export class BattleSession {
   readonly foes: Mon[];
   readonly foeName: string | null;
   outcome: Outcome | null = null;
+  /** Pokemon attrape, deja range dans l'equipe ou la boite. */
+  caught: Mon | null = null;
   /** Pokemon ayant gagne un niveau : a verifier pour les evolutions. */
   readonly leveled = new Set<string>();
   /** Choix envoye, en attente de l'autre joueur. */
@@ -267,6 +271,7 @@ export class BattleSession {
     dex[mon.species] = 2;
     if (party.length < 6) party.push(mon);
     else { box.push(mon); this.say(`${monName(mon)} est envoyé dans ta boîte.`); }
+    this.caught = mon;
     this.outcome = 'caught';
   }
 

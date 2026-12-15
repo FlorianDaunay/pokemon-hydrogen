@@ -5,10 +5,13 @@ import { ITEMS, type Action, type BattleSession } from '../battle/session.ts';
 import type { Game } from '../game/game.ts';
 import { expRatio } from '../game/growth.ts';
 import { pocket, type Pocket } from '../game/bag.ts';
-import { dex } from '../game/mons.ts';
+import { dex, speciesNum } from '../game/mons.ts';
 import type { Mon, StatusId } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
 import { Learn, openPocket, Pockets } from './bag.tsx';
+import { Fx } from './fx.ts';
+import { music } from './kit.tsx';
+import { Caught } from './caught.tsx';
 import { Icon, ItemIcon, MonIcon, Sex, Status, TYPE_COLORS, Types } from './icons.tsx';
 import { HpBar } from './mon.tsx';
 import { itemDescription, itemName, monImage, monName, moveDescription, moveName, speciesName } from './names.ts';
@@ -32,25 +35,36 @@ const ARENAS: Record<string, [string, string]> = {
 const BALLS: Record<string, string> = { greatball: '#3f68c8', ultraball: '#3a3a3a', masterball: '#7a3aa8', netball: '#2f8f9f', diveball: '#4f9fd8', nestball: '#5f9f3f', repeatball: '#c8601c', timerball: '#8a8a8a', luxuryball: '#222', premierball: '#f0f0f0', duskball: '#2f5f3f', healball: '#e07aa0', quickball: '#3f8fd8' };
 
 export function BattleView({ game, session, pack }: { game: Game; session: BattleSession; pack: Pack }) {
-  const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), ball = useRef<HTMLDivElement>(null), burst = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), ball = useRef<HTMLDivElement>(null), layer = useRef<HTMLCanvasElement>(null);
   const sprites = { me: useRef<HTMLSpanElement>(null), foe: useRef<HTMLSpanElement>(null) };
   const [shown, setShown] = useState<Partial<Record<Who, Shown>>>({});
   const [text, setText] = useState(''), [panel, setPanel] = useState<Panel>('play'), [error, setError] = useState('');
   const [learning, setLearning] = useState<{ mon: Mon; move: string; done: (n: number | null) => void } | null>(null);
   const [seen, setSeen] = useState<Record<string, Seen>>({});
+  const [caught, setCaught] = useState<{ mon: Mon; done: () => void } | null>(null);
   const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false), [mega, setMega] = useState(false);
   const hurry = useRef<() => void>(() => {});
 
   useEffect(() => {
     let alive = true, wake = () => {};
     const wait = (ms: number) => new Promise<void>(ok => {
-      const end = () => { clearTimeout(id); hurry.current = () => {}; ok(); }, id = setTimeout(end, ms);
-      hurry.current = end;
+      const end = () => { clearTimeout(id); hurried.current = () => fx.hurry(); ok(); }, id = setTimeout(end, ms);
+      hurried.current = () => { fx.hurry(); end(); };
     });
     const frame = () => new Promise(requestAnimationFrame);
     const anim = async (el: HTMLElement | null, keys: Keyframe[], ms: number, more: KeyframeAnimationOptions = {}) => {
       if (el && alive) await el.animate(keys, { duration: ms, easing: 'ease-out', ...more }).finished.catch(() => undefined);
     };
+    /** Centre d'un element dans les coordonnees de la scene (256 x 144). */
+    const spot = (el: Element | null | undefined, fallback: { x: number; y: number }) => {
+      const st = stage.current?.getBoundingClientRect(), r = el?.getBoundingClientRect();
+      if (!st || !r || !r.width) return fallback;
+      return { x: (r.left + r.width / 2 - st.left) / st.width * 256, y: (r.top + r.height * 0.55 - st.top) / st.height * 144 };
+    };
+    const fx = new Fx(layer.current!, who => spot(sprites[who].current, who === 'me' ? { x: 64, y: 100 } : { x: 190, y: 52 }),
+      (ms, px) => { stage.current?.animate([0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ transform: `translate(${i % 2 ? px : -px}px, ${i % 3 - 1}px)` })), { duration: ms }); });
+    if (import.meta.env.DEV) (window as unknown as { fx: Fx }).fx = fx;
+    const hurried = hurry;
     const change = (who: Who, f: (s: Shown) => Shown) => setShown(all => all[who] ? { ...all, [who]: f(all[who]!) } : all);
     const mine = (uid: string) => session.team.find(m => m.uid === uid);
     let activeUid = '', foeUid = '';
@@ -69,7 +83,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           setShown(all => ({ ...all, [e.who]: { look: e.look, hp: e.max < 0 ? all[e.who]?.hp ?? 1 : e.hp, max: e.max < 0 ? all[e.who]?.max ?? 1 : e.max, status: e.max < 0 ? all[e.who]?.status ?? '' : e.status, exp: m ? expRatio(m) : 0, gone: false } }));
           await frame();
           await anim(sprites[e.who].current, [{ transform: 'scale(.1)', filter: 'brightness(4)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], 320);
-          // Deuxieme pose des planches de 4e generation.
+          // Deuxieme pose des planches de 4e generation, avec le cri.
+          music.cry(speciesNum(e.look.species));
           sprites[e.who].current?.classList.add('cry');
           await wait(260);
           sprites[e.who].current?.classList.remove('cry');
@@ -88,21 +103,22 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           break;
         }
         case 'cured': if (e.who === 'foe') setSeen(all => Object.fromEntries(Object.entries(all).map(([uid, s]) => [uid, !e.uid || e.uid === uid ? { ...s, status: '' } : s]))); break;
-        case 'hp': if (e.who === 'foe') note(() => e.max < 0 ? { status: e.status } : { hp: e.hp, max: e.max, status: e.status }); change(e.who, s => e.max < 0 ? { ...s, status: e.status } : { ...s, hp: e.hp, max: e.max, status: e.status }); if (e.max >= 0) await wait(520); break;
+        case 'boost': music.effect(e.up ? 'statUp' : 'statDown'); await fx.stat(e.who, e.up); break;
+        case 'hp': if (e.max < 0 && e.status) { music.effect('status'); await fx.status(e.who, e.status); }
+          if (e.who === 'foe') note(() => e.max < 0 ? { status: e.status } : { hp: e.hp, max: e.max, status: e.status }); change(e.who, s => e.max < 0 ? { ...s, status: e.status } : { ...s, hp: e.hp, max: e.max, status: e.status }); if (e.max >= 0) await wait(520); break;
         case 'attack': {
           const m = dex.moves.get(e.move), dir = e.who === 'me' ? 1 : -1, other = e.who === 'me' ? 'foe' : 'me', color = TYPE_COLORS[m.type] ?? '#888';
-          const target = m.category === 'Status' && ['self', 'allySide', 'allyTeam', 'adjacentAllyOrSelf'].includes(m.target) ? e.who : other;
-          if (m.category === 'Physical') await anim(sprites[e.who].current, [{ transform: 'none' }, { transform: `translate(${14 * dir}%, ${-7 * dir}%)` }, { transform: 'none' }], 260);
-          else await anim(sprites[e.who].current, [{ filter: 'none' }, { filter: `drop-shadow(0 0 10px ${color}) brightness(1.5)` }, { filter: 'none' }], 320);
-          const b = burst.current;
-          if (b) {
-            b.dataset.on = target; b.style.setProperty('--c', color);
-            await anim(b, [{ opacity: 0, transform: 'translate(-50%, 50%) scale(.2)' }, { opacity: 1, transform: 'translate(-50%, 50%) scale(1)', offset: 0.6 }, { opacity: 0, transform: 'translate(-50%, 50%) scale(1.3)' }], 340);
-          }
+          music.move(m.num, m.type);
+          if (m.category === 'Physical' && m.flags.contact) await anim(sprites[e.who].current, [{ transform: 'none' }, { transform: `translate(${14 * dir}%, ${-7 * dir}%)` }, { transform: 'none' }], 260);
+          else await anim(sprites[e.who].current, [{ filter: 'none' }, { filter: `drop-shadow(0 0 10px ${color}) brightness(1.5)` }, { filter: 'none' }], 240);
+          await fx.move(m.id, e.who, other);
           break;
         }
-        case 'hit': await anim(sprites[e.who].current, [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 110, { iterations: 3, easing: 'steps(2)' }); break;
+        case 'hit': music.effect(e.eff === 1 ? 'hitStrong' : e.eff === -1 ? 'hitWeak' : 'hit'); await anim(sprites[e.who].current, [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 110, { iterations: 3, easing: 'steps(2)' }); break;
         case 'faint':
+          music.cry(speciesNum(shown[e.who]?.look.species ?? 'pikachu'), 0.8);
+          await wait(350);
+          music.effect('faint');
           await anim(sprites[e.who].current, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(45%)', opacity: 0 }], 420);
           change(e.who, s => ({ ...s, gone: true, hp: 0 }));
           if (e.who === 'foe') note(() => ({ hp: 0, status: '' }));
@@ -112,21 +128,40 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           const b = ball.current, foe = sprites.foe.current;
           if (!b || !foe) break;
           b.style.setProperty('--ball', BALLS[e.ball] ?? '#d83a30');
-          b.hidden = false;
-          await anim(b, [{ left: '18%', bottom: '10%' }, { left: '48%', bottom: '88%', offset: 0.5 }, { left: '74%', bottom: '55%' }], 620, { easing: 'linear' });
-          await anim(foe, [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(.05)', filter: 'brightness(5)' }], 260);
+          b.hidden = false; b.classList.remove('shut');
+          music.effect('throw');
+          await anim(b, [{ left: '18%', bottom: '10%', transform: 'rotate(0)' }, { left: '48%', bottom: '88%', offset: 0.5 }, { left: '74%', bottom: '55%', transform: 'rotate(1080deg)' }], 620, { easing: 'linear' });
+          // La Ball s'ouvre, une lumiere aspire le Pokemon, elle se referme et tombe.
+          const at = spot(b, { x: 190, y: 60 });
+          music.effect('open');
+          fx.open(at);
+          b.classList.add('open');
+          fx.absorb(spot(foe, { x: 190, y: 52 }), at);
+          music.effect('absorb');
+          await anim(foe, [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(.05) translateY(-60%)', filter: 'brightness(5) sepia(1) hue-rotate(-40deg) saturate(6)' }], 300);
           foe.style.visibility = 'hidden';
-          await anim(b, [{ bottom: '55%' }, { bottom: '47%' }], 240, { easing: 'ease-in' });
+          b.classList.remove('open');
+          await anim(b, [{ bottom: '55%' }, { bottom: '47%' }, { bottom: '51%' }, { bottom: '47%' }], 420, { easing: 'ease-in' });
           b.style.bottom = '47%';
           for (let i = 0; i < e.shakes; i++) {
-            await wait(380);
-            await anim(b, [{ transform: 'rotate(0)' }, { transform: 'rotate(-22deg)' }, { transform: 'rotate(22deg)' }, { transform: 'rotate(0)' }], 340);
+            await wait(420);
+            music.effect('shake');
+            await anim(b, [{ transform: 'rotate(0)' }, { transform: 'rotate(-24deg) translateX(-8%)' }, { transform: 'rotate(18deg) translateX(6%)' }, { transform: 'rotate(0)' }], 380);
           }
-          await wait(380);
-          if (e.caught) { b.classList.add('shut'); game.victory(); game.jingle('caught'); await wait(400); break; }
+          await wait(420);
+          if (e.caught) {
+            music.effect('click');
+            b.classList.add('shut');
+            fx.stars(spot(b, at));
+            await wait(500);
+            game.victory(); game.jingle('caught'); await wait(400); break;
+          }
+          music.effect('open');
+          fx.open(spot(b, at));
           b.hidden = true; b.style.bottom = '';
           foe.style.visibility = '';
           await anim(foe, [{ transform: 'scale(.1)', filter: 'brightness(4)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], 260);
+          music.cry(speciesNum(shown.foe?.look.species ?? 'pikachu'));
           break;
         }
         case 'exp': if (e.uid === activeUid) { change('me', s => ({ ...s, exp: e.to })); await wait(620); if (e.to === 1) change('me', s => ({ ...s, exp: 0 })); } break;
@@ -141,7 +176,10 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           await wait(1100);
           break;
         }
-        case 'end': break;
+        case 'end':
+          // Fiche du Pokemon attrape, et son surnom.
+          if (session.caught) { const mon = session.caught; await new Promise<void>(done => setCaught({ mon, done })); setCaught(null); }
+          break;
       }
     };
 
@@ -171,7 +209,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
     const watch = new ResizeObserver(size);
     if (stage.current?.parentElement) watch.observe(stage.current.parentElement);
     size();
-    return () => { alive = false; wake(); hurry.current(); session.onChange = () => {}; watch.disconnect(); };
+    return () => { alive = false; wake(); hurry.current(); fx.stop(); session.onChange = () => {}; watch.disconnect(); };
   }, [session]);
 
   const act = (a: Action) => {
@@ -185,6 +223,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   useEffect(() => { root.current?.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.focus(); }, [panel, learning]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
       if (['Enter', 'Space', 'KeyE'].includes(e.code) && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault(); hurry.current();
         // Un clic sur le texte a pu retirer la selection : la touche la rend au premier choix.
@@ -227,11 +266,12 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
       <div class="stage" data-roomy={roomy} ref={stage} style={{ width: `${256 * scale}px`, height: `${144 * scale}px` }}>
         <i class="floor foe" style={{ backgroundImage: image(`sol-${floor}`) }} /><i class="floor me" style={{ backgroundImage: image(`sol-${floor}`) }} />
         {sprite('foe')}{sprite('me')}
-        <div class="burst" ref={burst} /><div class="ball" ref={ball} hidden />
+        <canvas class="fx" ref={layer} width={Math.round(256 * scale * (devicePixelRatio || 1))} height={Math.round(144 * scale * (devicePixelRatio || 1))} /><div class="ball" ref={ball} hidden />
         {(['foe', 'me'] as const).map(who => shown[who] && <Plate key={who} who={who} s={shown[who]!} caught={session.kind === 'wild' && who === 'foe' && game.save.dex[shown.foe!.look.species] === 2} />)}
         {session.kind !== 'wild' && shown.foe && <Squad pack={pack} name={session.foeName ?? ''} count={session.foes.length} seen={seen} now={shown.foe.look.uid} />}
       </div>
     </div>
+    {caught && <div class="catch" role="dialog" aria-label="Pokémon attrapé"><Caught pack={pack} mon={caught.mon} onDone={caught.done} /></div>}
     <div class="console">
       <p class="say" role="status">{error || text}</p>
       {learning ? <div class="actions"><Learn mon={learning.mon} move={learning.move} onChoose={learning.done} /></div>

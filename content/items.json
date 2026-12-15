@@ -140,5 +140,6 @@
   "lopunnite": {"num":768,"price":10000,"held":true,"mega":"lopunnymega","name":"Lockpinite","desc":"Une Méga-Gemme. Tenue par Lockpin, elle réagit au Méga-Bracelet pendant un combat."},
   "salamencite": {"num":769,"price":10000,"held":true,"mega":"salamencemega","name":"Drattakite","desc":"Une Méga-Gemme. Tenue par Drattak, elle réagit au Méga-Bracelet pendant un combat."},
   "beedrillite": {"num":770,"price":10000,"held":true,"mega":"beedrillmega","name":"Dardargnite","desc":"Une Méga-Gemme. Tenue par Dardargnan, elle réagit au Méga-Bracelet pendant un combat."},
-  "megaring": {"num":696,"price":0,"key":true,"name":"Méga-Bracelet","desc":"Un bracelet serti d’un éclat du Cratère. Il fait réagir les Méga-Gemmes : une Méga-Évolution par combat."}
+  "megaring": {"num":696,"price":0,"key":true,"name":"Méga-Bracelet","desc":"Un bracelet serti d’un éclat du Cratère. Il fait réagir les Méga-Gemmes : une Méga-Évolution par combat."},
+  "linkcable": {"num":990,"price":0,"key":true,"link":true,"icon":441,"name":"Câble Link","desc":"Un câble bricolé par Zélie, l’inventeuse de Valence. Il fait croire à un Pokémon qu’il vient d’être échangé : ceux qui évoluent par échange évoluent, avec l’objet qu’ils tiennent s’il en faut un. Il sert autant de fois qu’on veut."}
 }

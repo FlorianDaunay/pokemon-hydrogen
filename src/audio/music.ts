@@ -1,7 +1,7 @@
 /** Musique du jeu : lit les morceaux du pack et les confie au fil audio. Sans son disponible, le jeu continue en silence. */
 import table from '../../content/music.json';
 import type { Pack } from '../world/assets.ts';
-import { eventTrack, placeTrack, variant, type Jingle, type Moment } from './soundtrack.ts';
+import { eventTrack, placeTrack, variant, type Effect, type Jingle, type Moment } from './soundtrack.ts';
 import { decodeWave, type Region, type Song } from './synth.ts';
 import type { AudioOrder } from './worklet.ts';
 import workletUrl from './worklet.ts?worker&url';
@@ -18,6 +18,8 @@ export class Music {
   /** Sortie finale, apres le volume. */
   out: GainNode | null = null;
   private deck: AudioWorkletNode | null = null;
+  /** Baisse la musique pendant un cri. */
+  private duck: GainNode | null = null;
   private level: number;
   private place = '';
   private sent = '';
@@ -43,7 +45,8 @@ export class Music {
     this.out = new GainNode(ctx, { gain: this.level ** 2 });
     this.out.connect(ctx.destination);
     this.deck = new AudioWorkletNode(ctx, 'hydrogen', { numberOfInputs: 0, outputChannelCount: [2] });
-    this.deck.connect(this.out);
+    this.duck = new GainNode(ctx, { gain: 1 });
+    this.deck.connect(this.duck).connect(this.out);
     this.send();
   }
 
@@ -83,6 +86,34 @@ export class Music {
   }
 
   jingle(name: Jingle): void { if (this.deck) this.post('jingle', table.jingles[name], 0); }
+
+  /** Bruitage par-dessus la musique. Un pack sans bruitages reste muet. */
+  effect(name: Effect): void { if (this.deck && this.pack?.has(`son/${table.effects[name]}.json`)) this.post('effect', table.effects[name], 0); }
+
+  /** Bruitage d'une attaque : le sien dans Platine, sinon celui de son type. */
+  move(num: number, type: string): void {
+    if (!this.deck || !this.pack) return;
+    if (!this.moveSounds) this.moveSounds = new Set(this.pack.has('data/move-sounds.json') ? JSON.parse(new TextDecoder().decode(this.pack.bytes('data/move-sounds.json'))) as number[] : []);
+    const id = this.moveSounds.has(num) ? `pl.SE_DP_W${String(num).padStart(3, '0')}` : table.typeSounds[type as keyof typeof table.typeSounds];
+    if (id && this.pack.has(`son/${id}.json`)) this.post('effect', id, 0);
+  }
+  private moveSounds: Set<number> | null = null;
+
+  /** Cri d'un Pokemon : `rate` plus bas pour un Pokemon K.O., comme dans les jeux. La musique baisse le temps du cri. */
+  cry(num: number, rate = 1): void {
+    const pack = this.pack, ctx = this.ctx;
+    if (!pack || !ctx || !this.out || !pack.has(`son/cri/${num}`)) return;
+    if (!this.cryGains) this.cryGains = pack.has('son/cris.json') ? JSON.parse(new TextDecoder().decode(pack.bytes('son/cris.json'))) as number[] : [];
+    const w = decodeWave(pack.bytes(`son/cri/${num}`)), buffer = ctx.createBuffer(1, w.data.length, w.rate), ch = buffer.getChannelData(0);
+    for (let i = 0; i < w.data.length; i++) ch[i] = w.data[i] / 32768;
+    const src = new AudioBufferSourceNode(ctx, { buffer, playbackRate: rate }), gain = new GainNode(ctx, { gain: Math.min(4, this.cryGains[num] ?? 1) });
+    src.connect(gain).connect(this.out);
+    const ends = ctx.currentTime + buffer.duration / rate;
+    this.duck?.gain.setTargetAtTime(0.35, ctx.currentTime, 0.03);
+    this.duck?.gain.setTargetAtTime(1, ends, 0.15);
+    src.start();
+  }
+  private cryGains: number[] | null = null;
 
   private post(slot: AudioOrder['slot'], id: string, fade: number): void {
     const found = this.read(id), waves = Object.values(found?.song.waves ?? {});

@@ -1,6 +1,7 @@
 /** Musique dans Edge : du son sort vraiment, et le morceau suit le lieu, les combats et les victoires. Meme usage que two-players.ts. */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2];
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
@@ -30,6 +31,7 @@ assert.equal(await heard(), -1, 'aucun son avant le premier clic');
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await until('pl.TITLE00');
 await page.getByLabel('Ton nom').fill('Solo');
+await quiz(page);
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 await until(/^pl\.TOWN01_[DN]$/);

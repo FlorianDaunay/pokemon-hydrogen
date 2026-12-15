@@ -33,6 +33,8 @@ export interface Npc {
   trainer?: string;
   /** Defie le joueur qui passe devant lui. `turns` : il regarde tour a tour dans ces directions. */
   sight?: { range: number; turns?: Dir[] };
+  /** Pokemon : son cri quand on lui parle. */
+  cry?: string;
 }
 /** Pont suspendu au-dessus du terrain, dans le sens de sa longueur : on passe dessus ou dessous. `level` : niveau des deux bords qu'il relie. */
 export interface Deck { x: number; y: number; w: number; h: number; level: number }

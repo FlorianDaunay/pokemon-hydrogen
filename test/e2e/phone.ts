@@ -1,6 +1,7 @@
 /** Telephone et fenetres etroites dans Edge : rien ne deborde, et l'on joue au doigt. `node test/e2e/phone.ts <dossier>` */
 import assert from 'node:assert/strict';
 import { chromium, type Page } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2], b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--mute-audio'] });
 const state = (p: Page) => p.evaluate('(() => { const { x, y, dir } = window.game.save.pos; return { x, y, dir }; })()') as Promise<{ x: number; y: number; dir: string }>;
@@ -26,6 +27,7 @@ for (const [width, height, touch] of [[390, 844, true], [360, 640, true], [844, 
   await page.getByRole('button', { name: 'Nouvelle partie' }).click();
   await check('creer');
   await page.getByLabel('Ton nom').fill('Solo');
+  await quiz(page);
   await page.getByRole('button', { name: /Commencer/ }).click();
   await page.locator('nav').waitFor({ timeout: 60_000 });
   await page.evaluate(`(async () => {

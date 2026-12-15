@@ -1,5 +1,6 @@
 /** Site construit (`npx vite build && npx vite preview --port 5198`) : import du pack, partie, export puis import de la sauvegarde. */
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const tmp = process.argv[2];
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -21,6 +22,7 @@ await page.getByText("n'est pas un pack").waitFor();
 await files.setInputFiles('packs/hydrogen.pack');
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Pote');
+await quiz(page);
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 await page.waitForFunction(() => { const a = (window as any).ear; if (!a) return false; const b = new Float32Array(2048); a.getFloatTimeDomainData(b); return b.some(v => Math.abs(v) > 0.005); }, undefined, { timeout: 20_000 });

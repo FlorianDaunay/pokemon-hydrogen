@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2], BASE = process.env.BASE ?? 'http://localhost:5173';
 const files = ['trainers.json', 'encounters.json', 'maps/atomia.json'].map(f => `content/${f}`), before = files.map(f => fs.readFileSync(f, 'utf8'));
@@ -134,6 +135,7 @@ try {
   await game.goto(`${BASE}/#salon=editeur-${Math.random().toString(36).slice(2)}`);
   await game.getByRole('button', { name: 'Nouvelle partie' }).click();
   await game.getByLabel('Ton nom').fill('Test');
+  await quiz(game);
   await game.getByRole('button', { name: /Commencer/ }).click();
   await game.locator('nav').waitFor();
   await game.goto(`${BASE}/?ici=atomia,309,256`);

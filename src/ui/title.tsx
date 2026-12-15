@@ -1,8 +1,9 @@
 /** Ecran titre : trois parties, creation du personnage, copies de secours. */
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { openMap } from '../game/places.ts';
+import { speciesNum } from '../game/mons.ts';
 import { newGame, SPAWNS } from '../game/start.ts';
-import { proposals, QUESTIONS } from '../game/starters.ts';
+import { INTRO, proposals, QUESTIONS } from '../game/starters.ts';
 import type { Save } from '../game/types.ts';
 import { parseSave } from '../save/schema.ts';
 import { SLOTS, type Backup, type LoadResult, type Store } from '../save/store.ts';
@@ -133,15 +134,17 @@ const random = () => `#${Array.from({ length: 3 }, () => Math.floor(40 + Math.ra
 
 function Create({ pack, onDone, onCancel, onSpawn }: { pack: Pack; onDone: (s: Save) => void; onCancel: () => void; onSpawn: (i: number) => void }) {
   const [name, setName] = useState(''), [look, setLook] = useState('pt-m'), [palettes, setPalettes] = useState<Record<string, Record<string, string>>>({});
-  const [answers, setAnswers] = useState(() => QUESTIONS.map(q => Object.keys(q.answers)[0])), [page, setPage] = useState(0), [picked, setStarter] = useState(''), [spawn, setSpawn] = useState(0);
-  const pages = useMemo(() => proposals(answers), [answers]), shown = pages[page % pages.length], starter = shown.includes(picked) ? picked : shown[0];
+  const [answers, setAnswers] = useState<number[]>([]), [page, setPage] = useState(0), [picked, setStarter] = useState(''), [spawn, setSpawn] = useState(0), [nickname, setNickname] = useState('');
+  // Les propositions restent cachees tant que le questionnaire n'est pas fini.
+  const done = answers.length === QUESTIONS.length, pages = useMemo(() => done ? proposals(answers) : [[]], [answers]), shown = pages[page % pages.length], starter = shown.includes(picked) ? picked : shown[0];
+  const answer = (k: number) => { setAnswers(a => [...a, k]); setPage(0); setStarter(''); };
   const model = PROTAGONISTS[look], colors = palettes[look] ?? {};
   const paint = (c: Record<string, string>) => setPalettes(all => ({ ...all, [look]: c }));
   useEffect(() => onSpawn(spawn), [spawn]);
   const submit = (e: Event) => {
     e.preventDefault();
     const n = name.trim();
-    if (n) onDone(newGame({ name: n, look, colors, starter, spawn }));
+    if (n && starter) onDone(newGame({ name: n, look, colors, starter, spawn, nickname }));
   };
   return <form class="create" onSubmit={submit}>
     <label>Ton nom<input value={name} onInput={e => setName(e.currentTarget.value)} maxLength={12} required autofocus /></label>
@@ -153,15 +156,22 @@ function Create({ pack, onDone, onCancel, onSpawn }: { pack: Pack; onDone: (s: S
         <div class="dyes">{Object.entries(model.colors).map(([zone, [label, own]]) => <label key={`${look}-${zone}`}><input type="color" value={colors[zone] ?? own} onInput={e => paint({ ...colors, [zone]: e.currentTarget.value })} />{label}</label>)}</div>
         <div class="row"><button type="button" onClick={() => paint(Object.fromEntries(Object.keys(model.colors).filter(z => z !== 'peau').map(z => [z, random()])))}><Icon name="spark" size={18} />Couleurs au hasard</button>
           <button type="button" disabled={!Object.keys(colors).length} onClick={() => paint({})}>Couleurs d'origine</button></div></div></fieldset>
-    <fieldset class="quiz"><legend>Premier Pokémon</legend>
-      {QUESTIONS.map((q, i) => <label key={q.id}>{q.text}<select value={answers[i]} onChange={e => { const v = e.currentTarget.value; setAnswers(a => a.map((x, j) => j === i ? v : x)); setPage(0); setStarter(''); }}>{Object.entries(q.answers).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>)}
+    <fieldset class="quiz"><legend>Premier Pokémon</legend>{done ? <>
       <p>D'après tes réponses, ceux-là devraient bien s'entendre avec toi :</p>
       <div class="trio">{shown.map(s => <label class="pick" key={s}>
-        <input type="radio" name="starter" checked={starter === s} onChange={() => setStarter(s)} />
+        <input type="radio" name="starter" checked={starter === s} onChange={() => { setStarter(s); music.cry(speciesNum(s)); }} />
         <span class="alive"><MonImage pack={pack} mon={{ species: s, shiny: false, gender: 'M' }} size={96} /></span><b>{speciesName(s)}</b><Types species={s} small /></label>)}</div>
-      <button type="button" class="quiet" onClick={() => { setPage(page + 1); setStarter(''); }}><Icon name="swap" size={18} />En voir d'autres</button></fieldset>
+      <label>Son surnom<input value={nickname} onInput={e => setNickname(e.currentTarget.value)} maxLength={12} placeholder={speciesName(starter)} aria-label="Surnom de ton premier Pokémon" /></label>
+      <div class="row"><button type="button" class="quiet" onClick={() => { setPage(page + 1); setStarter(''); }}><Icon name="swap" size={18} />En voir d'autres</button>
+        <button type="button" class="quiet" onClick={() => { setAnswers([]); setStarter(''); }}><Icon name="history" size={18} />Refaire le questionnaire</button></div>
+    </> : <>
+      {!answers.length && <p>{INTRO}</p>}
+      <p class="question"><small>{answers.length + 1} / {QUESTIONS.length}</small> {QUESTIONS[answers.length].text}</p>
+      <div class="answers">{QUESTIONS[answers.length].answers.map((a, k) => <button type="button" key={k} onClick={() => answer(k)}>{a.text}</button>)}</div>
+      {answers.length > 0 && <button type="button" class="quiet" onClick={() => setAnswers(a => a.slice(0, -1))}><Icon name="back" size={18} />Question précédente</button>}
+    </>}</fieldset>
     <fieldset><legend>Point de départ</legend>{SPAWNS.map((s, i) => <label class="pick text" key={s.id}>
       <input type="radio" name="spawn" checked={spawn === i} onChange={() => setSpawn(i)} /><b><Icon name="pin" size={18} />{s.name}</b>{s.description}</label>)}</fieldset>
-    <div class="row"><button class="primary" type="submit">Commencer l'aventure</button><button type="button" class="quiet" onClick={onCancel}>Retour</button></div>
+    <div class="row"><button class="primary" type="submit" disabled={!done} title={done ? undefined : 'Réponds d’abord aux questions'}>Commencer l'aventure</button><button type="button" class="quiet" onClick={onCancel}>Retour</button></div>
   </form>;
 }

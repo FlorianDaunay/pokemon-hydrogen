@@ -1,5 +1,6 @@
 /** Visite de la region dans Edge : capture la carte et chaque lieu. `node test/e2e/tour.ts <dossier> [lieu...]` */
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const [, , shots, ...only] = process.argv;
 const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -9,6 +10,7 @@ page.on('console', m => { if (m.type() === 'error' && !m.text().includes('404'))
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=visite-${Math.random().toString(36).slice(2)}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Visite');
+await quiz(page);
 const t0 = Date.now();
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });

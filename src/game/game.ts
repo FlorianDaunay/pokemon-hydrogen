@@ -86,6 +86,8 @@ export class Game {
   private won = false;
   /** Petit air joue par-dessus la musique. */
   jingle: (name: Jingle) => void = () => undefined;
+  /** Cri d'une espece, branche sur la musique par l'interface. */
+  cry: (species: string) => void = () => undefined;
   /** Joueur a qui l'on parle. */
   meeting: string | null = null;
   notice = '';
@@ -756,6 +758,7 @@ export class Game {
         if (extra) { this.save.party.push(extra); this.save.dex[extra.species] = 2; }
         this.prompts.unshift(...learn.map(move => ({ t: 'learn' as const, uid: m.uid, move })));
         this.jingle('evolved');
+        this.cry(p.to);
         this.say(`${named} a évolué en ${speciesName(p.to)} !`);
       }
     }
@@ -1111,6 +1114,7 @@ export class Game {
 
   private async talk(def: Npc, actor: Actor, script = def.script): Promise<void> {
     actor.dir = OPPOSITE[this.me.dir];
+    if (def.cry) this.cry(def.cry);
     if (def.trainer && !this.save.flags[`battu.${def.trainer}`]) this.facing = TRAINERS.get(def.trainer) ?? null;
     try { await this.perform(script ?? scriptFor(TRAINERS.get(def.trainer!)!)); }
     finally { actor.dir = def.dir; }

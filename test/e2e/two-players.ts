@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { chromium, type Page } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2];
 const url = `${process.env.BASE ?? 'http://localhost:5173'}/#salon=essai-${Math.random().toString(36).slice(2)}`;
@@ -17,8 +18,7 @@ async function join(name: string, starter: string, spawn: string): Promise<Page>
   await page.goto(url);
   await page.getByRole('button', { name: 'Nouvelle partie' }).click();
   await page.getByLabel('Ton nom').fill(name);
-  if (starter === 'Carapuce') await page.getByLabel('Où te sens-tu le mieux ?').selectOption('eau');
-  await page.getByText(starter).click();
+  await quiz(page, starter);
   await page.getByText(spawn).click();
   if (name === 'Alpha') await page.screenshot({ path: `${shots}/1-creation.png` });
   await page.getByRole('button', { name: /Commencer/ }).click();

@@ -1,3 +1,4 @@
+import { speciesNum } from '../game/mons.ts';
 import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../game/champions.ts';
 import { Game, QUESTS, TRAINERS } from '../game/game.ts';
@@ -70,6 +71,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     const off = g.subscribe(() => { refresh(); music.follow(g.moment()); });
     g.onOpen = () => { setBoxes(true); setPanel('party'); };
     g.jingle = name => music.jingle(name);
+    g.cry = species => music.cry(speciesNum(species));
     g.start().then(() => { setGame(g); music.follow(g.moment()); }, e => setError(String(e.message)));
     if (import.meta.env.DEV) (window as unknown as { game: Game }).game = g;
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };

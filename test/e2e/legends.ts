@@ -1,6 +1,7 @@
 /** Legendaires, Ligue, coupes, Grand magasin et Metropole TV dans Edge. `node test/e2e/legends.ts <dossier>` */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
+import { quiz } from './quiz.ts';
 
 const shots = process.argv[2], b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--mute-audio'] });
 const page = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
@@ -28,6 +29,7 @@ async function play(end: string, name = ''): Promise<void> {
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173'}/#salon=legendes-${Date.now()}`);
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Solo');
+await quiz(page);
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
 await page.evaluate(`(async () => {

@@ -16,7 +16,9 @@ export type Ev =
   /** Pokemon gueri hors du terrain ; sans `uid`, toute l'equipe. */
   | { t: 'cured'; who: Who; uid?: string }
   | { t: 'attack'; who: Who; move: string }
-  | { t: 'hit'; who: Who; type: string }
+  /** `eff` : 1 super efficace, -1 pas tres efficace. */
+  | { t: 'hit'; who: Who; type: string; eff?: 1 | -1 }
+  | { t: 'boost'; who: Who; up: boolean }
   | { t: 'faint'; who: Who }
   | { t: 'ball'; ball: string; shakes: number; caught: boolean }
   | { t: 'exp'; uid: string; from: number; to: number }
@@ -107,6 +109,8 @@ export class Narrator {
   private foeWord: string;
   private trainer: string | null;
   private last = '';
+  /** Efficacite annoncee juste avant les degats. */
+  private eff: 0 | 1 | -1 = 0;
   private weather = '';
   /** Textes a dire apres la baisse des PV. */
   private late: string[] = [];
@@ -185,13 +189,14 @@ export class Narrator {
       case '-miss': say(a[1] ? "{s} évite l'attaque !" : '{p} rate son attaque !', { s: this.name(a[1]) }); break;
       case '-immune': say(from.kind === 'ability' ? "Ça n'affecte pas {p} grâce à {e} !" : "Ça n'affecte pas {p}..."); break;
       case '-crit': this.late.push('Coup critique !'); break;
-      case '-supereffective': this.late.push("C'est super efficace !"); break;
-      case '-resisted': this.late.push("Ce n'est pas très efficace..."); break;
+      case '-supereffective': this.late.push("C'est super efficace !"); this.eff = 1; break;
+      case '-resisted': this.late.push("Ce n'est pas très efficace..."); this.eff = -1; break;
       case '-ohko': this.late.push('K.O. en un coup !'); break;
       case '-damage':
         if (!active(p)) break;
         if (tags.from) say(DAMAGE[from.id] ?? '{p} est blessé par {e} !');
-        else out.push({ t: 'hit', who: this.who(p), type: this.last ? dex.moves.get(this.last).type : 'Normal' });
+        else out.push({ t: 'hit', who: this.who(p), type: this.last ? dex.moves.get(this.last).type : 'Normal', ...this.eff && { eff: this.eff } });
+        this.eff = 0;
         out.push({ t: 'hp', ...hp(p, a[1]) });
         if (!tags.from) flush();
         break;
@@ -214,6 +219,7 @@ export class Narrator {
       case '-cureteam': out.push(status(''), { t: 'cured', who: this.who(p) }); say('Un son apaisant retentit !'); break;
       case '-boost': case '-unboost': {
         const n = Number(a[2]), plus = kind === '-boost';
+        if (n > 0 && active(p)) out.push({ t: 'boost', who: this.who(p), up: plus });
         say(n === 0 ? `{x} de {p} ne peut plus ${plus ? 'augmenter' : 'baisser'} !` : `{x} de {p} ${plus ? 'augmente' : 'baisse'}${n === 1 ? '' : n === 2 ? ' beaucoup' : ' énormément'} !`, { x: STAT[a[1]] });
         break;
       }

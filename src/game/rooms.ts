@@ -51,7 +51,7 @@ export const floorId = (id: string, level: number): string => level ? `${id}/${l
 const label = (n: number) => n === 0 ? 'Rez-de-chaussée' : n < 0 ? n === -1 ? 'Sous-sol' : `Sous-sol ${-n}` : n === 1 ? '1er étage' : `${n}e étage`;
 
 function person(map: string, key: string, r: Resident, x: number, y: number): Npc {
-  const { say = [], gift, after, duel, ask, no, find, count, pokemon, foe, door, ...rest } = r, base = { id: `${map}.${key}`, char: pokemon ? followerSheet({ species: pokemon, gender: 'M', shiny: false }) : 'pl14', dir: 'down' as Dir, ...rest, x, y };
+  const { say = [], gift, after, duel, ask, no, find, count, pokemon, foe, door, ...rest } = r, base = { id: `${map}.${key}`, char: pokemon ? followerSheet({ species: pokemon, gender: 'M', shiny: false }) : 'pl14', dir: 'down' as Dir, ...pokemon ? { cry: pokemon } : {}, ...rest, x, y };
   if (find) {
     const flag = `objet.${map}.${find}`;
     return { ...base, char: 'pl85', when: { not: { flag } }, script: [{ set: flag }, { find, ...count ? { count } : {} }] };

@@ -277,20 +277,41 @@ function arenas(): void {
 function music(): void {
   const sources: Record<string, Sdat> = { pl: new Sdat(pt.read('data/sound/pl_sound_data.sdat')), ss: new Sdat(ss.read('data/sound/gs_sound_data.sdat')) };
   const table = JSON.parse(fs.readFileSync(path.join(root, 'content/music.json'), 'utf8')), waves = new Map<string, Buffer>();
-  const songs = allTracks(table).map(id => { const [game, name] = id.split('.'); return [id, sources[game].song(`SEQ_${name}`, waves)] as const; });
-  const bytes = [...waves.values()], decoded = bytes.map(decodeWave);
+  // Bruitages des attaques : ceux de Platine portent le numero de l'attaque.
+  const moveSounds = sources.pl.list(0).filter(n => /^SEQ_SE_DP_W\d{3}$/.test(n)).map(n => `pl.${n.slice(4)}`);
+  const songs = [...new Set([...allTracks(table), ...moveSounds])].flatMap(id => {
+    const [game, name] = id.split('.');
+    try { return [[id, sources[game].song(`SEQ_${name}`, waves)] as const]; } catch (e) { if (!id.includes('.SE_')) throw e; console.warn(`Bruitage ignore : ${id} (${(e as Error).message})`); return []; }
+  });
+  const bytes = [...waves.values()], decoded = bytes.map(decodeWave), kept: number[] = [];
   for (const [id, s] of songs) {
-    // Les deux jeux n'ont pas le meme volume : on rapproche les morceaux d'un niveau commun.
-    const p = new Player({ ...s, seq: Buffer.from(s.seq, 'base64'), waves: decoded }, 16000), l = new Float32Array(16000 * 40), r = new Float32Array(l.length);
+    // Les deux jeux n'ont pas le meme volume : on rapproche les morceaux d'un niveau commun. Un bruitage est court.
+    const effect = id.includes('.SE_'), p = new Player({ ...s, seq: Buffer.from(s.seq, 'base64'), waves: decoded }, 16000), l = new Float32Array(16000 * (effect ? 4 : 40)), r = new Float32Array(l.length);
     p.render(l, r);
     let sum = 0, n = 0;
     for (let i = 0; i < l.length; i++) { const e = l[i] ** 2 + r[i] ** 2; if (e > 1e-6) { sum += e / 2; n++; } }
-    if (!n || sum / n < 0.0004) throw new Error(`Musique presque muette : ${id}`);
-    files.set(`son/${id}.json`, Buffer.from(JSON.stringify({ ...s, gain: Math.round(0.1 / Math.sqrt(sum / n) * 100) / 100 })));
+    if (!n || sum / n < 0.0004) { if (effect) { console.warn(`Bruitage muet : ${id}`); continue; } throw new Error(`Musique presque muette : ${id}`); }
+    files.set(`son/${id}.json`, Buffer.from(JSON.stringify({ ...s, gain: Math.round((effect ? 0.16 : 0.1) / Math.sqrt(sum / n) * 100) / 100 })));
+    if (/W\d{3}$/.test(id) && moveSounds.includes(id)) kept.push(Number(id.slice(-3)));
   }
+  files.set('data/move-sounds.json', Buffer.from(JSON.stringify(kept)));
   bytes.forEach((b, i) => files.set(`son/onde/${i}`, b));
   // Tous les morceaux que l'editeur peut proposer.
   files.set('data/songs.json', Buffer.from(JSON.stringify(Object.entries(sources).flatMap(([g, s]) => s.songs.map(n => `${g}.${n}`)))));
+}
+
+/** Cris des 649 Pokemon, tires de Blanche : une archive d'ondes par espece, dans l'ordre du Pokedex national. */
+function cries(): void {
+  const s = new Sdat(wh.read('wb_sound_data.sdat')), first = s.list(3).indexOf('WAVE_ARC_PV001'), gains: number[] = [0];
+  for (let id = 1; id <= 649; id++) {
+    const b = s.firstWave(first + id - 1), w = decodeWave(b);
+    if (w.data.length < 500) throw new Error(`Cri trop court : ${id}`);
+    let sum = 0;
+    for (const v of w.data) sum += (v / 32768) ** 2;
+    gains.push(Math.round(0.2 / Math.sqrt(sum / w.data.length) * 100) / 100);
+    files.set(`son/cri/${id}`, b);
+  }
+  files.set('son/cris.json', Buffer.from(JSON.stringify(gains)));
 }
 
 function names(): void {
@@ -299,7 +320,7 @@ function names(): void {
   files.set('data/names-fr.json', fs.readFileSync(f));
 }
 
-for (const step of [names, terrain, rooms, buildings, characters, battlers, icons, arenas, music]) {
+for (const step of [names, terrain, rooms, buildings, characters, battlers, icons, arenas, music, cries]) {
   const before = files.size;
   step();
   console.log(`${step.name} : ${files.size - before} fichiers`);

@@ -3,12 +3,14 @@ import { useEffect, useState } from 'preact/hooks';
 import { take } from '../game/bag.ts';
 import type { Game } from '../game/game.ts';
 import { expRatio } from '../game/growth.ts';
-import { basePp, dex, maxHp, statsOf } from '../game/mons.ts';
+import { basePp, dex, maxHp, speciesNum, statsOf } from '../game/mons.ts';
 import type { Mon, MoveSlot, Stats } from '../game/types.ts';
 import { isLocked } from '../net/trade.ts';
 import type { Pack } from '../world/assets.ts';
 import { Icon, ItemIcon, Kind, MonIcon, Sex, Status, TYPE_COLORS, TypeGlyph, Types } from './icons.tsx';
 import { HpBar, MonImage } from './mon.tsx';
+import { Nickname } from './caught.tsx';
+import { music } from './kit.tsx';
 import { abilityDescription, abilityName, itemDescription, itemName, monName, moveDescription, moveName, natureName } from './names.ts';
 
 /** Ligne d'un Pokemon : icone, nom, niveau, jauge. Sert a l'equipe, au sac et au combat. */
@@ -32,12 +34,14 @@ const STATS: [keyof Stats, string][] = [['hp', 'PV'], ['atk', 'Attaque'], ['def'
 
 function Sheet({ game, pack, m, inBox, onGone }: { game: Game; pack: Pack; m: Mon; inBox: boolean; onGone: () => void }) {
   const { save } = game, locked = isLocked(save, m.uid), all = statsOf(m), top = Math.max(...Object.values(all)), nature = dex.natures.get(m.nature), i = save.party.indexOf(m);
-  const [move, setMove] = useState<string | null>(null);
+  const [move, setMove] = useState<string | null>(null), [naming, setNaming] = useState(false);
   const alive = save.party.filter(x => x.hp > 0).length, act = (f: () => void) => { f(); game.refreshFollower(); game.progressed(); onGone(); };
   const known = m.moves.some(x => x.id === move) ? move : null;
   return <div class="sheetmon">
-    <header><MonImage pack={pack} mon={m} size={112} />
-      <div class="grow"><h3>{monName(m)} <Sex of={m.gender} />{m.shiny && <span class="shiny" title="Chromatique">★</span>}</h3>
+    <header><button class="portrait" title="Écouter son cri" onClick={() => music.cry(speciesNum(m.species))}><MonImage pack={pack} mon={m} size={112} /></button>
+      <div class="grow"><h3>{monName(m)} <Sex of={m.gender} />{m.shiny && <span class="shiny" title="Chromatique">★</span>}
+        {m.ot.id === save.playerId && !naming && <button class="quiet rename" aria-label={`Changer le surnom de ${monName(m)}`} title="Surnom" onClick={() => setNaming(true)}><Icon name="pen" size={16} /></button>}</h3>
+        {naming && <Nickname mon={m} cancel="Annuler" onDone={() => { setNaming(false); game.progressed(); }} />}
         <p class="tags"><span class="lv">N. {m.level}</span><Types species={m.species} /><Status id={m.status} /></p>
         <HpBar hp={m.hp} max={all.hp} /><small class="num">{m.hp} / {all.hp} PV</small>
         <div class="xp" title="Expérience"><i style={{ width: `${expRatio(m) * 100}%` }} /></div><small>{m.level < 100 ? `${Math.round(expRatio(m) * 100)} % vers le niveau ${m.level + 1}` : 'Niveau maximum'}</small></div></header>
