@@ -63,4 +63,5 @@ const editor: Plugin = {
   },
 };
 
-export default defineConfig({ base: './', plugins: [localPack, editor], build: { chunkSizeWarningLimit: 8000 } });
+// Le guide (/wiki/) est publie avec le jeu ; l'editeur, non.
+export default defineConfig({ base: './', plugins: [localPack, editor], build: { chunkSizeWarningLimit: 8000, rollupOptions: { input: { jeu: 'index.html', wiki: 'wiki/index.html' } } } });

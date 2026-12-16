@@ -11,8 +11,8 @@ body { font: 16px/1.45 "Trebuchet MS", "Segoe UI", sans-serif; color: var(--ink)
 h1, h2, h3, p { margin: 0 0 .6rem; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; }
-button { font: inherit; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: .4rem .8rem; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
-button:hover:not(:disabled) { border-color: var(--accent); }
+button, a.button { text-decoration: none; font: inherit; color: inherit; background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: .4rem .8rem; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
+button:hover:not(:disabled), a.button:hover { border-color: var(--accent); }
 button:disabled { opacity: .45; cursor: default; }
 button[aria-pressed=true], button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.quiet { background: none; border-color: transparent; text-decoration: underline; }
@@ -52,7 +52,7 @@ input:not([type=radio]) { font: inherit; padding: .45rem .6rem; border: 2px soli
 .title h1 { font-size: clamp(2.8rem, 11vw, 5rem); line-height: .95; letter-spacing: -.03em; margin-bottom: 1.6rem; color: #fff; text-shadow: 0 2px 0 var(--bar), 0 0 2px var(--bar), 0 5px 14px rgb(20 60 70 / .45); -webkit-text-stroke: 1px var(--bar); }
 .title h1 small { display: block; font-size: 1.4rem; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--bar); text-shadow: none; }
 .menu { display: grid; gap: .6rem; max-width: 25rem; }
-.menu button { width: 100%; text-align: left; gap: .8rem; padding: .7rem 1rem; }
+.menu button, .menu a.button { width: 100%; text-align: left; gap: .8rem; padding: .7rem 1rem; }
 .menu button small { display: block; }
 .menu .team { display: flex; margin-top: .3rem; }
 .title .volume { max-width: 25rem; background: rgb(246 248 244 / .88); border-radius: var(--r); padding: .4rem .8rem; }
@@ -214,6 +214,10 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 .medals { display: flex; gap: .15rem; } .medals span { opacity: .35; } .medals [data-ok=true] { opacity: 1; color: #ffd75a; }
 .window.save p .icon { display: inline-block; vertical-align: -2px; color: #2f8f4a; }
 .keys { margin: 0; display: grid; gap: .4rem; font-size: .92rem; } .keys div { display: grid; grid-template-columns: 10.5rem 1fr; gap: .6rem; align-items: center; } .keys dd { margin: 0; } kbd { font: bold .82rem inherit; background: #fff; border: 2px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: .1rem .4rem; }
+.controls { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: .6rem; } .controls th, .controls td { text-align: left; padding: .25rem .3rem; border-bottom: 1px solid var(--line); } .controls tbody th { font-weight: normal; } .controls td em { color: var(--danger); margin-right: .3rem; }
+.controls .bind { display: inline-flex; align-items: center; margin: 0 .1rem .2rem 0; white-space: nowrap; } .controls kbd { font-family: inherit; } .controls .bind button { padding: 0 .3rem; min-height: 0; border: 0; background: none; color: var(--soft); } .controls .add { padding: 0 .5rem; min-height: 0; } .controls .listening { padding: .1rem .5rem; min-height: 0; background: var(--gold); color: #000; }
+.padnote { position: fixed; z-index: 50; left: 50%; top: .7rem; translate: -50% 0; background: var(--bar); color: #fff; border: 2px solid rgb(255 255 255 / .85); border-radius: var(--r); padding: .4rem .9rem; pointer-events: none; }
+.pad-nav :focus { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* Pokedex */
 .dexgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: .3rem; margin: .5rem 0; } .dex .split > div:first-child { max-height: 62vh; overflow: auto; scrollbar-width: thin; }

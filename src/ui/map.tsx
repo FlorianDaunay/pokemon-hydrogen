@@ -16,6 +16,7 @@ export const GROUND: Record<string, number[]> = {
   souterrain: [196, 168, 140], egouts: [132, 176, 160], fonds: [92, 158, 196], 'fonds-roc': [22, 52, 88], 'souterrain-roc': [52, 46, 56],
   recif: [150, 214, 204], varech: [70, 140, 108], abysses: [62, 66, 132], fumeurs: [150, 84, 74], glaces: [190, 226, 244], geode: [146, 136, 214], vase: [124, 128, 90],
   glaciere: [196, 226, 246], mine: [172, 126, 84], magma: [176, 82, 58], racines: [116, 150, 88], bunker: [146, 152, 178],
+  'temple-argent': [214, 226, 238], 'temple-argent-roc': [120, 142, 172], 'temple-abysses': [36, 44, 64], 'temple-abysses-roc': [16, 20, 30],
 };
 
 /** Vue d'ensemble : un pixel par case, ombree selon le relief. */
@@ -23,7 +24,7 @@ export function drawMap(w: World): ImageData {
   const { width: W, height: H } = w.map, img = new ImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const t = w.terrain(x, y), l = w.level(x, y);
-    let c = GROUND[w.biome(x, y)], shade = 1 + (l - w.level(x + 1, y + 1)) * 0.09 + (w.level(x - 1, y - 1) ? (l - w.level(x - 1, y - 1)) * 0.07 : 0);
+    let c = GROUND[w.biome(x, y)] ?? [128, 128, 136], shade = 1 + (l - w.level(x + 1, y + 1)) * 0.09 + (w.level(x - 1, y - 1) ? (l - w.level(x - 1, y - 1)) * 0.07 : 0);
     if (t === 'water') { c = [72, 158, 214]; shade = 1; }
     else if (t === 'lava') { c = [240, 92, 30]; shade = 1; }
     else if (t === 'path' || t === 'bridge' || w.deck(x, y) || w.stairs(x, y)) c = [255, 240, 190];
@@ -41,7 +42,7 @@ function drawUnder(surface: ImageData, w: World): ImageData {
   const { width: W, height: H } = surface, img = new ImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = (y * W + x) * 4, u = x >> 1, v = y >> 1, t = w.terrain(u, v), sea = surface.data[i + 2] > 200 && surface.data[i] < 80;
-    const c = w.map.cover[v]?.[u] !== '#' && t ? (t === 'water' ? [72, 158, 214] : GROUND[w.biome(u, v)]) : sea ? [24, 34, 48] : [46, 44, 54].map((n, k) => n + surface.data[i + k] * 0.08);
+    const c = w.map.cover[v]?.[u] !== '#' && t ? (t === 'water' ? [72, 158, 214] : GROUND[w.biome(u, v)] ?? [128, 128, 136]) : sea ? [24, 34, 48] : [46, 44, 54].map((n, k) => n + surface.data[i + k] * 0.08);
     img.data.set([...c, 255], i);
   }
   return img;

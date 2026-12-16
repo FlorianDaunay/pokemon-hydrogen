@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import characters from '../content/characters.json';
+import questsJson from '../content/quests.json';
+import trainersJson from '../content/trainers.json';
+import { finish, freshSave, legendState, lit, problems, RANKS, setBeacon, setLegend, setQuest, setRank, WINS, ZONES } from '../src/editor/savedoc.ts';
+import type { Quest, Save, Trainer } from '../src/game/types.ts';
+import { parseSave } from '../src/save/schema.ts';
 import { MapDoc } from '../src/editor/mapdoc.ts';
 import { KINDS, MAPS } from '../src/game/places.ts';
 import { faults, PLAIN, shuffle, type Character } from '../src/world/look.ts';
@@ -72,5 +77,48 @@ describe('personnages dessinés', () => {
       expect(faults(l)).toEqual([]);
       expect([l.hair, l.top1]).toEqual(['crete', '#123456']);
     }
+  });
+});
+
+describe('éditeur de partie', () => {
+  const quests = questsJson as Quest[], trainers = trainersJson as Trainer[], ok = (s: Save) => expect(() => parseSave(JSON.parse(JSON.stringify(finish(s))))).not.toThrow();
+  it('une partie neuve est celle du jeu, quêtes de départ lancées', () => {
+    const s = freshSave();
+    for (const q of quests.filter(x => x.auto)) expect(s.quests[q.id], q.id).toBe(0);
+    expect(s.party).toHaveLength(1);
+    ok(s);
+  });
+  it('une quête finie donne ses objets et ouvre ce qu’elle ouvre, et tout repart si l’on recule', () => {
+    const s = freshSave();
+    setQuest(s, quests, trainers, 'chant', 2);
+    expect(s.flags['chant.fin']).toBe(1);
+    expect(s.bag.argentaile).toBe(1);
+    setQuest(s, quests, trainers, 'chant', 1);
+    expect(s.flags['chant.fin']).toBeUndefined();
+    expect(s.bag.argentaile).toBeUndefined();
+    // Les geants s'eveillent des la premiere etape, la ou on les rencontre.
+    setQuest(s, quests, trainers, 'geants', 1);
+    expect([s.flags['geants.glace'], s.flags['geants.roche'], s.flags['geants.acier']]).toEqual([1, 1, 1]);
+    for (const q of quests) setQuest(s, quests, trainers, q.id, q.steps.length);
+    ok(s);
+  });
+  it('veilleuses, légendaires et Team Atomic', () => {
+    const s = freshSave();
+    for (const z of ZONES) setBeacon(s, z.id, true);
+    expect(ZONES.every(z => lit(s, z.id))).toBe(true);
+    expect(finish(s).flags.carte).toBe(1);
+    setLegend(s, 'lugia', 'pris');
+    expect([...s.party, ...s.box].filter(m => m.species === 'lugia')).toHaveLength(1);
+    expect(legendState(s, 'lugia')).toBe('pris');
+    setLegend(s, 'lugia', 'pris');
+    expect([...s.party, ...s.box].filter(m => m.species === 'lugia')).toHaveLength(1);
+    setLegend(s, 'kyogre', 'ko');
+    expect(legendState(s, 'kyogre')).toBe('ko');
+    s.flags[WINS] = 1;
+    expect(legendState(s, 'kyogre')).toBe('vu');
+    setRank(s, 2);
+    expect(s.flags['atomic.points']).toBe(RANKS[2].points);
+    expect(problems(s).filter(p => p.block)).toEqual([]);
+    ok(s);
   });
 });

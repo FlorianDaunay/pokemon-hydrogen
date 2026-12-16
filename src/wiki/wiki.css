@@ -1,0 +1,30 @@
+/* Guide public : une colonne de lecture, le menu a gauche sur grand ecran. */
+html, body, #app { height: auto; min-height: 100%; }
+.wiki { display: grid; grid-template-columns: 13rem minmax(0, 52rem); grid-template-rows: auto 1fr; gap: 0 1.5rem; justify-content: center; padding: 0 1rem 3rem; }
+.wiki > header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+.wlogo { font-size: 1.5rem; font-weight: bold; color: var(--bar); text-decoration: none; } .wlogo small { font-size: .8rem; display: block; line-height: 1; letter-spacing: .1em; text-transform: uppercase; } .wlogo span { font-weight: normal; color: var(--soft); }
+.wplay { background: var(--accent); color: var(--accent-ink); padding: .45rem 1.1rem; border-radius: var(--r); text-decoration: none; font-weight: bold; }
+.wiki > nav { display: flex; flex-direction: column; gap: .2rem; position: sticky; top: .8rem; align-self: start; }
+.wiki > nav a { padding: .45rem .7rem; border-radius: var(--r); color: var(--ink); text-decoration: none; background: rgb(255 255 255 / .55); }
+.wiki > nav a[aria-current] { background: var(--bar); color: #fff; font-weight: bold; }
+.wiki > main { background: var(--paper); border-radius: 14px; padding: 1.2rem 1.6rem 1.6rem; box-shadow: 0 4px 18px rgb(0 0 0 / .15); line-height: 1.55; }
+.wiki h1 { font-size: 1.6rem; color: var(--bar); } .wiki h2 { margin-top: 1.2rem; color: var(--bar); } .wiki h2 small { font-weight: normal; color: var(--soft); font-size: .85rem; }
+.wiki ul { padding-left: 1.3rem; } .wiki li { margin: .2rem 0; }
+.wnopack { background: #fff4d6; border: 1px solid var(--gold); border-radius: var(--r); padding: .6rem .9rem; }
+.wnote { color: var(--soft); font-size: .9rem; margin: .4rem 0 0; }
+.wcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem .9rem; margin: .6rem 0; }
+.wcard > h2 { margin-top: 0; font-size: 1.1rem; }
+details > summary { cursor: pointer; } details[open] > summary { margin-bottom: .4rem; }
+.wsteps { margin: .3rem 0 0; padding-left: 1.4rem; } .wsteps li { margin: .5rem 0; }
+.wgain { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; font-size: .9rem; color: var(--soft); margin: .25rem 0 0; }
+.wmon, .witem { display: inline-flex; align-items: center; gap: .25rem; color: var(--ink); } .wmon small { color: var(--soft); }
+.witem img { image-rendering: pixelated; }
+.wteam { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.wtable { width: 100%; border-collapse: collapse; margin-top: .4rem; } .wtable th, .wtable td { text-align: left; vertical-align: top; padding: .35rem .4rem; border-top: 1px solid var(--line); } .wtable th { font-weight: normal; white-space: nowrap; width: 1%; }
+.wspawns { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .2rem .8rem; } .wspawns li { display: flex; align-items: center; justify-content: space-between; gap: .4rem; } .wspawns small { color: var(--soft); white-space: nowrap; }
+.wtabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: .8rem 0; } .wtabs button[aria-selected=true] { background: var(--bar); color: #fff; }
+@media (max-width: 760px) {
+  .wiki { grid-template-columns: minmax(0, 1fr); padding: 0 .5rem 2rem; }
+  .wiki > nav { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: .8rem; }
+  .wiki > main { padding: 1rem; }
+}

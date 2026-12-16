@@ -18,7 +18,8 @@ export class MapDoc {
   readonly h: number;
   things: Things;
   dirty = false;
-  private base: GameMap;
+  /** La carte telle qu'ouverte : plongees, courants, ponts et mecanismes ne s'editent pas ici. */
+  readonly base: GameMap;
   private rows: Record<Layer, string[][]>;
   private past: Step[] = [];
   private future: Step[] = [];

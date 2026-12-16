@@ -4,14 +4,17 @@ import type { Command, Dir, Trainer } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
 import { BIOMES, validateMap, type GameMap, type Npc, type PlaceName, type Prop, type Spawn } from '../world/map.ts';
 import { Chars } from './chars.tsx';
-import { Bar, load, Num, savedAt, store, Text, typing, unsaved } from './kit.tsx';
+import { Bar, Find, load, Num, savedAt, SPECIES, store, Text, typing, unsaved } from './kit.tsx';
 import { MapDoc, type Clip, type Layer, type Picked, type ThingKind } from './mapdoc.ts';
 import { Painter, type View } from './paint.ts';
 import { Preview } from './preview.tsx';
 import { biomeName, KINDS } from './spawns.tsx';
 import { slug } from './teams.tsx';
 
-const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', fonds: 'Fonds marins', 'arene-cristallin': 'Arène Cristalline', 'arene-salins': 'Arène des Marais Salins', 'arene-alluvial': 'Arène de Port Alluvial', 'arene-gorges': 'Arène des Gorges', 'arene-calcaires': 'Arène des Collines Calcaires', 'arene-alcalins': 'Arène des Sources d’Alkali', 'arene-metallique': 'Arène des Monts Métalliques', 'arene-aurore': 'Arène des Cimes d’Aurore', 'donjon-englouti': 'Temple de la Cité Engloutie', 'donjon-abysses': 'Temple des Abysses' };
+/** Toutes les cartes de content/maps, les grandes d'abord. */
+const NAMES = import.meta.glob<string>('../../content/maps/*.json', { eager: true, import: 'name' }), FIRST = ['atomia', 'souterrain', 'fonds'];
+const MAPS: Record<string, string> = Object.fromEntries(Object.entries(NAMES).map(([path, name]) => [path.replace(/^.*\/|\.json$/g, ''), name])
+  .sort(([a, x], [b, y]) => (FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99) || x.localeCompare(y, 'fr')));
 const TERRAIN_NAMES: Record<string, string> = {
   '.': 'Sol nu', ',': 'Chemin', t: 'Hautes herbes', f: 'Fleurs', '~': 'Eau', b: 'Plage', '=': 'Pont', l: 'Lave', o: 'Vide',
   '^': 'Escalier montant vers le haut', v: 'Escalier montant vers le bas', '<': 'Escalier montant vers la gauche', '>': 'Escalier montant vers la droite',
@@ -27,16 +30,16 @@ const PLACE_KINDS: Record<PlaceName['kind'], string> = { town: 'Ville', gym: 'Vi
 type Drag = { kind: 'pan'; x: number; y: number; view: View; moved: boolean; pick: boolean } | { kind: 'paint'; last: [number, number]; done: Set<number> } | { kind: 'box'; from: [number, number] } | { kind: 'move'; dx: number; dy: number } | null;
 
 export function MapEditor({ pack }: { pack: Pack }) {
-  const [id, setId] = useState<keyof typeof MAPS>('atomia'), [doc, setDoc] = useState<MapDoc | null>(null), [trainers, setTrainers] = useState<Trainer[]>([]), [status, setStatus] = useState('Chargement...');
+  const [id, setId] = useState('atomia'), [doc, setDoc] = useState<MapDoc | null>(null), [trainers, setTrainers] = useState<Trainer[]>([]), [status, setStatus] = useState('Chargement...');
   const file = `maps/${id}.json`;
   useEffect(() => { load<Trainer[]>('trainers.json').then(setTrainers, () => undefined); }, []);
   useEffect(() => { setDoc(null); load<GameMap>(file).then(m => { setDoc(new MapDoc(m)); setStatus(''); }, e => setStatus(e.message)); }, [id]);
-  const change = (next: keyof typeof MAPS) => {
+  const change = (next: string) => {
     if (unsaved.has(file) && !confirm('Cette carte a des modifications non enregistrées. Les abandonner ?')) return;
     unsaved.delete(file);
     setId(next);
   };
-  const choose = <select aria-label="Carte" value={id} onChange={e => { change(e.currentTarget.value as keyof typeof MAPS); e.currentTarget.value = id; }}>{Object.entries(MAPS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>;
+  const choose = <select aria-label="Carte" value={id} onChange={e => { change(e.currentTarget.value); e.currentTarget.value = id; }}>{Object.entries(MAPS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>;
   return doc ? <Editor key={id} {...{ pack, doc, file, id, trainers, choose }} /> : <p>{status}</p>;
 }
 
@@ -243,13 +246,16 @@ function Inspector({ pack, doc, picked, trainers, edit, remove }: { pack: Pack; 
   if (kind === 'props') {
     const p = t.props[index], k = KINDS[p.model];
     body = <><label>Modèle<select value={p.model} onChange={e => set('model', e.currentTarget.value)}>{Object.entries(KINDS).map(([m, q]) => <option key={m} value={m}>{q.name}</option>)}</select></label>
-      {(k.interior || k.passage) && <label>{k.passage ? 'Passage (même nom sur les deux cartes)' : 'Ville'}<Text label="Ville" value={p.id ?? ''} onSet={v => set('id', slug(v))} /><small>{k.passage ? '' : 'Donne accès à l’intérieur. Un seul bâtiment de ce type par ville.'}</small></label>}</>;
+      {(k.interior || k.passage) && <label>{k.passage ? 'Passage (même nom sur les deux cartes)' : k.interior === 'maison' ? 'Bâtiment' : k.interior === 'donjon' ? 'Donjon' : 'Ville'}<Text label="Identifiant" value={p.id ?? ''} onSet={v => set('id', slug(v))} /><small>{k.passage ? '' : k.interior === 'donjon' ? 'Mène à donjon-<identifiant> (tools/donjons.ts).' : k.interior === 'maison' ? 'Nom du bâtiment dans content/interieurs.' : 'Donne accès à l’intérieur. Un seul bâtiment de ce type par ville.'}</small></label>}
+      {k.interior && <details open={!!p.when}><summary>Porte fermée tant que…</summary><Json label="Condition d’ouverture" value={p.when} onSet={v => set('when', v)} /><small>Exemple : {'{"flag":"chant.fin"}'}. Fermée, la porte lit le texte ci-dessous. Vide : toujours ouverte.</small></details>}
+      <details open={!!p.script}><summary>Quand on l’examine</summary><Script value={p.script ?? []} onSet={v => set('script', v.length ? v : undefined)} /></details></>;
   } else if (kind === 'npcs') {
     const n = t.npcs[index];
     body = <><Chars pack={pack} value={n.char} onPick={c => set('char', c)} /><label>Identifiant<Text label="Identifiant" value={n.id} onSet={v => { const s = v.trim(); if (s && !t.npcs.some(q => q.id === s)) set('id', s); }} /></label>{dir(n)}
       <label>Rôle<select value={n.trainer ?? ''} onChange={e => { const id = e.currentTarget.value, tr = trainers.find(q => q.id === id); edit(() => { const o = get() as Npc; if (id) { o.trainer = id; o.char = tr!.char; delete o.script; } else { delete o.trainer; delete o.sight; o.script = [{ say: 'Bonjour {joueur} !' }]; } }); }}>
         <option value="">Habitant</option>{trainers.map(q => <option key={q.id} value={q.id}>Dresseur : {q.class} {q.name} ({q.id})</option>)}</select></label>
       {n.trainer ? <label>Repère le joueur à<Num label="Distance de vue" max={10} value={n.sight?.range ?? 0} onSet={v => set('sight', v ? { ...n.sight, range: v } : undefined)} /> cases<small>0 : il faut lui parler.</small></label> : <Script value={n.script ?? []} onSet={v => set('script', v)} />}
+      <label>Porté par (nageur)<Find label="Monture" empty="à pied" options={SPECIES()} value={n.ride ?? ''} onPick={v => set('ride', v || undefined)} /><small>Sous l’eau : le personnage est assis sur ce Pokémon.</small></label>
       <details><summary>Conditions d’apparition</summary><Json label="Condition" value={n.when} onSet={v => set('when', v)} /><small>Exemple : {'{"badges":4}'} ou {'{"not":{"badges":4}}'}. Vide : toujours là.</small></details></>;
   } else if (kind === 'spawns') {
     const s = t.spawns[index];

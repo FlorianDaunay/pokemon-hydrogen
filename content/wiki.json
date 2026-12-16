@@ -1,0 +1,116 @@
+{
+  "pages": [
+    {
+      "id": "accueil",
+      "title": "Accueil",
+      "text": [
+        "Bienvenue dans le guide de Pokémon Hydrogen, l’aventure dans la région d’Atomia.",
+        "Ce guide suit l’ordre logique de l’aventure, puis explique les règles propres au jeu : veilleuses, déplacements, Team Atomic, légendaires, coupes, jeu à plusieurs.",
+        "Les listes (arènes, quêtes, Pokémon sauvages, légendaires) sont tirées directement des données du jeu : elles sont toujours à jour.",
+        "## Images",
+        "Les images des Pokémon, des objets et des personnages ne sont pas publiées avec ce site. Elles viennent du fichier hydrogen.pack que tu as importé dans le jeu, sur ce navigateur. Sans lui, le guide reste lisible, mais sans images et avec les noms anglais des Pokémon.",
+        "## Attention aux surprises",
+        "Les pages Quêtes, Ligue et Légendaires révèlent la suite de l’histoire. Les étapes sont repliées : ouvre seulement ce que tu veux lire."
+      ]
+    },
+    {
+      "id": "progression",
+      "title": "Progression",
+      "text": [
+        "L’aventure est libre : les huit Arènes se font dans l’ordre que tu veux, et les équipes des Dresseurs s’adaptent à ton nombre de Badges. Voici un chemin conseillé.",
+        "## 1. Les débuts",
+        "La quête « Premiers pas » commence d’office. Rallume une première veilleuse au nord-ouest de Bourg Hydrogène pour dessiner la carte, attrape un Pokémon, bats un Dresseur sur les Routes 1 à 3, puis va voir la professeure du Quartier Atome-Sud.",
+        "## 2. Les premiers Badges",
+        "Port Alluvial, au bout de la Route 2, est l’Arène la plus proche. Le Plateau Cristallin est à l’ouest, par la Route 4. À Port Alluvial, on reçoit aussi la Canne, et la CS Surf dès le premier Badge.",
+        "À la Métropole, on reçoit le vélo dès 1 Badge et Vol dès 2 Badges. Le Stade ouvre sa première coupe dès 1 Badge.",
+        "## 3. L’histoire de la Team Atomic",
+        "Elle se suit en quatre quêtes principales : Réaction en chaîne, Fission, Le cœur de l’atome et Interruption des programmes. Elle mène jusqu’au quartier général, sous le Cratère de l’Atome.",
+        "## 4. Les huit Badges et la Route Victoire",
+        "Aux Sources d’Alkali, la tenue ignifugée (4 Badges) permet de surfer sur la lave. Avec les huit Badges, la Route Victoire, au sud de l’île de la Ligue, est le seul chemin vers la Ligue : l’île est entourée de falaises.",
+        "## 5. La Ligue",
+        "Quatre gardiens, un par force de la nature, puis Marya, la Maître. Sortir du bâtiment ou perdre fait tout recommencer.",
+        "## 6. Après la Ligue",
+        "Les légendaires, les revanches des champions, la Coupe d’Atomia et les Méga-Évolutions. Chaque nouvelle victoire à la Ligue fait revenir les légendaires mis K.O."
+      ]
+    },
+    {
+      "id": "arenes",
+      "title": "Arènes",
+      "text": [
+        "Chaque Arène mélange deux types et cache une énigme. Le guide à l’entrée l’explique. L’équipe du champion dépend du nombre de Badges que tu as déjà : plus tu viens tard, plus elle est forte.",
+        "Battu, un champion part se promener dans la région. Il change de lieu et d’équipe toutes les quelques heures, et la page Quêtes du jeu indique où le chercher pour une revanche."
+      ]
+    },
+    {
+      "id": "ligue",
+      "title": "Ligue",
+      "text": [
+        "La Ligue se trouve sur l’île à l’est, au bout de la Route Victoire. Les quatre gardiens se battent d’affilée, puis Marya, au dernier étage. On monte par un portail doré au fond de chaque salle.",
+        "Chacun a six Pokémon, dont une Méga-Évolution. Sortir du bâtiment ou perdre fait tout recommencer."
+      ]
+    },
+    {
+      "id": "quetes",
+      "title": "Quêtes",
+      "text": [
+        "Les quêtes principales racontent l’histoire. Les autres, souvent données par des habitants, rapportent des objets rares et ouvrent l’accès aux légendaires.",
+        "Les objectifs en cours s’affichent dans le jeu, sous l’onglet Quêtes."
+      ]
+    },
+    {
+      "id": "legendaires",
+      "title": "Légendaires",
+      "text": [
+        "Les gardiens attendent à un endroit précis, souvent une fois une quête finie. Certains n’apparaissent que le jour ou la nuit.",
+        "Les fuyards se déplacent : ils restent une vingtaine de minutes au même endroit, les mêmes pour tous les joueurs, et la carte du jeu les montre. Ils ne sont pas dans le Pokédex tant qu’on ne les a pas vus.",
+        "Un légendaire mis K.O. revient après ta prochaine victoire à la Ligue. Zekrom ou Reshiram : un seul par partie, selon ton choix au réacteur. Les légendaires s’échangent entre joueurs."
+      ]
+    },
+    {
+      "id": "sauvages",
+      "title": "Pokémon sauvages",
+      "text": [
+        "Les Pokémon sauvages se voient dans les hautes herbes, dans l’eau et sous la mer. Chaque milieu a ses espèces. Certaines n’apparaissent qu’à un moment de la journée, une saison ou une météo. Les pourcentages sont des chances de rencontre."
+      ]
+    },
+    {
+      "id": "coupes",
+      "title": "Coupes du Stade",
+      "text": [
+        "Le Stade de la Métropole organise une coupe par palier de Badges, puis la Coupe d’Atomia après la Ligue. Les adversaires sont tirés au sort parmi les Dresseurs de la région. Le gros lot se gagne la première fois, puis on gagne des lots de consolation."
+      ]
+    },
+    {
+      "id": "mecaniques",
+      "title": "Règles du jeu",
+      "text": [
+        "## Veilleuses et carte",
+        "La carte d’Atomia se découvre zone par zone. Chacune des 22 veilleuses, des lanternes anciennes, dessine sa zone sur la carte quand on s’en approche. Une veilleuse rallumée devient aussi un point d’arrivée pour Vol.",
+        "## Se déplacer",
+        "- Courir : maintenir Maj (ou le bouton choisi dans les Options).",
+        "- Vélo : touche B, une fois le vélo reçu à la Métropole.",
+        "- Vol : vers les villes, les lieux déjà visités et les veilleuses rallumées.",
+        "- Surf : CS Surf à Port Alluvial, dès 1 Badge. Lokhlass est prêté à qui n’a pas de Pokémon nageur : on n’est jamais bloqué.",
+        "- Cascade : Marina, sur la grande île du sud-ouest, la donne à qui la bat. Les cascades se descendent dans le courant et se remontent avec Cascade.",
+        "- Plongée : certaines eaux profondes mènent aux fonds marins, reliés au réseau souterrain.",
+        "- Lave : avec la tenue ignifugée des Sources d’Alkali (4 Badges), on surfe sur la lave avec un Pokémon Feu, ou avec le Camérupt prêté.",
+        "## Pêche",
+        "La Canne se reçoit à Port Alluvial, la Super Canne chez un ermite de l’ouest, une fois Surf obtenu.",
+        "## Temps qui passe",
+        "Le jour, la nuit, les saisons et la météo changent les Pokémon qu’on rencontre et certains légendaires.",
+        "## Team Atomic",
+        "Après « Réaction en chaîne », le Masque, à la Crique des Contrebandiers, propose d’infiltrer la Team Atomic. L’histoire principale ne change pas. Chaque jour, des commandes demandent un Pokémon précis : les livrer rapporte de l’argent et des points, et les points font monter en grade (Recrue, Sbire, Capitaine, Lieutenant), en plus d’une mission à chaque grade. On peut aussi revendre un Pokémon, jamais le dernier de l’équipe. À la fin, il faut choisir : garder le réseau ou le livrer à la police.",
+        "## Méga-Évolutions",
+        "Elles suivent les règles de la 6e génération, type Fée compris. Il faut le Méga-Bracelet, obtenu avec la quête « Au-delà de l’évolution » (5 Badges), et la gemme du Pokémon. Une seule Méga-Évolution par combat. La plupart des gemmes se gagnent en revanche contre les champions, selon leurs types.",
+        "## Jouer à plusieurs",
+        "Les joueurs ouverts sur le même salon se voient dans le monde. On peut échanger des Pokémon ou se battre : il suffit de parler à l’autre joueur, ou de le choisir dans l’onglet Joueurs. Le lien du salon se partage depuis cet onglet.",
+        "Le Câble Link simule un échange sans second joueur, objet tenu compris : les Pokémon qui évoluent par échange évoluent.",
+        "## Sauvegarde",
+        "La partie s’enregistre seule, dans le navigateur. Trois parties peuvent cohabiter. On peut exporter une partie dans un fichier, pour la garder ou la changer d’ordinateur.",
+        "## Commandes",
+        "Flèches ou ZQSD pour marcher, Espace, Entrée ou E pour parler et valider, Échap pour le menu. Toutes les touches se changent dans les Options.",
+        "Une manette Xbox, PlayStation ou Switch se branche directement : appuie sur un de ses boutons pour qu’elle soit reconnue. La croix et le stick font marcher et choisir, A (Croix sur PlayStation, B sur Switch) valide, le bouton de droite revient en arrière, Start ouvre le menu."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 import { render } from 'preact';
 import { Store } from './save/store.ts';
 import { App } from './ui/app.tsx';
+import { install } from './input/controls.ts';
+
+// Avant tout autre ecouteur : les touches changees sont traduites ici.
+install();
 
 const root = document.getElementById('app')!;
 const message = (text: string) => render(<main class="title"><h1><small>Pokémon</small>Hydrogen</h1><p>{text}</p></main>, root);

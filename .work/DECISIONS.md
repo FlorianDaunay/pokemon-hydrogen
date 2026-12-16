@@ -90,3 +90,5 @@
 | 86 | Sous la mer, des plongeurs (combinaison, masque, bouteille) et des nageurs portés par leur Pokémon, jamais de tenue de ville | Demande de Florian, 16/12/2026 |
 | 87 | Sols des fonds dessinés par le jeu, et nappes de teinte calées sur le monde pour l'eau, la lave et les sols | Motif répété trop visible sur les grandes étendues |
 | 88 | Temples sous-marins en donjons : salle d'apprentissage, salle à énigmes et trésors, légendaire au sanctuaire. Lugia : courants au-dessus d'une fosse ; Kyogre : marée des conques dans le noir. Porte ouverte par la quête du lieu | Demande de Florian, 16/12/2026 |
+| 89 | Wiki public : texte et progression seulement, images tirées du pack importé dans le navigateur | Florian, 16/12/2026 ; respecte les décisions 7 et 79 |
+| 90 | Manette (API Gamepad, disposition standard) et touches réglables gardées dans le navigateur, hors sauvegarde ; les touches changées sont traduites en touches d'origine | Demande de Florian, 16/12/2026 ; aucune migration, le reste du jeu inchangé |

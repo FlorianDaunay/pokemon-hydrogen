@@ -12,13 +12,17 @@ import type { Pack } from '../world/assets.ts';
 import { PROTAGONISTS } from '../world/outfit.ts';
 import { CharSprite } from './chars.tsx';
 import { Bar, Find, ITEMS, Num, SPECIES, Text, useDoc, type Option } from './kit.tsx';
-import { abilitiesOf, BAG_MAX, beat, change, EV_MAX, EV_TOTAL, evTotal, finish, freshSave, gendersOf, GYMS, legalMoves, minLevel, newMon, problems, setBadge, setQuest, STAT_KEYS, stops, twin } from './savedoc.ts';
+import { abilitiesOf, ATOMIC_FLAGS, BAG_MAX, beat, change, EV_MAX, EV_TOTAL, evTotal, finish, freshSave, gendersOf, GYMS, legalMoves, LEGENDS, legendState, lit, minLevel, newMon, PLACES, problems, RANKS, setBadge, setBeacon, setFlag, setLegend, setQuest, setRank, STAT_KEYS, stepReward, stops, twin, WINS, ZONES, type LegendState, type Reward } from './savedoc.ts';
 
 const QUESTS = questsJson as Quest[], TRAINERS = trainersJson as Trainer[], NATURES = dex.natures.all();
 const STAT_NAMES = { hp: 'PV', atk: 'Attaque', def: 'Défense', spa: 'Att. Spé', spd: 'Déf. Spé', spe: 'Vitesse' };
 const STATUSES: Record<StatusId, string> = { '': 'aucun', brn: 'brûlé', par: 'paralysé', slp: 'endormi', frz: 'gelé', psn: 'empoisonné', tox: 'gravement empoisonné' };
 const BALLS = Object.entries(itemsJson as Record<string, { ball?: number }>).filter(([, i]) => i.ball).map(([id]) => id);
 const GENDERS = { M: 'mâle', F: 'femelle', N: 'aucun' };
+const LEGEND_STATES: Record<LegendState, string> = { libre: 'Pas encore rencontré', vu: 'Rencontré, toujours là', ko: 'Mis K.O. (revient après la Ligue)', pris: 'Attrapé' };
+const FINALE = ['Pas encore décidé', 'Réseau gardé (commandes payées moitié plus)', 'Réseau livré à la police'];
+/** Ce que rapporte une etape, en clair. */
+const gains = (r: Reward): string => [...Object.entries(r.items).map(([id, n]) => n > 1 ? `${itemName(id)} x${n}` : itemName(id)), ...r.mons.map(m => `${speciesName(m.species)} N. ${m.level}`)].join(', ');
 let bagItems: Option[] | null = null;
 const BAG = () => bagItems ??= [...new Map([...Object.keys(itemsJson).map((id): Option => [id, itemName(id)]), ...ITEMS()])].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
 
@@ -78,8 +82,28 @@ export function SaveEditor({ pack }: { pack: Pack }) {
       <section class="tier"><header><h2>Sac</h2></header><div class="bag">{Object.entries(s.bag).map(([id, n]) => <div key={id}><span>{itemName(id)}</span><Num label={`Quantité de ${itemName(id)}`} min={1} max={BAG_MAX} value={n} onSet={v => edit(d => { d.bag[id] = Math.round(v); })} /><button class="quiet" onClick={() => edit(d => { delete d.bag[id]; })}>Retirer</button></div>)}
         <Find key={Object.keys(s.bag).length} label="Ajouter un objet" options={BAG()} value="" onPick={id => edit(d => { d.bag[id] ??= 1; })} /></div></section>
 
-      <section class="tier"><header><h2>Quêtes</h2></header><div class="quests">{QUESTS.map(q => [<b key={q.id}>{q.title}</b>, <select key={`${q.id}s`} aria-label={q.title} value={s.quests[q.id] ?? -1} onChange={e => { const n = Number(e.currentTarget.value); edit(d => setQuest(d, QUESTS, TRAINERS, q.id, n)); }}>
-        <option value={-1}>Pas commencée</option>{q.steps.map((k, i) => <option key={i} value={i}>En cours : {k.text}</option>)}<option value={q.steps.length}>Terminée</option></select>])}</div></section>
+      <section class="tier"><header><h2>Quêtes</h2><button onClick={() => edit(d => QUESTS.forEach(q => setQuest(d, QUESTS, TRAINERS, q.id, q.steps.length)))}>Toutes terminées</button></header>
+        <small>Les objets et Pokémon donnés par les étapes franchies arrivent dans le sac et les boîtes, et en repartent si l’on recule.</small>
+        <div class="quests">{QUESTS.map(q => { const step = s.quests[q.id] ?? -1, got = q.steps.slice(0, Math.max(0, step)).map((_, i) => gains(stepReward(q, i, TRAINERS))).filter(Boolean); return [<b key={q.id}>{q.title}</b>, <div key={`${q.id}s`}><select aria-label={q.title} value={step} onChange={e => { const n = Number(e.currentTarget.value); edit(d => setQuest(d, QUESTS, TRAINERS, q.id, n)); }}>
+        <option value={-1}>Pas commencée</option>{q.steps.map((k, i) => <option key={i} value={i}>En cours : {k.text}</option>)}<option value={q.steps.length}>Terminée</option></select>{got.length > 0 && <small> Reçu : {got.join(', ')}</small>}</div>]; })}</div></section>
+
+      <section class="tier"><header><h2>Carte : veilleuses ({ZONES.filter(z => lit(s, z.id)).length}/{ZONES.length})</h2><button onClick={() => { const all = ZONES.some(z => !lit(s, z.id)); edit(d => ZONES.forEach(z => setBeacon(d, z.id, all))); }}>{ZONES.some(z => !lit(s, z.id)) ? 'Toutes' : 'Aucune'}</button></header>
+        <small>Une veilleuse rallumée dessine sa zone sur la carte et devient une arrivée pour Vol.</small>
+        <div class="badges">{ZONES.map(z => <label class="check" key={z.id}><input type="checkbox" checked={lit(s, z.id)} onChange={e => { const on = e.currentTarget.checked; edit(d => setBeacon(d, z.id, on)); }} />{z.name}</label>)}</div>
+        <details><summary>Lieux déjà visités, pour Vol ({PLACES.filter(p => s.flags[p.flag]).length}/{PLACES.length})</summary>
+          <button onClick={() => { const all = PLACES.some(p => !s.flags[p.flag]); edit(d => PLACES.forEach(p => setFlag(d, p.flag, all))); }}>{PLACES.some(p => !s.flags[p.flag]) ? 'Tous' : 'Aucun'}</button>
+          <div class="badges">{PLACES.map(p => <label class="check" key={p.flag}><input type="checkbox" checked={!!s.flags[p.flag]} onChange={e => { const on = e.currentTarget.checked; edit(d => setFlag(d, p.flag, on)); }} />{p.name}</label>)}</div></details></section>
+
+      <section class="tier"><header><h2>Légendaires ({LEGENDS.filter(l => legendState(s, l.id) === 'pris').length}/{LEGENDS.length} attrapés)</h2></header>
+        <small>Attrapé : il rejoint l’équipe ou les boîtes, comme en jeu. Ceux qui attendent une quête n’apparaissent qu’une fois la quête faite.</small>
+        <div class="quests">{LEGENDS.map(l => [<b key={l.id}>{speciesName(l.id)} <small>({l.where})</small></b>, <select key={`${l.id}s`} aria-label={speciesName(l.id)} value={legendState(s, l.id)} onChange={e => { const v = e.currentTarget.value as LegendState; edit(d => setLegend(d, l.id, v)); }}>{Object.entries(LEGEND_STATES).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>])}</div></section>
+
+      <section class="tier"><header><h2>Ligue et Team Atomic</h2></header><div class="fields">
+        <label>Victoires sur la Ligue<Num label="Victoires sur la Ligue" max={999} value={s.flags[WINS] ?? 0} onSet={n => edit(d => { if (n > 0) d.flags[WINS] = Math.round(n); else delete d.flags[WINS]; })} /><small>Fait revenir les légendaires mis K.O.</small></label>
+        <label>Rang dans la Team Atomic<select aria-label="Rang dans la Team Atomic" value={s.flags[ATOMIC_FLAGS.rank] ?? 0} onChange={e => { const n = Number(e.currentTarget.value); edit(d => setRank(d, n)); }}>{RANKS.map((r, i) => <option key={r.name} value={i}>{r.name} ({r.points} points)</option>)}</select></label>
+        <label>Points Atomic<Num label="Points Atomic" max={9999} value={s.flags[ATOMIC_FLAGS.points] ?? 0} onSet={n => edit(d => { if (n > 0) d.flags[ATOMIC_FLAGS.points] = Math.round(n); else delete d.flags[ATOMIC_FLAGS.points]; })} /></label>
+        <label style={{ flexBasis: '20rem' }}>Sort du réseau de la Crique<select aria-label="Sort du réseau" value={s.flags[ATOMIC_FLAGS.network] ?? 0} onChange={e => { const n = Number(e.currentTarget.value); edit(d => { if (n) { d.flags[ATOMIC_FLAGS.network] = n; d.flags[ATOMIC_FLAGS.rank] = Math.max(3, d.flags[ATOMIC_FLAGS.rank] ?? 0); } else delete d.flags[ATOMIC_FLAGS.network]; }); }}>{FINALE.map((n, i) => <option key={i} value={i}>{n}</option>)}</select></label>
+      </div></section>
 
       <section class="tier"><header><h2>Dresseurs battus ({TRAINERS.filter(t => s.flags[`battu.${t.id}`]).length}/{TRAINERS.length})</h2></header><details><summary>Voir la liste</summary><div class="beaten">{TRAINERS.map(t => <label class="check" key={t.id}><input type="checkbox" checked={!!s.flags[`battu.${t.id}`]} onChange={e => { const on = e.currentTarget.checked; edit(d => beat(d, QUESTS, t, on)); }} />{t.class} {t.name} ({t.id})</label>)}</div></details>
         <label class="check"><input type="checkbox" checked={!!s.flags['evoli.donne']} onChange={e => { const on = e.currentTarget.checked; edit(d => { if (on) d.flags['evoli.donne'] = 1; else delete d.flags['evoli.donne']; }); }} />L’éleveuse de Covalence a déjà donné son Évoli</label></section>

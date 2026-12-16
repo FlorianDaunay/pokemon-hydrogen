@@ -6,7 +6,8 @@ import { CHAMPIONS } from '../game/champions.ts';
 import { MAPS } from '../game/places.ts';
 import { MILESTONES } from '../game/quests.ts';
 import type { Command, Condition, Quest, Trainer } from '../game/types.ts';
-import { itemName } from '../ui/names.ts';
+import { itemName, speciesName } from '../ui/names.ts';
+import { sideFlags, stepReward } from './savedoc.ts';
 import { Bar, Find, Num, plain, Text, useDoc, type Option } from './kit.tsx';
 import { slug } from './teams.tsx';
 
@@ -85,6 +86,6 @@ export function QuestEditor() {
         {q.steps.map((s, i) => <section class="tier" key={i}><header><h2>Étape {i + 1}</h2><button disabled={!i} onClick={() => edit(d => { [d.steps[i - 1], d.steps[i]] = [d.steps[i], d.steps[i - 1]]; })}>Avancer</button><button disabled={q.steps.length < 2} onClick={() => edit(d => { d.steps.splice(i, 1); })}>Supprimer</button></header>
           <label>Ce que lit le joueur<Text label={`Texte de l’étape ${i + 1}`} rows={2} value={s.text} onSet={v => edit(d => { d.steps[i].text = v; })} /></label>
           <label>Objectif affiché à l’écran (facultatif)<Text label={`Objectif de l’étape ${i + 1}`} value={s.hint ?? ''} onSet={v => edit(d => { if (v.trim()) d.steps[i].hint = v.trim(); else delete d.steps[i].hint; })} /></label>
-          <p style={{ margin: '.6rem 0 .2rem' }}>Remplie quand :</p><Cond c={s.done} src={src} quests={list} set={c => edit(d => { d.steps[i].done = c; })} /></section>)}
+          <p style={{ margin: '.6rem 0 .2rem' }}>Remplie quand :</p><Cond c={s.done} src={src} quests={list} set={c => edit(d => { d.steps[i].done = c; })} />{(() => { const r = stepReward(q, i, trainersJson as Trainer[]), side = [...sideFlags(q, trainersJson as Trainer[])].filter(([, at]) => at === i).map(([fl]) => fl), got = [...Object.entries(r.items).map(([id, n]) => n > 1 ? `${itemName(id)} x${n}` : itemName(id)), ...r.mons.map(m => `${speciesName(m.species)} N. ${m.level}`)]; return (got.length > 0 || side.length > 0) && <p><small>{got.length > 0 && <>Rapporte : {got.join(', ')}. </>}{side.length > 0 && <>Pose aussi : {side.join(', ')}.</>} Lu dans les scripts ; l’éditeur de partie s’en sert.</small></p>; })()}</section>)}
         <p><button onClick={() => edit(d => { d.steps.push({ text: 'À écrire.', done: { flag: '' } }); })}>Ajouter une étape</button></p></main>}</div></>;
 }

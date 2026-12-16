@@ -87,7 +87,7 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
   const content = () => {
     if (!pack || pack.outdated) return <section class="sheet0">
       <p>{pack ? 'Le jeu a été mis à jour : choisis le nouveau fichier' : 'Première visite : choisis le fichier'} de graphismes <b>hydrogen.pack</b> qu'on t'a envoyé. Il restera dans ce navigateur, et tes parties sont intactes.</p>
-      <FileButton icon="upload" accept=".pack" onFile={importPack}>Choisir hydrogen.pack</FileButton></section>;
+      <FileButton icon="upload" accept=".pack" onFile={importPack}>Choisir hydrogen.pack</FileButton> <a class="button" href="wiki/"><Icon name="quest" />Guide du jeu</a></section>;
     if (view.at === 'create') return <Create pack={pack} onSpawn={setSpawn} onCancel={() => { setSpawn(null); setView({ at: 'menu' }); }} onDone={s => { put(view.slot, s).catch(fail); }} />;
     if (view.at === 'backups') return <section class="sheet0">
       <h2>Copies de secours, emplacement {view.slot}</h2>
@@ -111,7 +111,8 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
       {filled.filter(f => f.slot !== recent?.slot).map(f => <button key={f.slot} onClick={() => play(f.slot, f.save)}><Icon name="play" /><span>Jouer avec {f.save.name}<Summary save={f.save} /></span></button>)}
       <button onClick={() => { if (free) setView({ at: 'create', slot: free }); else setView({ at: 'slots', placing: 'new' }); }}><Icon name="plus" />Nouvelle partie</button>
       <FileButton icon="upload" accept=".json,application/json" onFile={importSave}>Importer une sauvegarde</FileButton>
-      {slots && <button onClick={() => setView({ at: 'slots' })}><Icon name="history" />Gérer mes parties</button>}</section>;
+      {slots && <button onClick={() => setView({ at: 'slots' })}><Icon name="history" />Gérer mes parties</button>}
+      <a class="button" href="wiki/"><Icon name="quest" />Guide du jeu</a></section>;
   };
   const s = view.at === 'create' && spawn !== null ? SPAWNS[spawn] : null;
   return <>{pack && !pack.outdated && <Flyover pack={pack} at={s ? [s.x, s.y] : null} />}

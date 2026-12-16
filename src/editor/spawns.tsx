@@ -16,6 +16,7 @@ export const BIOME_NAMES: Record<string, string> = {
   souterrain: 'Souterrain', egouts: 'Égouts', fonds: 'Fonds marins', 'fonds-roc': 'Roche des fonds', 'souterrain-roc': 'Roche du souterrain', 'arene-roche': 'Arène, roche', 'arene-ciel': 'Arène, ciel', 'arene-maree': 'Arène des marées', 'arene-serre': 'Arène, serre', 'arene-serre-roc': 'Arène, terre de la serre', 'arene-reflets': 'Arène des reflets', 'arene-dojo': 'Arène, dojo', 'arene-centrale': 'Arène, centrale', 'arene-aimants': 'Arène des aimants', 'arene-glaciale': 'Arène glaciale',
   recif: 'Récif de corail', varech: 'Forêt de varech', abysses: 'Abysses', fumeurs: 'Fumeurs volcaniques', glaces: 'Glaces englouties', geode: 'Géode engloutie', vase: 'Vasière',
   glaciere: 'Grotte de glace', mine: 'Mine', magma: 'Galerie de magma', racines: 'Racines et champignons', bunker: 'Bunker',
+  'temple-argent': 'Temple de la Cité Engloutie', 'temple-abysses': 'Temple des Abysses',
 };
 export const biomeName = (b: string): string => BIOME_NAMES[b] ?? (b.endsWith('-roc') ? `${biomeName(b.slice(0, -4))}, paroi` : b);
 export interface PlaceInfo { name: string; map: string; outdoors: boolean; /** Cases de rencontre par biome. */ biomes: Record<string, number>; cells: number }

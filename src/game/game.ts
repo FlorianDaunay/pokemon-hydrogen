@@ -33,6 +33,7 @@ import { START_MAP } from './start.ts';
 import { beaconSheet } from '../world/beacon.ts';
 import { CHAMPIONS } from './champions.ts';
 import { catchUp, isLit, landing, light, litCount, NEAR, visit, ZONES, type Stop, type Zone } from './zones.ts';
+import { isHeld } from '../input/controls.ts';
 
 export const QUESTS = questsJson as Quest[];
 export const TRAINERS = new Map((trainersJson as Trainer[]).map(t => [t.id, t]));
@@ -138,6 +139,8 @@ export class Game {
   private shopDone: (() => void) | null = null;
   private held: Dir[] = [];
   private running = false;
+  /** Bouton Courir tactile enclenche. */
+  private hurried = false;
   private busy = false;
   private dirty = false;
   private sinceSave = 0;
@@ -778,7 +781,6 @@ export class Game {
     const { signal } = this.abort;
     addEventListener('keydown', e => {
       if (e.target instanceof HTMLInputElement) return;
-      this.running = e.shiftKey;
       const dir = KEYS[e.code];
       if (dir) {
         e.preventDefault();
@@ -790,7 +792,6 @@ export class Game {
       }
     }, { signal });
     addEventListener('keyup', e => {
-      this.running = e.shiftKey;
       this.held = this.held.filter(d => d !== KEYS[e.code]);
     }, { signal });
     addEventListener('blur', () => { this.held = []; }, { signal });
@@ -799,6 +800,7 @@ export class Game {
   }
 
   private frame(dt: number): void {
+    this.running = this.hurried || isHeld('run');
     this.save.playSeconds += dt;
     this.sinceSave += dt;
     if (this.duel && (this.sinceNudge += dt) > 3) { this.sinceNudge = 0; this.nudge(); }
@@ -1084,7 +1086,7 @@ export class Game {
   /** Direction tenue du doigt, ou null quand il se leve. */
   steer(dir: Dir | null): void { if (this.held.at(-1) !== dir || this.held.length > 1) this.held = dir ? [dir] : []; }
   /** Courir tant que le bouton reste enclenche. */
-  hurry(on: boolean): void { this.running = on; }
+  hurry(on: boolean): void { this.hurried = on; }
 
   // --- PNJ ---
 

@@ -19,19 +19,19 @@ import { Pad, useTouch } from './pad.tsx';
 import { PartyPanel, PartyStrip } from './party.tsx';
 import { monName } from './names.ts';
 import { Title } from './title.tsx';
+import { Controls, PadNotice } from './controls.tsx';
 
 const room = () => new URLSearchParams(location.hash.slice(1)).get('salon') || 'hydrogen';
 if (import.meta.env.DEV) Object.assign(window, { music, climate: force, champions: forced });
 export function App({ store }: { store: Store }) {
   const [playing, setPlaying] = useState<{ save: Save; pack: Pack } | null>(null);
-  return playing ? <Play {...playing} store={store} /> : <Title store={store} onPlay={(save, pack) => setPlaying({ save, pack })} />;
+  return <>{playing ? <Play {...playing} store={store} /> : <Title store={store} onPlay={(save, pack) => setPlaying({ save, pack })} />}<PadNotice /></>;
 }
 
 type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save';
 const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'] };
 
-const CONTROLS = [['Flèches ou ZQSD', 'Marcher'], ['Maj', 'Courir'], ['Espace ou E', 'Parler, ramasser, surfer, pêcher'], ['B', 'Monter à vélo ou en descendre'], ['Échap', 'Ouvrir ou fermer le menu']];
-function Options() { return <><Volume /><h3>Touches</h3><dl class="keys">{CONTROLS.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl></>; }
+function Options() { return <><Volume /><h3>Touches et manette</h3><Controls /></>; }
 
 /** Les options restent accessibles en plein combat, par-dessus. */
 function BattleOptions() {

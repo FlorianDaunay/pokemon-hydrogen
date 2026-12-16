@@ -5,6 +5,8 @@ import { BIOMES, TERRAINS, World, type PropKind } from '../world/map.ts';
 import { drawn } from '../world/tiles.ts';
 import { BUSH, ROCK, TREE } from '../world/terrain.ts';
 import type { Clip, Layer, MapDoc, Picked } from './mapdoc.ts';
+import { GUARDIANS } from '../game/legends.ts';
+import { ZONES } from '../game/zones.ts';
 
 export interface View { /** Pixels par case. */ scale: number; /** Case du coin haut gauche. */ x: number; y: number }
 export interface Overlay {
@@ -173,6 +175,23 @@ export class Painter {
       g.beginPath(); g.arc(X, Y, r, 0, 7); g.fillStyle = '#2fae4a'; g.fill(); g.lineWidth = 3; g.strokeStyle = picked?.kind === 'spawns' && picked.index === i ? '#ffe14d' : '#fff'; g.stroke();
       if (s >= FAR) label(`Départ : ${p.name}`, X, Y - r - 8);
     });
+    // Ce qui ne s'edite pas ici mais compte pour le jeu : plongees, courants, ponts suspendus, veilleuses, legendaires.
+    const m = doc.base, zone = (a: { x: number; y: number; w: number; h: number }, color: string, text: string) => {
+      if (!seen(a.x, a.y) && !seen(a.x + a.w, a.y + a.h)) return;
+      g.setLineDash([6, 4]); g.lineWidth = 2; g.strokeStyle = color; g.strokeRect(px(a.x) + 1, py(a.y) + 1, a.w * s - 2, a.h * s - 2); g.setLineDash([]);
+      if (s >= 4) label(text, px(a.x) + a.w * s / 2, py(a.y) + 8, 11);
+    };
+    for (const d of m.dives ?? []) zone(d, '#33d0ff', `Plongée : ${d.id}`);
+    for (const c of m.currents ?? []) zone(c, '#ff9a2e', `Courant : ${c.badges} badges`);
+    for (const d of m.decks ?? []) zone(d, '#b07a40', 'Pont suspendu');
+    const pin = (x: number, y: number, color: string, text: string) => {
+      if (!seen(x, y)) return;
+      const X = px(x) + s / 2, Y = py(y) + s / 2, r = Math.max(5, s * 0.35);
+      g.beginPath(); g.moveTo(X, Y - r); g.lineTo(X + r, Y); g.lineTo(X, Y + r); g.lineTo(X - r, Y); g.closePath(); g.fillStyle = color; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke();
+      if (s >= 6) label(text, X, Y - r - 8, 11);
+    };
+    if (m.id === 'atomia') for (const z of ZONES) pin(z.x, z.y, '#b05ce0', `Veilleuse : ${z.name}`);
+    for (const l of GUARDIANS.filter(q => q.map === m.id)) pin(l.x, l.y, '#e0b020', `Légendaire : ${l.id}`);
     places.forEach((p, i) => {
       const X = px(p.x) + s / 2, Y = py(p.y) + s / 2, on = picked?.kind === 'places' && picked.index === i;
       g.fillStyle = on ? '#ffe14d' : '#fff'; g.strokeStyle = '#14232a'; g.lineWidth = 2;

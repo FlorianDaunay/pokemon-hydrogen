@@ -38,11 +38,12 @@
 | [035 Méga-évolutions](tasks/035-mega-evolutions.md) | **faite en première version** : règles 6G, type Fée, 46 gemmes, à jouer par Florian | opus |
 | [037 Ligue, allées, Route Victoire, starters, Câble Link](tasks/037-ligue-route-victoire-starters.md) | **faite en première version**, à jouer par Florian | opus |
 | [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | **faite en première version** : infiltré, commandes du jour, revente, 4 rangs, choix final, à jouer par Florian | opus |
-| [038 Retours du 16/12](tasks/038-retours-16-12.md) | **en cours** : cris, Ligue fermée à la mer, lave, plongeurs, ambiance sous-marine, textures, temples-donjons de Lugia et Kyogre faits ; restent éditeur, wiki | opus |
+| [038 Retours du 16/12](tasks/038-retours-16-12.md) | **faite**, à jouer par Florian : cris, Ligue fermée à la mer, lave, plongeurs, ambiance sous-marine, textures, temples-donjons de Lugia et Kyogre, éditeur remis à jour, guide public /wiki/ | opus |
+| [039 Manette et touches réglables](tasks/039-manette-touches.md) | **faite**, à essayer avec une vraie manette | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 180 tests, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 188 tests, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -55,6 +56,7 @@
 - `test/e2e/atomic.ts` : recrutement par le Masque, commande du jour livrée, revente.
 - `test/e2e/mega.ts` : quête du bracelet, bouton Méga, formes de face et de dos.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
+- `test/e2e/pad.ts` : fausse manette (détection, menus, marche) et touche ajoutée, gardée après rechargement. `test/e2e/wiki.ts` : guide sur le site construit, sans pack.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.
 - Sauvages visibles en courant : 3,7 à l'écran en moyenne contre 0,9 avant (simulation).
