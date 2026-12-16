@@ -21,11 +21,13 @@ export const BIOMES: Record<string, string> = {
   1: 'arene-dojo-roc', 2: 'arene-dojo', 3: 'arene-centrale-roc', 4: 'arene-centrale', 5: 'arene-aimants', 6: 'arene-glaciale-roc', 7: 'arene-glaciale',
   U: 'arene-serre-roc', P: 'arene-maree', Y: 'arene-serre', O: 'arene-reflets',
   p: 'fonds', j: 'recif', y: 'varech', z: 'abysses', f: 'fumeurs', N: 'glaces', J: 'geode', S: 'vase',
+  // Temples sous-marins. Les chiffres passent toujours en tete : leur paroi avant leur sol.
+  8: 'temple-argent-roc', 9: 'temple-argent', 0: 'temple-abysses-roc', '!': 'temple-abysses',
 };
 const RANK = Object.keys(BIOMES);
 
 /** x, y = coin haut gauche de l'emprise, en cases. */
-export interface Prop { model: string; x: number; y: number; /** Ville du batiment, ou nom de la maison : relie sa porte a son interieur. */ id?: string; /** Ce qu'il se passe en l'examinant. */ script?: Command[]; /** Decalage du modele, en unites, a la place de celui de son genre. */ shift?: [number, number, number]; /** Pose sur un autre meuble : ni obstacle, ni a examiner. */ top?: boolean }
+export interface Prop { model: string; x: number; y: number; /** Ville du batiment, ou nom de la maison : relie sa porte a son interieur. */ id?: string; /** Ce qu'il se passe en l'examinant. */ script?: Command[]; /** Decalage du modele, en unites, a la place de celui de son genre. */ shift?: [number, number, number]; /** Pose sur un autre meuble : ni obstacle, ni a examiner. */ top?: boolean; /** Porte ouverte seulement a cette condition ; fermee, on lit son script. */ when?: Condition }
 export interface Npc {
   id: string; char: string; x: number; y: number; dir: Dir; when?: Condition;
   script?: Command[];
@@ -35,6 +37,8 @@ export interface Npc {
   sight?: { range: number; turns?: Dir[] };
   /** Pokemon : son cri quand on lui parle. */
   cry?: string;
+  /** Nage sur ce Pokemon (espece), comme le joueur sous l'eau. */
+  ride?: string;
 }
 /** Pont suspendu au-dessus du terrain, dans le sens de sa longueur : on passe dessus ou dessous. `level` : niveau des deux bords qu'il relie. */
 export interface Deck { x: number; y: number; w: number; h: number; level: number }
@@ -73,7 +77,7 @@ export interface GameMap {
   boulders?: { x: number; y: number }[];
   winds?: Wind[];
   /** Vannes qui font monter et descendre l'eau : radeaux a flot a maree haute, bancs de sel decouverts a maree basse. */
-  tide?: { levers: Spot[]; rafts: Area[]; banks: Area[] };
+  tide?: { levers: Spot[]; rafts: Area[]; banks: Area[]; /** Dessins propres a ce lieu : radeau-<look>, sel-<look>, vanne-haute-<look>... */ look?: string };
   /** Vase toxique : on y passe, mais chaque pas abime l'equipe. */
   toxic?: Area[];
   /** Parterres a faire fleurir en un seul passage. */
@@ -116,7 +120,7 @@ export interface Area { x: number; y: number; w: number; h: number }
 export interface Wind { x: number; y: number; dir: Dir; length: number; until?: string; sand?: boolean; pole?: Pole }
 export const within = (a: Area, x: number, y: number): boolean => x >= a.x && y >= a.y && x < a.x + a.w && y < a.y + a.h;
 /** Salle a mecanismes : rien n'en est sauvegarde, on la reprend toujours a l'entree. */
-export const isPuzzle = (m: GameMap): boolean => !!(m.boulders || m.tide || m.beds || m.twins || m.screens || m.arcs || m.lanes || m.ice);
+export const isPuzzle = (m: GameMap): boolean => !!(m.boulders || m.winds || m.tide || m.beds || m.twins || m.screens || m.arcs || m.lanes || m.ice);
 export interface Dive { id: string; x: number; y: number; w: number; h: number }
 /** Ce que sait faire celui qui nage. */
 export interface Swim { badges: number; /** Sait remonter les cascades. */ climb?: boolean; /** Deja sur l'eau : passe sous les ponts au lieu de monter dessus. */ afloat?: boolean; /** Protege de la lave. */ suit?: boolean }
@@ -135,7 +139,7 @@ export interface PropKind {
   afloat?: boolean;
   /** Texture de la bouche, si ce n'est pas la roche du biome. */
   texture?: string;
-  /** Interieur et colonnes de la porte, depuis la gauche. `arene` : interieur propre a chaque ville (arene-<ville>). */
+  /** Interieur et colonnes de la porte, depuis la gauche. `arene` : interieur propre a chaque ville (arene-<ville>) ; `donjon` : donjon-<id>. */
   interior?: string; entry?: number[];
   /** Mene au passage du meme nom, sur l'autre map. */
   passage?: boolean;

@@ -14,6 +14,8 @@ import salins from '../../content/maps/arene-salins.json';
 import atomia from '../../content/maps/atomia.json';
 import boutique from '../../content/maps/boutique.json';
 import centre from '../../content/maps/centre.json';
+import abysses from '../../content/maps/donjon-abysses.json';
+import englouti from '../../content/maps/donjon-englouti.json';
 import fonds from '../../content/maps/fonds.json';
 import souterrain from '../../content/maps/souterrain.json';
 import type { Dive, GameMap, Prop, PropKind, World } from '../world/map.ts';
@@ -23,7 +25,7 @@ import type { Position } from './types.ts';
 export const KINDS: Record<string, PropKind> = { ...kindsJson as unknown as Record<string, PropKind>, ...FURNITURE };
 /** Maisons et immeubles, par nom. */
 export const BUILDINGS: Record<string, Building> = Object.assign({}, ...Object.values(import.meta.glob<Record<string, Building>>('../../content/interieurs/*.json', { eager: true, import: 'default' })));
-export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene, salins, alluvial, gorges, calcaires, alcalins, metallique, aurore, ...Object.entries(BUILDINGS).flatMap(([id, b]) => build(id, b))].map(m => [m.id, m as unknown as GameMap]));
+export const MAPS = Object.fromEntries([atomia, souterrain, fonds, centre, boutique, arene, salins, alluvial, gorges, calcaires, alcalins, metallique, aurore, englouti, abysses, ...Object.entries(BUILDINGS).flatMap(([id, b]) => build(id, b))].map(m => [m.id, m as unknown as GameMap]));
 
 /** Map d'apres son nom, ou null si elle n'existe pas (ou plus). */
 export function openMap(id: string): GameMap | null {
@@ -37,8 +39,8 @@ export function interiorOf(p: Prop): string | null {
   const kind = KINDS[p.model].interior;
   if (!kind || !p.id) return null;
   if (kind === 'maison') return p.id in BUILDINGS ? p.id : null;
-  if (kind !== 'arene') return `${kind}@${p.id}`;
-  return `arene-${p.id}` in MAPS ? `arene-${p.id}` : null;
+  if (kind !== 'arene' && kind !== 'donjon') return `${kind}@${p.id}`;
+  return `${kind}-${p.id}` in MAPS ? `${kind}-${p.id}` : null;
 }
 
 /** Case devant l'autre bout d'un passage. */

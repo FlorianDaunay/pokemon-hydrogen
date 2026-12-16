@@ -54,8 +54,8 @@ each((x, y, i) => {
 for (let i = 0; i < N; i++) if (!open[i]) cover[i] = '#';
 
 const npcs: Npc[] = [
-  { id: 'plongeuse-recif', char: 'pl45', x: at('iles')[0] + 8, y: at('iles')[1] + 3, dir: 'left', script: [{ say: 'Les tunnels du fond relient la baie, le Lac Central et même les égouts de la Métropole !' }, { say: 'Cherche les taches de lumière au sol : c’est là qu’on peut remonter.' }] },
-  { id: 'plongeur-siphon', char: 'pl44', x: at('egouts')[0] + 5, y: at('egouts')[1] + 2, dir: 'left', script: [{ if: { badges: 4 }, then: [{ say: 'Le Grand Siphon débouche sous Sub-Atoma. Le courant ne te fera plus rien, avec tous ces Badges.' }], else: [{ say: 'Plus à l’est, le Grand Siphon mène à Sub-Atoma, mais son courant est terrible. Reviens avec 4 Badges.' }] }] },
+  { id: 'plongeuse-recif', char: 'plongeuse', x: at('iles')[0] + 8, y: at('iles')[1] + 3, dir: 'left', script: [{ say: 'Les tunnels du fond relient la baie, le Lac Central et même les égouts de la Métropole !' }, { say: 'Cherche les taches de lumière au sol : c’est là qu’on peut remonter.' }] },
+  { id: 'plongeur-siphon', char: 'plongeur', x: at('egouts')[0] + 5, y: at('egouts')[1] + 2, dir: 'left', script: [{ if: { badges: 4 }, then: [{ say: 'Le Grand Siphon débouche sous Sub-Atoma. Le courant ne te fera plus rien, avec tous ces Badges.' }], else: [{ say: 'Plus à l’est, le Grand Siphon mène à Sub-Atoma, mais son courant est terrible. Reviens avec 4 Badges.' }] }] },
 ];
 const near = (x: number, y: number) => spots.some(d => x >= d.x - 2 && y >= d.y - 2 && x <= d.x + d.w + 1 && y <= d.y + d.h + 1) || npcs.some(n => Math.abs(n.x - x) < 3 && Math.abs(n.y - y) < 3);
 each((x, y, i) => { if (open[i] && !near(x, y) && noise(x, y, 6, 65) > 0.56) terrain[i] = 't'; });

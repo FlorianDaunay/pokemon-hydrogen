@@ -3,6 +3,8 @@
  * Memes noms que les textures `sol/` du pack. Sans navigateur, pour pouvoir etre controles par les tests.
  */
 import { NATURE } from './nature.ts';
+import { SEABED } from './seabed.ts';
+import { TEMPLES } from './temples.ts';
 
 export interface Tile { w: number; h: number; /** Couleur 0xrrggbb, ou null : transparent. */ at: (x: number, y: number) => number | null }
 
@@ -279,6 +281,7 @@ const LIGUE: Record<string, Tile> = {
 export const TILES: Record<string, Tile> = {
   ...NATURE,
   ...LIGUE,
+  ...SEABED, ...TEMPLES,
   'piece-parquet': planks(0xd8a868), 'piece-parquet-sombre': planks(0x9a6a48), 'piece-parquet-clair': planks(0xe6cfa2), 'piece-carrelage': tiles(0xe9eef0, 0xd3dee6), 'piece-damier': tiles(0xf0ead8, 0x9fb4a8), 'piece-marbre': tiles(0xeeeaf2, 0xe0dae8),
   'piece-moquette-rouge': carpet(0xb44e4e), 'piece-moquette-bleue': carpet(0x5877b0), 'piece-moquette-verte': carpet(0x5f9070), 'piece-moquette-grise': carpet(0x8f93a2), 'piece-pierre': slabs(0xb0a898), 'piece-metal': tile(32, 32, steel), 'piece-beton': slabs(0x9a9ca4), 'piece-tatami': tile(32, 32, tatami),
   'mur-creme': striped(0xf3e6c6, 0xa8764a), 'mur-bleu': striped(0xbcd4ea, 0x6a7fa8), 'mur-vert': striped(0xc6dfc0, 0x6f8f62), 'mur-rose': striped(0xf2cfd2, 0xb07882), 'mur-blanc': papered(0xe8eef2, 0x8fa4b6, (x, y) => x % 16 === 0 ? 0xcfdae2 : y === 16 ? 0x9fc4dc : null),

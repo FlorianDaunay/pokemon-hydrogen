@@ -15,13 +15,13 @@ export const PARTS = {
   back: { label: 'Longueur', group: 'Cheveux', of: { court: 'Nuque courte', carre: 'Carré', long: 'Longs', tres: 'Très longs', queue: 'Queue-de-cheval', couettes: 'Couettes', tresse: 'Tresse', chignon: 'Chignon', macarons: 'Deux chignons' } },
   top: { label: 'Haut', group: 'Vêtements', of: { tshirt: 'T-shirt', debardeur: 'Débardeur', chemise: 'Chemise', pull: 'Pull', sweat: 'Sweat à capuche', blouson: 'Blouson fermé', veste: 'Veste ouverte', costume: 'Costume', uniforme: 'Uniforme', combi: 'Combinaison', manteau: 'Long manteau', blouse: 'Blouse ouverte', robe: 'Robe' } },
   bottom: { label: 'Bas', group: 'Vêtements', of: { pantalon: 'Pantalon', large: 'Pantalon large', short: 'Short', jupe: 'Jupe', longue: 'Jupe longue', collant: 'Jupe et collants' } },
-  shoes: { label: 'Chaussures', group: 'Vêtements', of: { souliers: 'Souliers', baskets: 'Baskets', bottes: 'Bottes' } },
+  shoes: { label: 'Chaussures', group: 'Vêtements', of: { souliers: 'Souliers', baskets: 'Baskets', bottes: 'Bottes', palmes: 'Palmes' } },
   gloves: { label: 'Gants', group: 'Vêtements', of: { aucun: 'Aucun', gants: 'Gants', longs: 'Gants longs' } },
   shoulders: { label: 'Épaules', group: 'Vêtements', of: { rien: 'Rien', galons: 'Galons', epaulettes: 'Épaulettes', fourrure: 'Col de fourrure', brassard: 'Brassard' } },
-  badge: { label: 'Insigne', group: 'Vêtements', of: { aucun: 'Aucun', atome: 'Atome', eclair: 'Éclair', bande: 'Bande en travers', ceinture: 'Ceinture', sac: 'Sac à dos' } },
+  badge: { label: 'Insigne', group: 'Vêtements', of: { aucun: 'Aucun', atome: 'Atome', eclair: 'Éclair', bande: 'Bande en travers', ceinture: 'Ceinture', sac: 'Sac à dos', bouteille: 'Bouteille de plongée' } },
   cape: { label: 'Cape', group: 'Vêtements', of: { aucune: 'Aucune', courte: 'Courte', longue: 'Longue' } },
-  hat: { label: 'Sur la tête', group: 'Accessoires', of: { rien: 'Rien', casquette: 'Casquette', bonnet: 'Bonnet', beret: 'Béret', kepi: 'Képi', casque: 'Casque de chantier', capuche: 'Capuche', chapeau: 'Chapeau', paille: 'Grand chapeau', bandeau: 'Bandeau', lunettes: 'Lunettes relevées', ecouteurs: 'Casque audio', noeud: 'Nœud', fleur: 'Fleur' } },
-  face: { label: 'Sur le visage', group: 'Accessoires', of: { rien: 'Rien', lunettes: 'Lunettes', noires: 'Lunettes noires', visiere: 'Visière', masque: 'Masque filtrant', cache: 'Cache-œil', bouche: 'Foulard remonté' } },
+  hat: { label: 'Sur la tête', group: 'Accessoires', of: { rien: 'Rien', casquette: 'Casquette', bonnet: 'Bonnet', beret: 'Béret', kepi: 'Képi', casque: 'Casque de chantier', capuche: 'Capuche', chapeau: 'Chapeau', paille: 'Grand chapeau', bandeau: 'Bandeau', lunettes: 'Lunettes relevées', ecouteurs: 'Casque audio', noeud: 'Nœud', fleur: 'Fleur', cagoule: 'Cagoule de plongée' } },
+  face: { label: 'Sur le visage', group: 'Accessoires', of: { rien: 'Rien', lunettes: 'Lunettes', noires: 'Lunettes noires', visiere: 'Visière', masque: 'Masque filtrant', cache: 'Cache-œil', bouche: 'Foulard remonté', plongee: 'Masque de plongée' } },
   neck: { label: 'Au cou', group: 'Accessoires', of: { rien: 'Rien', cravate: 'Cravate', echarpe: 'Écharpe', foulard: 'Foulard', collier: 'Collier', papillon: 'Nœud papillon' } },
 } as const;
 /** Couleurs, avec les propositions de l'editeur et du tirage au sort. */
@@ -74,6 +74,7 @@ export function shuffle(from: Look, keep: ReadonlySet<string> = new Set(), rando
   if (!keep.has('bottom') && out.body !== 'femme' && ['jupe', 'longue', 'collant'].includes(out.bottom)) out.bottom = 'pantalon';
   if (!keep.has('top') && out.body !== 'femme' && out.top === 'robe') out.top = 'chemise';
   if (!keep.has('hair') && out.hair === 'chauve' && random() < 0.7) out.hair = 'court';
+  for (const [k, gear, plain] of [['shoes', 'palmes', 'baskets'], ['badge', 'bouteille', 'sac'], ['face', 'plongee', 'lunettes'], ['hat', 'cagoule', 'bonnet']] as const) if (!keep.has(k) && out[k] === gear) out[k] = plain;
   for (const k of Object.keys(COLORS) as Colour[]) if (!keep.has(k)) out[k] = any(COLORS[k].of);
   // Une tenue se lit mieux avec deux couleurs qu'avec huit.
   if (!keep.has('hair2') && random() < 0.75) out.hair2 = out.hair1;
@@ -175,6 +176,7 @@ function legs(c: Cel, l: Look, k: Inks, step: boolean, up: number): void {
     c.row(at, a, b, k.shoes[dark ? 2 : 1]);
     if (l.shoes === 'baskets') c.row(at, a, b, dark ? WHITE[2] : WHITE[1]), c.row(at - 1, a, b, k.shoes[dark ? 2 : 1]);
     if (boots) c.row(at - 1, a, b, k.shoes[dark ? 2 : 1]), c.row(at - 1, a + 1, a + 1, k.shoes[dark ? 1 : 0]);
+    if (l.shoes === 'palmes') { c.row(at, a - 1, b + 1, k.shoes[dark ? 2 : 1]); c.row(at + 1, a - 1, b + 1, k.shoes[dark ? 3 : 2]); c.dot(a, at, k.shoes[0]); }
   };
   const fat = l.bottom === 'large' && !skirt ? 1 : 0;
   c.box(x0, y, x1, 25, cloth[1]);
@@ -205,6 +207,7 @@ function legsSide(c: Cel, l: Look, k: Inks, pose: number, up: number): void {
     if (boots) c.row(at - 1, a + 1, b, k.shoes[dark ? 2 : 1]);
     c.row(at, a, b, l.shoes === 'baskets' ? WHITE[dark ? 2 : 1] : k.shoes[dark ? 2 : 1]);
     if (l.shoes === 'baskets') c.row(at - 1, a + 1, b, k.shoes[dark ? 2 : 1]);
+    if (l.shoes === 'palmes') { c.row(at, a - 3, b, k.shoes[dark ? 2 : 1]); c.row(at - 1, a - 1, a, k.shoes[dark ? 2 : 1]); c.dot(a - 3, at, k.shoes[dark ? 3 : 2]); }
   };
   c.box(13, y - 1, 18 - thin, 25, cloth[1]);
   if (!pose) {
@@ -303,6 +306,7 @@ function side(c: Cel, l: Look, k: Inks, pose: number): void {
   if (l.top === 'blouson') c.row(24, x0, x1, u[2]);
   if (l.badge === 'ceinture') { c.row(24, x0, x1, k.badge[1]); c.dot(x0, 24, k.badge[0]); }
   if (l.badge === 'bande') { c.dot(14, 21, k.badge[1]); c.dot(15, 22, k.badge[1]); c.dot(16, 23, k.badge[1]); }
+  if (l.badge === 'bouteille') { c.box(x1 + 1, 18, x1 + 3, 25, k.badge[1]); c.box(x1 + 1, 19, x1 + 1, 24, k.badge[0]); c.box(x1 + 3, 19, x1 + 3, 25, k.badge[2]); c.dot(x1 + 2, 17, k.badge[3]); c.dot(x1 + 2, 16, LINE); c.row(21, x0, x1, k.badge[3]); }
   if (l.badge === 'sac') { c.box(x1 + 1, 20, x1 + 3, 24, k.badge[1]); c.box(x1 + 1, 24, x1 + 3, 24, k.badge[2]); c.box(x1 + 2, 21, x1 + 2, 21, k.badge[0]); }
   if (LONG.has(l.top)) {
     const end = 26, spread = pose ? 1 : 0;
@@ -400,6 +404,12 @@ function mask(c: Cel, view: View, l: Look, k: Inks): void {
       if (sideways) { c.box(11, 16, 13, 17, f[2]); c.dot(14, 15, f[2]); c.dot(15, 14, f[2]); }
       else { c.box(16, 15, 18, 17, f[2]); c.dot(17, 18, f[2]); c.dot(15, 15, f[2]); c.dot(14, 14, f[2]); c.dot(19, 15, f[2]); c.dot(20, 14, f[2]); }
       break;
+    case 'plongee': {
+      const glass = [0xe4f6ff, 0xa9dcf2];
+      if (sideways) { c.box(9, 15, 14, 18, f[2]); c.box(9, 16, 13, 17, glass[1]); c.dot(9, 16, glass[0]); c.dot(12, 16, LINE); c.dot(12, 17, k.iris[1]); c.row(15, 15, 21, f[3]); c.box(20, 9, 21, 15, k.hat2[1]); c.dot(20, 9, k.hat2[0]); }
+      else { c.box(10, 15, 20, 18, f[2]); c.box(11, 16, 19, 17, glass[1]); c.row(16, 11, 12, glass[0]); c.dot(15, 16, f[2]); c.dot(15, 17, f[2]); for (const x of [13, 17]) { c.dot(x, 16, LINE); c.dot(x, 17, k.iris[1]); } c.row(18, 14, 16, f[3]); c.box(21, 8, 22, 16, k.hat2[1]); c.dot(21, 8, k.hat2[0]); }
+      break;
+    }
     case 'bouche':
       if (sideways) { c.box(10, 18, 18, 19, f[1]); c.row(19, 11, 19, f[2]); c.row(20, 12, 18, f[2]); c.row(18, 11, 14, f[0]); }
       else { c.row(18, 10, 20, f[1]); c.row(19, 11, 19, f[1]); c.row(20, 12, 18, f[2]); c.row(18, 12, 18, f[0]); }
@@ -410,7 +420,7 @@ function mask(c: Cel, view: View, l: Look, k: Inks): void {
 /** Longueurs, devant le corps de dos et de profil, derriere lui de face. */
 function mane(c: Cel, view: View, l: Look, k: Inks, sway: number): void {
   const h = k.hair, d = k.dye;
-  if (l.hair === 'chauve' || l.hat === 'capuche') return;
+  if (l.hair === 'chauve' || l.hat === 'capuche' || l.hat === 'cagoule') return;
   if (view === 'down') switch (l.back) {
     case 'carre': c.sym(15, ['.22', '222', '222', '222', '223', '.3.'].map(r => r + '.....'), h, d); break;
     case 'long': c.sym(15, ['.22', '222', '222', '222', '222', '222', '2bb', 'bbc', '.c.'].map(r => r + '.....'), h, d); break;
@@ -442,7 +452,7 @@ function mane(c: Cel, view: View, l: Look, k: Inks, sway: number): void {
 }
 
 function mop(c: Cel, view: View, l: Look, k: Inks): void {
-  if (l.hair === 'chauve') return;
+  if (l.hair === 'chauve' || l.hat === 'cagoule') return;
   // Sous un chapeau, les coiffures en volume s'aplatissent.
   const cut = CUTS[l.hair], flat = COVERS.has(l.hat), h = k.hair, d = k.dye, loose = view !== 'up' && (cut.down !== undefined) && !flat;
   const y = cut.at ?? 6, full = (a: readonly string[]) => Math.floor(Math.max(...a.map(r => r.length)) / 2);
@@ -512,6 +522,12 @@ function hat(c: Cel, view: View, l: Look, k: Inks): void {
       if (s) { c.box(15, 5, 16, 13, a[2]); c.box(14, 13, 18, 17, a[1]); c.box(15, 14, 17, 16, b[1]); c.dot(15, 14, b[0]); }
       else { for (let i = 0; i < 4; i++) { c.dot(8 + i, 8 - i + 0, a[2]); c.dot(22 - i, 8 - i, a[2]); } c.row(5, 11, 19, a[1]); c.box(8, 9, 8, 12, a[2]); c.box(22, 9, 22, 12, a[2]); c.box(6, 12, 8, 17, a[1]); c.box(22, 12, 24, 17, a[1]); c.box(6, 13, 6, 16, b[1]); c.box(24, 13, 24, 16, b[1]); }
       break;
+    case 'cagoule':
+      // Neoprene ajuste : le crane, les joues et le cou, le visage reste a l'air.
+      if (s) { c.art(10, 6, CAP_SIDE, a); c.box(16, 13, 21, 19, a[1]); c.box(20, 13, 21, 19, a[2]); c.row(20, 13, 18, a[2]); }
+      else if (u) { c.sym(6, CAP_BACK, a); c.row(19, 11, 19, a[2]); }
+      else { c.sym(6, CAP, a); c.box(8, 13, 9, 19, a[1]); c.box(21, 13, 22, 19, a[2]); c.row(19, 10, 20, a[2]); c.row(14, 10, 20, a[2]); }
+      break;
     case 'noeud':
       if (s) c.art(15, 4, ['22.22', '21212', '22322', '2...2'], a, b); else c.art(17, 4, ['22..22', '212312', '222322', '22..22'], a, b);
       break;
@@ -550,11 +566,13 @@ function emblem(c: Cel, view: View, l: Look, k: Inks): void {
     if (l.badge === 'eclair') { c.dot(16, 21, b[0]); c.dot(15, 22, b[0]); c.dot(16, 22, b[1]); c.dot(15, 23, b[1]); c.dot(14, 24, b[1]); }
     if (l.badge === 'bande') { c.dot(13, 20, b[1]); c.dot(13, 21, b[1]); c.dot(14, 21, b[0]); c.dot(15, 22, b[1]); c.dot(14, 22, b[1]); c.dot(16, 23, b[1]); c.dot(17, 24, b[2]); c.dot(16, 22, b[0]); c.dot(17, 23, b[1]); }
     if (l.badge === 'sac') { c.box(12, 20, 12, 23, b[1]); c.box(18, 20, 18, 23, b[1]); }
+    if (l.badge === 'bouteille') { c.box(13, 20, 13, 23, b[3]); c.box(17, 20, 17, 23, b[3]); c.row(23, 13, 17, b[3]); c.dot(15, 23, WHITE[1]); }
   } else if (view === 'up') {
     // Dans le dos, l'atome est grand : c'est lui qu'on voit de loin.
     if (l.badge === 'atome') { for (const [x, y] of [[15, 21], [13, 22], [17, 22], [14, 24], [16, 24]]) c.dot(x, y, b[1]); c.dot(14, 21, b[2]); c.dot(16, 21, b[2]); c.box(13, 23, 13, 23, b[2]); c.dot(17, 23, b[2]); c.dot(15, 23, b[0]); c.dot(15, 22, b[0]); }
     if (l.badge === 'eclair') { c.row(21, 15, 16, b[0]); c.row(22, 14, 16, b[1]); c.dot(15, 23, b[1]); c.dot(14, 24, b[1]); }
     if (l.badge === 'bande') { c.dot(17, 20, b[1]); c.dot(16, 21, b[1]); c.dot(15, 22, b[1]); c.dot(14, 23, b[1]); c.dot(13, 24, b[2]); }
+    if (l.badge === 'bouteille') { c.box(13, 19, 17, 26, b[1]); c.box(14, 20, 14, 25, b[0]); c.box(17, 19, 17, 26, b[2]); c.row(26, 13, 17, b[2]); c.row(18, 14, 16, b[3]); c.dot(15, 17, LINE); c.dot(16, 17, 0x8b909c); }
     if (l.badge === 'sac') { c.box(12, 20, 18, 24, b[1]); c.row(20, 13, 17, b[0]); c.row(22, 13, 17, b[2]); c.row(24, 12, 18, b[2]); }
   }
 }
@@ -571,11 +589,11 @@ function cloak(c: Cel, view: View, l: Look, k: Inks, step: boolean, up: number):
 }
 
 /** Une pose. `pose` : 0 debout, 1 et 2 les deux pas. */
-function cel(l: Look, k: Inks, view: View, pose: number): Cel {
+function cel(l: Look, k: Inks, view: View, pose: number, seated = false): Cel {
   const c = new Cel(), up = LIFT[l.size], step = pose > 0, sway = pose === 1 ? 1 : pose === 2 ? -1 : 0;
   const upper = () => { c.dy = up - (step ? 1 : 0); }, ground = () => { c.dy = 0; c.flip = pose === 2 && view !== 'side'; };
   if (view === 'side') {
-    ground(); legsSide(c, l, k, pose, up);
+    ground(); if (!seated) legsSide(c, l, k, pose, up);
     upper(); side(c, l, k, pose);
     c.dy = 0; cloak(c, view, l, k, step, up);
     upper();
@@ -583,9 +601,9 @@ function cel(l: Look, k: Inks, view: View, pose: number): Cel {
     mane(c, view, l, k, sway); collar(c, view, l, k, Math.max(0, sway)); mask(c, view, l, k); hat(c, view, l, k);
   } else {
     if (view === 'down') { c.dy = 0; cloak(c, view, l, k, step, up); upper(); mane(c, view, l, k, 0); }
-    ground(); legs(c, l, k, step, up);
+    ground(); if (!seated) legs(c, l, k, step, up);
     upper(); torso(c, l, k, view === 'up');
-    ground(); skirts(c, l, k, view === 'up', up, step);
+    ground(); if (!seated) skirts(c, l, k, view === 'up', up, step);
     upper();
     for (const flip of [false, true]) { c.flip = flip; arm(c, l, k, !step ? 0 : flip === (pose === 2) ? 1 : -1); }
     c.flip = false;
@@ -600,25 +618,27 @@ function cel(l: Look, k: Inks, view: View, pose: number): Cel {
     if (view === 'down' && ['carre', 'long', 'tres'].includes(l.back) && l.hair !== 'chauve' && l.hat !== 'capuche') for (const x of [8, 22]) { c.box(x, 14, x, 18, k.hair[1]); c.dot(x === 8 ? 9 : 21, 18, k.hair[2]); c.box(x === 8 ? 9 : 21, 15, x === 8 ? 9 : 21, 17, k.hair[2]); }
     if (view === 'up') mane(c, view, l, k, sway); else if (l.back === 'tresse') mane(c, view, l, k, 0);
     mask(c, view, l, k); hat(c, view, l, k);
+    if (view === 'up' && l.badge === 'bouteille') emblem(c, view, l, k);
   }
   c.outline();
   return c;
 }
 
 export const FRAMES = 16;
-/** Planche de 16 poses, en RGBA. Meme ordre que les personnages du pack. */
-export function render(look: Partial<Look>): Uint8ClampedArray<ArrayBuffer> {
+/** Planche de 16 poses, en RGBA. Meme ordre que les personnages du pack. `seated` : assis sur une monture, sans jambes et plus bas. */
+export function render(look: Partial<Look>, seated = false): Uint8ClampedArray<ArrayBuffer> {
   const l: Look = { ...PLAIN, ...look }, W = SIZE * FRAMES, out = new Uint8ClampedArray(W * SIZE * 4);
   const k: Inks = { skin: ink(l.skin), iris: ink(l.iris), hair: ink(l.hair1), dye: ink(l.hair2), top: ink(l.top1), trim: ink(l.top2), bottom: ink(l.bottom1), shoes: ink(l.shoes1), gloves: ink(l.gloves1), badge: ink(l.badge1), cape: ink(l.cape1), hat: ink(l.hat1), hat2: ink(l.hat2), face: ink(l.face1), neck: ink(l.neck1), dark: ink('#3a3642') };
   // La peau s'ombre en chaud, jamais en gris.
   const s = rgb(l.skin);
   k.skin = [pack(mix(s, [255, 255, 255], 0.25)), pack(s), pack([s[0] * 0.86, s[1] * 0.72, s[2] * 0.66]), pack([s[0] * 0.5, s[1] * 0.34, s[2] * 0.32])];
   const put = (c: Cel, frame: number, mirror: boolean) => {
-    for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    const low = seated ? 4 : 0;
+    for (let y = 0; y + low < SIZE; y++) for (let x = 0; x < SIZE; x++) {
       const v = c.px[y * SIZE + (mirror ? SIZE - 1 - x : x)];
-      if (v !== EMPTY) out.set([v >> 16, v >> 8 & 255, v & 255, 255], (y * W + frame * SIZE + x) * 4);
+      if (v !== EMPTY) out.set([v >> 16, v >> 8 & 255, v & 255, 255], ((y + low) * W + frame * SIZE + x) * 4);
     }
   };
-  (['up', 'down', 'side', 'side'] as const).forEach((view, d) => [0, 1, 0, 2].forEach((pose, i) => put(cel(l, k, view, pose), d * 4 + i, d === 3)));
+  (['up', 'down', 'side', 'side'] as const).forEach((view, d) => [0, 1, 0, 2].forEach((pose, i) => put(cel(l, k, view, seated ? 0 : pose, seated), d * 4 + i, d === 3)));
   return out;
 }

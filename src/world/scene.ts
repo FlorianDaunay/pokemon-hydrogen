@@ -20,6 +20,7 @@ const REACH = 36;
 const BACKGROUND: Record<string, number> = {
   prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, sylve: 0x1d3a2c, cerisaie: 0x9ed88c, lueur: 0x2c4658, salar: 0xf0eee8, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
   recif: 0x184c64, varech: 0x0c2c2c, abysses: 0x090b23, fumeurs: 0x191622, glaces: 0x305b8b, geode: 0x221b4a, vase: 0x212a26, glaciere: 0x253655, mine: 0x291d1c, magma: 0x201216, racines: 0x1c201e, bunker: 0x20222e,
+  'temple-argent': 0x0b1d3a, 'temple-argent-roc': 0x0b1d3a, 'temple-abysses': 0x05080f, 'temple-abysses-roc': 0x05080f,
   'arene-maree': 0x7549b0, 'arene-serre': 0x553826, 'arene-serre-roc': 0x553826, 'arene-reflets': 0x1d1537, 'arene-dojo': 0x4a2f24, 'arene-dojo-roc': 0x4a2f24, 'arene-centrale': 0xd8501c, 'arene-aimants': 0x2a1f4e, 'arene-glaciale': 0x142a4e,
 };
 const FOV = 24;
@@ -28,7 +29,44 @@ const PULL = { rouge: new THREE.MeshBasicMaterial({ color: 0xff8a7a, transparent
 const DUST = new THREE.MeshBasicMaterial({ color: 0xfff0c4, transparent: true, opacity: 0.9, depthWrite: false });
 /** Salle obscure : lumiere ambiante, et halo de la lanterne de chaque joueur en pixels. */
 const GLOOM: [number, number, number] = [0.24, 0.2, 0.42], LANTERN = 66;
+/** Sous la mer : la lumiere filtree par l'eau, et la profondeur de chaque biome des fonds (0 : sous la surface, 1 : abysses). */
+const SEA_LIGHT: [number, number, number] = [0.74, 0.9, 1], DEPTH: Record<string, number> = { recif: 0.1, glaces: 0.2, fonds: 0.35, varech: 0.5, vase: 0.6, fumeurs: 0.6, geode: 0.65, abysses: 0.9 };
 let starMap: THREE.Texture | null = null;
+
+/**
+ * Grandes etendues d'eau, de lave ou de sol : des nappes de teinte lentes, en paliers tramees comme un dessin,
+ * calees sur le monde. Le motif d'une case ne se repete plus a l'identique d'un bout a l'autre.
+ */
+const LIQUID = /^sol\/(eau|mer|lave|toxique)[^/]*\.png$/, GROUND = /^sol\/[^/]*-sol\.png$/;
+/** Horloge des nappes, avancee a chaque image. */
+const NAPPES = { value: 0 };
+function vary(m: THREE.MeshBasicMaterial, path: string): void {
+  const liquid = LIQUID.test(path), lava = path.startsWith('sol/lave');
+  if (!liquid && !GROUND.test(path)) return;
+  const [lo, hi] = lava ? ['vec3(0.74, 0.55, 0.5)', 'vec3(1.15, 1.12, 1.0)'] : liquid ? ['vec3(0.8, 0.88, 0.97)', 'vec3(1.1, 1.08, 1.04)'] : ['vec3(0.92)', 'vec3(1.06)'];
+  m.customProgramCacheKey = () => `nappes-${lava ? 'lave' : liquid ? 'eau' : 'sol'}`;
+  m.onBeforeCompile = s => {
+    s.uniforms.nappes = NAPPES;
+    s.vertexShader = 'varying vec2 nappe;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nnappe = (modelMatrix * vec4(transformed, 1.0)).xz;');
+    s.fragmentShader = `varying vec2 nappe; uniform float nappes;
+      float nRnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float nBlur(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(nRnd(i), nRnd(i + vec2(1, 0)), f.x), mix(nRnd(i + vec2(0, 1)), nRnd(i + vec2(1, 1)), f.x), f.y); }
+      ` + s.fragmentShader.replace('#include <map_fragment>', `${liquid ? `
+      // Le motif ondule par paliers de pixels : plus de lignes droites d'un bout a l'autre.
+      vec2 wq = floor(nappe / 2.0) * 2.0;
+      vec2 warp = floor((vec2(nBlur(wq / 46.0 + vec2(nappes * 0.05, 0.0)), nBlur(wq / 39.0 + vec2(7.3, -nappes * 0.04))) - 0.5) * 14.0);
+      vec4 sampledDiffuseColor = texture2D(map, vMapUv + warp / vec2(textureSize(map, 0)));
+      diffuseColor *= sampledDiffuseColor;` : '#include <map_fragment>'}
+      {
+        vec2 q = floor(nappe / 2.0) * 2.0;
+        float n = nBlur(q / 150.0) * 0.6 + nBlur(q / 53.0 + 9.0) * 0.4;
+        // Trame 2x2 a la frontiere des paliers, comme sur un sprite.
+        float bayer = mod(q.x / 2.0 + 2.0 * mod(q.y / 2.0, 2.0), 4.0) / 4.0 - 0.375;
+        float level = clamp(floor(n * 5.0 + bayer * 0.9) / 4.0 - 0.15, 0.0, 1.0);
+        diffuseColor.rgb *= mix(${lo}, ${hi}, level);
+      }`);
+  };
+}
 /** Petite etoile a quatre branches. */
 function star(): THREE.Texture {
   if (starMap) return starMap;
@@ -65,6 +103,8 @@ export class Actor {
   private was = false;
   /** Assis sur une monture : hauteur en pixels. */
   lift = 0;
+  /** Monture d'un personnage : elle suit chacun de ses pas. */
+  steed: Actor | null = null;
   /** Decalage du a la selle et au tangage : la camera n'en tient pas compte. */
   sway: [number, number] = [0, 0];
   /** Pose tenue (peche), au lieu de la marche. */
@@ -150,6 +190,7 @@ export class Actor {
   get moving(): boolean { return this.t < 1; }
 
   place(x: number, y: number, dir: Dir): void {
+    this.steed?.place(x, y, dir);
     this.x = x; this.y = y; this.dir = dir; this.from = this.to = [x, y]; this.t = 1;
     this.ha = this.hb = this.height(x, y);
     this.level = this.was = this.up;
@@ -157,6 +198,7 @@ export class Actor {
   }
 
   walk(x: number, y: number, dir: Dir, seconds: number, running = false): void {
+    this.steed?.walk(x, y, dir, seconds);
     if (x === this.x && y === this.y) { this.dir = dir; return; }
     this.from = this.moving ? this.shown() : [this.x, this.y];
     this.ha = this.moving ? this.ha + (this.hb - this.ha) * this.t : this.hb;
@@ -188,6 +230,7 @@ export class Actor {
 
   update(dt: number): void {
     this.mesh.visible = this.ready && !this.hidden;
+    if (this.steed) { this.steed.dir = this.dir; this.steed.hidden = this.hidden; }
     this.t = Math.min(1, this.t + dt / this.duration);
     const [x, y] = this.shown();
     // Sur l'eau, tout le monde tangue un peu.
@@ -273,6 +316,7 @@ export class Scene {
       if (own) { map.magFilter = map.minFilter = THREE.NearestFilter; map.generateMipmaps = false; map.colorSpace = THREE.SRGBColorSpace; }
       map.wrapS = mode(0); map.wrapT = mode(1);
       m = new THREE.MeshBasicMaterial({ map, alphaTest: opacity < 1 ? 0.05 : 0.5, side: THREE.DoubleSide, transparent: opacity < 1, opacity, depthWrite: opacity === 1 });
+      vary(m, path);
       this.mats.set(key, m);
     }
     return m;
@@ -285,6 +329,7 @@ export class Scene {
     if (!m) {
       m = (await this.material(path)).clone();
       Object.assign(m, { transparent: true, vertexColors: true, alphaTest: 0, depthWrite: false });
+      vary(m, path);
       this.mats.set(key, m);
     }
     return m;
@@ -464,15 +509,18 @@ export class Scene {
     const p = t.mesh.position, at0 = t.near, biome = w.biome(at0.x, at0.y), v = new THREE.Vector3();
     const dark = w.map.lamps, at = (a: Actor) => ({ x: a.mesh.position.x, y: a.mesh.position.y + 8, z: a.mesh.position.z, r: a.glow || LANTERN });
     const lamps = !dark ? this.lamps : [...[...this.actors].filter(a => !a.hidden && (a.label || a.glow)).map(at), ...dark.map(l => ({ x: (l.x + 0.5) * CELL, y: w.level(l.x, l.y) * CELL, z: (l.y + 0.5) * CELL, r: l.r }))];
-    const near = lamps.filter(l => Math.abs(l.x - p.x) < width * 0.7 + 60 && Math.abs(l.z - p.z) < height + 60).sort((a, b) => Math.abs(a.x - p.x) + Math.abs(a.z - p.z) - Math.abs(b.x - p.x) - Math.abs(b.z - p.z));
-    this.sky.lights.forEach((l, i) => {
-      const n = near[i];
-      if (!n) return void l.set(0, 0, 0);
-      v.set(n.x, n.y, n.z).project(this.camera);
-      l.set((v.x + 1) / 2 * width, (v.y + 1) / 2 * height, n.r);
-    });
+    // Les lumieres reellement a l'ecran, halo compris, les plus proches du centre d'abord.
+    const near = lamps.flatMap(l => {
+      if (Math.abs(l.x - p.x) > width * 1.5 + 80 || Math.abs(l.z - p.z) > height * 2.5 + 80) return [];
+      v.set(l.x, l.y, l.z).project(this.camera);
+      const sx = (v.x + 1) / 2 * width, sy = (v.y + 1) / 2 * height;
+      return sx > -l.r && sx < width + l.r && sy > -l.r && sy < height + l.r && v.z < 1 ? [{ sx, sy, r: l.r, d: Math.abs(sx - width / 2) + Math.abs(sy - height / 2) }] : [];
+    }).sort((a, b) => a.d - b.d);
+    this.sky.lights.forEach((l, i) => { const n = near[i]; if (n) l.set(n.sx, n.sy, n.r); else l.set(0, 0, 0); });
+    const sea = w.map.sea ? (v.set(p.x, p.y + 6, p.z).project(this.camera), { depth: DEPTH[biome] ?? 0.4, diver: [(v.x + 1) / 2 * width, (v.y + 1) / 2 * height] as [number, number] }) : null;
+    NAPPES.value = (NAPPES.value + dt) % 3600;
     this.sky.update(dt, {
-      width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : dark ? GLOOM : null, lamp: dark ? 0.95 : 0.5,
+      width, height, scroll: [p.x, (p.z * Math.sin(PITCH) - p.y * Math.cos(PITCH))], light: out ? lightAt(hourAt(now)) : dark ? GLOOM : sea ? SEA_LIGHT : null, lamp: dark ? 0.95 : 0.5, sea,
       weather: out ? weatherAt(now, biome) : null, ambient: out ? ambientAt(now, biome) : CLIMATE.depths[biome] ?? null, canopy: out && biome === 'sylve',
     }, this.jumped);
     this.jumped = false;

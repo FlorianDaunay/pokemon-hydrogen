@@ -86,3 +86,7 @@
 | 82 | Ligue : on monte par un portail doré au fond de chaque salle, on redescend par un escalier d'honneur ; plus de porte blindée | Demande de Florian, 15/12/2026 |
 | 83 | Starters : 27 (tous les starters 1G-5G, Pikachu, Évoli et des icônes), ni pseudo-légendaire ni dragon, choix cachés jusqu'à la dernière question | Demande de Florian, 15/12/2026 |
 | 84 | Team Atomic : on l'infiltre, la trame principale ne change pas ; commandes du jour tirées selon la date, revente jamais du dernier Pokémon, choix final garder ou livrer le réseau | Demande de Florian, 15/12/2026 |
+| 85 | Île de la Ligue en falaises, Pont des Champions suspendu : la Route Victoire est le seul accès, contrôlé par test sur les trois maps | Demande de Florian, 16/12/2026 : on y allait en surfant |
+| 86 | Sous la mer, des plongeurs (combinaison, masque, bouteille) et des nageurs portés par leur Pokémon, jamais de tenue de ville | Demande de Florian, 16/12/2026 |
+| 87 | Sols des fonds dessinés par le jeu, et nappes de teinte calées sur le monde pour l'eau, la lave et les sols | Motif répété trop visible sur les grandes étendues |
+| 88 | Temples sous-marins en donjons : salle d'apprentissage, salle à énigmes et trésors, légendaire au sanctuaire. Lugia : courants au-dessus d'une fosse ; Kyogre : marée des conques dans le noir. Porte ouverte par la quête du lieu | Demande de Florian, 16/12/2026 |

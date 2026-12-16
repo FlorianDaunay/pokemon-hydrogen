@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import trainersJson from '../content/trainers.json';
+import { GUARDIANS } from '../src/game/legends.ts';
 import { dex } from '../src/game/mons.ts';
 import { atDoor, BUILDINGS, doorOf, interiorOf, KINDS, liftOf, MAPS, openMap, passageOf, refuge, stairsOf } from '../src/game/places.ts';
 import { landing } from '../src/game/rooms.ts';
@@ -311,6 +312,18 @@ describe('arènes', () => {
     expect(JSON.parse(p.snapshot())[2]).toEqual([['2', [14 * p.world.map.width + 4]]]);
     expect(DIRS.filter(d => p.world.move(x, y, d))).toHaveLength(3);
   });
+  for (const id of ['englouti', 'abysses']) it(`temple ${id} : on atteint le légendaire et chaque trésor, et on peut toujours ressortir`, () => {
+    const map = MAPS[`donjon-${id}`], door = map.exits![0], beast = GUARDIANS.find(g => g.map === map.id)!, next = (s: { x: number; y: number }) => (x: number, y: number) => Math.abs(x - s.x) + Math.abs(y - s.y) === 1;
+    const { clean, stuck } = survey(map, [door.x, door.y], next(beast));
+    if (process.env.DUMP) console.log(id, clean, stuck);
+    // Un courant ne compte que pour un pas.
+    expect(clean).toBeGreaterThan(20);
+    expect(clean).toBeLessThan(300);
+    expect(stuck).toBe(0);
+    const loot = map.npcs.filter(n => n.char === 'pl85');
+    expect(loot.length).toBeGreaterThan(1);
+    for (const t of loot) expect(survey(map, [door.x, door.y], next(t)).clean, t.id).toBeLessThan(Infinity);
+  }, 120_000);
   it('chaque mécanisme est à sa place, et dessiné', () => {
     for (const map of indoors) {
       const w = new World(map, KINDS), p = new Puzzle(w), at = (x: number, y: number) => w.open(x, y);
@@ -324,9 +337,10 @@ describe('arènes', () => {
       for (const state of [p.snapshot(), JSON.stringify([false, ids, [], (map.twins ?? []).map(t => [t.x, t.y])])]) {
         p.load(state);
         // Les biomes d'arene dessines par le jeu n'ont rien dans le pack : tout doit etre dans tiles.ts.
-        for (const b of [buildTerrain(w, 0, 0, map.width, map.height), sky(w)]) for (const name of b.parts.keys()) if (/^arene-(maree|serre|reflets|dojo|centrale|aimants|glaciale)|^toxique|^abime|^ether|^aurore/.test(name)) expect(TILES[name], name).toBeDefined();
+        for (const b of [buildTerrain(w, 0, 0, map.width, map.height), sky(w)]) for (const name of b.parts.keys()) if (/^arene-(maree|serre|reflets|dojo|centrale|aimants|glaciale)|^temple-|^toxique|^abime|^ether|^aurore|^fosse/.test(name)) expect(TILES[name], name).toBeDefined();
         for (const d of w.decor.values()) expect(TILES[d.tile], d.tile).toBeDefined(); }
-      if (map.lamps) expect(map.lamps.length).toBeLessThanOrEqual(9);
+      // Seules les lampes a l'ecran comptent, mais une salle entiere doit tenir dans les 32 lumieres du ciel.
+      if (map.lamps) expect(map.lamps.length).toBeLessThanOrEqual(24);
     }
     for (const [name, t] of Object.entries(TILES)) { let seen = 0; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { const c = t.at(x, y); expect(c !== undefined && (c === null || c <= 0xffffff), name).toBe(true); if (c !== null) seen++; } expect(seen, name).toBeGreaterThan(40); }
   });

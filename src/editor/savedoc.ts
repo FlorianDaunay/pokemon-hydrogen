@@ -144,7 +144,7 @@ export function stops(): Stop[] {
 
 /** Peut-on etre a cet endroit avec ces badges ? */
 export function allowed(s: Save): boolean {
-  const at = s.pos.map === 'atomia' ? s.pos : s.pos.map.includes('@') || s.pos.map.startsWith('arene-') ? outsideOf(s.pos.map) : null;
+  const at = s.pos.map === 'atomia' ? s.pos : s.pos.map.includes('@') || /^(arene|donjon)-/.test(s.pos.map) ? outsideOf(s.pos.map) : null;
   if (!at) return true;
   const m = MAPS.atomia, w = new World(m, KINDS), guards = new Set(m.npcs.filter(n => n.when && !n.trainer && check(n.when, s)).map(n => `${n.x},${n.y}`)), from = m.spawns[0];
   const seen = reachable(w, from.x, from.y, (x, y) => guards.has(`${x},${y}`), false, able(s, 'surf') ? { badges: s.badges.length, climb: able(s, 'waterfall') } : undefined);

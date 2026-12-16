@@ -82,6 +82,7 @@
   "centre": "pl.PC_01",
   "boutique": "pl.FS",
   "arene": "pl.GYM",
+  "donjon": "ss.GS_D_UNKNOWN_ISEKI",
   "ligue": "pl.D_LEAGUE"
  },
  "battle": {

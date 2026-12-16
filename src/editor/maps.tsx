@@ -11,7 +11,7 @@ import { Preview } from './preview.tsx';
 import { biomeName, KINDS } from './spawns.tsx';
 import { slug } from './teams.tsx';
 
-const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', fonds: 'Fonds marins', 'arene-cristallin': 'Arène Cristalline', 'arene-salins': 'Arène des Marais Salins', 'arene-alluvial': 'Arène de Port Alluvial', 'arene-gorges': 'Arène des Gorges', 'arene-calcaires': 'Arène des Collines Calcaires', 'arene-alcalins': 'Arène des Sources d’Alkali', 'arene-metallique': 'Arène des Monts Métalliques', 'arene-aurore': 'Arène des Cimes d’Aurore' };
+const MAPS = { atomia: 'Région d’Atomia', souterrain: 'Réseau souterrain', fonds: 'Fonds marins', 'arene-cristallin': 'Arène Cristalline', 'arene-salins': 'Arène des Marais Salins', 'arene-alluvial': 'Arène de Port Alluvial', 'arene-gorges': 'Arène des Gorges', 'arene-calcaires': 'Arène des Collines Calcaires', 'arene-alcalins': 'Arène des Sources d’Alkali', 'arene-metallique': 'Arène des Monts Métalliques', 'arene-aurore': 'Arène des Cimes d’Aurore', 'donjon-englouti': 'Temple de la Cité Engloutie', 'donjon-abysses': 'Temple des Abysses' };
 const TERRAIN_NAMES: Record<string, string> = {
   '.': 'Sol nu', ',': 'Chemin', t: 'Hautes herbes', f: 'Fleurs', '~': 'Eau', b: 'Plage', '=': 'Pont', l: 'Lave', o: 'Vide',
   '^': 'Escalier montant vers le haut', v: 'Escalier montant vers le bas', '<': 'Escalier montant vers la gauche', '>': 'Escalier montant vers la droite',

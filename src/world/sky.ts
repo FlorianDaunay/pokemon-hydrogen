@@ -43,7 +43,7 @@ const FALLS: Partial<Record<Weather | Ambient, Fall>> = {
   sel: { count: 24, speed: [60, 10], size: [2, 1], color: 0xffffff, alpha: 0.8, sway: 4, haze: [0xfff6ea, 0.1] },
   lucioles: { count: 16, speed: [3, -2], size: [2, 2], color: 0xe2ff8a, alpha: 0.95, sway: 12, blink: true },
 };
-const MAX = 2600, LIGHTS = 10;
+const MAX = 2600, LIGHTS = 32;
 /** Secondes pour qu'un temps en remplace un autre. */
 const FADE = 2.5;
 
@@ -63,6 +63,9 @@ export class Sky {
   readonly lights = Array.from({ length: LIGHTS }, () => new THREE.Vector3(0, 0, 0));
   private tint: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private haze: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  /** Sous la mer : reflets au sol, rayons de la surface, bancs de poissons, bulles, bords assombris. */
+  private sea: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  private under = 0;
   private drops: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
   private size = new THREE.Vector2(1, 1);
   private shown: Weather | Ambient | null = null;
@@ -129,7 +132,56 @@ export class Sky {
           gl_FragColor = vec4(mix(color, vec3(0.93, 0.95, 1.0), flash / max(0.001, flash + a)), min(0.85, a + flash));
         }`,
     });
-    scene.add(this.drops, this.tint, this.haze);
+    this.sea = overlay(93, {
+      uniforms: { alpha: { value: 0 }, depth: { value: 0.4 }, time: { value: 0 }, size: { value: this.size }, scroll: { value: new THREE.Vector2() }, diver: { value: new THREE.Vector2() } },
+      fragmentShader: /* glsl */`
+        uniform float alpha, depth, time; uniform vec2 size, scroll, diver; varying vec2 at;
+        float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float blur(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+        void main() {
+          vec2 p = floor(at * size), w = floor(p / 2.0) * 2.0 + vec2(scroll.x, -scroll.y);
+          // Reflets de la surface sur le fond : un filet de lumiere qui ondule, colle au decor.
+          vec2 q = w / 22.0;
+          float c = abs(blur(q + vec2(time * 0.21, time * 0.13)) - blur(q * 1.35 + vec2(4.7 - time * 0.17, 1.3 + time * 0.11)));
+          float net = (1.0 - smoothstep(0.0, 0.075, c)) * (1.0 - depth * 0.85);
+          net = floor(net * 3.0) / 3.0;
+          // Rayons obliques venus d'en haut, qui se balancent lentement.
+          float r = (p.x + p.y * 0.42) / 46.0;
+          float ray = smoothstep(0.58, 0.86, blur(vec2(r + sin(time * 0.11) * 0.8, time * 0.05))) * smoothstep(0.1, 1.0, at.y) * (1.0 - depth);
+          ray = floor(ray * 4.0) / 4.0;
+          // Ombres de bancs de poissons, qui passent sur le decor.
+          float fish = 0.0;
+          vec2 room = vec2(760.0, 560.0), m = mod(w, room);
+          for (int i = 0; i < 3; i++) {
+            float fi = float(i), dir = mod(fi, 2.0) * 2.0 - 1.0;
+            vec2 s = vec2(mod(time * (13.0 + fi * 3.0) * dir + fi * 251.0, room.x), 90.0 + fi * 180.0 + sin(time * 0.35 + fi * 2.0) * 30.0);
+            for (int j = 0; j < 8; j++) {
+              float fj = float(j);
+              vec2 off = vec2(rnd(vec2(fi, fj)) - 0.5, rnd(vec2(fj, fi + 7.0)) - 0.5) * vec2(70.0, 34.0);
+              off.y += sin(time * 1.7 + fj) * 2.0;
+              vec2 d = m - s - off; d -= floor(d / room + 0.5) * room;
+              float body = (d.x * d.x) / 30.0 + (d.y * d.y) / 4.0, tail = abs(d.y) < 2.5 - abs(d.x + dir * 6.0) && abs(d.x + dir * 6.0) < 2.5 ? 1.0 : 0.0;
+              fish = max(fish, max(body < 1.0 ? 1.0 : 0.0, tail));
+            }
+          }
+          // Bulles qui montent du plongeur.
+          float bub = 0.0;
+          for (int k = 0; k < 6; k++) {
+            float fk = float(k), ph = fract(time * 0.32 + fk / 6.0);
+            vec2 b = diver + vec2(sin(ph * 11.0 + fk * 2.0) * 3.0 + mod(fk, 2.0) * 5.0 - 2.5, 14.0 + ph * 90.0);
+            float d = length(p + 0.5 - b), rad = 1.0 + mod(fk, 3.0) * 0.6;
+            bub = max(bub, (d < rad + 0.7 && d > rad - 0.7 ? 1.0 : d < rad * 0.5 ? 0.6 : 0.0) * (1.0 - ph));
+          }
+          // Plus on descend, plus les bords se perdent dans le bleu sombre.
+          float e = length((at - 0.5) * vec2(1.0, 1.25)), vig = floor(smoothstep(0.38, 0.85, e) * 5.0) / 5.0 * (0.3 + depth * 0.4);
+          vec3 col = vec3(0.02, 0.07, 0.2); float a = vig;
+          col = mix(col, vec3(0.0, 0.1, 0.22), fish * 0.22); a = max(a, fish * 0.22);
+          float glow = max(max(net * 0.16, ray * 0.14), bub * 0.85);
+          col = mix(col, vec3(0.82, 0.97, 1.0), glow / max(0.001, glow + a * (1.0 - glow))); a = a + glow - a * glow;
+          gl_FragColor = vec4(col, a * alpha);
+        }`,
+    });
+    scene.add(this.drops, this.tint, this.haze, this.sea);
   }
 
   private static grid(): THREE.InstancedBufferGeometry {
@@ -144,7 +196,7 @@ export class Sky {
    * `size` : ecran en pixels de sprite. `scroll` : position du point de vue. `weather` nul : a l'abri.
    * `now` : sans transition, apres un changement de lieu.
    */
-  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; /** Force des halos, de 0 a 1. */ lamp: number; weather: Weather | null; ambient: Ambient | null; /** Sous le couvert des arbres. */ canopy?: boolean }, now = false): void {
+  update(dt: number, o: { width: number; height: number; scroll: [number, number]; light: [number, number, number] | null; /** Force des halos, de 0 a 1. */ lamp: number; weather: Weather | null; ambient: Ambient | null; /** Sous le couvert des arbres. */ canopy?: boolean; /** Sous la mer : profondeur de 0 a 1, et position du joueur a l'ecran. */ sea?: { depth: number; diver: [number, number] } | null }, now = false): void {
     this.size.set(o.width, o.height);
     this.time += dt;
     this.wanted = o.weather === 'clair' || !o.weather ? o.ambient : o.weather;
@@ -179,7 +231,13 @@ export class Sky {
     t.lamp.value = o.lamp;
     t.dark.value = o.light ? Math.min(1, Math.max(0, (1 - g * dim) * 2.2)) : 0;
     this.tint.visible = !!o.light && (dim < 1 || g < 1 || this.shade > 0);
+
+    const s = this.sea.material.uniforms;
+    this.under = now ? Number(!!o.sea) : Math.max(0, Math.min(1, this.under + (o.sea ? dt : -dt) / 1.2));
+    s.alpha.value = this.under; s.time.value = time; s.scroll.value.set(...o.scroll);
+    if (o.sea) { s.depth.value += (o.sea.depth - s.depth.value) * Math.min(1, dt * 1.5); s.diver.value.set(...o.sea.diver); }
+    this.sea.visible = this.under > 0;
   }
 
-  dispose(): void { for (const m of [this.drops, this.tint, this.haze]) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
+  dispose(): void { for (const m of [this.drops, this.tint, this.haze, this.sea]) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } }
 }

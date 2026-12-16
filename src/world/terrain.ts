@@ -107,7 +107,7 @@ export function standing(b: Builder, w: World, x: number, y: number, k: PropKind
 export function lying(b: Builder, w: World, x: number, y: number, k: PropKind): void { flat(b, k.tile!, x, w.level(x, y) * CELL + 0.3, y); }
 
 /** Eau et vide propres a une arene. */
-const WATERS: Record<string, string> = { 'arene-maree': 'toxique' }, VOIDS: Record<string, string> = { 'arene-reflets': 'abime', 'arene-aimants': 'ether', 'arene-glaciale': 'aurore' };
+const WATERS: Record<string, string> = { 'arene-maree': 'toxique' }, VOIDS: Record<string, string> = { 'arene-reflets': 'abime', 'arene-aimants': 'ether', 'arene-glaciale': 'aurore', 'temple-argent': 'fosse' };
 
 /** Pont suspendu : planches qui pendent un peu, cordes et poteaux de chaque cote. */
 function deck(b: Builder, w: World, d: Deck, x: number, y: number): void {
@@ -138,7 +138,7 @@ export function sky(w: World): Builder {
   const b = new Builder(), far = 40 * CELL, Y = w.level(0, 0) * CELL - (wet ? w.drop + 0.5 : VOID_DROP), x = w.map.width * CELL + far, z = w.map.height * CELL + far;
   if (wet || w.map.terrain[0][0] === 'o') b.quad(hot ? 'lave' : wet ? WATERS[name] ?? 'eau' : VOIDS[name] ?? 'ciel', [[-far, Y, -far], [-far, Y, z], [x, Y, z], [x, Y, -far]], [[-far, -far], [-far, z], [x, z], [x, -far]]);
   // Terre autour d'une salle creusee : quatre bandes a la hauteur des parois.
-  if (w.map.exits && name.startsWith('arene-') && name.endsWith('-roc')) {
+  if (w.map.exits && /^(arene|temple)-/.test(name) && name.endsWith('-roc')) {
     const W = w.map.width * CELL, H = w.map.height * CELL, top = (x0: number, z0: number, x1: number, z1: number) => { const h = w.level(0, w.map.height - 1) * CELL; b.quad(`${name}-sol`, [[x0, h, z0], [x0, h, z1], [x1, h, z1], [x1, h, z0]], [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]); };
     top(-far, -far, x, 0); top(-far, H, x, z); top(-far, 0, 0, H); top(W, 0, x, H);
   }
@@ -195,6 +195,8 @@ function cell(b: Builder, w: World, x: number, y: number): void {
     if (t === 'water' && w.dive(x, y)) tile(b, 'eau-profonde', 'eau-profonde-bord', x, top + LAYER, y, (dx, dy) => !!w.dive(x + dx, y + dy));
     // Chute d'eau quand le niveau baisse.
     walls(b, w, x, y, top, () => [t === 'lava' ? 'lave' : 'cascade', t === 'lava' ? 'lave' : 'cascade'], false);
+    // Bassin perche au-dessus d'un autre terrain : la roche qui le porte, sinon on voit le fond a travers.
+    walls(b, w, x, y, top, () => [`${biome}-falaise`, `${biome}-paroi`], (nx, ny) => w.terrain(nx, ny) !== t && w.terrain(nx, ny) !== 'void');
     return;
   }
   if (t === 'bridge') {
@@ -265,11 +267,12 @@ function surface(w: World, x: number, y: number): number | null {
 }
 
 /** Parois visibles : sud, est et ouest. La camera ne voit jamais les faces nord. `names` : haut de paroi, puis suite. */
-function walls(b: Builder, w: World, x: number, y: number, top: number, names: (levels: number) => [string, string], solid: boolean): void {
+/** `solid` : `false` pour une cascade (seulement vers la meme eau en contrebas), ou le filtre des voisins sous lesquels poser la paroi. */
+function walls(b: Builder, w: World, x: number, y: number, top: number, names: (levels: number) => [string, string], solid: boolean | ((nx: number, ny: number) => boolean)): void {
   const X = x * CELL, Z = y * CELL;
   const wall = (nx: number, ny: number, a: number[], c: number[], along: number) => {
     const low = surface(w, nx, ny);
-    if (low === null || low >= top || (!solid && w.terrain(nx, ny) !== w.terrain(x, y))) return;
+    if (low === null || low >= top || (!solid && w.terrain(nx, ny) !== w.terrain(x, y)) || (typeof solid === 'function' && !solid(nx, ny))) return;
     const u = along * 16, [first, rest] = names(top - low < CELL ? 1 : 2);
     // Une planche de 32 texels couvre deux niveaux.
     for (let hi = top, n = 0; hi > low; n++) {
@@ -281,7 +284,7 @@ function walls(b: Builder, w: World, x: number, y: number, top: number, names: (
   // Faces nord et laterales peu ou pas visibles : un lisere de roche marque le bord, sinon les deux sols semblent se toucher.
   const rim = (nx: number, ny: number, x0: number, z0: number, x1: number, z1: number) => {
     const next = surface(w, nx, ny);
-    if (!solid || next === null || next >= top) return;
+    if (solid !== true || next === null || next >= top) return;
     const Y = top + LAYER * 3, u = (x + y) * 16, side = nx !== x;
     b.quad(`${w.skin(x, y)}-paroi`, [[x0, Y, z0], [x0, Y, z1], [x1, Y, z1], [x1, Y, z0]],
       side ? [[u, 5], [u + 16, 5], [u + 16, 10], [u, 10]] : [[u, 10], [u, 5], [u + 16, 5], [u + 16, 10]]);

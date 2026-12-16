@@ -30,6 +30,7 @@ const ARENAS: Record<string, [string, string]> = {
   'arene-normal-combat': ['salle', 'uni'], 'arene-feu-electrik': ['montagne', 'roche'], 'arene-acier-psy': ['ville', 'uni'], 'arene-glace-dragon': ['neige', 'glace'],
   cristal: ['grotte', 'glace'], canyon: ['montagne', 'sable'], volcan: ['montagne', 'roche'], neige: ['neige', 'neige'], duel: ['salle', 'uni'], mer: ['mer', 'eau'], fonds: ['mer', 'eau'], egouts: ['grotte', 'uni'],
   recif: ['mer', 'sable'], varech: ['mer', 'marais'], abysses: ['grotte', 'eau'], fumeurs: ['grotte', 'roche'], glaces: ['neige', 'glace'], geode: ['grotte', 'glace'], vase: ['foret', 'marais'],
+  'temple-argent': ['mer', 'eau'], 'temple-abysses': ['grotte', 'eau'],
   glaciere: ['grotte', 'neige'], mine: ['grotte', 'terre'], magma: ['grotte', 'roche'], racines: ['foret', 'herbe'], bunker: ['salle', 'uni'],
 };
 const BALLS: Record<string, string> = { greatball: '#3f68c8', ultraball: '#3a3a3a', masterball: '#7a3aa8', netball: '#2f8f9f', diveball: '#4f9fd8', nestball: '#5f9f3f', repeatball: '#c8601c', timerball: '#8a8a8a', luxuryball: '#222', premierball: '#f0f0f0', duskball: '#2f5f3f', healball: '#e07aa0', quickball: '#3f8fd8' };
@@ -68,6 +69,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
     const change = (who: Who, f: (s: Shown) => Shown) => setShown(all => all[who] ? { ...all, [who]: f(all[who]!) } : all);
     const mine = (uid: string) => session.team.find(m => m.uid === uid);
     let activeUid = '', foeUid = '';
+    // Espece affichee de chaque cote, pour les cris : `shown` reste fige au premier rendu dans cet effet.
+    const out: Partial<Record<Who, string>> = {};
     const note = (f: (s: Seen) => Partial<Seen>, uid = foeUid) => setSeen(all => all[uid] ? { ...all, [uid]: { ...all[uid], ...f(all[uid]) } } : all);
 
     const play = async (e: Ev): Promise<void> => {
@@ -75,6 +78,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         case 'text': setText(e.text); await wait(650 + e.text.length * 16); break;
         case 'in': {
           const m = e.who === 'me' ? mine(e.look.uid) : undefined;
+          out[e.who] = e.look.species;
           if (e.who === 'me') activeUid = e.look.uid;
           else {
             foeUid = e.look.uid;
@@ -91,6 +95,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           break;
         }
         case 'look': {
+          out[e.who] = e.species;
           const turn = () => change(e.who, s => ({ ...s, look: { ...s.look, species: e.species, name: e.mega ?? s.look.name } }));
           if (!e.mega) { turn(); await wait(300); break; }
           const el = sprites[e.who].current;
@@ -116,7 +121,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         }
         case 'hit': music.effect(e.eff === 1 ? 'hitStrong' : e.eff === -1 ? 'hitWeak' : 'hit'); await anim(sprites[e.who].current, [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 110, { iterations: 3, easing: 'steps(2)' }); break;
         case 'faint':
-          music.cry(speciesNum(shown[e.who]?.look.species ?? 'pikachu'), 0.8);
+          if (out[e.who]) music.cry(speciesNum(out[e.who]!), 0.8);
           await wait(350);
           music.effect('faint');
           await anim(sprites[e.who].current, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(45%)', opacity: 0 }], 420);
@@ -161,7 +166,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
           b.hidden = true; b.style.bottom = '';
           foe.style.visibility = '';
           await anim(foe, [{ transform: 'scale(.1)', filter: 'brightness(4)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], 260);
-          music.cry(speciesNum(shown.foe?.look.species ?? 'pikachu'));
+          if (out.foe) music.cry(speciesNum(out.foe));
           break;
         }
         case 'exp': if (e.uid === activeUid) { change('me', s => ({ ...s, exp: e.to })); await wait(620); if (e.to === 1) change('me', s => ({ ...s, exp: 0 })); } break;

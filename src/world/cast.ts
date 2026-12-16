@@ -5,13 +5,18 @@ import { FRAMES, render, type Character, type Look } from './look.ts';
 import { drawn, TILES } from './tiles.ts';
 
 /** Planche d'un personnage, en adresse utilisable partout. */
-export function portrait(look: Partial<Look>): string {
+export function portrait(look: Partial<Look>, seated = false): string {
   const c = document.createElement('canvas');
   c.width = 32 * FRAMES; c.height = 32;
-  c.getContext('2d')!.putImageData(new ImageData(render(look), c.width, 32), 0, 0);
+  c.getContext('2d')!.putImageData(new ImageData(render(look, seated), c.width, 32), 0, 0);
   return c.toDataURL();
 }
-export const dress = (pack: Pack, id: string, c: Character): void => pack.put(id, { name: c.name, w: 32, h: 32, frames: FRAMES }, () => portrait(c.look));
+/** Planche du personnage, et sa version assise sur une monture (`id@assis`). */
+export const dress = (pack: Pack, id: string, c: Character): void => {
+  pack.put(id, { name: c.name, w: 32, h: 32, frames: FRAMES }, () => portrait(c.look));
+  pack.put(seated(id), { name: c.name, w: 32, h: 32, frames: FRAMES }, () => portrait(c.look, true));
+};
+export const seated = (id: string): string => `${id}@assis`;
 
 /** Objets dresses qui disparaissent quand une condition est remplie : portes du quartier general. */
 export const THINGS: Record<string, string> = { porte: 'porte-blindee', grille: 'grille-ligue' };

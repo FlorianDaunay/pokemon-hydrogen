@@ -51,10 +51,11 @@ export class Puzzle {
     const each = (areas: { x: number; y: number; w: number; h: number }[] | undefined, f: (x: number, y: number) => void) => { for (const a of areas ?? []) for (let y = a.y; y < a.y + a.h; y++) for (let x = a.x; x < a.x + a.w; x++) f(x, y); };
     each(m.toxic, (x, y) => put({ x, y }, 'vase'));
     if (m.tide) {
+      const look = (name: string) => m.tide!.look ? `${name}-${m.tide!.look}` : name;
       w.drop = this.high ? 5 : 13;
-      each(m.tide.rafts, (x, y) => { w.over.set(this.key(x, y), this.high ? 'bridge' : 'water'); put({ x, y }, this.high ? 'radeau' : 'radeau-noye'); });
-      each(m.tide.banks, (x, y) => { w.over.set(this.key(x, y), this.high ? 'water' : 'ground'); if (!this.high) put({ x, y }, 'sel'); });
-      for (const l of m.tide.levers) { put(l, this.high ? 'vanne-haute' : 'vanne-basse', true); w.shut.add(this.key(l.x, l.y)); }
+      each(m.tide.rafts, (x, y) => { w.over.set(this.key(x, y), this.high ? 'bridge' : 'water'); put({ x, y }, look(this.high ? 'radeau' : 'radeau-noye')); });
+      each(m.tide.banks, (x, y) => { w.over.set(this.key(x, y), this.high ? 'water' : 'ground'); if (!this.high) put({ x, y }, look('sel')); });
+      for (const l of m.tide.levers) { put(l, look(this.high ? 'vanne-haute' : 'vanne-basse'), true); w.shut.add(this.key(l.x, l.y)); }
     }
     for (const s of m.winds ?? []) if (s.sand) { const [dx, dy] = DELTA[s.dir]; for (let i = 0; i < s.length; i++) put({ x: s.x + dx * i, y: s.y + dy * i }, s.until && this.solved.has(s.until) ? 'racines' : 'coulee'); }
     for (const b of m.beds ?? []) {

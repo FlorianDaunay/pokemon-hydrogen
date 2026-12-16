@@ -15,6 +15,8 @@ import { itemName, monName, speciesName } from '../ui/names.ts';
 import { able, hasRod, remember, repels, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
+import { seated } from '../world/cast.ts';
+import { view } from '../world/flat.ts';
 import { basePp, createMon, dex, heal, learnable, maxHp } from './mons.ts';
 import { areaAt, atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, liftOf, passageOf, refuge, stairsOf } from './places.ts';
 import { advanceQuests, check, runScript } from './quests.ts';
@@ -263,7 +265,7 @@ export class Game {
 
   /** Personnages et rochers de la map en cours. */
   private populate(): void {
-    for (const { actor } of [...this.npcs, ...this.rocks]) this.scene.remove(actor);
+    for (const { actor } of [...this.npcs, ...this.rocks]) { if (actor.steed) this.scene.remove(actor.steed); this.scene.remove(actor); }
     for (const a of this.twins) this.scene.remove(a);
     this.twins = this.puzzle.twins.map(t => {
       const a = this.actor('');
@@ -283,7 +285,10 @@ export class Game {
     this.polarize();
     this.roster = this.rosterNow();
     this.npcs = this.locals().map(def => {
-      const actor = this.actor(def.char);
+      // Monture d'abord : le cavalier se dessine devant elle.
+      const steed = def.ride ? this.actor(followerSheet({ species: def.ride, gender: 'M', shiny: false })) : null;
+      const actor = this.actor(def.ride && this.pack.chars[seated(def.char)] ? seated(def.char) : def.char);
+      if (steed) { actor.steed = steed; actor.lift = SADDLE; }
       actor.place(def.x, def.y, def.dir);
       return { def, actor, glance: 0 };
     });
@@ -836,6 +841,13 @@ export class Game {
     if (door && atDoor(door, x, y - 1)) {
       const far = passageOf(this.world.map.id, door);
       if (far) return void this.travel(far);
+      // Porte scellee : on lit ce qui y est grave, une fois en arrivant devant.
+      if (door.when && !check(door.when, this.save)) {
+        this.me.dir = this.save.pos.dir = dir;
+        this.mesh.move(this.place());
+        this.held = [];
+        return void (door.script ? this.perform(door.script) : this.say('La porte est fermée pour l’instant.'));
+      }
       const id = interiorOf(door), to = id && openMap(id)?.spawns[0];
       if (to) return void this.travel({ map: id, x: to.x, y: to.y, dir: to.dir });
       if (this.me.dir !== dir || !this.notice) this.say('La porte est fermée pour l’instant.');
@@ -887,7 +899,7 @@ export class Game {
   /** Fait bouger les sauvages. Renvoie vrai si l'un d'eux vient de toucher le joueur. */
   private wander(dt: number, busy: (x: number, y: number) => boolean): boolean {
     if (this.world.map.exits) return false;
-    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.up ? -99 : this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random });
+    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.up ? -99 : this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random, view: this.sight() });
     this.showRoamers();
     for (const r of moved) this.roamers.get(r)?.walk(r.x, r.y, r.dir, 0.4);
     if (!touch || this.repelled(touch.mon)) return false;
@@ -1025,6 +1037,9 @@ export class Game {
   /** Outil de developpement : clic sur la carte. */
   teleport(x: number, y: number, map = this.outside().map): Promise<void> { return this.travel({ map, x, y, dir: 'down' }); }
 
+  /** Demi-ecran visible, en cases. La perspective montre plus loin vers le haut que vers le bas. */
+  private sight(): [number, number] { const z = view.zoom.value, s = view.size.value; return [Math.ceil(s.x / z / 16 / 2) + 2, Math.ceil(s.y / z / 16 / 2 * 1.35) + 2]; }
+
   /** Dresseurs aux aguets : renvoie vrai si l'un d'eux vient de reperer le joueur. */
   private watched(dt: number): boolean {
     if (this.up) return false;
@@ -1099,9 +1114,10 @@ export class Game {
       this.scene.refresh();
       return this.say(used === 'danger' ? 'Trop dangereux : l’arc te traverserait. Essaie depuis un autre côté.' : used === 'dragon' ? 'Le dragon tourne la tête. Son souffle fait fondre la glace.'
         : used === 'bobine' ? (this.puzzle.solved.size > before ? this.world.map.house ? 'Le récepteur s’allume : la grille se lève !' : 'Le foyer s’embrase : la grille se lève !' : 'La bobine pivote, l’arc change de route.')
+        : this.world.map.tide?.look ? this.puzzle.high ? 'La conque sonne. L’eau monte, et les dalles se remettent à flotter.' : 'La conque sonne. L’eau descend : les vieilles marches sortent de l’eau.'
         : this.puzzle.high ? 'L’eau remonte : les nénuphars affleurent.' : 'L’eau se retire : les bancs de sel apparaissent.');
     }
-    if (isPuzzle(this.world.map)) { if (this.world.wet(x, y)) this.say('Cette eau est toxique : aucun Pokémon ne voudrait y nager.'); return; }
+    if (isPuzzle(this.world.map)) { if (this.world.wet(x, y)) this.say(this.world.map.toxic ? 'Cette eau est toxique : aucun Pokémon ne voudrait y nager.' : 'L’eau du temple est noire et glacée : aucun Pokémon ne voudrait y nager.'); return; }
     this.shore();
   }
 

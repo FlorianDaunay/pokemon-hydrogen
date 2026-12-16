@@ -9,6 +9,8 @@ export interface Around {
   busy(x: number, y: number): boolean;
   make(x: number, y: number): Mon;
   random(): number;
+  /** Demi-ecran reellement visible, en cases. Absent : celui d'un ecran de taille moyenne. */
+  view?: [number, number];
 }
 /** Sauvages presents a la fois, a terre puis dans l'eau. */
 export const MOST = 12, SCHOOL = 7;
@@ -16,9 +18,9 @@ export const MOST = 12, SCHOOL = 7;
 const LEASH = 4, SPILL = 2;
 /** Demi-ecran, en cases : on n'apparait ni ne disparait sous les yeux du joueur. */
 const VIEW: [number, number] = [14, 9];
-/** Zone entretenue autour du joueur : juste un peu plus grande que l'ecran, pour que ceux qu'on laisse derriere soi cedent vite leur place. */
-const RING: [number, number] = [22, 16];
-const LIFE = 150;
+/** Marge de la zone entretenue autour de l'ecran : juste un peu plus grande, pour que ceux qu'on laisse derriere soi cedent vite leur place. */
+const MARGIN: [number, number] = [8, 7];
+const LIFE = 150, VIEW_DEFAULT = VIEW;
 /** Les sauvages de l'eau vont partout, sauf dans les cascades. */
 const FISH: Swim = { badges: Infinity, suit: true };
 
@@ -37,6 +39,8 @@ export function roamable(w: World, x: number, y: number): boolean {
 export class Roam {
   readonly list: Roamer[] = [];
   private clock = 0;
+  private view: number[] = VIEW;
+  private ring: number[] = [VIEW[0] + MARGIN[0], VIEW[1] + MARGIN[1]];
   private fresh = true;
   /** Place du joueur au dernier peuplement : donne le sens de sa marche. */
   private last: [number, number] = [0, 0];
@@ -47,9 +51,11 @@ export class Roam {
 
   /** Fait vivre les sauvages. Renvoie ceux qui ont bouge, et celui qui vient de toucher le joueur. */
   tick(dt: number, a: Around): { moved: Roamer[]; touch: Roamer | null } {
+    const [vx, vy] = a.view ?? VIEW, VIEW_ = [Math.max(VIEW[0], vx), Math.max(VIEW[1], vy)], RING = [VIEW_[0] + MARGIN[0], VIEW_[1] + MARGIN[1]];
+    this.view = VIEW_; this.ring = RING;
     for (const r of [...this.list]) {
       r.age += dt;
-      const dx = Math.abs(r.x - a.x), dy = Math.abs(r.y - a.y), seen = dx <= VIEW[0] && dy <= VIEW[1];
+      const dx = Math.abs(r.x - a.x), dy = Math.abs(r.y - a.y), seen = dx <= VIEW_[0] && dy <= VIEW_[1];
       if (dx > RING[0] + 2 || dy > RING[1] + 2 || (!seen && r.age > LIFE)) this.remove(r);
     }
     if ((this.clock -= dt) <= 0) { this.clock = 0.3; this.populate(a); }
@@ -74,12 +80,13 @@ export class Roam {
 
   private populate(a: Around): void {
     // A l'arrivee dans un lieu, tout le monde est deja la ; ensuite on n'apparait que hors de l'ecran.
-    const w = a.world, mx = this.fresh ? 0 : a.x - this.last[0], my = this.fresh ? 0 : a.y - this.last[1], moving = mx || my;
+    const VIEW = this.view, RING = this.ring, w = a.world, mx = this.fresh ? 0 : a.x - this.last[0], my = this.fresh ? 0 : a.y - this.last[1], moving = mx || my;
     this.last = [a.x, a.y];
     const hidden = (dx: number, dy: number) => Math.abs(dx) > VIEW[0] || Math.abs(dy) > VIEW[1], behind = (dx: number, dy: number) => dx * mx + dy * my < 0;
     // En chemin, ceux qu'on vient de depasser laissent la place aux suivants.
     if (moving) for (const r of [...this.list]) if (hidden(r.x - a.x, r.y - a.y) && behind(r.x - a.x, r.y - a.y)) this.remove(r);
-    const room = [MOST, SCHOOL];
+    // Un grand ecran montre plus de terrain : autant de sauvages par case qu'ailleurs, jusqu'au double.
+    const more = Math.min(2, Math.max(1, (RING[0] * RING[1]) / ((VIEW_DEFAULT[0] + MARGIN[0]) * (VIEW_DEFAULT[1] + MARGIN[1])))), room = [Math.round(MOST * more), Math.round(SCHOOL * more)];
     for (const r of this.list) room[+w.wet(r.x, r.y)]--;
     for (let k = 0; k < 300 && (room[0] > 0 || room[1] > 0); k++) {
       const dx = Math.floor(a.random() * (RING[0] * 2 + 1)) - RING[0], dy = Math.floor(a.random() * (RING[1] * 2 + 1)) - RING[1], x = a.x + dx, y = a.y + dy;
