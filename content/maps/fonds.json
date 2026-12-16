@@ -1592,7 +1592,7 @@
      "set": "objet.fonds.109-107"
     },
     {
-     "find": "bigpearl"
+     "find": "ct23"
     }
    ]
   },
@@ -1612,7 +1612,7 @@
      "set": "objet.fonds.108-118"
     },
     {
-     "find": "nugget"
+     "find": "ct29"
     }
    ]
   },
@@ -1652,7 +1652,7 @@
      "set": "objet.fonds.83-123"
     },
     {
-     "find": "diveball",
+     "find": "ct22",
      "count": 3
     }
    ]
@@ -1791,7 +1791,7 @@
      "set": "objet.fonds.137-51"
     },
     {
-     "find": "bigpearl"
+     "find": "ct01"
     }
    ]
   },

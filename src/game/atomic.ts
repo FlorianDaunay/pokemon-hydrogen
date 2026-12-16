@@ -29,10 +29,10 @@ export function deliveredToday(s: Save, day = dayOf()): number { return s.flags[
 
 export const fits = (o: Order, m: Mon): boolean => m.species === o.species && m.level >= o.level && (!o.gender || m.gender === o.gender);
 
-/** Pokemon qu'on peut ceder : jamais le dernier en forme, jamais celui promis dans un echange. */
+/** Pokemon qu'on peut ceder, equipe puis boite : jamais le dernier en forme de l'equipe, jamais celui promis dans un echange. */
 export function spare(s: Save): Mon[] {
   const party = s.party ?? [], promised = new Set((s.trades?.pending ?? []).map(t => t.give));
-  return party.filter(m => !promised.has(m.uid) && party.some(o => o !== m && o.hp > 0));
+  return [...party.filter(m => party.some(o => o !== m && o.hp > 0)), ...s.box ?? []].filter(m => !promised.has(m.uid));
 }
 
 /** Prix de revente : surtout la force de l'espece (cube du total des stats de base), puis niveau, IV, chromatique. Les Capitaines touchent un bonus. */
@@ -48,9 +48,10 @@ export function price(m: Mon, s: Save): number {
 /** Recompense d'une commande. Le reseau garde par le joueur paie la moitie en plus. */
 export const reward = (t: Tier, s: Save): number => Math.round(t.money * (s.flags[FLAGS.network] === 1 ? 1.5 : 1));
 
-/** Retire un Pokemon de l'equipe ; son objet revient dans le sac. */
+/** Retire un Pokemon de l'equipe ou de la boite ; son objet revient dans le sac. */
 export function part(s: Save, m: Mon): void {
   s.party = (s.party ?? []).filter(o => o !== m);
+  s.box = (s.box ?? []).filter(o => o !== m);
   if (m.item) s.bag[m.item] = (s.bag[m.item] ?? 0) + 1;
 }
 

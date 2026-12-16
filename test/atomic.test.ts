@@ -49,6 +49,11 @@ describe('Team Atomic', () => {
     expect(spare(s)).toEqual([a, b]);
     s.trades.pending.push({ id: 't', partner: 'p', partnerName: 'P', give: a.uid, receive: c, at: 0 });
     expect(spare(s)).toEqual([b]);
+    // La boite se vend aussi, sauf ce qui est promis.
+    const d = mon('geodude', 12), e = mon('onix', 14);
+    s.box.push(d, e);
+    s.trades.pending.push({ id: 'u', partner: 'p', partnerName: 'P', give: e.uid, receive: c, at: 0 });
+    expect(spare(s)).toEqual([b, d]);
   });
   it('le prix monte avec l’espèce, le niveau, et chez les Capitaines', () => {
     const s = start(), low = mon('rattata', 10), high = mon('garchomp', 50);

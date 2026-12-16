@@ -1,7 +1,7 @@
 /** Sac, boutique, evolutions et apprentissage d'attaques. */
 import { useState } from 'preact/hooks';
 import { ITEMS } from '../battle/session.ts';
-import { buy, give, holdable, pocket, price, sell, SHELVES, stock, usable, type Pocket, type Prompt } from '../game/bag.ts';
+import { buy, give, holdable, pocket, price, sell, SHELVES, single, stock, usable, type Pocket, type Prompt } from '../game/bag.ts';
 import type { Game } from '../game/game.ts';
 import type { Mon } from '../game/types.ts';
 import type { Pack } from '../world/assets.ts';
@@ -13,7 +13,7 @@ import { MonRow, MoveCard, moveStyle } from './party.tsx';
 export const Money = ({ n }: { n: number }) => <span class="money"><Icon name="coin" size={18} />{n.toLocaleString('fr-FR')} ₽</span>;
 
 export const POCKETS: Record<Pocket, [string, IconName]> = {
-  soins: ['Soins', 'cross'], balls: ['Balls', 'ball'], combat: ['Combat', 'sword'], baies: ['Baies', 'berry'], tenus: ['À tenir', 'hand'], outils: ['Divers', 'spark'], tresors: ['À vendre', 'gem'], cles: ['Objets clés', 'key'],
+  soins: ['Soins', 'cross'], balls: ['Balls', 'ball'], combat: ['Combat', 'sword'], baies: ['Baies', 'berry'], tenus: ['À tenir', 'hand'], outils: ['Divers', 'spark'], tresors: ['À vendre', 'gem'], ct: ['CT et CS', 'disc'], cles: ['Objets clés', 'key'],
 };
 /** Onglets des poches, avec le nombre d'objets de chacune. Sans `full`, les poches vides disparaissent. */
 export function Pockets({ ids, now, onPick, full = true }: { ids: string[]; full?: boolean; now: Pocket; onPick: (p: Pocket) => void }) {
@@ -50,6 +50,8 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
   const { save } = game, [item, setItem] = useState<{ id: string; use: boolean } | null>(null), [target, setTarget] = useState<Mon | null>(null);
   const [wanted, setPocket] = useState<Pocket | null>(null), [open, setOpen] = useState<string | null>(null);
   const ids = Object.keys(save.bag).filter(id => save.bag[id] > 0), now = openPocket(ids, wanted), list = ids.filter(id => pocket(id) === now);
+  // CS puis CT, par numero.
+  if (now === 'ct') list.sort();
   const left = item ? save.bag[item.id] ?? 0 : 0;
   const run = (uid?: string, move?: string) => {
     const r = game.use(item!.id, uid, move);
@@ -76,7 +78,7 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
 
 export function ShopView({ game, pack }: { game: Game; pack: Pack }) {
   const { save } = game, shelf = typeof game.shop === 'string' ? SHELVES[game.shop] : null, [selling, setSelling] = useState(false), [note, setNote] = useState('Bienvenue ! Que veux-tu ?'), [wanted, setPocket] = useState<Pocket | null>(null), [seen, setSeen] = useState<string | null>(null);
-  const ids = selling ? Object.keys(save.bag).filter(id => price(id) > 0) : shelf?.items ?? stock(save.badges.length), now = openPocket(ids, wanted), list = ids.filter(id => pocket(id) === now);
+  const ids = selling ? Object.keys(save.bag).filter(id => price(id) > 0 && !single(id)) : shelf?.items ?? stock(save.badges.length), now = openPocket(ids, wanted), list = ids.filter(id => pocket(id) === now);
   const deal = (id: string, n: number) => { setSeen(null); setNote(selling ? sell(save, id, n) : buy(save, id, n)); game.progressed(); };
   const close = () => { game.closeShop(); game.refreshFollower(); game.say('Merci et à bientôt !'); };
   return <div class="modal"><div class="window shop">
@@ -86,8 +88,8 @@ export function ShopView({ game, pack }: { game: Game; pack: Pack }) {
       <Pockets ids={ids} now={now} onPick={setPocket} />
       <div class="goods">{!list.length && <p class="empty">Rien à vendre.</p>}{list.map(id => <article class="line" key={id} onPointerEnter={() => setSeen(id)}>
         <ItemIcon pack={pack} id={id} size={40} /><span class="grow"><b>{itemName(id)}</b><small>{save.bag[id] ? `Tu en as ${save.bag[id]}` : 'Tu n’en as pas'}</small></span><Money n={selling ? Math.floor(price(id) / 2) : price(id)} />
-        <button aria-label={`${selling ? 'Vendre' : 'Acheter'} 1`} disabled={!selling && save.money < price(id)} onFocus={() => setSeen(id)} onClick={() => deal(id, 1)}>×1</button>
-        <button aria-label={`${selling ? 'Vendre' : 'Acheter'} 10`} disabled={selling ? (save.bag[id] ?? 0) < 10 : save.money < price(id) * 10} onClick={() => deal(id, 10)}>×10</button></article>)}</div>
+        <button aria-label={`${selling ? 'Vendre' : 'Acheter'} 1`} disabled={!selling && (save.money < price(id) || single(id) && !!save.bag[id])} onFocus={() => setSeen(id)} onClick={() => deal(id, 1)}>×1</button>
+        {!single(id) && <button aria-label={`${selling ? 'Vendre' : 'Acheter'} 10`} disabled={selling ? (save.bag[id] ?? 0) < 10 : save.money < price(id) * 10} onClick={() => deal(id, 10)}>×10</button>}</article>)}</div>
       <p class="hint" role="status">{seen ? itemDescription(seen) : note}</p>
     </div></div></div>;
 }

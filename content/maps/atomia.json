@@ -9013,7 +9013,7 @@
      "set": "objet.atomia.229-222"
     },
     {
-     "find": "superpotion",
+     "find": "ct92",
      "count": 2
     }
    ]
@@ -9034,7 +9034,7 @@
      "set": "objet.atomia.250-196"
     },
     {
-     "find": "nestball",
+     "find": "ct34",
      "count": 3
     }
    ]
@@ -9095,7 +9095,7 @@
      "set": "objet.atomia.238-222"
     },
     {
-     "find": "tinymushroom",
+     "find": "ct03",
      "count": 3
     }
    ]
@@ -9170,7 +9170,7 @@
      "set": "objet.atomia.353-287"
     },
     {
-     "find": "healball",
+     "find": "ct83",
      "count": 5
     }
    ]
@@ -9388,7 +9388,7 @@
      "set": "objet.atomia.449-180"
     },
     {
-     "find": "duskball",
+     "find": "ct28",
      "count": 3
     }
    ]
@@ -9463,7 +9463,7 @@
      "set": "objet.atomia.387-113"
     },
     {
-     "find": "ultraball",
+     "find": "ct02",
      "count": 2
     }
    ]
@@ -9583,7 +9583,7 @@
      "set": "objet.atomia.388-67"
     },
     {
-     "find": "revive",
+     "find": "ct84",
      "count": 2
     }
    ]
@@ -9670,7 +9670,7 @@
      "set": "objet.atomia.124-88"
     },
     {
-     "find": "maxpotion"
+     "find": "ct71"
     }
    ]
   },
@@ -9729,7 +9729,7 @@
      "set": "objet.atomia.512-133"
     },
     {
-     "find": "maxelixir"
+     "find": "ct79"
     }
    ]
   },
@@ -9749,7 +9749,7 @@
      "set": "objet.atomia.527-145"
     },
     {
-     "find": "quickball",
+     "find": "ct81",
      "count": 3
     }
    ]
@@ -9824,7 +9824,7 @@
      "set": "objet.atomia.178-301"
     },
     {
-     "find": "starpiece"
+     "find": "ct40"
     }
    ]
   },
@@ -9961,7 +9961,7 @@
      "set": "objet.atomia.429-301"
     },
     {
-     "find": "pearl",
+     "find": "ct62",
      "count": 2
     }
    ]
@@ -9982,7 +9982,7 @@
      "set": "objet.atomia.444-296"
     },
     {
-     "find": "bignugget"
+     "find": "ct72"
     }
    ]
   },
@@ -10074,7 +10074,7 @@
      "set": "objet.atomia.435-213"
     },
     {
-     "find": "greatball"
+     "find": "ct88"
     }
    ]
   },
@@ -10094,7 +10094,7 @@
      "set": "objet.atomia.214-304"
     },
     {
-     "find": "hyperpotion"
+     "find": "ct46"
     }
    ]
   },
@@ -10114,7 +10114,7 @@
      "set": "objet.atomia.138-218"
     },
     {
-     "find": "fullheal"
+     "find": "ct78"
     }
    ]
   },
@@ -10134,7 +10134,7 @@
      "set": "objet.atomia.345-197"
     },
     {
-     "find": "revive"
+     "find": "ct48"
     }
    ]
   },
@@ -10154,7 +10154,7 @@
      "set": "objet.atomia.356-101"
     },
     {
-     "find": "nugget"
+     "find": "ct31"
     }
    ]
   },
@@ -10174,7 +10174,7 @@
      "set": "objet.atomia.239-304"
     },
     {
-     "find": "ether"
+     "find": "ct09"
     }
    ]
   },
@@ -10194,7 +10194,7 @@
      "set": "objet.atomia.145-111"
     },
     {
-     "find": "stardust"
+     "find": "ct55"
     }
    ]
   },
@@ -10214,7 +10214,7 @@
      "set": "objet.atomia.394-132"
     },
     {
-     "find": "pearl"
+     "find": "ct80"
     }
    ]
   },
@@ -10234,7 +10234,7 @@
      "set": "objet.atomia.259-279"
     },
     {
-     "find": "superpotion"
+     "find": "ct66"
     }
    ]
   },
@@ -10254,7 +10254,7 @@
      "set": "objet.atomia.313-226"
     },
     {
-     "find": "maxelixir"
+     "find": "ct27"
     }
    ]
   },
@@ -10274,7 +10274,7 @@
      "set": "objet.atomia.386-151"
     },
     {
-     "find": "elixir"
+     "find": "ct56"
     }
    ]
   },
@@ -10294,7 +10294,7 @@
      "set": "objet.atomia.224-189"
     },
     {
-     "find": "hyperpotion"
+     "find": "ct69"
     }
    ]
   },
@@ -10334,7 +10334,7 @@
      "set": "objet.atomia.273-264"
     },
     {
-     "find": "maxether"
+     "find": "ct04"
     }
    ]
   },
@@ -10354,7 +10354,7 @@
      "set": "objet.atomia.109-243"
     },
     {
-     "find": "maxelixir"
+     "find": "ct75"
     }
    ]
   },
@@ -10374,7 +10374,7 @@
      "set": "objet.atomia.483-133"
     },
     {
-     "find": "bigmushroom"
+     "find": "ct47"
     }
    ]
   },
@@ -10394,7 +10394,7 @@
      "set": "objet.atomia.349-232"
     },
     {
-     "find": "greatball"
+     "find": "ct49"
     }
    ]
   },
@@ -10414,7 +10414,7 @@
      "set": "objet.atomia.388-293"
     },
     {
-     "find": "hyperpotion"
+     "find": "ct61"
     }
    ]
   },
@@ -10434,7 +10434,7 @@
      "set": "objet.atomia.238-83"
     },
     {
-     "find": "fullheal"
+     "find": "ct42"
     }
    ]
   },
@@ -10454,7 +10454,7 @@
      "set": "objet.atomia.268-231"
     },
     {
-     "find": "revive"
+     "find": "ct74"
     }
    ]
   },
@@ -10474,7 +10474,7 @@
      "set": "objet.atomia.452-86"
     },
     {
-     "find": "nugget"
+     "find": "ct85"
     }
    ]
   },
@@ -10494,7 +10494,7 @@
      "set": "objet.atomia.366-298"
     },
     {
-     "find": "ether"
+     "find": "ct51"
     }
    ]
   },
@@ -10514,7 +10514,7 @@
      "set": "objet.atomia.315-289"
     },
     {
-     "find": "stardust"
+     "find": "ct41"
     }
    ]
   },
@@ -10534,7 +10534,7 @@
      "set": "objet.atomia.300-302"
     },
     {
-     "find": "pearl"
+     "find": "ct21"
     }
    ]
   },
@@ -10554,7 +10554,7 @@
      "set": "objet.atomia.462-144"
     },
     {
-     "find": "superpotion"
+     "find": "ct63"
     }
    ]
   },
@@ -10574,7 +10574,7 @@
      "set": "objet.atomia.541-163"
     },
     {
-     "find": "maxelixir"
+     "find": "ct65"
     }
    ]
   },
@@ -10594,7 +10594,7 @@
      "set": "objet.atomia.329-278"
     },
     {
-     "find": "elixir"
+     "find": "ct45"
     }
    ]
   },
@@ -10614,7 +10614,7 @@
      "set": "objet.atomia.130-201"
     },
     {
-     "find": "hyperpotion"
+     "find": "ct77"
     }
    ]
   },
@@ -10654,7 +10654,7 @@
      "set": "objet.atomia.245-166"
     },
     {
-     "find": "maxether"
+     "find": "ct73"
     }
    ]
   },
@@ -10674,7 +10674,7 @@
      "set": "objet.atomia.175-195"
     },
     {
-     "find": "maxelixir"
+     "find": "ct67"
     }
    ]
   },
@@ -10694,7 +10694,7 @@
      "set": "objet.atomia.257-75"
     },
     {
-     "find": "bigmushroom"
+     "find": "ct43"
     }
    ]
   },
@@ -10714,7 +10714,7 @@
      "set": "objet.atomia.257-305"
     },
     {
-     "find": "greatball"
+     "find": "ct54"
     }
    ]
   },
@@ -10734,7 +10734,7 @@
      "set": "objet.atomia.267-99"
     },
     {
-     "find": "hyperpotion"
+     "find": "ct89"
     }
    ]
   },
@@ -10754,7 +10754,7 @@
      "set": "objet.atomia.302-69"
     },
     {
-     "find": "fullheal"
+     "find": "ct19"
     }
    ]
   },
@@ -10774,7 +10774,7 @@
      "set": "objet.atomia.130-161"
     },
     {
-     "find": "revive"
+     "find": "ct76"
     }
    ]
   },
@@ -10794,7 +10794,7 @@
      "set": "objet.atomia.77-187"
     },
     {
-     "find": "nugget"
+     "find": "ct86"
     }
    ]
   },
@@ -10907,7 +10907,7 @@
      "set": "objet.atomia.278-319"
     },
     {
-     "find": "diveball",
+     "find": "ct08",
      "count": 3
     }
    ]
@@ -11672,7 +11672,7 @@
      "set": "objet.atomia.572-251"
     },
     {
-     "find": "maxelixir"
+     "find": "ct64"
     }
    ]
   },
@@ -12066,6 +12066,156 @@
     "flag": "atomic.mission",
     "min": 2
    }
+  },
+  {
+   "id": "rival-1",
+   "char": "lio",
+   "dir": "left",
+   "trainer": "rival-1",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "all": [
+     {
+      "not": {
+       "flag": "battu.rival-1"
+      }
+     }
+    ]
+   },
+   "x": 364,
+   "y": 270
+  },
+  {
+   "id": "rival-2",
+   "char": "lio",
+   "dir": "down",
+   "trainer": "rival-2",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "all": [
+     {
+      "badges": 2
+     },
+     {
+      "flag": "battu.rival-1"
+     },
+     {
+      "not": {
+       "flag": "battu.rival-2"
+      }
+     }
+    ]
+   },
+   "x": 262,
+   "y": 184
+  },
+  {
+   "id": "rival-3",
+   "char": "lio",
+   "dir": "left",
+   "trainer": "rival-3",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "all": [
+     {
+      "badges": 4
+     },
+     {
+      "flag": "battu.rival-2"
+     },
+     {
+      "not": {
+       "flag": "battu.rival-3"
+      }
+     }
+    ]
+   },
+   "x": 404,
+   "y": 159
+  },
+  {
+   "id": "rival-4",
+   "char": "lio",
+   "dir": "down",
+   "trainer": "rival-4",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "all": [
+     {
+      "badges": 6
+     },
+     {
+      "flag": "battu.rival-3"
+     },
+     {
+      "not": {
+       "flag": "battu.rival-4"
+      }
+     }
+    ]
+   },
+   "x": 337,
+   "y": 142
+  },
+  {
+   "id": "rival-5",
+   "char": "lio",
+   "dir": "left",
+   "trainer": "rival-5",
+   "sight": {
+    "range": 4
+   },
+   "when": {
+    "all": [
+     {
+      "badges": 8
+     },
+     {
+      "flag": "battu.rival-4"
+     },
+     {
+      "not": {
+       "flag": "battu.rival-5"
+      }
+     }
+    ]
+   },
+   "x": 532,
+   "y": 189
+  },
+  {
+   "id": "rival-6",
+   "char": "lio",
+   "dir": "down",
+   "trainer": "rival-6",
+   "when": {
+    "all": [
+     {
+      "badges": 8
+     },
+     {
+      "flag": "battu.rival-5"
+     },
+     {
+      "flag": "ligue.victoires"
+     },
+     {
+      "not": {
+       "flag": "battu.rival-6"
+      }
+     }
+    ]
+   },
+   "x": 322,
+   "y": 252
   }
  ],
  "spawns": [

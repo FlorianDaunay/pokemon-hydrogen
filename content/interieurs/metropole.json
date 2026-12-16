@@ -498,21 +498,22 @@
         }
       },
       "1": {
-        "name": "Grand magasin, vitamines",
+        "name": "Grand magasin, vitamines et CT",
         "floor": "carrelage",
         "wall": "blanc",
         "rows": [
           "=f=AA==f==f=",
-          "QQ......QQ..",
+          "QQ...3..QQ..",
           "............",
           "QQ.....1QQ..",
           ".........aaa",
-          "I..xx....3..",
+          "I..xx....4..",
           "...xx..2...I"
         ],
         "people": [
           {"duel":"metropole-hector","dir":"down","say":["Casque obligatoire ! Tu n’en as pas ? Alors bats-moi, et je dirai que je n’ai rien vu."],"ask":"D’accord ?","no":"Dans ce cas, je t’ai vu. Redescends."},
           {"find":"hyperpotion"},
+          {"id":"magasin.ct","char":"pl33","dir":"down","script":[{"if":{"flag":"magasin.fin"},"then":[{"if":{"badges":6},"then":[{"say":"Rayon des CT ! Une CT ne s’use pas : elle sert à toute l’équipe."},{"ask":"Lesquelles veux-tu voir ?","options":[{"text":"Les CT de tous les jours","then":[{"shop":"ct"}]},{"text":"Les CT puissantes","then":[{"shop":"ct-forts"}]}]}],"else":[{"say":"Rayon des CT ! Une CT ne s’use pas : elle sert à toute l’équipe. Les plus puissantes, je les garde pour qui a six badges."},{"shop":"ct"}]}],"else":[{"say":"Rayon des CT. Les disques sont encore dans les cartons."}]}]},
           {"id":"magasin.vitamines","char":"pl33","dir":"up","script":[{"if":{"flag":"magasin.fin"},"then":[{"say":"Rayon des vitamines ! Une seule par repas. Enfin, c’est vous qui voyez."},{"shop":"vitamines"}],"else":[{"say":"Rayon des vitamines. On attend les flacons."}]}]}
         ],
         "looks": {
@@ -717,9 +718,9 @@
         "rows": [
           "=f=NNN=h==cc=f==",
           "I.....1.......BB",
-          "................",
+          ".............5..",
           "..mm..mm..mm....",
-          ".....2..........",
+          ".....2........6.",
           "..mm..mm..mm....",
           "......3...4...UU",
           "I........E....UU"
@@ -728,7 +729,9 @@
           {"char":"ss154","dir":"down","say":["Leçon du jour : l’Eau éteint le Feu, le Feu brûle la Plante, et la Plante boit l’Eau. Personne n’a jamais demandé son avis à la Plante.","Le terrain d’exercice est à l’étage. Pas de course dans l’escalier !"]},
           {"char":"ss115","dir":"up","say":["La dernière fois, j’ai répondu « Ponchiot » à toutes les questions. J’ai eu la moyenne."]},
           {"char":"pl7","dir":"up","say":["Moi, je veux devenir Championne. Ou boulangère. Ou Championne des boulangères."]},
-          {"char":"pl2","dir":"up","say":["Chut ! Je dors."]}
+          {"char":"pl2","dir":"up","say":["Chut ! Je dors."]},
+          {"id":"ecole.maitre","char":"pl34","dir":"left","script":[{"say":"Je suis le Maître des capacités. Des attaques qu’aucune CT n’enseigne, contre un peu d’argent."},{"tutor":true}]},
+          {"id":"ecole.ressouvenir","char":"pl40","dir":"left","script":[{"say":"Moi, je fais se souvenir les Pokémon des attaques qu’ils ont oubliées, ou qu’ils auraient pu apprendre plus tôt. 500 ₽ la séance."},{"remind":true}]}
         ],
         "looks": {
           "N": ["« Un Pokémon paralysé est ralenti et rate parfois son tour. Un élève endormi, aussi. »"],

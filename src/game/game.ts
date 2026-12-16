@@ -26,6 +26,7 @@ import { conclude, isRunaway, legend, legendRoster, legendsOn } from './legends.
 import { cupFoe, cupScript, SERIES } from './cups.ts';
 import { beaten, isLeader, rematch, residents, turnAt } from './champions.ts';
 import { scriptFor, teamFor } from './trainers.ts';
+import { withStarter } from './rival.ts';
 import type { Command, Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
 import { Roam, type Roamer } from '../world/roam.ts';
@@ -650,7 +651,7 @@ export class Game {
     const t = TRAINERS.get(id) ?? rematch(id, this.save, Date.now()) ?? cupFoe(id, this.save);
     if (!t) { this.say(`Dresseur inconnu : ${id}`); return Promise.resolve(false); }
     this.facing = t;
-    const { hour } = this.around(), foes = teamFor(t, this.save.badges.length, t.grows ? this.save.flags[t.grows] : 0).map(m => createMon(m, { id: t.id, name: t.name }));
+    const { hour } = this.around(), foes = withStarter(teamFor(t, this.save.badges.length, t.grows ? this.save.flags[t.grows] : 0), this.save).map(m => createMon(m, { id: t.id, name: t.name }));
     return new Promise(done => {
       this.battleDone = o => done(o === 'win');
       this.fight(new BattleSession({ kind: 'trainer', save: this.save, foes, foeName: `${t.class} ${t.name}`, money: t.money, hour, weather: CLIMATE.weathers[this.weather()].battle }), this.backdrop());

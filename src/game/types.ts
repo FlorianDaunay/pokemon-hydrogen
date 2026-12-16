@@ -105,6 +105,9 @@ export type Command =
   /** Team Atomic : livrer une commande du jour, ou revendre un Pokemon de l'equipe (content/atomic.json). */
   | { order: true }
   | { sell: true }
+  /** Maitre des capacites et Ressouvenir (content/tutors.json). */
+  | { tutor: true }
+  | { remind: true }
   | { if: Condition; then: Command[]; else?: Command[] };
 
 export interface Quest {
@@ -129,6 +132,8 @@ export interface TrainerMon {
   shiny?: boolean;
   ivs?: Partial<Stats>;
   evs?: Partial<Stats>;
+  /** Rival : remplace par son starter, evolue pour le niveau (src/game/rival.ts). */
+  starter?: boolean;
 }
 
 export interface Trainer {

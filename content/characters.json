@@ -1021,5 +1021,33 @@
    "neck": "foulard",
    "neck1": "#f0b429"
   }
+ },
+ "lio": {
+  "name": "Lio",
+  "look": {
+   "body": "homme",
+   "size": "normal",
+   "eyes": "vif",
+   "mark": "joues",
+   "hair": "balayee",
+   "back": "court",
+   "hair1": "#d8442f",
+   "hair2": "#f08a2c",
+   "skin": "#f6c9a0",
+   "iris": "#2f8f5b",
+   "top": "blouson",
+   "top1": "#2f6fd0",
+   "top2": "#f2efe6",
+   "bottom": "pantalon",
+   "bottom1": "#2b2730",
+   "shoes": "baskets",
+   "shoes1": "#f2efe6",
+   "badge": "sac",
+   "badge1": "#f0b429",
+   "hat": "casquette",
+   "hat1": "#f2efe6",
+   "hat2": "#d8442f",
+   "neck": "rien"
+  }
  }
 }

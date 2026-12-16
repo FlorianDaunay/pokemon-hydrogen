@@ -1,6 +1,7 @@
 import { ATOMIC, dayOf, deliveredToday, FLAGS, fits, ordersOf, part, points, price, rankName, reward, score, spare } from './atomic.ts';
 import { monName, speciesName } from '../ui/names.ts';
-import type { Command, Condition, Quest, Save } from './types.ts';
+import { remind, tutor } from './teach.ts';
+import type { Command, Condition, Mon, Quest, Save } from './types.ts';
 
 export function check(c: Condition, s: Save): boolean {
   if ('flag' in c) return (s.flags[c.flag] ?? 0) >= (c.min ?? 1);
@@ -85,6 +86,8 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     if ('go' in c) { await host.go?.(c.go); continue; }
     if ('order' in c) { await deliver(host); continue; }
     if ('sell' in c) { await resell(host); continue; }
+    if ('tutor' in c) { await tutor(host); continue; }
+    if ('remind' in c) { await remind(host); continue; }
     if ('find' in c) {
       const n = c.count ?? 1;
       s.bag[c.find] = (s.bag[c.find] ?? 0) + n;
@@ -109,6 +112,8 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
 
 const fill = (text: string, s: Save) => text.replaceAll('{joueur}', s.name).replaceAll('{rang}', rankName(s)).replaceAll('{points}', String(points(s)));
 const sex = { M: ' mâle', F: ' femelle' } as const;
+/** Precise ce qui vient de la boite, dans les listes. */
+const where = (s: Save, m: Mon) => (s.party.includes(m) ? '' : ', boîte');
 
 /** Commandes du jour : une par palier, livrable une fois. On ne cede jamais son dernier Pokemon en forme. */
 async function deliver(host: ScriptHost): Promise<void> {
@@ -123,8 +128,8 @@ async function deliver(host: ScriptHost): Promise<void> {
   await host.say(pick.order.by);
   await host.say(`Paye : ${pay} ₽ et ${pick.tier.points} points de confiance.`);
   const ok = spare(s).filter(m => fits(pick.order, m));
-  if (!ok.length) { await host.say('Tu n’as rien de tel dans ton équipe. Reviens avec, avant minuit.'); return; }
-  const m = ok[await ask('Lequel tu livres ?', [...ok.map(m => `${monName(m)}, N. ${m.level}`), 'Je garde mon équipe'])];
+  if (!ok.length) { await host.say('Tu n’as rien de tel, ni dans ton équipe ni dans ta boîte. Reviens avec, avant minuit.'); return; }
+  const m = ok[await ask('Lequel tu livres ?', [...ok.map(m => `${monName(m)}, N. ${m.level}${where(s, m)}`), 'Je garde mes Pokémon'])];
   if (!m || await ask(`${monName(m)} partira pour de bon. Tu es sûr ?`, ['Non, je le garde', 'Oui, je le livre']) !== 1) { await host.say('Comme tu veux. La commande attend jusqu’à minuit.'); return; }
   part(s, m);
   s.money += pay;
@@ -142,7 +147,7 @@ async function resell(host: ScriptHost): Promise<void> {
   const s = host.save, ask = host.ask, list = spare(s);
   if (!ask) return;
   if (!list.length) { await host.say('Rien à vendre. Ton dernier Pokémon, je n’en veux pas : sans lui, tu ne repartirais pas.'); return; }
-  const m = list[await ask('Montre-moi ce que tu as.', [...list.map(m => `${monName(m)}, N. ${m.level} : ${price(m, s)} ₽`), 'Rien'])];
+  const m = list[await ask('Montre-moi ce que tu as. Ta boîte aussi, je prends tout.', [...list.map(m => `${monName(m)}, N. ${m.level}${where(s, m)} : ${price(m, s)} ₽`), 'Rien'])];
   if (!m) return;
   const gain = price(m, s);
   if (await ask(`${gain} ₽ pour ${monName(m)}. Tu ne le reverras pas. On fait affaire ?`, ['Non, je le garde', 'Oui, je le vends']) !== 1) { await host.say('Les sentiments, ça ne paie pas. Mais je comprends.'); return; }

@@ -117,13 +117,14 @@ function gymInfo(t: Trainer) {
   const says = (guide?.script?.[0] && 'else' in guide.script[0] ? guide.script[0].else ?? [] : []).flatMap(c => 'say' in c ? [c.say] : []);
   const types = /type (\S+) ou (\S+?)[ .!]/.exec(says[0] ?? '');
   const badge = t.win?.flatMap(c => 'say' in c ? [/Badge [^!]+/.exec(c.say)?.[0].trim()] : []).find(Boolean);
-  return { name: map?.name ?? t.id, place: map?.name.replace(/^Arène (de |des |du |d’)/, '') ?? '', types: types ? [types[1], types[2]] : [], puzzle: says.slice(1), badge };
+  const ct = t.win?.flatMap(c => 'give' in c && /^ct\d/.test(c.give) ? [c.give] : [])[0];
+  return { name: map?.name ?? t.id, place: map?.name.replace(/^Arène (de |des |du |d’)/, '') ?? '', types: types ? [types[1], types[2]] : [], puzzle: says.slice(1), badge, ct };
 }
 function Gyms() {
   return <>{GYMS.map(t => {
     const g = gymInfo(t);
     return <section key={t.id} class="wcard"><h2>{g.name}</h2>
-      <p>{t.name !== '???' && <>Champion : <b>{t.name}</b>. </>}{g.types.length > 0 && <>Types : <b>{g.types.join(' et ')}</b>. </>}{g.badge && <>Récompense : <b>{g.badge}</b>.</>}</p>
+      <p>{t.name !== '???' && <>Champion : <b>{t.name}</b>. </>}{g.types.length > 0 && <>Types : <b>{g.types.join(' et ')}</b>. </>}{g.badge && <>Récompense : <b>{g.badge}</b>{g.ct && <> et <b>{itemName(g.ct)}</b></>}.</>}</p>
       {g.puzzle.length > 0 && <details><summary>L’énigme</summary><Text lines={g.puzzle} /></details>}
       <table class="wtable"><tbody>{t.tiers.map(tier => <tr key={tier.badges}><th>{tier.badges ? `Avec ${tier.badges} Badge${tier.badges > 1 ? 's' : ''} ou plus` : 'Sans Badge'}</th><td><Team team={tier.team} /></td></tr>)}</tbody></table>
     </section>;

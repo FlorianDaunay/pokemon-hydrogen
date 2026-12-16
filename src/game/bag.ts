@@ -4,7 +4,7 @@ import shopJson from '../../content/shop.json';
 import { applyMedicine, ITEMS } from '../battle/session.ts';
 import { itemName, monName, moveName } from '../ui/names.ts';
 import { befriend, evolution, levelUp, type Surroundings } from './growth.ts';
-import { dex, learnable, maxHp } from './mons.ts';
+import { dex, learnable, machines, maxHp } from './mons.ts';
 import type { Mon, Save, Stats } from './types.ts';
 
 export type Prompt = { t: 'evolve'; uid: string; to: string; when: { on: 'level' | 'trade' } | { on: 'item'; item: string } } | { t: 'learn'; uid: string; move: string };
@@ -19,7 +19,7 @@ export const stock = (badges: number) => (shopJson as { badges: number; items: s
 export const holdable = (id: string) => !!ITEMS[id]?.held || (!ITEMS[id] && dex.items.get(id).exists);
 export const usable = (id: string) => { const i = ITEMS[id]; return !!i && !!(i.heal || i.cure || i.revive || i.pp || i.repel || i.candy || i.ev || i.stone || i.rod || i.teach || i.bike || i.link); };
 
-export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'cles';
+export type Pocket = 'soins' | 'balls' | 'combat' | 'tenus' | 'baies' | 'outils' | 'tresors' | 'ct' | 'cles';
 /** Poche du sac ou se range un objet. */
 export function pocket(id: string): Pocket {
   const i = ITEMS[id];
@@ -27,7 +27,8 @@ export function pocket(id: string): Pocket {
   if (i.ball) return 'balls';
   if (i.heal || i.cure || i.revive || i.pp) return 'soins';
   if (i.boost || i.focus) return 'combat';
-  if (i.rod || i.teach || i.bike || i.key || i.link) return 'cles';
+  if (i.teach) return 'ct';
+  if (i.rod || i.bike || i.key || i.link) return 'cles';
   return i.held ? 'tenus' : i.sell ? 'tresors' : 'outils';
 }
 
@@ -68,7 +69,8 @@ export function useItem(s: Save, id: string, m: Mon | undefined, move: string | 
   if (it.teach) {
     const move = it.teach;
     if (m.moves.some(x => x.id === move)) return { text: `${monName(m)} connaît déjà ${moveName(move)}.` };
-    if (!learnable(m.species).has(move)) return { text: `${monName(m)} ne peut pas apprendre ${moveName(move)}.` };
+    // Une CT suit la compatibilite des machines ; une CS, plus large, tout ce que l'espece peut apprendre.
+    if (!(id.startsWith('ct') ? machines(m.species) : learnable(m.species)).has(move)) return { text: `${monName(m)} ne peut pas apprendre ${moveName(move)}.` };
     return { text: m.moves.length < 4 ? `${monName(m)} apprend ${moveName(move)} !` : '', prompts: [{ t: 'learn', uid: m.uid, move }] };
   }
   if (it.link) {
@@ -116,7 +118,10 @@ export function take(s: Save, m: Mon): string {
   delete m.item;
   return `${itemName(id)} retourne dans le sac.`;
 }
+/** CT et CS ne s'usent pas : une seule suffit, et on ne les revend pas. */
+export const single = (id: string) => !!ITEMS[id]?.teach;
 export function buy(s: Save, id: string, n: number): string {
+  if (single(id) && (n > 1 || s.bag[id])) return `Tu as déjà ${itemName(id)}. Elle ne s’use pas !`;
   const cost = price(id) * n;
   if (cost > s.money) return "Tu n'as pas assez d'argent.";
   s.money -= cost;
@@ -126,7 +131,7 @@ export function buy(s: Save, id: string, n: number): string {
   return `${n} × ${itemName(id)} : ${cost} ₽. Merci !`;
 }
 export function sell(s: Save, id: string, n: number): string {
-  if ((s.bag[id] ?? 0) < n) return NONE.text;
+  if ((s.bag[id] ?? 0) < n || single(id)) return NONE.text;
   const gain = Math.floor(price(id) / 2) * n;
   add(s, id, -n);
   s.money += gain;

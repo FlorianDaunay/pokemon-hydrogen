@@ -51,14 +51,15 @@
     { "species": "pikachu", "traits": ["eclair", "coeur", "flamme"] },
     { "species": "eevee", "traits": ["coeur", "esprit", "onde"] },
     { "species": "riolu", "traits": ["poing", "esprit", "terre"] },
-    { "species": "growlithe", "traits": ["flamme", "poing", "terre"] },
-    { "species": "vulpix", "traits": ["flamme", "esprit", "givre"] },
     { "species": "ralts", "traits": ["esprit", "ombre", "onde"], "moves": ["confusion", "growl"] },
     { "species": "gastly", "traits": ["ombre", "eclair", "esprit"] },
     { "species": "zorua", "traits": ["ombre", "esprit", "flamme"] },
-    { "species": "shinx", "traits": ["eclair", "ombre", "poing"] },
     { "species": "munchlax", "traits": ["terre", "seve", "onde"] },
-    { "species": "snorunt", "traits": ["givre", "ombre", "onde"] },
-    { "species": "cubone", "traits": ["givre", "terre", "ombre"], "moves": ["boneclub", "growl", "tailwhip"] }
+    { "species": "timburr", "traits": ["poing", "terre", "coeur"] },
+    { "species": "elekid", "traits": ["eclair", "givre", "poing"] },
+    { "species": "magby", "traits": ["flamme", "ombre", "esprit"] },
+    { "species": "aron", "traits": ["terre", "givre", "ombre"] },
+    { "species": "jigglypuff", "traits": ["coeur", "esprit", "givre"] },
+    { "species": "clefairy", "traits": ["esprit", "ombre", "coeur"] }
   ]
 }

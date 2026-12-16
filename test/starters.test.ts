@@ -33,20 +33,20 @@ describe('premier Pokémon', () => {
       expect(Math.max(...last(species).map(e => dex.species.get(e).bst)), species).toBeLessThan(600);
     }
   });
-  it('ne propose que des débutants : évolutifs, sans pré-évolution sauf Pikachu, avec une attaque dès le niveau 5', () => {
+  it('ne propose que des débutants : évolutifs, sans pré-évolution sauf Pikachu, Rondoudou et Mélofée (choisis sans leur bébé), avec une attaque dès le niveau 5', () => {
     const known = new Set(QUESTIONS.flatMap(q => q.answers.flatMap(a => a.traits)));
     for (const { species, traits } of POOL) {
       const s = dex.species.get(species), m = createMon({ species, level: 5, moves: starterMoves(species) }, { id: 'a', name: 'a' });
-      expect(s.exists && (!s.prevo || species === 'pikachu') && s.evos.length > 0, species).toBe(true);
+      expect(s.exists && (!s.prevo || ['pikachu', 'jigglypuff', 'clefairy'].includes(species)) && s.evos.length > 0, species).toBe(true);
       expect(s.bst, species).toBeLessThanOrEqual(400);
       expect(m.moves.some(x => dex.moves.get(x.id).category !== 'Status'), species).toBe(true);
       expect(traits.length === 3 && traits.every(t => known.has(t)), species).toBe(true);
     }
   });
   it('donne au premier Pokémon son surnom et ses attaques imposées', () => {
-    const s = newGame({ name: 'Flo', look: 'pt-m', colors: {}, starter: 'cubone', spawn: 0, nickname: '  Os  ' });
+    const s = newGame({ name: 'Flo', look: 'pt-m', colors: {}, starter: 'ralts', spawn: 0, nickname: '  Os  ' });
     expect(s.party[0].nickname).toBe('Os');
-    expect(s.party[0].moves.map(m => m.id)).toContain('boneclub');
+    expect(s.party[0].moves.map(m => m.id)).toContain('confusion');
     expect(newGame({ name: 'Flo', look: 'pt-m', colors: {}, starter: 'eevee', spawn: 0, nickname: ' ' }).party[0].nickname).toBeUndefined();
   });
 });

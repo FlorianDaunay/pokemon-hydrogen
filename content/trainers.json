@@ -404,6 +404,12 @@
     "say": "{joueur} reçoit le Badge Métalloïde ! Les Boutiques ont de nouveaux articles en rayon."
    },
    {
+    "give": "ct39"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
+   },
+   {
     "give": "hyperpotion",
     "count": 3
    },
@@ -1000,6 +1006,12 @@
     "say": "{joueur} reçoit le Badge Halogène ! Les Boutiques ont de nouveaux articles en rayon."
    },
    {
+    "give": "ct36"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
+   },
+   {
     "give": "fullheal",
     "count": 3
    },
@@ -1513,6 +1525,12 @@
    },
    {
     "say": "{joueur} reçoit le Badge Métaux Pauvres ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "ct53"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
    },
    {
     "give": "lemonade",
@@ -2029,6 +2047,12 @@
     "say": "{joueur} reçoit le Badge Lanthanide ! Les Boutiques ont de nouveaux articles en rayon."
    },
    {
+    "give": "ct30"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
+   },
+   {
     "give": "duskball",
     "count": 5
    },
@@ -2541,6 +2565,12 @@
    },
    {
     "say": "{joueur} reçoit le Badge Alcalino-Terreux ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "ct60"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
    },
    {
     "give": "blackbelt"
@@ -3057,6 +3087,12 @@
     "say": "{joueur} reçoit le Badge Alcalin ! Les Boutiques ont de nouveaux articles en rayon."
    },
    {
+    "give": "ct57"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
+   },
+   {
     "give": "thunderstone"
    },
    {
@@ -3571,6 +3607,12 @@
     "say": "{joueur} reçoit le Badge Métal de Transition ! Les Boutiques ont de nouveaux articles en rayon."
    },
    {
+    "give": "ct91"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
+   },
+   {
     "give": "metalcoat"
    },
    {
@@ -4080,6 +4122,12 @@
    },
    {
     "say": "{joueur} reçoit le Badge Gaz Noble ! Les Boutiques ont de nouveaux articles en rayon."
+   },
+   {
+    "give": "ct59"
+   },
+   {
+    "say": "Une CT ne s’use pas : apprends-la à autant de Pokémon que tu veux."
    },
    {
     "give": "nevermeltice"
@@ -14271,6 +14319,282 @@
       "species": "absol",
       "level": 60,
       "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-1",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 40,
+  "lines": {
+   "intro": "{joueur} ! Toi aussi, Hélia t’a confié un Pokémon ? Moi, j’ai pris celui qui bat le tien. C’est de bonne guerre ! Voyons ce que ça donne !",
+   "lose": "Quoi ? Déjà ? Bon… On était à égalité, en vrai. La prochaine fois, je ne te laisserai pas d’avance.",
+   "after": "Je pars faire le tour d’Atomia. Huit Badges, la Ligue, et peut-être même le titre. Ne traîne pas trop !"
+  },
+  "win": [
+   {
+    "give": "potion",
+    "count": 3
+   },
+   {
+    "say": "Tiens, des Potions. Je ne veux pas gagner contre une équipe fatiguée la prochaine fois."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "bulbasaur",
+      "level": 6,
+      "moves": [],
+      "starter": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-2",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 60,
+  "lines": {
+   "intro": "Deux Badges, toi aussi ? Tu as vu les types en orange, au bord du lac ? La Team Atomic. Je préfère m’entraîner contre toi que contre eux. En garde !",
+   "lose": "Tu progresses plus vite que moi… C’est vexant.",
+   "after": "Si tu croises la Team Atomic, ne fais pas le héros tout seul. Enfin… pas trop."
+  },
+  "tiers": [
+   {
+    "badges": 2,
+    "team": [
+     {
+      "species": "tranquill",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "boldore",
+      "level": 25,
+      "moves": []
+     },
+     {
+      "species": "bulbasaur",
+      "level": 27,
+      "moves": [],
+      "starter": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-3",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 80,
+  "lines": {
+   "intro": "Valence ! Les chercheurs disent que le Cratère de l’Atome s’agite. Avant d’aller voir, un petit combat ? Pour se chauffer.",
+   "lose": "D’accord, d’accord. Tu es fort. Mais j’ai un plan pour la prochaine fois.",
+   "after": "Mon plan, c’est de m’entraîner jour et nuit. C’est un bon plan."
+  },
+  "win": [
+   {
+    "give": "ultraball",
+    "count": 3
+   },
+   {
+    "say": "Prends ça. J’en ai acheté trop, et elles vont mieux avec ta tenue."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "unfezant",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "boldore",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "krokorok",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "bulbasaur",
+      "level": 38,
+      "moves": [],
+      "starter": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-4",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 100,
+  "lines": {
+   "intro": "D’ici, on voit toute la région. Six Badges chacun… La Ligue n’est plus très loin. Montre-moi si tu es prêt !",
+   "lose": "Encore toi devant. Tu sais quoi ? Ça me va. J’ai un rival à la hauteur.",
+   "after": "On se retrouve devant la Ligue. Promis."
+  },
+  "tiers": [
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "unfezant",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "gigalith",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "fraxure",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "bulbasaur",
+      "level": 48,
+      "moves": [],
+      "starter": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-5",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 120,
+  "lines": {
+   "intro": "Je t’avais dit que je serais là. Derrière cette porte, la Route Victoire, puis la Ligue. Un seul de nous deux passe en premier !",
+   "lose": "C’est toi qui passes. Va jusqu’au bout, {joueur}. Et deviens Maître. Sinon, c’est moi qui le ferai !",
+   "after": "Allez, file. La Ligue t’attend."
+  },
+  "win": [
+   {
+    "give": "maxrevive",
+    "count": 2
+   },
+   {
+    "give": "fullrestore",
+    "count": 3
+   },
+   {
+    "say": "Garde ça pour la Ligue. Si tu perds là-haut, ce sera de ma faute."
+   }
+  ],
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "unfezant",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "gigalith",
+      "level": 57,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "chandelure",
+      "level": 58,
+      "moves": []
+     },
+     {
+      "species": "haxorus",
+      "level": 59,
+      "moves": []
+     },
+     {
+      "species": "bulbasaur",
+      "level": 61,
+      "moves": [],
+      "starter": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rival-6",
+  "name": "Lio",
+  "class": "Rival",
+  "char": "lio",
+  "money": 150,
+  "lines": {
+   "intro": "Maître d’Atomia… Je l’ai appris à la télé, comme tout le monde ! Moi aussi j’ai continué. Un combat entre nous, comme au début ?",
+   "lose": "Toujours un cran au-dessus. Tant mieux : ça me laisse une raison de continuer.",
+   "after": "Hélia dit qu’il reste plein de Pokémon à découvrir. On fait la course pour le Pokédex ?"
+  },
+  "tiers": [
+   {
+    "badges": 8,
+    "team": [
+     {
+      "species": "unfezant",
+      "level": 67,
+      "moves": []
+     },
+     {
+      "species": "gigalith",
+      "level": 67,
+      "moves": []
+     },
+     {
+      "species": "krookodile",
+      "level": 68,
+      "moves": []
+     },
+     {
+      "species": "chandelure",
+      "level": 68,
+      "moves": []
+     },
+     {
+      "species": "haxorus",
+      "level": 69,
+      "moves": []
+     },
+     {
+      "species": "bulbasaur",
+      "level": 71,
+      "moves": [],
+      "starter": true
      }
     ]
    }

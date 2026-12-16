@@ -22,7 +22,7 @@ const conditions = (c: Condition): Condition[] => [c, ...'all' in c ? c.all.flat
 
 /** Un joueur qui parle a tout le monde, gagne tous ses combats et ne ferme jamais une porte. */
 async function play(badges: number): Promise<{ save: Save; gifts: string[] }> {
-  const save = { name: 'Flo', badges: Array(badges).fill('x'), flags: {}, quests: {}, bag: { antidote: 1 }, money: 0 } as unknown as Save, gifts: string[] = [];
+  const save = { name: 'Flo', badges: Array(badges).fill('x'), flags: {}, quests: {}, bag: { antidote: 1 }, money: 0, party: [] } as unknown as Save, gifts: string[] = [];
   const map = MAPS.atomia, w = new World(map, KINDS), guards = new Set(map.npcs.filter(n => n.id.startsWith('garde-') && check(n.when!, save)).map(n => `${n.x},${n.y}`));
   const seen = reachable(w, map.spawns[0].x, map.spawns[0].y, (x, y) => guards.has(`${x},${y}`));
   const near = map.npcs.filter(n => Object.values(DELTA).some(([dx, dy]) => seen[(n.y + dy) * map.width + n.x + dx]));

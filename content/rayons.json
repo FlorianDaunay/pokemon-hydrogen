@@ -1,4 +1,6 @@
 {
+  "ct": {"name":"Grand magasin, CT","items":["ct05","ct06","ct07","ct10","ct11","ct12","ct16","ct17","ct18","ct20","ct32","ct33","ct37","ct44","ct58","ct70","ct82","ct87"]},
+  "ct-forts": {"name":"Grand magasin, CT puissantes","items":["ct13","ct24","ct35","ct14","ct25","ct38","ct15","ct68","ct26","ct90"]},
   "pierres": {"name":"Grand magasin, pierres et objets d’évolution","items":["firestone","waterstone","thunderstone","leafstone","sunstone","moonstone","shinystone","duskstone","dawnstone","ovalstone","everstone","kingsrock","metalcoat","dragonscale","upgrade","dubiousdisc","protector","electirizer","magmarizer","reapercloth","deepseatooth","deepseascale","prismscale"]},
   "balls": {"name":"Grand magasin, Balls","items":["pokeball","greatball","ultraball","premierball","netball","diveball","nestball","duskball","quickball","timerball","repeatball","healball","luxuryball"]},
   "vitamines": {"name":"Grand magasin, vitamines","items":["hpup","protein","iron","calcium","zinc","carbos","rarecandy","maxether","maxelixir","maxrevive"]},

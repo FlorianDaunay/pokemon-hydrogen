@@ -1,0 +1,15 @@
+{
+ "remind": 500,
+ "moves": {
+  "snore": 2000, "icywind": 3000, "signalbeam": 3000, "helpinghand": 2000, "uproar": 4000, "knockoff": 5000,
+  "zenheadbutt": 5000, "thunderpunch": 4000, "icepunch": 4000, "firepunch": 4000, "covet": 2000, "endeavor": 4000,
+  "superpower": 7000, "magiccoat": 3000, "earthpower": 6000, "irondefense": 3000, "lowkick": 3000, "spite": 2000,
+  "aquatail": 6000, "hypervoice": 6000, "seedbomb": 5000, "trick": 4000, "roleplay": 2000, "heatwave": 6000,
+  "ironhead": 5000, "tailwind": 4000, "foulplay": 6000, "block": 2000, "lastresort": 5000, "bounce": 5000,
+  "painsplit": 4000, "worryseed": 2000, "gravity": 3000, "outrage": 8000, "synthesis": 3000, "bugbite": 3000,
+  "magnetrise": 3000, "afteryou": 2000, "healbell": 4000, "wonderroom": 3000, "gunkshot": 7000, "bind": 2000,
+  "superfang": 5000, "electroweb": 3000, "skyattack": 6000, "magicroom": 3000, "dualchop": 4000, "gastroacid": 3000,
+  "dracometeor": 10000, "drillrun": 5000, "waterpledge": 5000, "grasspledge": 5000, "firepledge": 5000,
+  "hydrocannon": 10000, "frenzyplant": 10000, "blastburn": 10000
+ }
+}

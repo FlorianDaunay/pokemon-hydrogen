@@ -38,6 +38,16 @@ export function levelMoves(species: string, level: number): string[] {
   return last.length ? last : ['struggle'];
 }
 
+/** Attaques par niveau que ce Pokemon, ou ses pre-evolutions, auraient pu apprendre jusqu'a son niveau, sans celles qu'il connait. */
+export function remindable(m: Pick<Mon, 'species' | 'level' | 'moves'>): string[] {
+  const all: { id: string; at: number }[] = [];
+  for (let s = dex.species.get(m.species); s.exists; s = dex.species.get(s.prevo)) {
+    all.push(...byLevel(s.id).filter(x => x.at <= m.level));
+    if (!s.prevo) break;
+  }
+  return [...new Set(all.sort((a, b) => a.at - b.at).map(x => x.id))].filter(id => !m.moves.some(x => x.id === id));
+}
+
 export function createMon(input: Partial<TrainerMon> & { species: string; level: number }, ot: Mon['ot'], random = Math.random): Mon {
   const s = dex.species.get(input.species);
   if (!s.exists) throw new Error(`Espèce inconnue : ${input.species}`);
@@ -67,16 +77,22 @@ export function heal(m: Mon): void {
   for (const slot of m.moves) slot.pp = basePp(slot.id);
 }
 
-const learned = new Map<string, Set<string>>();
-/** Attaques accessibles jusqu'a la 6e generation, pre-evolutions comprises. */
-export function learnable(species: string): Set<string> {
-  let out = learned.get(species);
+const learned = new Map<string, Set<string>>(), taught = new Map<string, Set<string>>(), tutors = new Map<string, Set<string>>();
+/** Attaques que l'espece ou ses pre-evolutions apprennent jusqu'a la 6G, par les voies `how`. */
+function sources(species: string, cache: Map<string, Set<string>>, how: RegExp): Set<string> {
+  let out = cache.get(species);
   if (!out) {
-    learned.set(species, out = new Set());
+    cache.set(species, out = new Set());
     for (let s = dex.species.get(species); s.exists; s = dex.species.get(s.prevo)) {
-      for (const [id, how] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (how.some(h => Number(h[0]) <= 6)) out.add(id);
+      for (const [id, ways] of Object.entries(dex.species.getLearnsetData(s.id).learnset ?? {})) if (ways.some(h => Number(h[0]) <= 6 && how.test(h))) out.add(id);
       if (!s.prevo) break;
     }
   }
   return out;
 }
+/** Tout ce que l'espece peut apprendre jusqu'a la 6G : niveau, oeuf, machines, maitres... */
+export const learnable = (species: string): Set<string> => sources(species, learned, /./);
+/** Par CT ou CS. */
+export const machines = (species: string): Set<string> => sources(species, taught, /^\dM/);
+/** Par un Maitre des capacites. */
+export const tutored = (species: string): Set<string> => sources(species, tutors, /^\dT/);
