@@ -4,8 +4,14 @@
  */
 import json from '../../content/protagonists.json';
 import type { Pack } from './assets.ts';
+import type { Colour, Look } from './look.ts';
 
-export interface Protagonist { name: string; walk: string; bike: string; surf: string; fish: string; /** Zones a colorier : nom affiche, couleur d'origine. */ colors: Record<string, [string, string]> }
+export interface Protagonist {
+  name: string; walk: string; bike: string; surf: string; fish: string;
+  /** Zones a colorier : nom affiche, couleur d'origine. */ colors: Record<string, [string, string]>;
+  /** Allure du portrait de l'ecran « VS », et les couleurs qu'y prend chaque zone. */
+  portrait: { look: Partial<Look>; paint: Record<string, Colour[]> };
+}
 export const PROTAGONISTS = json as unknown as Record<string, Protagonist>;
 export type Pose = 'walk' | 'bike' | 'surf' | 'fish';
 const POSES: Pose[] = ['walk', 'bike', 'surf', 'fish'];
@@ -32,6 +38,12 @@ export const isOutfit = (look: unknown, colors: unknown): boolean => typeof look
 export function outfitId(look: string, colors: Record<string, string> = {}): string {
   const { colors: own } = PROTAGONISTS[look];
   return [look, ...Object.keys(own).filter(k => colors[k] && colors[k] !== own[k][1]).map(k => `${k}:${colors[k].slice(1)}`)].join('~');
+}
+/** Allure du portrait d'une apparence, avec les couleurs choisies. */
+export function outfitLook(id: string): Partial<Look> {
+  const { look, colors } = readOutfit(id), p = PROTAGONISTS[look], out: Partial<Look> = { ...p.portrait.look };
+  for (const [zone, keys] of Object.entries(p.portrait.paint)) for (const k of keys) out[k] = colors[zone] ?? p.colors[zone][1];
+  return out;
 }
 /** Relit une apparence, y compris celle d'un autre joueur. Illisible : apparence d'origine. */
 export function readOutfit(id: string): { look: string; colors: Record<string, string> } {

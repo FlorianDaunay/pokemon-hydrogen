@@ -41,6 +41,7 @@
 | [038 Retours du 16/12](tasks/038-retours-16-12.md) | **faite**, à jouer par Florian : cris, Ligue fermée à la mer, lave, plongeurs, ambiance sous-marine, textures, temples-donjons de Lugia et Kyogre, éditeur remis à jour (champions compris), guide public /wiki/ | opus |
 | [039 Manette et touches réglables](tasks/039-manette-touches.md) | **faite**, à essayer avec une vraie manette | opus |
 | [040 Noms et allures des champions et de la professeure](tasks/040-champions.md) | **faite**, avis de Florian attendu | opus |
+| [041 Écran VS des grands combats](tasks/041-ecran-vs.md) | **faite**, avis de Florian attendu | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
@@ -57,6 +58,8 @@
 - `test/e2e/atomic.ts` : recrutement par le Masque, commande du jour livrée, revente.
 - `test/e2e/mega.ts` : quête du bracelet, bouton Méga, formes de face et de dos.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
+- `test/e2e/versus.ts` : écran VS au début d'un combat de championne, abrégé par un clic.
+- `test/e2e/salon.ts` : `?salon=` accepté, lien collé dans un onglet déjà en jeu (le salon change sans recharger), copie importée de la même partie dans un autre navigateur vue comme un autre joueur (décision 92). Le menu Joueurs affiche le salon et l'état du réseau.
 - `test/e2e/pad.ts` : fausse manette (détection, menus, marche) et touche ajoutée, gardée après rechargement. `test/e2e/wiki.ts` : guide sur le site construit, sans pack.
 - `test/e2e/bridge.ts` : dessus et dessous d'un pont suspendu, suiveur, vu par un autre joueur. `test/e2e/rematch.ts` : les 7 lieux du champion, indice, combat, repos.
 - `test/e2e/phone.ts` : 8 tailles d'écran sans débordement, commandes tactiles simulées. À relancer après tout changement d'interface.

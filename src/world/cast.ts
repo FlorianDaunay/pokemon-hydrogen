@@ -17,6 +17,8 @@ export const dress = (pack: Pack, id: string, c: Character): void => {
   pack.put(seated(id), { name: c.name, w: 32, h: 32, frames: FRAMES }, () => portrait(c.look, true));
 };
 export const seated = (id: string): string => `${id}@assis`;
+/** Allure d'un personnage dessine par le jeu, ou undefined pour ceux du pack. */
+export const lookOf = (id: string): Partial<Look> | undefined => (characters as Record<string, Character>)[id]?.look;
 
 /** Objets dresses qui disparaissent quand une condition est remplie : portes du quartier general. */
 export const THINGS: Record<string, string> = { porte: 'porte-blindee', grille: 'grille-ligue' };

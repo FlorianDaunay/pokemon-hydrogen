@@ -8,7 +8,22 @@ import type { BattleMsg } from '../battle/session.ts';
 import type { Mon } from '../game/types.ts';
 import type { TradeMsg } from './trade.ts';
 
+/** `playerId` : identifiant reseau, celui de la partie suivi de celui du navigateur (voir `netId`). */
 export type Profile = { playerId: string; name: string; look: string; follower: string };
+
+/**
+ * Identifiant reseau d'une partie dans ce navigateur. Une meme sauvegarde copiee dans un autre navigateur y devient un autre
+ * joueur, sans toucher a l'identifiant de la partie, qui reste le dresseur d'origine de ses Pokemon.
+ */
+export function netId(playerId: string): string {
+  let device = '';
+  try { device = localStorage.getItem('hydrogen.appareil') ?? ''; } catch { /* stockage refuse */ }
+  if (!/^[a-z0-9]{8,16}$/.test(device)) {
+    device = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+    try { localStorage.setItem('hydrogen.appareil', device); } catch { /* il changera au prochain chargement */ }
+  }
+  return `${playerId}@${device}`;
+}
 export type Place = { map: string; x: number; y: number; dir: Dir; run: boolean; /** Planche de la monture, sur l'eau. */ ride?: string; fish?: boolean; /** A velo. */ bike?: boolean; /** Sur un pont suspendu. */ up?: boolean };
 export type Direct =
   | { kind: 'trade'; msg: TradeMsg }
@@ -23,7 +38,8 @@ export interface MeshEvents {
   place(playerId: string, at: Place): void;
   left(playerId: string): void;
   direct(playerId: string, msg: Direct): void;
-  status(peers: number): void;
+  /** Navigateurs relies, et le reseau en panne. */
+  status(peers: number, offline: boolean): void;
 }
 
 const DIRS = ['up', 'down', 'left', 'right'];
@@ -37,7 +53,7 @@ export class Mesh {
   private profileAct!: MessageAction<Profile>;
   private placeAct!: MessageAction<Place>;
   private directAct!: MessageAction<string>;
-  private roomId: string;
+  roomId: string;
   private profile: Profile;
   private place: Place;
   private on: MeshEvents;
@@ -60,7 +76,7 @@ export class Mesh {
       this.placeAct = room.makeAction<Place>('place');
       this.directAct = room.makeAction<string>('direct');
       this.profileAct.onMessage((p, { peerId }) => {
-        if (!str(p?.playerId, 64) || !str(p.name, 20) || !str(p.look, 200) || typeof p.follower !== 'string' || p.playerId === this.profile.playerId) return;
+        if (!str(p?.playerId, 80) || !str(p.name, 20) || !str(p.look, 200) || typeof p.follower !== 'string' || p.playerId === this.profile.playerId) return;
         // Meme joueur revenu avec une nouvelle connexion : l'ancienne est oubliee sans le faire disparaitre.
         for (const [old, id] of this.players) if (id === p.playerId && old !== peerId) this.players.delete(old);
         this.players.set(peerId, p.playerId);
@@ -85,6 +101,7 @@ export class Mesh {
     } catch (e) {
       console.warn('Réseau indisponible, partie en solo', e);
     }
+    this.count();
   }
 
   private safe(p: Promise<void>): void { p.catch(e => console.warn('Envoi impossible', e)); }
@@ -95,7 +112,14 @@ export class Mesh {
     if (this.players.delete(peerId) && id) this.on.left(id);
   }
 
-  private count(): void { this.on.status(this.room ? Object.keys(this.room.getPeers()).length : 0); }
+  private count(): void { this.on.status(this.room ? Object.keys(this.room.getPeers()).length : 0, !this.room); }
+
+  /** Change de salon : les joueurs de l'ancien disparaissent. */
+  switch(roomId: string): void {
+    if (roomId === this.roomId) return;
+    this.roomId = roomId;
+    void this.restart();
+  }
 
   move(at: Place): void {
     this.place = at;

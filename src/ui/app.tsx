@@ -21,7 +21,8 @@ import { monName } from './names.ts';
 import { Title } from './title.tsx';
 import { Controls, PadNotice } from './controls.tsx';
 
-const room = () => new URLSearchParams(location.hash.slice(1)).get('salon') || 'hydrogen';
+/** Salon du lien : `#salon=...`, ou `?salon=...` tape a la main. */
+const room = () => (new URLSearchParams(location.hash.slice(1)).get('salon') || new URLSearchParams(location.search).get('salon') || 'hydrogen').trim().slice(0, 60) || 'hydrogen';
 if (import.meta.env.DEV) Object.assign(window, { music, climate: force, champions: forced });
 export function App({ store }: { store: Store }) {
   const [playing, setPlaying] = useState<{ save: Save; pack: Pack } | null>(null);
@@ -76,7 +77,10 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     if (import.meta.env.DEV) (window as unknown as { game: Game }).game = g;
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };
     addEventListener('keydown', key);
-    return () => { off(); g.stop(); removeEventListener('keydown', key); };
+    // Lien d'invitation colle dans un onglet deja en jeu : la page ne se recharge pas, le salon change quand meme.
+    const moved = () => { g.room = room(); };
+    addEventListener('hashchange', moved);
+    return () => { off(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
   }, []);
   const tab = (id: Panel, label: string) => <button class={`nav-${id}`} aria-pressed={panel === id} aria-label={label} title={label} onClick={e => {
     e.currentTarget.blur(); // rend le clavier au jeu
@@ -194,10 +198,11 @@ function Meet({ game, id }: { game: Game; id: string }) {
 
 function Players({ game, pack }: { game: Game; pack: Pack }) {
   const [copied, setCopied] = useState(false);
-  const link = `${location.origin}${location.pathname}#salon=${encodeURIComponent(room())}`;
+  const link = `${location.origin}${location.pathname}#salon=${encodeURIComponent(game.room)}`;
   const pending = game.save.trades.pending;
   return <>
-    {game.remotes.size === 0 && <p class="empty"><Icon name="players" size={40} />Personne d'autre pour l'instant. Les autres apparaîtront dès qu'ils se connectent.</p>}
+    <p class="netline"><Icon name="link" size={16} />Salon <b>{game.room}</b> · {game.offline ? 'réseau injoignable, partie en solo' : game.peers ? `${game.peers} navigateur${game.peers > 1 ? 's' : ''} relié${game.peers > 1 ? 's' : ''}` : 'en attente des autres'}</p>
+    {game.remotes.size === 0 && <p class="empty"><Icon name="players" size={40} />Personne d'autre pour l'instant. Les autres apparaîtront dès qu'ils se connectent.<small>Ils doivent ouvrir le même lien d'invitation, même avec une copie de ta partie. À deux sur un même ordinateur : deux navigateurs différents, ou une fenêtre privée.</small></p>}
     {[...game.remotes.values()].map(r => <article class="player" key={r.profile.playerId}><Person pack={pack} id={r.profile.look} scale={2} /><div class="grow"><b>{r.profile.name}</b>
       <div class="row"><Meet game={game} id={r.profile.playerId} /></div></div></article>)}
     {pending.length > 0 && <><h3>Échanges en attente</h3>{pending.map(p => <article class="player" key={p.id}><Icon name="clock" size={26} /><div class="grow">

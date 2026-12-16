@@ -16,6 +16,8 @@ import { Icon, ItemIcon, MonIcon, Sex, Status, TYPE_COLORS, Types } from './icon
 import { HpBar } from './mon.tsx';
 import { itemDescription, itemName, monImage, monName, moveDescription, moveName, speciesName } from './names.ts';
 import { MonRow, MoveCard, moveStyle } from './party.tsx';
+import { VersusScreen } from './versus.tsx';
+import type { Versus } from '../game/game.ts';
 
 /** Ce que le joueur sait d'un Pokemon adverse deja vu. */
 interface Seen { species: string; name: string; hp: number; max: number; status: StatusId }
@@ -45,6 +47,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const [caught, setCaught] = useState<{ mon: Mon; done: () => void } | null>(null);
   const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false), [mega, setMega] = useState(false);
   const hurry = useRef<() => void>(() => {});
+  const [versus, setVersus] = useState<{ vs: Versus; done: () => void } | null>(null);
 
   useEffect(() => {
     let alive = true, wake = () => {};
@@ -189,6 +192,13 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
     };
 
     void (async () => {
+      // Grand dresseur : l'ecran « VS » passe avant les premiers messages. Un clic ou une touche l'abrege.
+      const vs = game.versus();
+      if (vs) {
+        await new Promise<void>(done => { setVersus({ vs, done }); hurried.current = done; });
+        hurried.current = () => {};
+        if (alive) setVersus(null);
+      }
       while (alive) {
         const e = session.events.shift();
         if (e) { setPanel('play'); await play(e); if (e.t === 'end') { if (alive) game.endBattle(); return; } continue; }
@@ -276,6 +286,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         {session.kind !== 'wild' && shown.foe && <Squad pack={pack} name={session.foeName ?? ''} count={session.foes.length} seen={seen} now={shown.foe.look.uid} />}
       </div>
     </div>
+    {versus && <VersusScreen vs={versus.vs} onDone={versus.done} />}
     {caught && <div class="catch" role="dialog" aria-label="Pokémon attrapé"><Caught pack={pack} mon={caught.mon} onDone={caught.done} /></div>}
     <div class="console">
       <p class="say" role="status">{error || text}</p>

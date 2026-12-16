@@ -1,13 +1,15 @@
 import questsJson from '../../content/quests.json';
 import trainersJson from '../../content/trainers.json';
+import versusJson from '../../content/versus.json';
 import type { Jingle, Moment } from '../audio/soundtrack.ts';
 import { BattleSession, ITEMS, type Outcome } from '../battle/session.ts';
-import { Mesh, type Meeting, type Place, type Profile } from '../net/mesh.ts';
+import { Mesh, netId, type Meeting, type Place, type Profile } from '../net/mesh.ts';
 import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
 import type { Pack } from '../world/assets.ts';
-import { outfitId, sheetOf, wear, type Pose } from '../world/outfit.ts';
+import { outfitId, outfitLook, sheetOf, wear, type Pose } from '../world/outfit.ts';
+import type { Look } from '../world/look.ts';
 import { DELTA, isPuzzle, nearest, OPPOSITE, World, type Npc, type Swim } from '../world/map.ts';
 import { Puzzle, type Boulder } from '../world/puzzle.ts';
 import { Actor, Scene } from '../world/scene.ts';
@@ -15,7 +17,7 @@ import { itemName, monName, speciesName } from '../ui/names.ts';
 import { able, hasRod, remember, repels, useItem, type Prompt, type UseResult } from './bag.ts';
 import { baseFriendship, befriend, evolution, evolve, isNight, type Surroundings } from './growth.ts';
 import { followerSheet } from './followers.ts';
-import { seated } from '../world/cast.ts';
+import { lookOf, seated } from '../world/cast.ts';
 import { view } from '../world/flat.ts';
 import { basePp, createMon, dex, heal, learnable, maxHp } from './mons.ts';
 import { areaAt, atDoor, diveOf, doorOf, interiorOf, KINDS, MAPS, openMap, liftOf, passageOf, refuge, stairsOf } from './places.ts';
@@ -56,6 +58,9 @@ const KEYS: Record<string, Dir> = {
 export interface Remote { profile: Profile; actor: Actor; trail: Actor; at: Place | null }
 export interface Invite { from: string; name: string; id: string; what: Meeting; flat: boolean }
 interface Figure { def: Npc; actor: Actor; glance: number }
+/** Les deux visages de l'ecran « VS ». */
+export interface Versus { foe: { name: string; title: string; look: Partial<Look> }; me: { name: string; look: Partial<Look> } }
+
 interface Duel { id: string; partner: string; name: string; flat: boolean; seed: number[]; team: Mon[] }
 
 /** Une proposition faite au joueur, avec l'objet ou le Pokemon a montrer devant. */
@@ -96,6 +101,8 @@ export class Game {
   notice = '';
   saveError = '';
   peers = 0;
+  /** Reseau impossible a joindre : partie en solo. */
+  offline = false;
   private asked: { to: string; id: string; what: Meeting; flat: boolean } | null = null;
   private duel: Duel | null = null;
   /** Dernier duel fini : l'autre joueur peut encore avoir besoin de mon dernier choix. */
@@ -120,6 +127,8 @@ export class Game {
   /** Nom de la tenue du joueur. */
   private outfit: string;
   private mesh: Mesh;
+  /** Identifiant de cette partie sur le reseau, propre a ce navigateur. */
+  private readonly netId: string;
   private me: Actor;
   private follower: Actor;
   private shownFollower = '';
@@ -193,11 +202,12 @@ export class Game {
         if (to) this.prompts.push({ t: 'evolve', uid: mon.uid, to, when: { on: 'trade' } });
       },
     });
+    this.netId = netId(save.playerId);
     this.mesh = new Mesh(room, this.profile(), this.place(), {
       profile: p => this.onProfile(p),
       place: (id, at) => this.onPlace(id, at),
       left: id => this.onLeft(id),
-      status: n => { this.peers = n; this.emit(); },
+      status: (n, offline) => { this.peers = n; this.offline = offline; this.emit(); },
       direct: (id, m) => {
         const name = this.remotes.get(id)?.profile.name ?? '???';
         if (m.kind === 'trade') this.trades.receive(id, m.msg).catch(e => { this.saveError = String((e as Error).message); this.emit(); });
@@ -225,6 +235,10 @@ export class Game {
     this.input();
     this.scene.onFrame = dt => this.frame(dt);
   }
+
+  /** Salon du multijoueur, d'apres le lien. */
+  get room(): string { return this.mesh.roomId; }
+  set room(id: string) { this.mesh.switch(id); this.emit(); }
 
   async start(): Promise<void> {
     // Page fermee au milieu d'une defaite.
@@ -433,7 +447,7 @@ export class Game {
 
   private refreshNpcs(): void { for (const n of this.npcs) n.actor.hidden = !!n.def.when && !check(n.def.when, this.save); }
 
-  private profile(): Profile { return { playerId: this.save.playerId, name: this.save.name, look: this.outfit, follower: this.followerChar() }; }
+  private profile(): Profile { return { playerId: this.netId, name: this.save.name, look: this.outfit, follower: this.followerChar() }; }
   private place(): Place { return { ...this.save.pos, run: this.running, ...this.riding ? { ride: this.rideChar() } : {}, ...this.fishing ? { fish: true } : {}, ...this.biking ? { bike: true } : {}, ...this.up ? { up: true } : {} }; }
 
   // --- Sauvegarde ---
@@ -590,6 +604,12 @@ export class Game {
   }
   victory(): void { this.won = true; this.emit(); }
 
+  /** Ecran « VS » du combat en cours : seulement contre les grands dresseurs dessines par le jeu (content/versus.json). */
+  versus(): Versus | null {
+    const t = this.facing, look = t && this.battle?.kind === 'trainer' && versusJson.classes.includes(t.class) ? lookOf(t.char) : undefined;
+    return t && look ? { foe: { name: t.name, title: t.class, look }, me: { name: this.save.name, look: outfitLook(this.outfit) } } : null;
+  }
+
   private fight(b: BattleSession, biome: string): void {
     this.held = [];
     this.won = false;
@@ -663,7 +683,7 @@ export class Game {
     const ready = (list: Mon[]) => structuredClone(list).map(m => { if (d.flat) m.level = 50; heal(m); return m; });
     try {
       if (!ok) throw new Error('équipe illisible');
-      const me = this.save.playerId < from ? 'p1' : 'p2';
+      const me = this.netId < from ? 'p1' : 'p2';
       this.fight(new BattleSession({
         kind: 'player', save: this.save, foes: ready(team as Mon[]), foeName: d.name, seed: d.seed.map((n, i) => n ^ (seed as number[])[i]) as [number, number, number, number],
         duel: { id, me, team: ready(d.team), send: msg => this.mesh.send(from, { kind: 'battle', msg }) },

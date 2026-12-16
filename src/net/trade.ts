@@ -8,6 +8,9 @@
 import type { Mon, PendingTrade, Save } from '../game/types.ts';
 import { isMon } from '../save/schema.ts';
 
+/** Un joueur garde avant les identifiants reseau (la partie seule) reste reconnu. */
+export const samePlayer = (stored: string, net: string): boolean => stored === net || net.startsWith(`${stored}@`);
+
 export type TradeMsg =
   | { t: 'offer'; id: string; mon: Mon | null }
   | { t: 'accept'; id: string; give: string; receive: string }
@@ -88,7 +91,7 @@ export class Trades {
 
   async receive(from: string, msg: TradeMsg): Promise<void> {
     if (msg.t === 'resolve') return this.answer(from, msg.id);
-    const pending = this.me.trades.pending.find(p => p.id === msg.id && p.partner === from);
+    const pending = this.me.trades.pending.find(p => p.id === msg.id && samePlayer(p.partner, from));
     if (msg.t === 'resolved') {
       if (!pending) return;
       const got = msg.status === 'unknown' ? (this.drop(pending), null) : commit(this.me, msg.id);
@@ -142,7 +145,7 @@ export class Trades {
   }
 
   peerJoined(partner: string): void {
-    for (const p of this.me.trades.pending) if (p.partner === partner) this.port.send(partner, { t: 'resolve', id: p.id });
+    for (const p of this.me.trades.pending) if (samePlayer(p.partner, partner)) this.port.send(partner, { t: 'resolve', id: p.id });
   }
 
   peerLeft(partner: string): void {

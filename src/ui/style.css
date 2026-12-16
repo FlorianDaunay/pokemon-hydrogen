@@ -27,6 +27,8 @@ input:not([type=radio]) { font: inherit; padding: .45rem .6rem; border: 2px soli
 .grow small { display: block; }
 .error { color: var(--danger); background: #fff; border: 2px solid var(--danger); border-radius: var(--r); padding: .6rem .8rem; }
 .empty { display: grid; justify-items: center; gap: .6rem; text-align: center; color: var(--soft); padding: 1.6rem 1rem; margin: 0; }
+.empty small { display: block; max-width: 30rem; font-size: .85rem; }
+.netline { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 0 0 .6rem; font-size: .9rem; color: var(--soft); }
 .hint { background: #e6eeea; border-radius: var(--r); padding: .5rem .8rem; font-size: .9rem; margin: .6rem 0; }
 .money { display: inline-flex; align-items: center; gap: .3rem; font-weight: bold; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .money .icon { color: #a97900; }
@@ -402,3 +404,34 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
   .goods { height: 34dvh; } .shop .hint { min-height: 0; }
 }
 @media (max-width: 520px) { .quiz .answers { grid-template-columns: 1fr; } }
+
+/* Ecran « VS » des grands combats (src/ui/versus.tsx) : deux bandes qui se croisent, portraits en pixels. */
+.versus { position: absolute; inset: 0; z-index: 40; overflow: hidden; background: rgba(12, 10, 24, .72); cursor: pointer; animation: vs-in .2s ease-out both; }
+.versus.leaving { animation: vs-out .32s ease-in forwards; }
+.versus .band { position: absolute; left: -2%; right: -2%; height: 30%; border-block: 5px solid #17131f; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+.versus .band.foe { top: 13%; background: linear-gradient(to bottom, color-mix(in srgb, var(--foe) 62%, #fff), var(--foe) 46%, color-mix(in srgb, var(--foe) 70%, #000)); animation: vs-right .3s ease-out both; }
+.versus .band.me { bottom: 13%; background: linear-gradient(to bottom, color-mix(in srgb, var(--me) 62%, #fff), var(--me) 46%, color-mix(in srgb, var(--me) 70%, #000)); animation: vs-left .3s .1s ease-out both; }
+.versus .lines { position: absolute; inset: 0; overflow: hidden; opacity: .75;
+  background: linear-gradient(90deg, transparent 0 15%, rgba(255, 255, 255, .7) 15% 55%, transparent 55%) 0 22% / 320px 3px repeat-x,
+    linear-gradient(90deg, transparent 0 40%, rgba(255, 255, 255, .5) 40% 95%, transparent 95%) 0 41% / 320px 5px repeat-x,
+    linear-gradient(90deg, transparent 0 5%, rgba(255, 255, 255, .6) 5% 35%, transparent 35%) 0 63% / 320px 3px repeat-x,
+    linear-gradient(90deg, transparent 0 60%, rgba(255, 255, 255, .45) 60% 90%, transparent 90%) 0 80% / 320px 4px repeat-x;
+  animation: vs-streak .32s linear infinite; }
+.versus .band.me .lines { animation-direction: reverse; }
+.versus .face { position: absolute; bottom: 0; height: 140%; image-rendering: pixelated; filter: drop-shadow(4px 0 0 rgba(23, 19, 31, .45)); }
+.versus .band.foe .face { right: 7%; animation: vs-right .34s .22s cubic-bezier(.2, 1.4, .5, 1) both; }
+.versus .band.me .face { left: 7%; animation: vs-left .34s .3s cubic-bezier(.2, 1.4, .5, 1) both; }
+.versus .who { position: absolute; margin: 0; color: #fff; font-weight: 800; font-size: clamp(1.1rem, 3.4vw, 2rem); letter-spacing: .04em; text-shadow: 3px 3px 0 #17131f, -1px -1px 0 #17131f, 1px -1px 0 #17131f, -1px 1px 0 #17131f; line-height: 1.05; animation: vs-in .25s .45s both; }
+.versus .who small { display: block; font-size: .55em; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.versus .band.foe .who { left: 6%; bottom: 10%; }
+.versus .band.me .who { right: 6%; bottom: 10%; text-align: right; }
+.versus .vs { position: absolute; left: 50%; top: 50%; width: min(36vw, 46vh, 320px); image-rendering: pixelated; transform: translate(-50%, -50%) rotate(-6deg); animation: vs-slam .32s .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.versus .flash { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: vs-flash .4s .5s both; }
+@keyframes vs-in { from { opacity: 0; } }
+@keyframes vs-out { to { opacity: 0; } }
+@keyframes vs-right { from { transform: translateX(110%); } }
+@keyframes vs-left { from { transform: translateX(-110%); } }
+@keyframes vs-slam { from { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(3.2); } }
+@keyframes vs-flash { from { opacity: .8; } to { opacity: 0; } }
+@keyframes vs-streak { to { background-position: -320px 22%, -320px 41%, -320px 63%, -320px 80%; } }
+@media (prefers-reduced-motion: reduce) { .versus .lines { animation: none; } }

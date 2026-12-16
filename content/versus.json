@@ -1,0 +1,4 @@
+{
+ "_": "Écran « VS » au début d'un combat : les classes de dresseurs concernées. Il faut aussi que le dresseur ait une allure dans characters.json.",
+ "classes": ["Champion", "Conseil 4", "Maître", "Boss Atomic", "Capitaine Atomic", "Lieutenant Atomic", "Lieutenante Atomic", "Le Masque", "Gardien du Sanctuaire"]
+}

@@ -87,17 +87,17 @@ export function shuffle(from: Look, keep: ReadonlySet<string> = new Set(), rando
 // --- Couleurs ---
 
 /** Clair, base, sombre, trait. */
-type Ink = readonly [number, number, number, number];
+export type Ink = readonly [number, number, number, number];
 const rgb = (c: string): [number, number, number] => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) as [number, number, number];
 const pack = (c: number[]): number => c.reduce((n, v) => n * 256 + Math.max(0, Math.min(255, Math.round(v))), 0);
 const mix = (a: number[], b: number[], t: number): number[] => a.map((v, i) => v + (b[i] - v) * t);
 const NIGHT = [28, 22, 48], SUN = [255, 246, 214];
-function ink(c: string): Ink {
+export function ink(c: string): Ink {
   const base = rgb(c), glow = (base[0] * 3 + base[1] * 6 + base[2]) / 2550;
   // Un vetement noir garde un reflet, un vetement blanc garde une ombre.
   return [pack(mix(base, SUN, glow < 0.25 ? 0.2 : 0.34)), pack(base), pack(mix(base, NIGHT, glow > 0.8 ? 0.26 : 0.36)), pack(mix(base, NIGHT, glow > 0.8 ? 0.6 : 0.72))];
 }
-const WHITE: Ink = [0xffffff, 0xf4f4fa, 0xc9cbe0, 0x6a6c86], LINE = 0x17131f;
+export const WHITE: Ink = [0xffffff, 0xf4f4fa, 0xc9cbe0, 0x6a6c86], LINE = 0x17131f;
 
 // --- Dessin ---
 
@@ -166,7 +166,7 @@ const LIFT: Record<Look['size'], number> = { petit: 1, normal: 0, grand: -1 };
 const LONG = new Set<Look['top']>(['manteau', 'blouse']);
 const COVERS = new Set<Look['hat']>(['casquette', 'bonnet', 'beret', 'kepi', 'casque', 'capuche', 'chapeau', 'paille']);
 
-interface Inks { [k: string]: Ink }
+export interface Inks { [k: string]: Ink }
 
 /** Jambes, de face ou de dos. `y` : ligne des hanches. */
 function legs(c: Cel, l: Look, k: Inks, step: boolean, up: number): void {
@@ -624,14 +624,19 @@ function cel(l: Look, k: Inks, view: View, pose: number, seated = false): Cel {
   return c;
 }
 
-export const FRAMES = 16;
-/** Planche de 16 poses, en RGBA. Meme ordre que les personnages du pack. `seated` : assis sur une monture, sans jambes et plus bas. */
-export function render(look: Partial<Look>, seated = false): Uint8ClampedArray<ArrayBuffer> {
-  const l: Look = { ...PLAIN, ...look }, W = SIZE * FRAMES, out = new Uint8ClampedArray(W * SIZE * 4);
+/** Teintes de chaque couleur d'une allure : clair, base, sombre, trait. Servent aussi aux portraits. */
+export function inks(l: Look): Inks {
   const k: Inks = { skin: ink(l.skin), iris: ink(l.iris), hair: ink(l.hair1), dye: ink(l.hair2), top: ink(l.top1), trim: ink(l.top2), bottom: ink(l.bottom1), shoes: ink(l.shoes1), gloves: ink(l.gloves1), badge: ink(l.badge1), cape: ink(l.cape1), hat: ink(l.hat1), hat2: ink(l.hat2), face: ink(l.face1), neck: ink(l.neck1), dark: ink('#3a3642') };
   // La peau s'ombre en chaud, jamais en gris.
   const s = rgb(l.skin);
   k.skin = [pack(mix(s, [255, 255, 255], 0.25)), pack(s), pack([s[0] * 0.86, s[1] * 0.72, s[2] * 0.66]), pack([s[0] * 0.5, s[1] * 0.34, s[2] * 0.32])];
+  return k;
+}
+
+export const FRAMES = 16;
+/** Planche de 16 poses, en RGBA. Meme ordre que les personnages du pack. `seated` : assis sur une monture, sans jambes et plus bas. */
+export function render(look: Partial<Look>, seated = false): Uint8ClampedArray<ArrayBuffer> {
+  const l: Look = { ...PLAIN, ...look }, W = SIZE * FRAMES, out = new Uint8ClampedArray(W * SIZE * 4), k = inks(l);
   const put = (c: Cel, frame: number, mirror: boolean) => {
     const low = seated ? 4 : 0;
     for (let y = 0; y + low < SIZE; y++) for (let x = 0; x < SIZE; x++) {

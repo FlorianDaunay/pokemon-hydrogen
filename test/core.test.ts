@@ -7,7 +7,7 @@ import { advanceQuests, runScript } from '../src/game/quests.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { Store } from '../src/save/store.ts';
 import { outfitId, PROTAGONISTS, readOutfit } from '../src/world/outfit.ts';
-import { isLocked, Trades, type TradeMsg } from '../src/net/trade.ts';
+import { isLocked, samePlayer, Trades, type TradeMsg } from '../src/net/trade.ts';
 import { BattleEngine, pickChoice } from '../src/battle/engine.ts';
 
 import atomia from '../content/maps/atomia.json';
@@ -112,6 +112,13 @@ describe('emplacements et apparence', () => {
 });
 
 describe('échange', () => {
+  it('reconnaît le partenaire d’un échange en attente, avant comme après les identifiants par navigateur', () => {
+    expect(samePlayer('abc', 'abc@poste1')).toBe(true);
+    expect(samePlayer('abc@poste1', 'abc@poste1')).toBe(true);
+    expect(samePlayer('abc@poste1', 'abc@poste2')).toBe(false);
+    expect(samePlayer('abc', 'abcd@poste1')).toBe(false);
+  });
+
   /** Deux joueurs relies par un fil que l'on peut couper apres n messages. */
   function pair(cutAfter = Infinity) {
     const A = save('A', [mon('snivy')]), B = save('B', [mon('tepig')]);
