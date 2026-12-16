@@ -156,6 +156,8 @@ export class Game {
     this.store = store;
     this.pack = pack;
     this.outfit = outfitId(save.look, save.colors);
+    // Page fermee au milieu d'une coupe ou de la Ligue : la serie ne reprend pas, comme si l'on etait sorti (l'adversaire restait en piste).
+    for (const f of Object.keys(save.flags)) if (f.startsWith(SERIES)) delete save.flags[f];
     const map = openMap(save.pos.map) ?? MAPS[START_MAP];
     this.world = new World(map, KINDS);
     this.puzzle = new Puzzle(this.world);

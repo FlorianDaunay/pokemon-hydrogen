@@ -387,9 +387,9 @@
  },
  {
   "id": "cristallin",
-  "name": "???",
+  "name": "Germain",
   "class": "Champion",
-  "char": "template",
+  "char": "germain",
   "money": 120,
   "lines": {
    "intro": "Tu as franchi le vide et le vent. Voyons si ton équipe tient aussi bien debout !",
@@ -983,9 +983,9 @@
  },
  {
   "id": "salins",
-  "name": "???",
+  "name": "Astor",
   "class": "Champion",
-  "char": "template",
+  "char": "astor",
   "money": 120,
   "lines": {
    "intro": "Rien ne vit dans cette eau, paraît-il. Mes Pokémon, eux, l’adorent. Tu veux goûter ?",
@@ -1498,9 +1498,9 @@
  },
  {
   "id": "alluvial",
-  "name": "???",
+  "name": "Étienne",
   "class": "Champion",
-  "char": "template",
+  "char": "etienne",
   "money": 120,
   "lines": {
    "intro": "On dit que cette terre est pauvre. Regarde bien ce que mes Pokémon en font pousser !",
@@ -2012,9 +2012,9 @@
  },
  {
   "id": "gorges",
-  "name": "???",
+  "name": "Cérine",
   "class": "Champion",
-  "char": "template",
+  "char": "cerine",
   "money": 120,
   "lines": {
    "intro": "Les terres rares brillent quand tout s’éteint. Voyons quelle lueur il y a en toi.",
@@ -2526,9 +2526,9 @@
  },
  {
   "id": "calcaires",
-  "name": "???",
+  "name": "Magnus",
   "class": "Champion",
-  "char": "template",
+  "char": "magnus",
   "money": 120,
   "lines": {
    "intro": "Tu as traversé mes murs. Reste le plus solide de tous : moi.",
@@ -3040,9 +3040,9 @@
  },
  {
   "id": "alcalins",
-  "name": "???",
+  "name": "Natalia",
   "class": "Champion",
-  "char": "template",
+  "char": "natalia",
   "money": 120,
   "lines": {
    "intro": "Un métal qui dort sous l’huile, une goutte d’eau, et tout explose. Tu es la goutte d’eau.",
@@ -3554,9 +3554,9 @@
  },
  {
   "id": "metallique",
-  "name": "???",
+  "name": "Titania",
   "class": "Champion",
-  "char": "template",
+  "char": "titania",
   "money": 120,
   "lines": {
    "intro": "Le fer, l’esprit : tout se plie, il suffit de trouver la bonne force. Quelle est la tienne ?",
@@ -4065,9 +4065,9 @@
  },
  {
   "id": "aurore",
-  "name": "???",
+  "name": "Xénia",
   "class": "Champion",
-  "char": "template",
+  "char": "xenia",
   "money": 120,
   "lines": {
    "intro": "Les gaz nobles ne réagissent à rien. Moi non plus. Essaie donc de me surprendre.",

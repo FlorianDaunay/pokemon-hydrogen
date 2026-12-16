@@ -123,7 +123,7 @@ function Gyms() {
   return <>{GYMS.map(t => {
     const g = gymInfo(t);
     return <section key={t.id} class="wcard"><h2>{g.name}</h2>
-      <p>{g.types.length > 0 && <>Types : <b>{g.types.join(' et ')}</b>. </>}{g.badge && <>Récompense : <b>{g.badge}</b>.</>}</p>
+      <p>{t.name !== '???' && <>Champion : <b>{t.name}</b>. </>}{g.types.length > 0 && <>Types : <b>{g.types.join(' et ')}</b>. </>}{g.badge && <>Récompense : <b>{g.badge}</b>.</>}</p>
       {g.puzzle.length > 0 && <details><summary>L’énigme</summary><Text lines={g.puzzle} /></details>}
       <table class="wtable"><tbody>{t.tiers.map(tier => <tr key={tier.badges}><th>{tier.badges ? `Avec ${tier.badges} Badge${tier.badges > 1 ? 's' : ''} ou plus` : 'Sans Badge'}</th><td><Team team={tier.team} /></td></tr>)}</tbody></table>
     </section>;

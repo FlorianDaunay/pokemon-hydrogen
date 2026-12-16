@@ -40,6 +40,7 @@
 | [036 Rejoindre la Team Atomic](tasks/036-rejoindre-team-atomic.md) | **faite en première version** : infiltré, commandes du jour, revente, 4 rangs, choix final, à jouer par Florian | opus |
 | [038 Retours du 16/12](tasks/038-retours-16-12.md) | **faite**, à jouer par Florian : cris, Ligue fermée à la mer, lave, plongeurs, ambiance sous-marine, textures, temples-donjons de Lugia et Kyogre, éditeur remis à jour (champions compris), guide public /wiki/ | opus |
 | [039 Manette et touches réglables](tasks/039-manette-touches.md) | **faite**, à essayer avec une vraie manette | opus |
+| [040 Noms et allures des champions et de la professeure](tasks/040-champions.md) | **faite**, avis de Florian attendu | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
