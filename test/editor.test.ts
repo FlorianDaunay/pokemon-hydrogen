@@ -122,3 +122,24 @@ describe('éditeur de partie', () => {
     ok(s);
   });
 });
+
+describe('éditeur des champions', () => {
+  it('les revanches actuelles sont bien réglées', async () => {
+    const { faults } = await import('../src/editor/championdoc.ts');
+    const { CHAMPIONS } = await import('../src/game/champions.ts');
+    expect(CHAMPIONS).toHaveLength(8);
+    for (const c of CHAMPIONS) expect(faults(c), c.id).toEqual([]);
+  });
+
+  it('signale un lieu impraticable et une réserve trop courte', async () => {
+    const { faults } = await import('../src/editor/championdoc.ts');
+    const { CHAMPIONS } = await import('../src/game/champions.ts');
+    const c = structuredClone(CHAMPIONS[0]);
+    const out = c.places.find(p => !p.home)!;
+    out.map = 'atomia'; out.x = 0; out.y = 0;
+    c.pool = c.pool.slice(0, 3);
+    const f = faults(c);
+    expect(f.some(t => t.includes('praticable'))).toBe(true);
+    expect(f.some(t => t.includes('Réserve'))).toBe(true);
+  });
+});

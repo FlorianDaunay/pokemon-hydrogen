@@ -77,7 +77,8 @@ function Sheet({ t, pack, edit, rename }: { t: Trainer; pack: Pack; edit: (f: (t
   </>;
 }
 
-function MonCard({ m, pack, edit, up, remove, first, alone }: { m: TrainerMon; pack: Pack; edit: (f: (m: TrainerMon) => void) => void; up: () => void; remove: () => void; first: boolean; alone: boolean }) {
+/** `noLevel` : le niveau est calcule par le jeu (revanches des champions). */
+export function MonCard({ m, pack, edit, up, remove, first, alone, noLevel }: { m: TrainerMon; pack: Pack; edit: (f: (m: TrainerMon) => void) => void; up: () => void; remove: () => void; first: boolean; alone: boolean; noLevel?: boolean }) {
   const s = dex.species.get(m.species), can = learnable(m.species), auto = useMemo(() => levelMoves(m.species, m.level), [m.species, m.level]);
   // Les attaques que l'espece peut apprendre passent en premier.
   const moves = useMemo(() => [...MOVES().filter(o => can.has(o[0])), ...MOVES().filter(o => !can.has(o[0]))], [can]);
@@ -92,7 +93,7 @@ function MonCard({ m, pack, edit, up, remove, first, alone }: { m: TrainerMon; p
     <header><MonImage pack={pack} mon={face(m)} size={80} /><div>
       <Find label="Espèce" options={SPECIES()} value={m.species} onPick={id => edit(d => { d.species = id; delete d.ability; delete d.gender; })} />
       <small>{s.types.map(typeName).join(', ')}</small>
-      <label>Niveau <Num label="Niveau" min={1} max={100} value={m.level} onSet={n => edit(d => { d.level = n; })} /></label></div></header>
+      {!noLevel && <label>Niveau <Num label="Niveau" min={1} max={100} value={m.level} onSet={n => edit(d => { d.level = n; })} /></label>}</div></header>
     <div class="moves">{[0, 1, 2, 3].map(i => <Find key={i} label={`Attaque ${i + 1}`} options={moves} value={m.moves[i] ?? ''} empty={m.moves.length ? 'aucune' : auto[i] ? moveName(auto[i]) : 'aucune'}
       wrong={m.moves[i] && !can.has(m.moves[i]) ? 'Cette espèce n’apprend pas cette attaque' : undefined}
       onPick={id => edit(d => { const a = [...d.moves]; if (id) a[Math.min(i, a.length)] = id; else a.splice(i, 1); d.moves = [...new Set(a)]; })} />)}</div>

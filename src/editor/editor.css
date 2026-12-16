@@ -127,3 +127,7 @@ body { background: #e9eee8; font-size: 15px; }
 .songs { overflow: auto; padding: 1rem 1.3rem 3rem; flex: 1; min-height: 0; }
 .song { display: grid; grid-template-columns: 15rem minmax(14rem, 26rem) 6.5rem auto; gap: .6rem; align-items: center; padding: .2rem 0; } .song button { justify-self: start; }
 .cond { border-left: 3px solid var(--line); padding: .3rem 0 .3rem .7rem; margin: .35rem 0; display: grid; gap: .3rem; justify-items: start; } .cond .tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .cond .tools > * { width: auto; } .cond .tools input[type=number] { width: 4.5rem; } .cond small { display: block; }
+/* Champions */
+.bar label.inline { display: flex; align-items: center; gap: .4rem; white-space: nowrap; } .bar label.inline input { width: 4.5rem; }
+.haunt { border-top: 1px solid var(--line); padding: .6rem 0; } .haunt .fields { margin-bottom: .4rem; } .haunt .fields > label { flex: 0 1 8rem; } .haunt .fields > label:first-child { flex-basis: 14rem; } .haunt textarea { width: 100%; }
+.prizes { padding-left: 1.6rem; } .prizes li { margin: .3rem 0; } .prizes li > * { vertical-align: middle; margin-right: .4rem; } .prizes .find { width: 16rem; } .prizes input[type=number] { width: 4.5rem; }
