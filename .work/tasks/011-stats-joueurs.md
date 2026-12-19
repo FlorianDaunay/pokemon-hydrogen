@@ -40,4 +40,4 @@ Aucun jeton ne se colle dans une discussion. S'il y en a un, demander à Florian
 ## Journal
 - 12/12 : idée notée, pas prioritaire.
 - 19/12 : dépôt privé séparé choisi par Florian (`pokemon-hydrogen-data`). Codé, avec le classement en jeu. `test/stats.test.ts` et `test/e2e/stats.ts` (faux GitHub, site servi sous sa vraie adresse).
-- 19/12 : jeton créé (expire le 30/11/2027 : en refaire un et redonner un pack avant). Pack 5 construit, identique au 4 avec le numéro et le jeton en plus ; ancien gardé dans `packs/copies/hydrogen-v4.pack`. Essai réel sur le site construit et le vrai dépôt : envoi, classement entre deux joueurs d'essai, page admin ; joueurs d'essai retirés. Reste à publier sur `main` et à donner le pack 5.
+- 19/12 : jeton créé (expire le 30/11/2027 : en refaire un et redonner un pack avant). Pack 5 construit, identique au 4 avec le numéro et le jeton en plus ; ancien gardé dans `packs/copies/hydrogen-v4.pack`. Essai réel sur le site construit et le vrai dépôt : envoi, classement entre deux joueurs d'essai, page admin ; joueurs d'essai retirés. Publié sur `main` le 19/12. Reste à donner le pack 5.
