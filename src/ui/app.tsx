@@ -4,12 +4,14 @@ import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../
 import { Game, QUESTS, TRAINERS } from '../game/game.ts';
 import { check, objective } from '../game/quests.ts';
 import type { Condition, Mon, Quest, Save } from '../game/types.ts';
+import { Board, consent, forget, report, setConsent, tokenFor } from '../net/stats.ts';
 import { isLocked } from '../net/trade.ts';
 import type { Store } from '../save/store.ts';
 import { CLIMATE, force, hourAt, phase, SEASON_NAMES, seasonAt, weatherAt, type Season, type Weather } from '../world/climate.ts';
 import type { Pack } from '../world/assets.ts';
 import { BagPanel, Money, PromptView, ShopView } from './bag.tsx';
 import { BattleView } from './battle.tsx';
+import { BoardCorner, BoardPanel } from './board.tsx';
 import { Icon, MonIcon, ItemIcon, Sex, Types, type IconName } from './icons.tsx';
 import { DexPanel } from './dex.tsx';
 import { date, exportSave, music, Person, playTime, Sprite, Volume } from './kit.tsx';
@@ -29,13 +31,32 @@ export function App({ store }: { store: Store }) {
   return <>{playing ? <Play {...playing} store={store} /> : <Title store={store} onPlay={(save, pack) => setPlaying({ save, pack })} />}<PadNotice /></>;
 }
 
-type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save';
-const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'] };
+type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save' | 'board';
+const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'], board: ['Classement', 'star'] };
 
-function Options() { return <><Volume /><h3>Touches et manette</h3><Controls /></>; }
+const SENT = 'ton pseudo et ton apparence, ta dernière connexion, ton temps de jeu, ton équipe, tes Badges, ton Pokédex, tes quêtes, ton argent, le lieu où tu es et tes combats';
+
+/** Participation au classement. Absente si le pack n'a pas de jeton. */
+function Sharing({ pack, id }: { pack: Pack; id: string }) {
+  const [on, set] = useState(consent() === true);
+  const token = tokenFor(pack);
+  if (!token) return null;
+  const change = (ok: boolean) => { setConsent(ok); set(ok); if (!ok) void forget(token, id); };
+  return <><h3>Classement</h3><label class="check"><input type="checkbox" checked={on} onChange={e => { change(e.currentTarget.checked); e.currentTarget.blur(); }} />Participer au classement</label>
+    <p class="hint">Les autres joueurs et Florian voient {SENT}. Jamais ta sauvegarde. Décoche pour retirer ta ligne.</p></>;
+}
+/** Demande une fois, avant le premier envoi. */
+function AskSharing({ onDone }: { onDone: () => void }) {
+  const answer = (ok: boolean) => { setConsent(ok); onDone(); };
+  return <div class="modal"><div role="dialog" aria-label="Classement des joueurs"><p><b>Participer au classement des joueurs ?</b></p>
+    <p>Les autres joueurs et Florian verront {SENT}. Jamais ta sauvegarde.</p><p class="hint">Tu peux changer d’avis dans Options : ta ligne sera retirée.</p>
+    <div class="row"><button class="primary" onClick={() => answer(true)}>D’accord</button><button onClick={() => answer(false)}>Non merci</button></div></div></div>;
+}
+
+function Options({ pack, id }: { pack: Pack; id: string }) { return <><Volume /><Sharing pack={pack} id={id} /><h3>Touches et manette</h3><Controls /></>; }
 
 /** Les options restent accessibles en plein combat, par-dessus. */
-function BattleOptions() {
+function BattleOptions({ pack, id }: { pack: Pack; id: string }) {
   const [open, setOpen] = useState(false);
   const close = () => { setOpen(false); document.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.focus(); };
   useEffect(() => {
@@ -45,7 +66,7 @@ function BattleOptions() {
     return () => removeEventListener('keydown', key, true);
   }, [open]);
   return <div class="overbattle"><button class="gear nav-options" aria-label="Options" title="Options" aria-pressed={open} onClick={() => open ? close() : setOpen(true)}><Icon name="options" size={24} /></button>
-    {open && <aside class="window options"><header><Icon name="options" /><h2>Options</h2><button class="shut" aria-label="Fermer" onClick={close}><Icon name="close" size={18} /></button></header><div class="body"><Options /></div></aside>}</div>;
+    {open && <aside class="window options"><header><Icon name="options" /><h2>Options</h2><button class="shut" aria-label="Fermer" onClick={close}><Icon name="close" size={18} /></button></header><div class="body"><Options pack={pack} id={id} /></div></aside>}</div>;
 }
 
 /** Question a choix : fleches et Entree au clavier, premier choix deja selectionne. */
@@ -65,7 +86,7 @@ function Choices({ game, pack }: { game: Game; pack: Pack }) {
 
 function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false);
+  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false), [asking, setAsking] = useState(() => !!tokenFor(pack) && consent() === null), [board] = useState(() => { const t = tokenFor(pack); return t ? new Board(t) : null; });
   const [, refresh] = useReducer((n: number, _: void) => n + 1, 0), touch = useTouch();
   useEffect(() => {
     const g = new Game(canvas.current!, save, store, pack, room());
@@ -75,12 +96,13 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     g.cry = species => music.cry(speciesNum(species));
     g.start().then(() => { setGame(g); music.follow(g.moment()); }, e => setError(String(e.message)));
     if (import.meta.env.DEV) (window as unknown as { game: Game }).game = g;
+    const token = tokenFor(pack), quiet = token ? report(token, () => g.summary(pack.version)) : () => undefined, rest = board?.start();
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };
     addEventListener('keydown', key);
     // Lien d'invitation colle dans un onglet deja en jeu : la page ne se recharge pas, le salon change quand meme.
     const moved = () => { g.room = room(); };
     addEventListener('hashchange', moved);
-    return () => { off(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
+    return () => { off(); quiet(); rest?.(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
   }, []);
   const tab = (id: Panel, label: string) => <button class={`nav-${id}`} aria-pressed={panel === id} aria-label={label} title={label} onClick={e => {
     e.currentTarget.blur(); // rend le clavier au jeu
@@ -97,13 +119,15 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {game.saveError && <p class="error over" role="alert">{game.saveError} <button onClick={() => exportSave(save)}>Exporter maintenant</button></p>}
       {game.notice && <p class="notice" role="status">{game.notice}</p>}
       {panel === 'map' && !game.battle && <MapPanel game={game} pack={pack} onClose={() => setPanel(null)} />}
-      {panel && panel !== 'map' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
+      {panel === 'board' && board && !game.battle && <BoardPanel game={game} pack={pack} board={board} onClose={() => setPanel(null)} />}
+      {!game.battle && board && !panel && <BoardCorner game={game} pack={pack} board={board} onOpen={() => setPanel('board')} />}
+      {panel && panel !== 'map' && panel !== 'board' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
         {panel === 'party' && <PartyPanel game={game} pack={pack} boxes={boxes} />}
         {panel === 'bag' && <BagPanel game={game} pack={pack} />}
         {panel === 'dex' && <DexPanel game={game} pack={pack} />}
         {panel === 'quests' && <Quests save={save} pack={pack} />}
-        {panel === 'players' && <Players game={game} pack={pack} />}
-        {panel === 'options' && <Options />}
+        {panel === 'players' && <>{board && <button class="wide" onClick={() => setPanel('board')}><Icon name="star" size={18} />Classement des joueurs</button>}<Players game={game} pack={pack} /></>}
+        {panel === 'options' && <Options pack={pack} id={game.netId} />}
         {panel === 'save' && <SavePanel save={save} game={game} pack={pack} />}
       </div></aside>}
       {touch && !game.engaged && !panel && <Pad game={game} />}
@@ -112,6 +136,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
         <p><b>{game.invite.name}</b> {game.invite.what === 'trade' ? 'te propose un échange.' : `te défie en duel ${game.invite.flat ? '(tous les Pokémon au niveau 50)' : '(niveaux réels)'}. Rien n'est perdu à la fin : ni PV, ni objets.`}</p>
         <div class="row"><button class="primary" onClick={() => game.answerInvite(true)}>{game.invite.what === 'trade' ? 'Échanger' : 'Accepter le duel'}</button><button onClick={() => game.answerInvite(false)}>Refuser</button></div>
       </div></div>}
+      {asking && !game.engaged && !game.dialog && !game.invite && <AskSharing onDone={() => setAsking(false)} />}
       {game.trades.session && <TradeView game={game} pack={pack} />}
       {game.meeting && game.remotes.has(game.meeting) && <div class="modal"><div><p><b>{game.remotes.get(game.meeting)!.profile.name}</b></p><div class="row">
         <Meet game={game} id={game.meeting} /><button class="quiet" onClick={() => { game.meeting = null; refresh(); }}>Rien</button></div></div></div>}
@@ -120,7 +145,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {!game.battle && !game.trades.session && game.prompts[0] && <PromptView game={game} pack={pack} prompt={game.prompts[0]} />}
       <div class="fade" data-on={game.fading} />
       {game.battle && <BattleView key={game.battle} game={game} session={game.battle} pack={pack} />}
-      {game.battle && <BattleOptions key={`options-${game.battle.id}`} />}
+      {game.battle && <BattleOptions key={`options-${game.battle.id}`} pack={pack} id={game.netId} />}
     </>}
   </div>;
 }

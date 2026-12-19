@@ -22,6 +22,7 @@ await files.setInputFiles({ name: 'x.pack', mimeType: '', buffer: Buffer.from('n
 await page.getByText("n'est pas un pack").waitFor();
 // Version 1 : refusee. Version 3 (avant les cris) : jouable, le menu dit ce qui manque et permet d'en changer.
 const old = fs.readFileSync('packs/hydrogen.pack'), head = 4 + old.readUInt32LE(0);
+const index = JSON.parse(old.toString('utf8', 4, head)), [at, size] = index['data/pack.json'] ?? [0, 0], now = new RegExp(`^Version ${size ? JSON.parse(old.toString('utf8', head + at, head + at + size)).version : 4}`);
 const rename = (a: string, b: string) => { const c = Buffer.from(old); c.write(old.toString('utf8', 4, head).replaceAll(a, b), 4); return { name: 'ancien.pack', mimeType: '', buffer: c }; };
 await files.setInputFiles(rename('"sol/sylve', '"sol/xxxxx'));
 await page.getByText('Ce pack est en version 1').waitFor();
@@ -29,9 +30,9 @@ await files.setInputFiles(rename('"son/cri', '"son/xxx'));
 await page.getByText('il te manque les cris').waitFor();
 await page.screenshot({ path: `${tmp}/ancien-pack.png` });
 await page.locator('input[accept=".pack"]').setInputFiles('packs/hydrogen.pack');
-await page.getByText('Version 4, à jour').waitFor();
+await page.getByText(now).waitFor();
 await page.reload();
-await page.getByText('Version 4, à jour').waitFor();
+await page.getByText(now).waitFor();
 await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Pote');
 await quiz(page);
