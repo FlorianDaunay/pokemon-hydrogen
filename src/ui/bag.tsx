@@ -59,7 +59,7 @@ export function BagPanel({ game, pack }: { game: Game; pack: Pack }) {
     setTarget(null);
     if (!save.bag[item!.id] || r.prompts) setItem(null);
   };
-  const line = (id: string, n: number) => <><ItemIcon pack={pack} id={id} size={40} /><span class="grow"><b>{itemName(id)}</b></span><span class="qty">× {n}</span></>;
+  const line = (id: string, n: number) => <><ItemIcon pack={pack} id={id} size={40} /><span class="grow"><b>{itemName(id)}</b></span>{!single(id) && <span class="qty">× {n}</span>}</>;
   if (item && left > 0) return <div class="target"><div class="line">{line(item.id, left)}</div>
     {target ? <><p>Pour quelle attaque ?</p><div class="moves">{target.moves.map(m => <button key={m.id} class="movecard" style={moveStyle(m.id)} onClick={() => run(target.uid, m.id)}><MoveCard move={m.id} pp={m.pp} /></button>)}</div></>
       : <><p>{item.use ? "L'utiliser sur qui ?" : 'Le donner à qui ?'}</p><div class="list">{save.party.map(m => <button key={m.uid} class="pickmon" onClick={() => {

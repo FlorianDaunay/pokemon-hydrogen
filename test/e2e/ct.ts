@@ -16,7 +16,7 @@ await quiz(page, 'Salamèche');
 await page.getByText('Bourg Hydrogène').click();
 await page.getByRole('button', { name: /Commencer/ }).click();
 await page.locator('nav').waitFor({ timeout: 60_000 });
-await page.evaluate(`(() => { const s = window.game.save; s.money = 50000; s.bag.ct24 = 1; s.bag.cs03 = 1; s.party[0].level = 30; })()`);
+await page.evaluate(`(() => { const s = window.game.save; s.money = 50000; s.bag.ct24 = 3; s.bag.cs03 = 1; s.party[0].level = 30; })()`);
 const shot = (name: string) => shots && page.screenshot({ path: `${shots}/${name}.png` });
 
 // Rayon des CT : une seule de chaque, pas de lot de dix.
@@ -37,6 +37,7 @@ const names = await page.locator('.line b').allTextContents();
 assert.ok(names.some(n => n.startsWith('CT24')), names.join(' | '));
 assert.ok(names.some(n => n.startsWith('CS03')), names.join(' | '));
 await page.waitForTimeout(1500);
+assert.equal(await page.locator('.line .qty').count(), 0, 'pas de quantité pour les CT, même en double dans un ancien sac');
 await shot('ct-sac');
 await page.keyboard.press('Escape');
 

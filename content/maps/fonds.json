@@ -1652,8 +1652,7 @@
      "set": "objet.fonds.83-123"
     },
     {
-     "find": "ct22",
-     "count": 3
+     "find": "ct22"
     }
    ]
   },

@@ -21,3 +21,4 @@ Statut : **faite** le 16/12/2026, à jouer par Florian | Modèle : opus
 ## À voir
 - Placement au sol estimé d'après le niveau des sauvages du lieu : une bonne partie de la région a le niveau de la prairie, donc beaucoup de CT de statut tôt. À retoucher à la main si une CT tombe trop tôt.
 - Le Maître et le Ressouvenir ne proposent que l'équipe, pas la boîte.
+- 19/12 : 11 CT posées au sol avaient gardé la quantité de l’objet remplacé. Corrigé, limité à 1 par `quests.ts`, et le sac n’affiche plus de quantité pour les CT et CS (les anciens sacs à 2 ou 3 exemplaires restent valables, sans effet).

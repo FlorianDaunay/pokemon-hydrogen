@@ -69,6 +69,13 @@ describe('CT', () => {
     sell(s, 'ct10', 1);
     expect(s.bag.ct10).toBe(1);
   });
+  it('jamais en plusieurs exemplaires, ni au sol ni en cadeau', async () => {
+    const all = npcs.flatMap(n => flat(n.script ?? [])).filter(c => 'find' in c && items[c.find]?.teach || 'give' in c && items[c.give]?.teach) as { count?: number }[];
+    expect(all.filter(c => (c.count ?? 1) > 1)).toEqual([]);
+    const s = start(), host: ScriptHost = { save: s, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() {} };
+    await runScript([{ find: 'ct03', count: 3 }, { give: 'ct03' }, { find: 'potion', count: 3 }], host);
+    expect([s.bag.ct03, s.bag.potion - (start().bag.potion ?? 0)]).toEqual([1, 3]);
+  });
   it('chaque champion donne une CT avec son badge', async () => {
     for (const g of ['cristallin', 'salins', 'alluvial', 'gorges', 'calcaires', 'alcalins', 'metallique', 'aurore']) {
       const win = (trainers.find(t => t.id === g)!.win ?? []) as Command[];

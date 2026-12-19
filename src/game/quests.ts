@@ -1,7 +1,11 @@
 import { ATOMIC, dayOf, deliveredToday, FLAGS, fits, ordersOf, part, points, price, rankName, reward, score, spare } from './atomic.ts';
+import { single } from './bag.ts';
 import { monName, speciesName } from '../ui/names.ts';
 import { remind, tutor } from './teach.ts';
 import type { Command, Condition, Mon, Quest, Save } from './types.ts';
+
+/** Met dans le sac. Une CT ou une CS n'y est jamais qu'une fois. */
+function put(s: Save, id: string, n: number): void { s.bag[id] = single(id) ? 1 : (s.bag[id] ?? 0) + n; }
 
 export function check(c: Condition, s: Save): boolean {
   if ('flag' in c) return (s.flags[c.flag] ?? 0) >= (c.min ?? 1);
@@ -90,7 +94,7 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     if ('remind' in c) { await remind(host); continue; }
     if ('find' in c) {
       const n = c.count ?? 1;
-      s.bag[c.find] = (s.bag[c.find] ?? 0) + n;
+      put(s, c.find, n);
       host.got?.('item');
       host.changed();
       await host.found?.(c.find, n);
@@ -99,7 +103,7 @@ export async function runScript(commands: Command[], host: ScriptHost): Promise<
     if ('enter' in c) { s.flags['serie.rival'] = +!!c.enter; host.enter?.(c.enter); host.changed(); continue; }
     if ('set' in c) s.flags[c.set] = c.value ?? 1;
     else if ('add' in c) s.flags[c.add] = (s.flags[c.add] ?? 0) + 1;
-    else if ('give' in c) { s.bag[c.give] = (s.bag[c.give] ?? 0) + (c.count ?? 1); host.got?.('item'); }
+    else if ('give' in c) { put(s, c.give, c.count ?? 1); host.got?.('item'); }
     else if ('take' in c) { const left = (s.bag[c.take] ?? 0) - (c.count ?? 1); if (left > 0) s.bag[c.take] = left; else delete s.bag[c.take]; }
     else if ('money' in c) { s.money += c.money; host.got?.('item'); }
     else if ('mon' in c) { host.receive?.(c.mon, c.level); host.got?.('item'); }
