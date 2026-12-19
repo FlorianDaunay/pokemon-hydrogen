@@ -72,7 +72,11 @@
   "Crique des Contrebandiers": "ss.GS_R_12_24",
   "Cerisaie Oubliée": "ss.GS_R_1_29",
   "Bois Irradié": "ss.GS_D_TOKIWANOMORI3",
-  "Salar Rose": "pl.ROAD_E_*"
+  "Salar Rose": "pl.ROAD_E_*",
+  "Île des Lianes": "ss.GS_D_TOKIWANOMORI3",
+  "Mangrove du Couchant": "pl.D_LAKE",
+  "Savane Dorée": "ss.GS_R_7_42",
+  "Bambouseraie des Brumes": "ss.GS_T_HIWADA"
  },
  "surf": "pl.NAMINORI",
  "lava": "pl.D_HARDMT",

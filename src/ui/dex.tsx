@@ -17,8 +17,8 @@ const num = (species: string) => String(speciesNum(species)).padStart(3, '0');
 /** Derniere page ouverte, gardee tant que le jeu tourne. */
 let last = { tab: 'ici' as 'ici' | 'tous', open: '' };
 
-function Conditions({ h, badges }: { h: Habitat; badges: number }) {
-  const list = [h.time && (h.time === 'nuit' ? 'La nuit seulement' : 'Le jour seulement'), h.seasons?.map(s => SEASON_NAMES[s]).join(', '), h.weathers?.map(w => CLIMATE.weathers[w].name).join(', '), h.way === 'peche' && (h.rod ?? 1) > 1 && `${RODS[h.rod!]} au minimum`, h.badges > badges && `À partir de ${h.badges} badge(s)`, h.until < badges && `Plus ici : à ${badges} badges, il a déjà évolué`].filter(Boolean);
+function Conditions({ h, species, badges }: { h: Habitat; species: string; badges: number }) {
+  const list = [h.time && (h.time === 'nuit' ? 'La nuit seulement' : 'Le jour seulement'), h.seasons?.map(s => SEASON_NAMES[s]).join(', '), h.weathers?.map(w => CLIMATE.weathers[w].name).join(', '), h.way === 'peche' && (h.rod ?? 1) > 1 && `${RODS[h.rod!]} au minimum`, h.badges > badges && `À partir de ${h.badges} badge(s)`, h.until < badges && (h.from === species ? `Plus rare : à ${badges} badge${badges > 1 ? 's' : ''}, la plupart ont évolué` : `Plus ici : à ${badges} badges, il a déjà évolué`)].filter(Boolean);
   const steady = h.high - h.low < 0.005;
   return <li><b>{h.place}</b> <small>{WAYS[h.way]}, N. {h.levels[0] + badges * 3} à {h.levels[1] + badges * 3}</small>
     <span class="rate">{steady ? percent(h.high) : `${percent(h.low)} à ${percent(h.high)}`}<i style={{ width: `${Math.max(3, h.high * 100)}%` }} /></span>
@@ -42,6 +42,6 @@ export function DexPanel({ game, pack }: { game: Game; pack: Pack }) {
           : <p class="empty"><Icon name="dex" size={40} />Aucun Pokémon sauvage ici.</p>}</div>
       {shown ? <article class="sheetmon dexsheet"><header><MonImage pack={pack} mon={{ species: shown, shiny: false, gender: 'M' }} size={112} /><div class="grow"><h3>{speciesName(shown)}</h3><p class="tags"><span class="lv">N° {num(shown)}</span><Types species={shown} /></p>
           <small>{known[shown] === 2 ? 'Attrapé' : 'Vu, pas encore attrapé'}</small><small>{dex.species.get(shown).heightm} m, {dex.species.get(shown).weightkg} kg</small></div></header>
-        <h3>Où le trouver</h3>{habitats(shown).length ? <ul class="habitats">{habitats(shown).map((h, i) => <Conditions key={i} h={h} badges={badges.length} />)}</ul> : <p>Introuvable à l’état sauvage : il s’obtient par évolution, en cadeau ou par échange.</p>}</article>
+        <h3>Où le trouver</h3>{habitats(shown).length ? <ul class="habitats">{habitats(shown).map((h, i) => <Conditions key={i} h={h} species={shown} badges={badges.length} />)}</ul> : <p>Introuvable à l’état sauvage : il s’obtient par évolution, en cadeau ou par échange.</p>}</article>
         : <p class="empty"><Icon name="dex" size={40} />Choisis un Pokémon déjà rencontré pour savoir où, quand et avec quelles chances il apparaît.</p>}</div></>;
 }

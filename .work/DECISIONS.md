@@ -100,3 +100,7 @@
 | 96 | Maître des capacités (attaques de maître 6G qui ne sont pas des CT, prix dans content/tutors.json) et Ressouvenir (500 ₽), à l’École de dresseurs | Demande de Florian, 16/12/2026 |
 | 97 | Rival Lio : starter du vivier qui bat celui du joueur, fixé au premier combat (drapeau rival.starter, numéro du Pokédex) ; six rencontres liées aux Badges, la dernière après la Ligue | Demande de Florian, 16/12/2026 |
 | 98 | Vivier des starters : Caninos, Goupix, Lixy, Stalgamin et Osselait retirés ; Charpenti, Élekid, Magby, Galekid, Rondoudou et Mélofée ajoutés (28). Rondoudou et Mélofée sans leur bébé. Une partie qui a un starter retiré garde son Pokémon | Demande de Florian, 16/12/2026 |
+| 99 | Toute espèce non légendaire s’obtient, sauvage ou par évolution d’un sauvage. Les starters sauvages seulement dans des refuges qui demandent Surf, Cascade, Plongée ou la lave, chacun à ses moments | Demande de Florian, 18/12/2026 |
+| 100 | Nouveaux biomes (jungle, mangrove, savane, bambous) reteintés depuis le pack à l’ouverture, arbres dessinés par le jeu | Les joueurs n’ont aucun pack à réimporter |
+| 101 | 30 % des sauvages gardent leur première forme quels que soient les Badges | Sinon les formes de base deviennent introuvables en fin de partie |
+| 102 | La nuit compte sous la mer mais pas sous terre ; les saisons comptent partout | Plus de diversité sans contredire le décor |

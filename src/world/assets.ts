@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { beacons } from './beacon.ts';
 import { cast } from './cast.ts';
+import { tints } from './teintes.ts';
 
 export interface BuildingMesh { texture: string; size: [number, number]; alpha: number; repeat: [boolean, boolean]; flip: [boolean, boolean]; pos: number[]; uv: number[]; color: number[] }
 export interface CharInfo { name: string; w: number; h: number; frames: number }
@@ -34,6 +35,7 @@ export class Pack {
     if (pack.has('battle/pads.json')) pack.pads = JSON.parse(new TextDecoder().decode(pack.bytes('battle/pads.json')));
     cast(pack);
     beacons(pack);
+    await tints(pack);
     return pack;
   }
 
@@ -45,6 +47,9 @@ export class Pack {
     this.urls.delete(path);
     this.textures.delete(path);
   }
+
+  /** Ajoute une image fabriquee par le jeu. */
+  draw(path: string, url: string): void { this.made.set(path, () => url); }
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
   get outdated(): boolean { return !this.has('sol/sylve-sol.png'); }

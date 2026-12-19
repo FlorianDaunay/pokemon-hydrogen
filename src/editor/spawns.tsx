@@ -12,7 +12,7 @@ import { Bar, Find, load, Num, plain, SPECIES, useDoc } from './kit.tsx';
 
 export const KINDS = kindsJson as unknown as Record<string, PropKind>;
 export const BIOME_NAMES: Record<string, string> = {
-  prairie: 'Prairie', automne: 'Forêt d’automne', calcaire: 'Collines calcaires', marais: 'Marais', gorge: 'Gorges', dorsale: 'Dorsale', cristal: 'Plateau cristallin', canyon: 'Canyon', volcan: 'Volcan', neige: 'Neige', ville: 'Ville', sylve: 'Forêt profonde', cerisaie: 'Cerisaie', lueur: 'Bois irradié', salar: 'Désert de sel',
+  prairie: 'Prairie', automne: 'Forêt d’automne', calcaire: 'Collines calcaires', marais: 'Marais', gorge: 'Gorges', dorsale: 'Dorsale', cristal: 'Plateau cristallin', canyon: 'Canyon', volcan: 'Volcan', neige: 'Neige', ville: 'Ville', sylve: 'Forêt profonde', cerisaie: 'Cerisaie', lueur: 'Bois irradié', salar: 'Désert de sel', jungle: 'Jungle', mangrove: 'Mangrove', savane: 'Savane', bambous: 'Bambouseraie',
   souterrain: 'Souterrain', egouts: 'Égouts', fonds: 'Fonds marins', 'fonds-roc': 'Roche des fonds', 'souterrain-roc': 'Roche du souterrain', 'arene-roche': 'Arène, roche', 'arene-ciel': 'Arène, ciel', 'arene-maree': 'Arène des marées', 'arene-serre': 'Arène, serre', 'arene-serre-roc': 'Arène, terre de la serre', 'arene-reflets': 'Arène des reflets', 'arene-dojo': 'Arène, dojo', 'arene-centrale': 'Arène, centrale', 'arene-aimants': 'Arène des aimants', 'arene-glaciale': 'Arène glaciale',
   recif: 'Récif de corail', varech: 'Forêt de varech', abysses: 'Abysses', fumeurs: 'Fumeurs volcaniques', glaces: 'Glaces englouties', geode: 'Géode engloutie', vase: 'Vasière',
   glaciere: 'Grotte de glace', mine: 'Mine', magma: 'Galerie de magma', racines: 'Racines et champignons', bunker: 'Bunker',
@@ -80,7 +80,7 @@ export function Spawns({ pack }: { pack: Pack }) {
       <label>Saison<select value={season} onChange={e => setSeason(e.currentTarget.value as Season)}>{SEASONS.map(s => <option key={s} value={s}>{SEASON_NAMES[s]}</option>)}</select></label>
       <label>Météo<select value={weather} onChange={e => setWeather(e.currentTarget.value as Weather)}>{Object.entries(CLIMATE.weathers).map(([k, w]) => <option key={k} value={k}>{w.name}</option>)}</select></label></section>
     {!table ? info && <>
-      <p><button class="primary" onClick={() => doc.edit(d => { const g = group(d); g.places[pick.id] = structuredClone(g.biomes[mix[0][0]] ?? g.biomes.prairie); })}>Donner ses propres taux à ce lieu</button> <small>Départ : une copie de « {biomeName(mix[0][0])} ». Les autres lieux ne changent pas.</small></p>
+      <p><button class="primary" onClick={() => doc.edit(d => { const g = group(d); g.places[pick.id] = { ...structuredClone(g.biomes[mix[0][0]] ?? g.biomes.prairie), biome: mix[0][0] }; })}>Donner ses propres taux à ce lieu</button> <small>Départ : une copie de « {biomeName(mix[0][0])} ». Les autres lieux ne changent pas.</small></p>
       <table class="odds"><tbody>{[...chances].sort((a, b) => b[1] - a[1]).map(([s, n]) => <tr key={s}><td class="who"><MonImage pack={pack} mon={{ species: s, shiny: false, gender: 'M' }} size={48} /><span>{SPECIES().find(o => o[0] === s)?.[1]}</span></td><td class="chance"><i style={{ width: `${n * 100}%` }} /><span>{percent(n)}</span></td></tr>)}</tbody></table>
     </> : <>
       <section class="fields"><label>Niveau minimal<Num label="Niveau minimal" min={1} max={100} value={table.levels[0]} onSet={n => edit(t => { t.levels = [n, Math.max(n, t.levels[1])]; })} /></label>

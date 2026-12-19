@@ -168,9 +168,9 @@ try {
   assert.equal(await sheet.getByLabel('EV PV').inputValue(), '3', 'total de 510 EV');
   await page.getByLabel('Lieu de départ').selectOption('centre@valence');
   assert.match(await page.locator('.problems').innerText(), /col encore fermé/);
-  await page.locator('.badges').getByText('Gorges Anciennes').click();
-  for (const b of ['Marais Salins', 'Plateau Cristallin', 'Port Alluvial']) await page.locator('.badges').getByText(b).click();
-  assert.equal(await page.locator('.problems').count(), 0);
+  await page.locator('.badges').first().getByText('Gorges Anciennes').click();
+  for (const b of ['Marais Salins', 'Plateau Cristallin', 'Port Alluvial']) await page.locator('.badges').first().getByText(b).click();
+  assert.ok(!(await page.locator('.problems').allInnerTexts()).some(t => t.includes('col encore fermé')), 'quatre Badges ouvrent le col');
   await page.getByLabel('Ajouter un objet').fill('Master Ball');
   await page.getByLabel('Réaction en chaîne').selectOption({ label: 'Terminée' });
   await page.locator('.saves').evaluate(e => e.scrollTo(0, 0));

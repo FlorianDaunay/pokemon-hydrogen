@@ -576,17 +576,19 @@ export class Game {
   private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
   /** Decor de combat : le biome, habille par la saison. */
   private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.molten ? 'volcan' : this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
+  /** Il fait nuit dehors et sous la mer, jamais sous terre. */
+  private dark(now: number): boolean { return (this.world.outdoors || !!this.world.map.sea) && isNight(hourAt(now)); }
   private weather() { const { x, y } = this.save.pos; return this.world.outdoors ? weatherAt(Date.now(), this.world.biome(x, y)) : 'clair' as const; }
   private wild(x = this.save.pos.x, y = this.save.pos.y, rod?: number): Mon {
     const now = Date.now();
-    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.world.outdoors && isNight(hourAt(now)), water: rod ?? (this.world.hot(x, y) ? 'lave' : this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
+    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.dark(now), water: rod ?? (this.world.hot(x, y) ? 'lave' : this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
   }
 
   /** Ce qui peut apparaitre la ou se tient le joueur, par milieu (Pokedex). */
   habitat(): { way: Way; spot: Spot }[] {
     const { world, save } = this, { x, y } = save.pos, now = Date.now(), map = world.map;
     if (map.exits) return [];
-    const spot = { biome: world.biome(x, y), area: world.area(x, y), season: seasonAt(now), weather: this.weather(), night: world.outdoors && isNight(hourAt(now)) }, rod = hasRod(save);
+    const spot = { biome: world.biome(x, y), area: world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.dark(now) }, rod = hasRod(save);
     if (map.sea) return [{ way: 'herbes', spot }];
     const near = (f: (x: number, y: number) => boolean) => { for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) if (f(x + dx, y + dy)) return true; return false; };
     const water = near((a, b) => world.terrain(a, b) === 'water'), lava = near((a, b) => world.terrain(a, b) === 'lava');

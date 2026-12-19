@@ -14,7 +14,11 @@
   "prairie": { "printemps": "petales", "ete": "lucioles", "automne": "feuilles" },
   "automne": { "printemps": "feuilles", "ete": "lucioles", "automne": "feuilles" },
   "calcaire": { "printemps": "petales" },
-  "marais": { "printemps": "lucioles", "ete": "lucioles" }
+  "marais": { "printemps": "lucioles", "ete": "lucioles" },
+  "jungle": { "printemps": "lucioles", "ete": "lucioles", "automne": "lucioles", "hiver": "lucioles" },
+  "mangrove": { "printemps": "lucioles", "ete": "lucioles", "automne": "lucioles" },
+  "savane": { "ete": "lucioles", "automne": "feuilles" },
+  "bambous": { "printemps": "petales", "ete": "lucioles", "automne": "feuilles" }
  },
  "depths": {
   "fonds": "fonds", "recif": "recif", "varech": "varech", "abysses": "abysses", "fumeurs": "fumeurs", "glaces": "glaces", "geode": "geode", "vase": "vase",
@@ -27,6 +31,10 @@
   "cerisaie": { "printemps": { "clair": 8, "pluie": 2 }, "ete": { "clair": 7, "soleil": 3 }, "automne": { "clair": 8, "pluie": 2 }, "hiver": { "clair": 8, "brume": 2 } },
   "lueur": { "printemps": { "clair": 7, "brume": 3 }, "ete": { "clair": 6, "orage": 4 }, "automne": { "clair": 6, "brume": 4 }, "hiver": { "clair": 6, "brume": 4 } },
   "salar": { "printemps": { "clair": 6, "soleil": 4 }, "ete": { "clair": 2, "soleil": 7, "sable": 1 }, "automne": { "clair": 6, "soleil": 2, "sable": 2 }, "hiver": { "clair": 7, "brume": 3 } },
+  "jungle": { "printemps": { "clair": 5, "pluie": 4, "brume": 1 }, "ete": { "clair": 4, "soleil": 1, "pluie": 2, "orage": 3 }, "automne": { "clair": 4, "pluie": 4, "brume": 2 }, "hiver": { "clair": 6, "pluie": 2, "brume": 2 } },
+  "mangrove": { "printemps": { "clair": 4, "pluie": 3, "brume": 3 }, "ete": { "clair": 4, "soleil": 2, "orage": 3, "brume": 1 }, "automne": { "clair": 3, "pluie": 3, "brume": 4 }, "hiver": { "clair": 5, "pluie": 1, "brume": 4 } },
+  "savane": { "printemps": { "clair": 6, "pluie": 2, "soleil": 2 }, "ete": { "clair": 2, "soleil": 6, "orage": 2 }, "automne": { "clair": 5, "soleil": 3, "sable": 2 }, "hiver": { "clair": 7, "sable": 2, "brume": 1 } },
+  "bambous": { "printemps": { "clair": 6, "pluie": 3, "brume": 1 }, "ete": { "clair": 6, "soleil": 2, "pluie": 2 }, "automne": { "clair": 4, "pluie": 2, "brume": 4 }, "hiver": { "clair": 5, "neige": 3, "brume": 2 } },
   "prairie": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },
   "ville": { "printemps": { "clair": 6, "pluie": 4 }, "ete": { "clair": 6, "soleil": 3, "orage": 1 }, "automne": { "clair": 5, "pluie": 3, "brume": 2 }, "hiver": { "clair": 5, "neige": 4, "brume": 1 } },
   "automne": { "printemps": { "clair": 5, "pluie": 4, "brume": 1 }, "ete": { "clair": 7, "pluie": 2, "orage": 1 }, "automne": { "clair": 4, "pluie": 3, "brume": 3 }, "hiver": { "clair": 4, "neige": 4, "brume": 2 } },

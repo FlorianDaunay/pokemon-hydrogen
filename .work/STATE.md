@@ -1,4 +1,4 @@
-# Avancement (16/12/2026)
+# Avancement (19/12/2026)
 
 | Tâche | Statut | Modèle |
 |---|---|---|
@@ -45,10 +45,11 @@
 | [042 Boîte : vente et rangement](tasks/042-boite.md) | **faite**, avis de Florian attendu | opus |
 | [043 CT, Maître des capacités, Ressouvenir](tasks/043-ct-maitres.md) | **faite**, à jouer par Florian | opus |
 | [044 Lio, le rival](tasks/044-rival.md) | **faite**, à jouer par Florian | opus |
+| [045 Tout s’attrape : refuges des starters, nouveaux biomes](tasks/045-tout-s-attrape.md) | **faite**, à jouer par Florian | opus |
 | [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
 
 ## Vérifié
-- `npm test` : 214 tests, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 222 tests, dont chaque Pokémon non légendaire obtenable et les refuges des starters, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -60,6 +61,7 @@
 - `test/e2e/legends.ts` : fuyards sur la carte, Raikou, Celebi attrapé, Ligue entière, Coupe d’Atomia, Grand magasin, Métropole TV (équipe de niveau 100).
 - `test/e2e/atomic.ts` : recrutement par le Masque, commande du jour livrée, revente.
 - `test/e2e/mega.ts` : quête du bracelet, bouton Méga, formes de face et de dos.
+- `test/e2e/refuges.ts` : cascade de la mangrove au clavier, combat dans chacun des cinq refuges.
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/versus.ts` : écran VS au début d'un combat de championne, abrégé par un clic.
 - `test/e2e/salon.ts` : `?salon=` accepté, lien collé dans un onglet déjà en jeu (le salon change sans recharger), copie importée de la même partie dans un autre navigateur vue comme un autre joueur (décision 92). Le menu Joueurs affiche le salon et l'état du réseau.
