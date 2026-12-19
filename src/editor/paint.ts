@@ -3,7 +3,7 @@ import { drawMap, GROUND } from '../ui/map.tsx';
 import type { Pack } from '../world/assets.ts';
 import { BIOMES, TERRAINS, World, type PropKind } from '../world/map.ts';
 import { drawn } from '../world/tiles.ts';
-import { BUSH, ROCK, TREE } from '../world/terrain.ts';
+import { shapeOf } from '../world/terrain.ts';
 import type { Clip, Layer, MapDoc, Picked } from './mapdoc.ts';
 import { GUARDIANS } from '../game/legends.ts';
 import { ZONES } from '../game/zones.ts';
@@ -135,8 +135,8 @@ export class Painter {
     for (let y = y0 - 1; y < y1 + 1; y++) for (let x = x0 - 1; x < x1; x++) {
       const c = doc.get('cover', x, y);
       if (!c || c === '.' || c === '#') continue;
-      const i = this.image(`sol/${BIOMES[doc.get('biomes', x, y)] ?? 'prairie'}-${c}.png`), k = s / 16;
-      if (i) for (const [xa, xb, yn, zn, yf, zf, ua, ub, vn, vf] of c === 'R' ? ROCK : c === 'b' ? BUSH : TREE) {
+      const b = BIOMES[doc.get('biomes', x, y)] ?? 'prairie', i = this.image(`sol/${b}-${c}.png`), k = s / 16;
+      if (i) for (const [xa, xb, yn, zn, yf, zf, ua, ub, vn, vf] of shapeOf(b, c)) {
         const top = zf - yf * 0.7, low = zn - yn * 0.7;
         g.drawImage(i, ua, vf, ub - ua, vn - vf, px(x) + xa * k, py(y) + top * k, (xb - xa) * k, (low - top) * k);
       }

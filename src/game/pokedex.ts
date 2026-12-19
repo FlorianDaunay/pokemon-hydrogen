@@ -19,7 +19,7 @@ export interface Habitat {
   levels: [number, number];
   /** Badges a partir desquels on la voit sous cette forme. */
   badges: number;
-  /** Au-dela, elle a toujours evolue. */
+  /** Au-dela, elle a evolue, sauf les jeunes de l'espece tiree (`YOUNG`). */
   until: number;
   /** Chances les plus faibles (hors zero) et les plus fortes, selon le moment. */
   low: number; high: number;
@@ -34,17 +34,16 @@ const WAYS: [Way, Spot['water']][] = [['herbes', undefined], ['eau', 'surf'], ['
 const PER_BADGE = 3;
 
 interface Moment { night: boolean; season: Season; weather: Weather }
-/** Tous les moments possibles dans un biome. Sans climat (sous terre, au fond) : jour et nuit y sont les memes. */
-function moments(biome: string): Moment[] {
+/** Fonds marins : la nuit s'y sent, pas la meteo. Sous terre, seules les saisons comptent. */
+const SEA = new Set(['fonds', 'recif', 'varech', 'abysses', 'fumeurs', 'glaces', 'geode', 'vase']);
+/** Tous les moments possibles dans un biome. */
+export function moments(biome: string): Moment[] {
   const zone = CLIMATE.zones[biome];
-  if (!zone) return [{ night: false, season: 'printemps', weather: 'clair' }];
+  if (!zone) return SEASONS.flatMap(season => (SEA.has(biome) ? [false, true] : [false]).map(night => ({ night, season, weather: 'clair' as const })));
   return SEASONS.flatMap(season => [false, true].flatMap(night => (Object.keys(zone[season]) as Weather[]).filter(w => !(night && w === 'soleil')).map(weather => ({ night, season, weather }))));
 }
-/** Nombres de badges avec lesquels on la voit sous cette forme : les sauvages grandissent avec le joueur. */
+/** Nombres de badges avec lesquels on la voit souvent sous cette forme : les sauvages grandissent avec le joueur. */
 const badgesFor = (from: string, to: string, [min, max]: [number, number]): number[] => [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(b => { for (let l = min; l <= max; l++) if (grown(from, l + b * PER_BADGE) === to) return true; return false; });
-
-/** Biome d'un lieu qui a sa propre table : sert a connaitre son climat. */
-const PLACE_BIOME: Record<string, string> = { 'Cime d’Atomia': 'neige', 'Ruines du Guetteur': 'gorge' };
 
 let index: Map<string, Habitat[]> | null = null;
 export function habitats(species: string): Habitat[] {
@@ -55,7 +54,7 @@ function build(): Map<string, Habitat[]> {
   const out = new Map<string, Habitat[]>();
   for (const [way, water] of WAYS) {
     const group = way === 'herbes' ? ENCOUNTERS : way === 'eau' ? ENCOUNTERS.surf : way === 'peche' ? ENCOUNTERS.peche : ENCOUNTERS.lave;
-    const tables = [...Object.entries(group.biomes).map(([b, t]) => ({ place: HABITATS[b] ?? b, biome: b, area: '', t })), ...Object.entries(group.places).map(([a, t]) => ({ place: a, biome: PLACE_BIOME[a] ?? 'dorsale', area: a, t }))];
+    const tables = [...Object.entries(group.biomes).map(([b, t]) => ({ place: HABITATS[b] ?? b, biome: b, area: '', t })), ...Object.entries(group.places).map(([a, t]) => ({ place: a, biome: t.biome ?? 'dorsale', area: a, t }))];
     for (const { place, biome, area, t } of tables) {
       const all = moments(biome).map(m => ({ ...m, list: odds({ biome, area, water, ...m }) }));
       for (const from of new Set(t.mons.map(m => m.species))) {
@@ -71,7 +70,8 @@ function build(): Map<string, Habitat[]> {
         };
         for (let s = dex.species.get(from), id = from; ;) {
           const badges = badgesFor(from, id, t.levels);
-          if (badges.length) out.set(id, [...out.get(id) ?? [], { ...h, badges: badges[0], until: badges.at(-1)! }]);
+          // L'espece tiree se voit toujours : une part des sauvages n'evolue pas.
+          if (badges.length || id === from) out.set(id, [...out.get(id) ?? [], { ...h, badges: id === from ? 0 : badges[0], until: badges.at(-1) ?? -1 }]);
           const next = s.evos.map(e => dex.species.get(e)).find(e => grown(from, 100) === e.id || grown(e.id, 100) === grown(from, 100) && e.num <= DEX_SIZE && !e.forme);
           if (!next || next.id === id) break;
           s = next; id = next.id;

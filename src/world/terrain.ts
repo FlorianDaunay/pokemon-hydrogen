@@ -84,7 +84,7 @@ export function buildTerrain(w: World, x0: number, y0: number, x1: number, y1: n
     const d = w.deck(x, y);
     if (d) deck(b, w, d, x, y);
     const c = w.map.cover[y][x];
-    if (c !== '.' && c !== '#') { const skin = stray(w, x, y); cover(b, `${skin}-${c}`, x, y, w.level(x, y), c === 'R' ? ROCK : c === 'b' ? BUSH : skin === 'sylve' ? TALL : TREE); }
+    if (c !== '.' && c !== '#') { const skin = stray(w, x, y); cover(b, `${skin}-${c}`, x, y, w.level(x, y), shapeOf(skin, c)); }
   }
   return b;
 }
@@ -322,6 +322,10 @@ export const TREE = [
 const TALL = TREE.map(([xa, xb, yn, zn, yf, zf, ...uv], i) => [16 + (xa - 16) * 1.25, 16 + (xb - 16) * 1.25, yn * (i ? 1.45 : 1), 31 + (zn - 31) * 1.45, yf * 1.45, 31 + (zf - 31) * 1.45, ...uv]);
 export const ROCK = [[0, 32, 1, 30, 26, 8, 0, 32, 32, 0]];
 export const BUSH = [[0, 16, 1, 15, 13, 4, 0, 16, 16, 0]];
+/** Arbre de flore.ts : une seule planche de 48 x 64, dressee et un peu penchee en arriere. */
+const PLANT = [[-8, 40, 1, 30, 52, -8, 0, 48, 64, 0]];
+/** Forme d'un obstacle. */
+export const shapeOf = (skin: string, c: string): number[][] => c === 'R' ? ROCK : c === 'b' ? BUSH : `${skin}-${c}` in TILES ? PLANT : skin === 'sylve' || skin === 'jungle' ? TALL : TREE;
 
 function cover(b: Builder, tex: string, x: number, y: number, level: number, layers: number[][]): void {
   const X = x * CELL, Y = level * CELL, Z = y * CELL;

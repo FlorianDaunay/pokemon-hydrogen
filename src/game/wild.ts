@@ -7,7 +7,7 @@ import type { Mon } from './types.ts';
 
 /** Une espece dans une table. Sans condition, elle est toujours presente. */
 export interface Encounter { species: string; rate: number; time?: 'jour' | 'nuit'; seasons?: Season[]; weathers?: Weather[]; /** Canne minimale, de 1 a 3 (peche). */ rod?: number }
-export interface EncounterTable { levels: [number, number]; mons: Encounter[] }
+export interface EncounterTable { levels: [number, number]; /** Lieu : biome dominant, dont il suit le climat. */ biome?: string; mons: Encounter[] }
 export interface Group { biomes: Record<string, EncounterTable>; /** Par nom de lieu : remplace la table du biome. */ places: Record<string, EncounterTable> }
 /** Hautes herbes, puis surface de l'eau, puis peche. */
 export interface Encounters extends Group { surf: Group; peche: Group; /** Surface de la lave. */ lave: Group }
@@ -20,6 +20,8 @@ export const RATE = 0.1, WATER_RATE = 0.05;
 const PER_ROD = 4;
 /** Les sauvages suivent la progression : les arenes se font dans n'importe quel ordre. */
 const PER_BADGE = 3;
+/** Part des sauvages qui n'ont pas evolue malgre leur niveau : sans elle, les formes de base disparaitraient avec les badges. */
+export const YOUNG = 0.3;
 
 const tableAt = (at: Spot, all: Encounters): EncounterTable => { const g = at.water === 'surf' ? all.surf : at.water === 'lave' ? all.lave : at.water ? all.peche : all; return g.places[at.area] ?? g.biomes[at.biome] ?? g.biomes.prairie ?? Object.values(g.biomes)[0]; };
 
@@ -37,6 +39,6 @@ export function wildMon(at: Spot, badges: number, random = Math.random): Mon {
   let roll = random();
   const { species } = list.find(m => (roll -= m.chance) < 0) ?? list[0];
   const level = Math.min(100, min + Math.floor(random() * (max - min + 1)) + badges * PER_BADGE + (typeof at.water === 'number' ? (at.water - 1) * PER_ROD : 0));
-  const id = grown(species, level);
+  const id = random() < YOUNG ? dex.species.get(species).id : grown(species, level);
   return createMon({ species: id, level, item: wildItem(id, random()) }, { id: 'sauvage', name: 'Sauvage' }, random);
 }

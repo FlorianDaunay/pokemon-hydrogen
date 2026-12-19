@@ -18,7 +18,7 @@ const MAT = 78;
 const REACH = 36;
 /** Couleur du sol de chaque biome : fond de l'image, qui masque les jointures d'un pixel entre cases. */
 const BACKGROUND: Record<string, number> = {
-  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, sylve: 0x1d3a2c, cerisaie: 0x9ed88c, lueur: 0x2c4658, salar: 0xf0eee8, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
+  prairie: 0x52ff94, automne: 0xaebf56, calcaire: 0xcedb8a, marais: 0x7fa095, gorge: 0xbfa67f, dorsale: 0x8c9099, cristal: 0xd3cee9, canyon: 0xd19a6b, volcan: 0x665c5c, neige: 0xf8ffff, sylve: 0x1d3a2c, cerisaie: 0x9ed88c, lueur: 0x2c4658, salar: 0xf0eee8, jungle: 0x2f7a3c, mangrove: 0x66744a, savane: 0xd9b765, bambous: 0x9cc86a, ville: 0xb9bdd6, 'arene-roche': 0x78bef4, 'arene-ciel': 0x78bef4, 'souterrain-roc': 0x241f2a, souterrain: 0x241f2a, egouts: 0x241f2a, fonds: 0x0f2c4a, 'fonds-roc': 0x0f2c4a,
   recif: 0x184c64, varech: 0x0c2c2c, abysses: 0x090b23, fumeurs: 0x191622, glaces: 0x305b8b, geode: 0x221b4a, vase: 0x212a26, glaciere: 0x253655, mine: 0x291d1c, magma: 0x201216, racines: 0x1c201e, bunker: 0x20222e,
   'temple-argent': 0x0b1d3a, 'temple-argent-roc': 0x0b1d3a, 'temple-abysses': 0x05080f, 'temple-abysses-roc': 0x05080f,
   'arene-maree': 0x7549b0, 'arene-serre': 0x553826, 'arene-serre-roc': 0x553826, 'arene-reflets': 0x1d1537, 'arene-dojo': 0x4a2f24, 'arene-dojo-roc': 0x4a2f24, 'arene-centrale': 0xd8501c, 'arene-aimants': 0x2a1f4e, 'arene-glaciale': 0x142a4e,

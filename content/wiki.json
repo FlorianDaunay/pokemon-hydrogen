@@ -70,7 +70,11 @@
       "id": "sauvages",
       "title": "Pokémon sauvages",
       "text": [
-        "Les Pokémon sauvages se voient dans les hautes herbes, dans l’eau et sous la mer. Chaque milieu a ses espèces. Certaines n’apparaissent qu’à un moment de la journée, une saison ou une météo. Les pourcentages sont des chances de rencontre."
+        "Les Pokémon sauvages se voient dans les hautes herbes, dans l’eau et sous la mer. Chaque milieu a ses espèces. Certaines n’apparaissent qu’à un moment de la journée, une saison ou une météo. Les pourcentages sont des chances de rencontre.",
+        "Tous les Pokémon non légendaires s’obtiennent dans la région, sauvages ou en faisant évoluer un sauvage. Quand un milieu semble vide, reviens à une autre heure, par un autre temps ou à une autre saison : une saison dure un vrai jour, une journée vingt minutes.",
+        "Les sauvages évoluent avec tes Badges, mais il en reste toujours de jeunes : environ un sur trois garde sa première forme.",
+        "Les starters vivent dans des refuges. Les Plante sur l’Île des Lianes, au-delà du courant du sud-est. Les Feu à la Forge du Volcan, au milieu de la lave. Les Eau dans la Mangrove du Couchant, en haut d’une cascade, et Tiplouf dans les eaux glacées. Chacun a sa saison, et son heure ou son temps.",
+        "Deux autres lieux valent le détour à pied : la Bambouseraie des Brumes, au-dessus de Covalence, et la Savane Dorée, tout au nord."
       ]
     },
     {

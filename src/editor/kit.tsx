@@ -21,7 +21,7 @@ export async function store(file: string, doc: unknown): Promise<void> {
 export function write(file: string, doc: unknown): string {
   if (file !== 'encounters.json') return JSON.stringify(doc, null, 1) + '\n';
   const group = (g: Encounters['biomes'], pad = ' ') => Object.keys(g).length
-    ? `{\n${Object.entries(g).map(([k, t]) => `  ${JSON.stringify(k)}: { "levels": ${JSON.stringify(t.levels)}, "mons": [\n${t.mons.map(m => `   ${JSON.stringify(m)}`).join(',\n')}\n  ] }`).join(',\n')}\n${pad}}` : '{}';
+    ? `{\n${Object.entries(g).map(([k, t]) => `  ${JSON.stringify(k)}: { "levels": ${JSON.stringify(t.levels)},${t.biome ? ` "biome": ${JSON.stringify(t.biome)},` : ''} "mons": [\n${t.mons.map(m => `   ${JSON.stringify(m)}`).join(',\n')}\n  ] }`).join(',\n')}\n${pad}}` : '{}';
   const all = (e: Group, pad = ' ') => `"biomes": ${group(e.biomes, pad)},\n${pad}"places": ${group(e.places, pad)}`, e = doc as Encounters;
   return `{\n ${all(e)},\n "surf": { ${all(e.surf, '  ')} },\n "peche": { ${all(e.peche, '  ')} },\n "lave": { ${all(e.lave, '  ')} }\n}\n`;
 }

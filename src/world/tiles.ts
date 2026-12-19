@@ -2,6 +2,7 @@
  * Dessins originaux des arenes, traces point par point : ils ne viennent d'aucun jeu, donc pas du pack a importer.
  * Memes noms que les textures `sol/` du pack. Sans navigateur, pour pouvoir etre controles par les tests.
  */
+import { FLORA } from './flore.ts';
 import { NATURE } from './nature.ts';
 import { SEABED } from './seabed.ts';
 import { TEMPLES } from './temples.ts';
@@ -279,7 +280,7 @@ const LIGUE: Record<string, Tile> = {
 };
 
 export const TILES: Record<string, Tile> = {
-  ...NATURE,
+  ...NATURE, ...FLORA,
   ...LIGUE,
   ...SEABED, ...TEMPLES,
   'piece-parquet': planks(0xd8a868), 'piece-parquet-sombre': planks(0x9a6a48), 'piece-parquet-clair': planks(0xe6cfa2), 'piece-carrelage': tiles(0xe9eef0, 0xd3dee6), 'piece-damier': tiles(0xf0ead8, 0x9fb4a8), 'piece-marbre': tiles(0xeeeaf2, 0xe0dae8),

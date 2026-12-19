@@ -14599,5 +14599,438 @@
     ]
    }
   ]
+ },
+ {
+  "id": "bambous-jin",
+  "name": "Jin",
+  "class": "Karatéka",
+  "char": "ss140",
+  "money": 32,
+  "lines": {
+   "intro": "Le bambou plie sans casser. Et toi ?",
+   "lose": "J’ai plié. Un peu trop.",
+   "after": "Je m’entraîne ici chaque matin. La brume cache mes erreurs."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "meditite",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "mienfoo",
+      "level": 11,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "medicham",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "sawk",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "mienfoo",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "medicham",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "sawk",
+      "level": 44,
+      "moves": []
+     },
+     {
+      "species": "mienshao",
+      "level": 50,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bambous-aiko",
+  "name": "Aiko",
+  "class": "Dame Parasol",
+  "char": "bl89",
+  "money": 36,
+  "lines": {
+   "intro": "Chut... Tu vas effrayer les Canarticho.",
+   "lose": "Ils se sont tous envolés.",
+   "after": "Les Canarticho choisissent leur poireau avec soin. Ne leur propose jamais un bambou."
+  },
+  "tiers": [
+   {
+    "badges": 0,
+    "team": [
+     {
+      "species": "farfetchd",
+      "level": 10,
+      "moves": []
+     },
+     {
+      "species": "mimejr",
+      "level": 10,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "farfetchd",
+      "level": 34,
+      "moves": []
+     },
+     {
+      "species": "mrmime",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "chimecho",
+      "level": 34,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "farfetchd",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "mrmime",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "chimecho",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "savane-naya",
+  "name": "Naya",
+  "class": "Exploratrice",
+  "char": "bl41",
+  "money": 40,
+  "lines": {
+   "intro": "Trois jours que je suis ce troupeau. Tu tombes bien, je m’ennuyais !",
+   "lose": "Le troupeau court plus vite que moi, de toute façon.",
+   "after": "Quand l’orage gronde, les Zébibron se mettent à danser. Je te jure."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "zebstrika",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "girafarig",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "kangaskhan",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "zebstrika",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "girafarig",
+      "level": 45,
+      "moves": []
+     },
+     {
+      "species": "kangaskhan",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "savane-kofi",
+  "name": "Kofi",
+  "class": "Gentleman",
+  "char": "pl48",
+  "money": 60,
+  "lines": {
+   "intro": "Une savane, ici, entre la neige et le désert ! La région est folle. Un combat ?",
+   "lose": "Magnifique. Absolument magnifique.",
+   "after": "Les Nidoran mâles et femelles ne se quittent pas, au printemps."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "nidoking",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "nidoqueen",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "nidoking",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "nidoqueen",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "manectric",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "rhydon",
+      "level": 45,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lianes-diego",
+  "name": "Diego",
+  "class": "Gentleman",
+  "char": "pl48",
+  "money": 60,
+  "lines": {
+   "intro": "Vingt ans que je cherche cette île, et toi tu y arrives en nageant ?!",
+   "lose": "Vingt ans... et battu le jour même.",
+   "after": "Les cinq Pokémon Plante des légendes vivent ici. J’en ai vu deux."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "tropius",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "exeggutor",
+      "level": 36,
+      "moves": []
+     },
+     {
+      "species": "vigoroth",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "tropius",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "exeggutor",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "slaking",
+      "level": 47,
+      "moves": []
+     },
+     {
+      "species": "victreebel",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lianes-flora",
+  "name": "Flora",
+  "class": "Éleveuse",
+  "char": "ss117",
+  "money": 48,
+  "lines": {
+   "intro": "Ne marche pas sur les pousses ! Trop tard. En garde !",
+   "lose": "Mes petites pousses...",
+   "after": "La pluie réveille Tortipouss. La nuit, c’est Arcko qui sort."
+  },
+  "tiers": [
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "ivysaur",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "bayleef",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "grovyle",
+      "level": 35,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "venusaur",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "meganium",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "sceptile",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mangrove-nils",
+  "name": "Nils",
+  "class": "Pêcheur",
+  "char": "pl52",
+  "money": 44,
+  "lines": {
+   "intro": "Tu as remonté la cascade ?! Tu vas faire fuir le poisson !",
+   "lose": "Ça ne mord pas, aujourd’hui.",
+   "after": "Kaiminus croque ma ligne toutes les nuits. Je lui en apporte une neuve chaque matin."
+  },
+  "tiers": [
+   {
+    "badges": 1,
+    "team": [
+     {
+      "species": "croconaw",
+      "level": 20,
+      "moves": []
+     },
+     {
+      "species": "marshtomp",
+      "level": 20,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 4,
+    "team": [
+     {
+      "species": "croconaw",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "marshtomp",
+      "level": 35,
+      "moves": []
+     },
+     {
+      "species": "crawdaunt",
+      "level": 36,
+      "moves": []
+     }
+    ]
+   },
+   {
+    "badges": 6,
+    "team": [
+     {
+      "species": "feraligatr",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "swampert",
+      "level": 46,
+      "moves": []
+     },
+     {
+      "species": "crawdaunt",
+      "level": 46,
+      "moves": []
+     }
+    ]
+   }
+  ]
  }
 ]

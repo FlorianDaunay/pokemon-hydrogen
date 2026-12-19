@@ -19,18 +19,20 @@ import { Store } from '../save/store.ts';
 import { ItemIcon, MonIcon } from '../ui/icons.tsx';
 import { itemName, loadNames, speciesName } from '../ui/names.ts';
 import { Pack } from '../world/assets.ts';
+import { CLIMATE, SEASON_NAMES, type Season, type Weather } from '../world/climate.ts';
 import '../ui/style.css';
 import './wiki.css';
 
 interface Page { id: string; title: string; text: string[] }
-interface Spawn { species: string; rate: number; time?: string; rod?: number }
+interface Spawn { species: string; rate: number; time?: string; seasons?: Season[]; weathers?: Weather[]; rod?: number }
 interface Table { levels: [number, number]; mons: Spawn[] }
 interface Cup { id: string; name: string; needs?: { badges?: number; flag?: string }; level: number; size: number; rounds: string[]; first: Command[]; again: Command[] }
 
 const PAGES = (wikiJson as { pages: Page[] }).pages;
 const QUESTS = questsJson as Quest[], TRAINERS = trainersJson as unknown as Trainer[];
 const HABITATS = habitatsJson as Record<string, string>;
-const ENC = encountersJson as unknown as { biomes: Record<string, Table>; places: Record<string, Table>; surf: { biomes: Record<string, Table> }; peche: { biomes: Record<string, Table> }; lave: { biomes: Record<string, Table> } };
+interface Group { biomes: Record<string, Table>; places: Record<string, Table> }
+const ENC = encountersJson as unknown as Group & { surf: Group; peche: Group; lave: Group };
 const CUPS = (coupesJson as unknown as { cups: Cup[] }).cups;
 
 let pack: Pack | null = null;
@@ -154,12 +156,12 @@ function Legends() {
 
 function Spawns({ table }: { table: Table }) {
   const total = table.mons.reduce((n, m) => n + m.rate, 0);
-  const rod = (r?: number) => r === 2 ? ' (Super Canne)' : '';
-  return <ul class="wspawns">{[...table.mons].sort((a, b) => b.rate - a.rate).map((m, i) => <li key={i}><Mon id={m.species} /><small>{Math.round(m.rate / total * 100)} %{m.time ? `, ${m.time}` : ''}{rod(m.rod)}</small></li>)}</ul>;
+  const when = (m: Spawn) => [m.time, m.seasons?.map(s => SEASON_NAMES[s].toLowerCase()).join(' ou '), m.weathers?.map(w => CLIMATE.weathers[w].name.toLowerCase()).join(' ou '), ['', '', 'Super Canne', 'Méga Canne'][m.rod ?? 0]].filter(Boolean).map(t => `, ${t}`).join('');
+  return <ul class="wspawns">{[...table.mons].sort((a, b) => b.rate - a.rate).map((m, i) => <li key={i}><Mon id={m.species} /><small>{Math.round(m.rate / total * 100)} %{when(m)}</small></li>)}</ul>;
 }
 function Wild() {
   const [open, setOpen] = useState('herbe');
-  const groups: [string, string, Record<string, Table>][] = [['herbe', 'Herbes et grottes', ENC.biomes], ['lieux', 'Lieux particuliers', ENC.places], ['surf', 'Sur l’eau', ENC.surf.biomes], ['peche', 'À la pêche', ENC.peche.biomes], ['lave', 'Sur la lave', ENC.lave.biomes]];
+  const groups: [string, string, Record<string, Table>][] = [['herbe', 'Herbes et grottes', ENC.biomes], ['lieux', 'Lieux particuliers', ENC.places], ['surf', 'Sur l’eau', { ...ENC.surf.biomes, ...ENC.surf.places }], ['peche', 'À la pêche', { ...ENC.peche.biomes, ...ENC.peche.places }], ['lave', 'Sur la lave', { ...ENC.lave.biomes, ...ENC.lave.places }]];
   const [, , list] = groups.find(g => g[0] === open)!;
   return <>
     <div class="wtabs" role="tablist">{groups.map(([id, label]) => <button key={id} role="tab" aria-selected={open === id} onClick={() => setOpen(id)}>{label}</button>)}</div>
