@@ -14,3 +14,4 @@ Scripts à usage unique, déjà passés, dans l'ordre : `detours.ts`, `sylve.ts`
 ## À savoir
 - Un raccourci menait à la Ligue avec 4 Badges seulement : fermé, contrôlé par test.
 - La musique de la forêt et les sols des nouveaux biomes sont dans le pack : **il faut redonner `packs/hydrogen.pack` à tout le monde.**
+- 19/12 : escalier de deux volées à la Crique des Contrebandiers (438-439, 298-299) et sentier jusqu’à celui du nord. Vol et la carte posent sur la plage du bas, d’où l’on ne remontait pas à pied. Contrôlé par `test/zones.test.ts`.
