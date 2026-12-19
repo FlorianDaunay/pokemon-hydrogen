@@ -3,6 +3,7 @@ import trainersJson from '../../content/trainers.json';
 import versusJson from '../../content/versus.json';
 import type { Jingle, Moment } from '../audio/soundtrack.ts';
 import { BattleSession, ITEMS, type Outcome } from '../battle/session.ts';
+import { summary, tally, type Summary } from './summary.ts';
 import { Mesh, netId, type Meeting, type Place, type Profile } from '../net/mesh.ts';
 import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
@@ -129,7 +130,7 @@ export class Game {
   private outfit: string;
   private mesh: Mesh;
   /** Identifiant de cette partie sur le reseau, propre a ce navigateur. */
-  private readonly netId: string;
+  readonly netId: string;
   private me: Actor;
   private follower: Actor;
   private shownFollower = '';
@@ -248,6 +249,9 @@ export class Game {
     this.scene.start();
     if (beaten) await this.blackout();
   }
+
+  /** Ce que Florian voit de cette partie. */
+  summary(pack: number): Summary { const { x, y } = this.save.pos; return summary(this.save, { id: this.netId, place: this.world.area(x, y), pack, now: Date.now() }); }
 
   stop(): void {
     this.abort.abort();
@@ -703,6 +707,8 @@ export class Game {
   endBattle(): void {
     const b = this.battle;
     if (!b?.outcome) return;
+    tally(this.save, b.kind === 'player', b.outcome, Date.now());
+    this.dirty = true;
     this.battle = null;
     this.duel = null;
     this.facing = null;

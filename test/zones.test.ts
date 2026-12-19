@@ -45,6 +45,10 @@ describe('Vol', () => {
     s.bag.cs02 = 1;
     expect(able(s, 'fly')).toBe(true);
   });
+  it('laisse remonter à pied de la plage des Contrebandiers', () => {
+    const p = map.places.find(q => q.name === 'Crique des Contrebandiers')!, at = landing(world, p, 0)!, back = reachable(world, SPAWNS[0].x, SPAWNS[0].y, undefined, true);
+    expect(back[at.y * map.width + at.x]).toBe(1);
+  });
   it('se pose partout sur une case libre', () => {
     const s = fresh();
     expect(visit(s, map.places, 'Nulle part')).toBe(false);

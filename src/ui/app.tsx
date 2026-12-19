@@ -4,12 +4,14 @@ import { beaten, forced, hauntOf, resting, turnAt, turnEnd, winsOver } from '../
 import { Game, QUESTS, TRAINERS } from '../game/game.ts';
 import { check, objective } from '../game/quests.ts';
 import type { Condition, Mon, Quest, Save } from '../game/types.ts';
+import { Board, report, setTold, told, tokenFor } from '../net/stats.ts';
 import { isLocked } from '../net/trade.ts';
 import type { Store } from '../save/store.ts';
 import { CLIMATE, force, hourAt, phase, SEASON_NAMES, seasonAt, weatherAt, type Season, type Weather } from '../world/climate.ts';
 import type { Pack } from '../world/assets.ts';
 import { BagPanel, Money, PromptView, ShopView } from './bag.tsx';
 import { BattleView } from './battle.tsx';
+import { BoardCorner, BoardPanel, Calm, SENT } from './board.tsx';
 import { Icon, MonIcon, ItemIcon, Sex, Types, type IconName } from './icons.tsx';
 import { DexPanel } from './dex.tsx';
 import { date, exportSave, music, Person, playTime, Sprite, Volume } from './kit.tsx';
@@ -29,8 +31,14 @@ export function App({ store }: { store: Store }) {
   return <>{playing ? <Play {...playing} store={store} /> : <Title store={store} onPlay={(save, pack) => setPlaying({ save, pack })} />}<PadNotice /></>;
 }
 
-type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save';
-const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'] };
+type Panel = 'map' | 'party' | 'bag' | 'dex' | 'quests' | 'players' | 'options' | 'save' | 'board';
+const PANELS: Record<Panel, [string, IconName]> = { map: ['Carte', 'map'], party: ['Équipe', 'ball'], bag: ['Sac', 'bag'], dex: ['Pokédex', 'dex'], quests: ['Quêtes', 'quest'], players: ['Joueurs', 'players'], options: ['Options', 'options'], save: ['Sauvegarde', 'save'], board: ['Classement', 'star'] };
+
+/** Annonce le classement, une fois. */
+function Announce({ onDone }: { onDone: () => void }) {
+  return <div class="modal"><div role="dialog" aria-label="Classement des joueurs"><p><b>Classement des joueurs</b></p><p>Les autres joueurs voient {SENT}. Jamais ta sauvegarde.</p>
+    <div class="row"><button class="primary" onClick={() => { setTold(); onDone(); }}>D’accord</button></div></div></div>;
+}
 
 function Options() { return <><Volume /><h3>Touches et manette</h3><Controls /></>; }
 
@@ -65,7 +73,7 @@ function Choices({ game, pack }: { game: Game; pack: Pack }) {
 
 function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false);
+  const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false), [telling, setTelling] = useState(() => !!tokenFor(pack) && !told()), [board] = useState(() => { const t = tokenFor(pack); return t ? new Board(t) : null; });
   const [, refresh] = useReducer((n: number, _: void) => n + 1, 0), touch = useTouch();
   useEffect(() => {
     const g = new Game(canvas.current!, save, store, pack, room());
@@ -75,12 +83,13 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     g.cry = species => music.cry(speciesNum(species));
     g.start().then(() => { setGame(g); music.follow(g.moment()); }, e => setError(String(e.message)));
     if (import.meta.env.DEV) (window as unknown as { game: Game }).game = g;
+    const token = tokenFor(pack), quiet = token ? report(token, () => g.summary(pack.version)) : () => undefined, rest = board?.start();
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };
     addEventListener('keydown', key);
     // Lien d'invitation colle dans un onglet deja en jeu : la page ne se recharge pas, le salon change quand meme.
     const moved = () => { g.room = room(); };
     addEventListener('hashchange', moved);
-    return () => { off(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
+    return () => { off(); quiet(); rest?.(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
   }, []);
   const tab = (id: Panel, label: string) => <button class={`nav-${id}`} aria-pressed={panel === id} aria-label={label} title={label} onClick={e => {
     e.currentTarget.blur(); // rend le clavier au jeu
@@ -97,12 +106,14 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {game.saveError && <p class="error over" role="alert">{game.saveError} <button onClick={() => exportSave(save)}>Exporter maintenant</button></p>}
       {game.notice && <p class="notice" role="status">{game.notice}</p>}
       {panel === 'map' && !game.battle && <MapPanel game={game} pack={pack} onClose={() => setPanel(null)} />}
-      {panel && panel !== 'map' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
+      {panel === 'board' && board && !game.battle && <Calm onFail={() => setPanel(null)}><BoardPanel game={game} pack={pack} board={board} onClose={() => setPanel(null)} /></Calm>}
+      {!game.battle && board && !panel && <Calm><BoardCorner game={game} pack={pack} board={board} onOpen={() => setPanel('board')} /></Calm>}
+      {panel && panel !== 'map' && panel !== 'board' && !game.battle && !game.trades.session && <aside class={`window ${panel}`}><header><Icon name={PANELS[panel][1]} /><h2>{PANELS[panel][0]}</h2><button class="shut" aria-label="Fermer" onClick={() => setPanel(null)}><Icon name="close" size={18} /></button></header><div class="body">
         {panel === 'party' && <PartyPanel game={game} pack={pack} boxes={boxes} />}
         {panel === 'bag' && <BagPanel game={game} pack={pack} />}
         {panel === 'dex' && <DexPanel game={game} pack={pack} />}
         {panel === 'quests' && <Quests save={save} pack={pack} />}
-        {panel === 'players' && <Players game={game} pack={pack} />}
+        {panel === 'players' && <>{board && <button class="wide" onClick={() => setPanel('board')}><Icon name="star" size={18} />Classement des joueurs</button>}<Players game={game} pack={pack} /></>}
         {panel === 'options' && <Options />}
         {panel === 'save' && <SavePanel save={save} game={game} pack={pack} />}
       </div></aside>}
@@ -112,6 +123,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
         <p><b>{game.invite.name}</b> {game.invite.what === 'trade' ? 'te propose un échange.' : `te défie en duel ${game.invite.flat ? '(tous les Pokémon au niveau 50)' : '(niveaux réels)'}. Rien n'est perdu à la fin : ni PV, ni objets.`}</p>
         <div class="row"><button class="primary" onClick={() => game.answerInvite(true)}>{game.invite.what === 'trade' ? 'Échanger' : 'Accepter le duel'}</button><button onClick={() => game.answerInvite(false)}>Refuser</button></div>
       </div></div>}
+      {telling && !game.engaged && !game.dialog && !game.invite && <Announce onDone={() => setTelling(false)} />}
       {game.trades.session && <TradeView game={game} pack={pack} />}
       {game.meeting && game.remotes.has(game.meeting) && <div class="modal"><div><p><b>{game.remotes.get(game.meeting)!.profile.name}</b></p><div class="row">
         <Meet game={game} id={game.meeting} /><button class="quiet" onClick={() => { game.meeting = null; refresh(); }}>Rien</button></div></div></div>}

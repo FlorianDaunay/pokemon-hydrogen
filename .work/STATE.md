@@ -46,10 +46,10 @@
 | [043 CT, Maître des capacités, Ressouvenir](tasks/043-ct-maitres.md) | **faite**, à jouer par Florian | opus |
 | [044 Lio, le rival](tasks/044-rival.md) | **faite**, à jouer par Florian | opus |
 | [045 Tout s’attrape : refuges des starters, nouveaux biomes](tasks/045-tout-s-attrape.md) | **faite**, à jouer par Florian | opus |
-| [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
+| [011 Classement et statistiques des joueurs](tasks/011-stats-joueurs.md) | **faite**, essayée avec le vrai dépôt ; reste à donner le pack 5 aux joueurs (jeton valable jusqu’au 30/11/2027) | opus |
 
 ## Vérifié
-- `npm test` : 222 tests, dont chaque Pokémon non légendaire obtenable et les refuges des starters, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
+- `npm test` : 246 tests, dont chaque Pokémon non légendaire obtenable et les refuges des starters, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
 - `test/e2e/two-players.ts` : deux navigateurs sur un même PC, via les relais publics. Se voir, échanger, duel complet, départ en plein duel, départ brutal, hors ligne, reprise exacte.
 - `test/e2e/battle.ts` : sauvage, fuite, capture, dresseur, évolution, boutique, défaite et réveil au Centre.
 - `test/e2e/interiors.ts` : Centre, Boutique, arène jusqu'au badge. `test/e2e/map.ts` : zooms, souterrain, barrage à 4 badges.
@@ -77,7 +77,7 @@
 - Cris et bruitages (037) : jamais écoutés par un humain.
 - Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
 - Difficulté de la Ligue, des coupes et des légendaires : jamais éprouvée avec une équipe normale. Les légendaires autres que Raikou et Celebi n’ont pas été joués à l’écran.
-- Le pack du 15/12 (cris, bruitages) doit être redonné aux joueurs. C'est la version 4. Versions et compatibilité dans `content/pack.json` : le menu dit ce qui manque et permet de changer de pack (essayé par `published.ts`).
+- Le pack 5 (19/12, cris, bruitages et classement) doit être donné aux joueurs. Versions et compatibilité dans `content/pack.json` : le menu dit ce qui manque et permet de changer de pack (essayé par `published.ts`).
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.

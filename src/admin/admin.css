@@ -1,0 +1,12 @@
+/* Page de Florian : un tableau large. */
+html, body, #app { height: auto; min-height: 100%; }
+.admin { max-width: 80rem; margin: 0 auto; padding: 1rem; }
+.admin > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: 1rem; } .admin h1 { margin: 0; color: var(--bar); }
+.admin form { background: var(--paper); border-radius: 14px; padding: 1.2rem; max-width: 32rem; display: grid; gap: .8rem; } .admin form label { display: grid; gap: .4rem; }
+.ascroll { overflow-x: auto; background: var(--paper); border-radius: 14px; box-shadow: 0 4px 18px rgb(0 0 0 / .15); }
+.admin table { width: 100%; border-collapse: collapse; } .admin th, .admin td { text-align: left; padding: .45rem .7rem; border-top: 1px solid var(--line); white-space: nowrap; } .admin thead th { border-top: 0; }
+.admin th button, .aname { background: none; border: 0; box-shadow: none; padding: .2rem 0; font: inherit; font-weight: bold; color: var(--bar); cursor: pointer; } .aname { text-decoration: underline; text-underline-offset: 3px; }
+.admin tr[data-open=true] { background: var(--card); } .amore td { white-space: normal; border-top: 0; background: var(--card); }
+.ateam { display: flex; gap: .4rem; } .ateam > span { display: inline-flex; flex-direction: column; align-items: center; } .ateam small { color: var(--soft); line-height: 1; }
+.adetail dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem 1rem; margin: .2rem 0; } .adetail dt { color: var(--soft); font-size: .85rem; } .adetail dd { margin: 0; font-weight: bold; }
+.anote { color: var(--soft); font-size: .9rem; }

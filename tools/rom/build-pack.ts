@@ -27,6 +27,10 @@ const files = new Map<string, Buffer>();
 // Numero lu par le jeu : toujours le dernier de content/pack.json, a augmenter des que le contenu du pack change.
 const { version } = (JSON.parse(fs.readFileSync(path.join(root, 'content/pack.json'), 'utf8')) as { versions: { version: number }[] }).versions.at(-1)!;
 files.set('data/pack.json', Buffer.from(JSON.stringify({ version })));
+// Jeton d'envoi des resumes (tache 011) : seulement dans le pack, donne en prive. Ne jamais l'afficher.
+const secret = path.join(root, 'packs/data/stats-token.txt'), token = fs.existsSync(secret) ? fs.readFileSync(secret, 'utf8').trim() : '';
+if (!/^github_pat_\w+$/.test(token)) throw new Error('Jeton « joueurs » absent ou mal copié : packs/data/stats-token.txt (voir .work/tasks/011-stats-joueurs.md)');
+files.set('data/stats-token.txt', Buffer.from(token));
 
 /** Sols, falaises et arbres de chaque biome (voir biomes.ts). */
 function terrain(): void {
