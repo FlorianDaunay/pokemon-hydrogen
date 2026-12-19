@@ -53,6 +53,8 @@ export class Pack {
 
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
   get outdated(): boolean { return !this.has('sol/sylve-sol.png'); }
+  /** Pack jouable, mais d'avant les cris et les bruitages (15/12/2026). */
+  get silent(): boolean { return !this.has('son/cris.json'); }
 
   has(path: string): boolean { return this.made.has(path) || path in this.index; }
 

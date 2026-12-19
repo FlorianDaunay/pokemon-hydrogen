@@ -107,11 +107,13 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
           <button aria-label={`Copies de secours de l’emplacement ${slot}`} title="Copies de secours" onClick={() => { store.slot = slot; store.backups().then(list => setView({ at: 'backups', slot, list }), fail); }}><Icon name="history" size={18} /></button></>}</div></article>; })}</div>
       <button class="quiet" onClick={() => setView({ at: 'menu' })}><Icon name="back" size={18} />Retour</button></section>;
     return <section class="menu">
+      {pack.silent && <p>Ton fichier de graphismes date d’avant les cris des Pokémon. Le jeu marche, mais sans eux : choisis le nouveau <b>hydrogen.pack</b>. Tes parties ne bougent pas.</p>}
       {recent && <button class="primary" onClick={() => play(recent.slot, recent.save)}><Icon name="play" /><span>Continuer<Summary save={recent.save} /><Team save={recent.save} pack={pack} /></span></button>}
       {filled.filter(f => f.slot !== recent?.slot).map(f => <button key={f.slot} onClick={() => play(f.slot, f.save)}><Icon name="play" /><span>Jouer avec {f.save.name}<Summary save={f.save} /></span></button>)}
       <button onClick={() => { if (free) setView({ at: 'create', slot: free }); else setView({ at: 'slots', placing: 'new' }); }}><Icon name="plus" />Nouvelle partie</button>
       <FileButton icon="upload" accept=".json,application/json" onFile={importSave}>Importer une sauvegarde</FileButton>
       {slots && <button onClick={() => setView({ at: 'slots' })}><Icon name="history" />Gérer mes parties</button>}
+      <FileButton icon="upload" accept=".pack" onFile={importPack}>Changer le pack de graphismes</FileButton>
       <a class="button" href="wiki/"><Icon name="quest" />Guide du jeu</a></section>;
   };
   const s = view.at === 'create' && spawn !== null ? SPAWNS[spawn] : null;
