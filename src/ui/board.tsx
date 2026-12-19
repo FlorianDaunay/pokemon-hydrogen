@@ -1,10 +1,11 @@
 /** Classement des joueurs : quatre lignes dans un coin de l'ecran, et une grande page. */
+import { Component, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useReducer, useState } from 'preact/hooks';
 import { CATEGORIES, category, players, ranking, short, titles, type CategoryId, type Ranked } from '../game/board.ts';
 import type { Game } from '../game/game.ts';
 import { DEX_SIZE } from '../game/pokedex.ts';
 import { QUEST_COUNT, type Summary } from '../game/summary.ts';
-import { consent, type Board } from '../net/stats.ts';
+import type { Board } from '../net/stats.ts';
 import type { Pack } from '../world/assets.ts';
 import { Icon, MonIcon } from './icons.tsx';
 import { date, Person, playTime } from './kit.tsx';
@@ -13,6 +14,15 @@ import { speciesName } from './names.ts';
 
 const FOLD = 'hydrogen.classement', plural = (n: number, word: string) => `${n.toLocaleString('fr-FR')} ${word}${n > 1 ? 's' : ''}`;
 const nth = (n: number) => n === 1 ? '1ᵉʳ' : `${n}ᵉ`;
+
+export const SENT = 'ton pseudo et ton apparence, ta dernière connexion, ton temps de jeu, ton équipe, tes Badges, ton Pokédex, tes quêtes, ton argent, le lieu où tu es et tes combats';
+
+/** Un classement qui plante disparait, sans emporter le jeu. */
+export class Calm extends Component<{ children: ComponentChildren; onFail?: () => void }, { off: boolean }> {
+  state = { off: false };
+  componentDidCatch(e: unknown): void { console.warn('Classement masqué', e); this.setState({ off: true }); this.props.onFail?.(); }
+  render() { return this.state.off ? null : this.props.children; }
+}
 
 /** Tous les joueurs, moi compris avec ma partie du moment. Relu de temps en temps. */
 function usePlayers(game: Game, pack: Pack, board: Board): { all: Summary[]; me: string } {
@@ -82,6 +92,6 @@ export function BoardPanel({ game, pack, board, onClose }: { game: Game; pack: P
       {list.length > 3 && <ol class="ladder">{list.slice(3).map(r => <li key={r.s.id}><button data-me={r.s.id === me} onClick={() => setOpen(r.s.id)}><Rank n={r.rank} /><Face s={r.s} pack={pack} />
         <span class="who">{name(r.s)}</span><span class="value">{SHOW[cat](r.s)}</span><Ace s={r.s} pack={pack} size={32} /><Feats s={r.s} /></button></li>)}</ol>}
       {all.length > 1 && <p class="together"><b>À nous tous :</b> {plural(sum(s => s.badges), 'Badge')}, {plural(sum(s => s.battles.caught), 'capture')}, {plural(sum(s => s.battles.won), 'victoire')}, {plural(sum(s => s.shinies), 'chromatique')} et {Math.round(sum(s => s.playSeconds) / 3600).toLocaleString('fr-FR')} h de jeu.</p>}
-      <p class="hint">{board.error ? 'Classement injoignable pour l’instant. ' : all.length < 2 ? 'Personne d’autre pour l’instant. ' : ''}{consent() ? 'Mis à jour toutes les 10 minutes environ. ' : 'Tu ne participes pas : toi seul vois ta ligne (Options pour changer). '}L’Ace est le Pokémon de l’équipe aux statistiques réelles les plus hautes. À égalité, le moins de temps de jeu passe devant.</p></>}
+      <p class="hint">{board.error ? 'Classement injoignable pour l’instant. ' : all.length < 2 ? 'Personne d’autre pour l’instant. ' : ''}Mis à jour toutes les 10 minutes environ. L’Ace est le Pokémon de l’équipe aux statistiques réelles les plus hautes. À égalité, le moins de temps de jeu passe devant.</p><p class="hint">Les autres joueurs voient {SENT}.</p></>}
   </div></div></div>;
 }

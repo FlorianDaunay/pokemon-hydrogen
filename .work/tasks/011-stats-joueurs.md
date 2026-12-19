@@ -20,8 +20,8 @@ Aucun jeton ne se colle dans une discussion. S'il y en a un, demander à Florian
 
 ## Fait
 - `src/game/summary.ts` : le résumé, son contrôle à la lecture, et les compteurs de combats, duels et captures (drapeaux `stat.*`, aucune migration). Ils partent de zéro pour les parties déjà commencées.
-- `src/net/stats.ts` : envoi 2 minutes après l'entrée en jeu puis toutes les 10 minutes si quelque chose a changé (sinon une fois par heure), conflits réessayés, arrêt si le jeton est refusé. **Rien ne part hors de `floriandaunay.github.io`.** Lecture qui ne relit que les fichiers changés.
-- Accord demandé une fois, réponse gardée dans le navigateur, case dans Options. Décocher retire la ligne du dépôt.
+- `src/net/stats.ts` : envoi 2 minutes après l'entrée en jeu puis toutes les 10 minutes si quelque chose a changé (sinon une fois par heure), conflits réessayés, nouvel essai une heure après un refus. Aucune panne n'arrête l'envoi ni ne dérange le jeu ; un classement qui plante disparaît seul (`Calm`). **Rien ne part hors de `floriandaunay.github.io`.** Lecture qui ne relit que les fichiers changés.
+- Tout le monde est au classement, sans réglage (décision 106). Un message l'annonce une fois et dit ce qui est visible ; rappel en bas du grand classement.
 - Classement (`src/game/board.ts`, `src/ui/board.tsx`), absent avec un pack sans jeton :
   - petit, en bas à droite, repliable : les trois premiers et moi, ou le quatrième si j'y suis. Personnage, Ace, Badges, étoile de la Ligue à 8 Badges, point vert si le joueur est en ligne. Caché au téléphone et tant qu'on est seul ;
   - grand : en cliquant sur le petit, ou par Joueurs. Huit catégories, podium, liste, total de tous, et une fiche par joueur avec son équipe, ses titres et sa place partout.
@@ -32,8 +32,8 @@ Aucun jeton ne se colle dans une discussion. S'il y en a un, demander à Florian
 - Pack version 5 : `build-pack.ts` y met le jeton, et refuse de construire sans lui.
 
 ## Validation
-- `npm run typecheck` et `npm test`, avec des tests nouveaux : contenu exact du résumé (aucune donnée en trop), compteurs, 409 puis réussite, arrêt sur 401, rien d'envoyé hors du site publié, case coupée, pack sans jeton, fichiers abîmés dans la page admin. Réseau simulé : aucun test n'appelle GitHub.
-- Parcours Edge : message au joueur, case dans Options, page admin avec de fausses données, regardés à l'écran.
+- `npm run typecheck` et `npm test`, avec des tests nouveaux : contenu exact du résumé (aucune donnée en trop), compteurs, 409 puis réussite, refus, panne de réseau et erreur imprévue, rien d'envoyé hors du site publié, pack sans jeton, fichiers abîmés dans la page admin. Réseau simulé : aucun test n'appelle GitHub.
+- Parcours Edge : message au joueur, GitHub coupé puis en erreur, page admin avec de fausses données, regardés à l'écran.
 - `git grep` et `dist/` : aucun jeton (`github_pat_`, `ghp_`).
 - Un essai réel avec Florian : un envoi, vu dans la page admin.
 

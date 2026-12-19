@@ -1,4 +1,4 @@
-/** Resumes des joueurs, sur le site construit servi sous sa vraie adresse et avec un faux GitHub : message, case, envoi, page admin. `npm run build`, puis `node test/e2e/stats.ts <dossier>`. */
+/** Resumes des joueurs, sur le site construit servi sous sa vraie adresse et avec un faux GitHub : message, envoi, GitHub en panne, page admin. `npm run build`, puis `node test/e2e/stats.ts <dossier>`. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +16,7 @@ function fakePack(): Buffer {
   return Buffer.concat([size, head, data, ...extra]);
 }
 const browser = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] });
+let down: '' | 'coupe' | 'erreur' = 'coupe';
 const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), files = new Map<string, string>(), TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 await context.route(`${SITE}**`, r => {
   let f = decodeURIComponent(new URL(r.request().url()).pathname.replace('/pokemon-hydrogen/', ''));
@@ -26,8 +27,8 @@ await context.route(`${SITE}**`, r => {
 await context.route('https://api.github.com/**', r => {
   const q = r.request(), p = new URL(q.url()).pathname.split('/contents/')[1], json = (status: number, body: unknown) => r.fulfill({ status, json: body, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
   if (q.method() === 'OPTIONS') return json(204, {});
+  if (down) return down === 'coupe' ? r.abort() : r.fulfill({ status: 500, body: '<html>' });
   if (q.headers().authorization !== 'Bearer faux-jeton') return json(401, {});
-  if (q.method() === 'DELETE') { files.delete(p); return json(200, {}); }
   if (q.method() === 'PUT') { files.set(p, Buffer.from(q.postDataJSON().content, 'base64').toString('utf8')); return json(201, {}); }
   if (p === 'joueurs') return json(200, [...files.keys()].map(k => ({ name: k.split('/')[1], type: 'file', sha: k + files.get(k)!.length })));
   return files.has(p) ? json(200, { sha: 'x', content: Buffer.from(files.get(p)!).toString('base64') }) : json(404, {});
@@ -42,19 +43,22 @@ await page.getByRole('button', { name: 'Nouvelle partie' }).click();
 await page.getByLabel('Ton nom').fill('Zoé');
 await quiz(page);
 await page.getByRole('button', { name: /Commencer/ }).click();
-await page.getByText('Participer au classement des joueurs ?').waitFor({ timeout: 60_000 });
+await page.getByText('Les autres joueurs voient').waitFor({ timeout: 60_000 });
 await page.screenshot({ path: `${shots}/s1-message.png` });
-await page.clock.fastForward(150_000);
-assert.equal(files.size, 0, 'rien ne part avant la réponse');
 await page.getByRole('button', { name: 'D’accord' }).click();
-await page.getByRole('button', { name: 'Options' }).click();
-assert.ok(await page.getByLabel('Participer au classement').isChecked());
-await page.screenshot({ path: `${shots}/s2-options.png` });
+// GitHub coupe, puis en erreur : le jeu continue, et l'envoi reprend apres.
+for (const how of ['coupe', 'erreur'] as const) { down = how; for (let i = 0; i < 3; i++) { await page.clock.fastForward(601_000); await page.waitForTimeout(300); } }
+assert.equal(files.size, 0);
+await page.getByRole('button', { name: 'Joueurs' }).click(); await page.getByRole('button', { name: 'Classement des joueurs' }).click();
+await page.getByText('Classement injoignable pour l’instant.').waitFor();
+await page.screenshot({ path: `${shots}/s2-panne.png` });
+await page.keyboard.press('Escape');
+down = '';
 for (let i = 0; i < 20 && !files.size; i++) { await page.clock.fastForward(61_000); await page.waitForTimeout(300); }
 assert.equal(files.size, 1, 'un résumé envoyé');
 const [sent] = [...files.values()].map(x => JSON.parse(x));
 assert.deepEqual([sent.name, sent.badges, sent.party.length, sent.pack], ['Zoé', 0, 1, 5]);
-console.log('message, accord, envoi :', [...files.keys()][0].replace(/[0-9a-f]{8}-[0-9a-f-]+/, '…'));
+console.log('message, panne, envoi :', [...files.keys()][0].replace(/[0-9a-f]{8}-[0-9a-f-]+/, '…'));
 
 // La page admin, avec d'autres joueurs inventes, un nom piege et un fichier abime.
 const now = Date.now(), H = 3600_000, fake = (id: string, name: string, more: object) => files.set(`joueurs/${id}.json`, JSON.stringify({ ...sent, id, name, ...more }));
@@ -64,7 +68,6 @@ for (const [i, [name, badges, species, level]] of ([['Inès', 8, 'lucario', 62],
   fake(`p${i}`, name, { at: now - (i * 7 + 1) * H, playSeconds: 60_000 - i * 9000, badges, look: i % 2 ? 'hero' : 'heroine', dex: { seen: 200 - i * 30, caught: 120 - i * 25 }, quests: { started: 20, done: 14 - i * 3 }, shinies: i % 2, ace: { species, level, shiny: false, power: level * 20 }, party: [{ species, level, shiny: false }, { species: 'gengar', level: level - 2, shiny: false }], battles: { since: now - 90 * H, won: 150 - i * 30, lost: 9, caught: 70 - i * 10, duelsWon: 2 - i % 3, duelsLost: 1 } });
 
 // Le classement en jeu.
-await page.getByRole('button', { name: 'Options' }).click();
 await page.clock.fastForward(601_000);
 await page.locator('.corner li').nth(3).waitFor();
 assert.deepEqual(await page.locator('.corner .rank').allInnerTexts(), ['1', '2', '3', '7'], 'trois premiers et moi');
@@ -110,11 +113,5 @@ await admin.getByRole('button', { name: 'Maxime' }).waitFor();
 await admin.getByRole('button', { name: 'Oublier le jeton' }).click();
 await admin.reload();
 await admin.getByLabel(/Jeton de lecture/).waitFor();
-// Ne plus participer retire la ligne.
-await page.getByRole('button', { name: 'Options' }).click();
-const mine = files.size;
-await page.getByLabel('Participer au classement').uncheck();
-for (let i = 0; i < 30 && files.size === mine; i++) await page.waitForTimeout(100);
-assert.equal(files.size, mine - 1, 'ligne retirée');
 await browser.close();
 console.log('Stats : OK');

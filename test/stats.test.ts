@@ -4,7 +4,7 @@ import { createMon } from '../src/game/mons.ts';
 import { category, players, ranking, short, titles } from '../src/game/board.ts';
 import { aceOf, parseSummary, STAT, summary, tally, type Summary } from '../src/game/summary.ts';
 import type { Save } from '../src/game/types.ts';
-import { consent, fileOf, forget, push, readAll, report, setConsent, TOKEN_FILE, tokenFor } from '../src/net/stats.ts';
+import { Board, fileOf, push, readAll, report, setTold, TOKEN_FILE, told, tokenFor } from '../src/net/stats.ts';
 import { parseSave } from '../src/save/schema.ts';
 
 const save = (): Save => ({
@@ -71,14 +71,12 @@ describe('envoi', () => {
     const run = (send: () => Promise<'ok' | 'refuse' | 'plus-tard'>) => { const s = save(), f = vi.fn(send); return { s, f, stop: report('j', () => take(s, Date.now()), f) }; };
     const min = (n: number) => vi.advanceTimersByTimeAsync(n * 60_000);
 
-    it('rien ne part sans accord, et on peut changer d’avis', async () => {
+    it('tout le monde participe, message lu ou non', async () => {
       const { f, stop } = run(async () => 'ok');
-      expect(consent()).toBeNull(); await min(30); expect(f).not.toHaveBeenCalled();
-      setConsent(true); await min(10); expect(f).toHaveBeenCalledTimes(1);
-      setConsent(false); await min(120); expect(f).toHaveBeenCalledTimes(1); stop();
+      expect(told()).toBe(false); await min(3); expect(f).toHaveBeenCalledTimes(1); stop();
+      setTold(); expect(told()).toBe(true);
     });
     it('envoie ce qui change, sinon une fois par heure', async () => {
-      setConsent(true);
       const { s, f, stop } = run(async () => 'ok');
       await min(3); expect(f).toHaveBeenCalledTimes(1);
       s.playSeconds += 600; await min(20); expect(f).toHaveBeenCalledTimes(1);
@@ -86,10 +84,12 @@ describe('envoi', () => {
       await min(61); expect(f).toHaveBeenCalledTimes(3);
       stop(); s.money++; await min(60); expect(f).toHaveBeenCalledTimes(3);
     });
-    it('un jeton refusé arrête tout ; une panne de réseau, non', async () => {
-      setConsent(true);
-      const a = run(async () => 'refuse'), b = run(async () => 'plus-tard');
-      await min(60); expect(a.f).toHaveBeenCalledTimes(1); expect(b.f.mock.calls.length).toBeGreaterThan(3); b.stop();
+    it('aucune panne n’arrête l’envoi : refus espacés, réseau, erreur imprévue', async () => {
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const a = run(async () => 'refuse'), b = run(async () => 'plus-tard'), c = run(async () => { throw new Error('imprévu'); });
+      await min(60); expect(a.f).toHaveBeenCalledTimes(1); expect(b.f.mock.calls.length).toBeGreaterThan(3); expect(c.f.mock.calls.length).toBeGreaterThan(3);
+      await min(10); expect(a.f).toHaveBeenCalledTimes(2); for (const x of [a, b, c]) x.stop();
+      vi.restoreAllMocks();
     });
   });
 });
@@ -128,15 +128,23 @@ describe('lecture', () => {
     for (let i = 0; i < 3; i++) expect((await readAll('j', f as unknown as typeof fetch, known)).list).toHaveLength(1);
     expect(f).toHaveBeenCalledTimes(4);
   });
-  it('retire la ligne de qui ne veut plus participer', async () => {
-    const f = vi.fn(async () => reply(200, { sha: 's9' }));
-    await forget('j', 'abc@d1', f);
-    expect((f.mock.calls as unknown as [string, RequestInit][])[1][1]).toMatchObject({ method: 'DELETE', body: expect.stringContaining('s9') });
-  });
   const file = (text: string) => reply(200, { content: btoa(Array.from(new TextEncoder().encode(text), b => String.fromCharCode(b)).join('')).replace(/(.{60})/g, '$1\n') });
   it('lit les bons fichiers et compte les abîmés', async () => {
     const f = vi.fn(async (u: unknown) => { const p = String(u); return p.endsWith('/joueurs') ? reply(200, ['a.json', 'b.json', 'c.json', 'lisez.md'].map(name => ({ name, sha: name, type: 'file' }))) : file(p.endsWith('a.json') ? JSON.stringify(take()) : p.endsWith('b.json') ? '{' : '{"v":1}'); });
     expect(await readAll('j', f as unknown as typeof fetch)).toEqual({ list: [take()], broken: 2 });
+  });
+  it('garde la dernière liste connue pendant une panne, sans jamais lever d’erreur', async () => {
+    let mode = 'ok';
+    vi.stubGlobal('fetch', vi.fn(async (u: unknown) => {
+      const p = String(u);
+      if (mode === 'hors-ligne') throw new TypeError('réseau');
+      if (mode === 'page') return new Response('<html>', { status: 200 });
+      if (p.endsWith('/joueurs')) return reply(200, ['a.json', 'b.json'].map(name => ({ name, sha: name + mode, type: 'file' })));
+      return mode === 'moitie' && p.endsWith('b.json') ? reply(500) : file(JSON.stringify({ ...take(), id: p.slice(-6, -5) }));
+    }));
+    const b = new Board('j'), ids = () => b.list.map(s => s.id).sort();
+    for (const [m, error] of [['ok', false], ['hors-ligne', true], ['page', true], ['moitie', false]] as const) { mode = m; await b.refresh(); expect([m, ids(), b.error]).toEqual([m, ['a', 'b'], error]); }
+    vi.unstubAllGlobals();
   });
   it('distingue le dossier vide du mauvais jeton', async () => {
     expect(await readAll('j', vi.fn().mockResolvedValueOnce(reply(404)).mockResolvedValueOnce(reply(200, [])))).toEqual({ list: [], broken: 0 });
