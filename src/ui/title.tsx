@@ -8,6 +8,7 @@ import type { Save } from '../game/types.ts';
 import { parseSave } from '../save/schema.ts';
 import { SLOTS, type Backup, type LoadResult, type Store } from '../save/store.ts';
 import { Pack } from '../world/assets.ts';
+import { CURRENT, MINIMUM, missing } from '../world/packs.ts';
 import { outfitId, PROTAGONISTS } from '../world/outfit.ts';
 import { Flyover } from './flyover.tsx';
 import { Icon, MonIcon, Types } from './icons.tsx';
@@ -68,6 +69,8 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
   const importPack = async (f: File) => {
     try {
       const data = await f.arrayBuffer(), p = await Pack.from(data);
+      if (p.outdated) return setError(`Ce pack est en version ${p.version} : il faut au moins la version ${MINIMUM}, et la ${CURRENT} est la plus récente.`);
+      if (pack && p.version < pack.version && !confirm(`Ce pack (version ${p.version}) est plus ancien que le tien (version ${pack.version}). Le prendre quand même ?`)) return;
       await store.putFile('pack', data);
       setError('');
       usePack(p);
@@ -86,7 +89,7 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
 
   const content = () => {
     if (!pack || pack.outdated) return <section class="sheet0">
-      <p>{pack ? 'Le jeu a été mis à jour : choisis le nouveau fichier' : 'Première visite : choisis le fichier'} de graphismes <b>hydrogen.pack</b> qu'on t'a envoyé. Il restera dans ce navigateur, et tes parties sont intactes.</p>
+      <p>{pack ? `Ton pack (version ${pack.version}) est trop ancien pour le jeu, qui demande au moins la version ${MINIMUM} : choisis le nouveau fichier` : 'Première visite : choisis le fichier'} de graphismes <b>hydrogen.pack</b> qu'on t'a envoyé. Il restera dans ce navigateur, et tes parties sont intactes.</p>
       <FileButton icon="upload" accept=".pack" onFile={importPack}>Choisir hydrogen.pack</FileButton> <a class="button" href="wiki/"><Icon name="quest" />Guide du jeu</a></section>;
     if (view.at === 'create') return <Create pack={pack} onSpawn={setSpawn} onCancel={() => { setSpawn(null); setView({ at: 'menu' }); }} onDone={s => { put(view.slot, s).catch(fail); }} />;
     if (view.at === 'backups') return <section class="sheet0">
@@ -107,13 +110,14 @@ export function Title({ store, onPlay }: { store: Store; onPlay: (save: Save, pa
           <button aria-label={`Copies de secours de l’emplacement ${slot}`} title="Copies de secours" onClick={() => { store.slot = slot; store.backups().then(list => setView({ at: 'backups', slot, list }), fail); }}><Icon name="history" size={18} /></button></>}</div></article>; })}</div>
       <button class="quiet" onClick={() => setView({ at: 'menu' })}><Icon name="back" size={18} />Retour</button></section>;
     return <section class="menu">
-      {pack.silent && <p>Ton fichier de graphismes date d’avant les cris des Pokémon. Le jeu marche, mais sans eux : choisis le nouveau <b>hydrogen.pack</b>. Tes parties ne bougent pas.</p>}
+      {pack.level === 'jouable' && <p>Ton pack est en version {pack.version}, la {CURRENT} est sortie. Le jeu marche, mais il te manque {missing(pack.version).join(', ')}. Change de pack ci-dessous : tes parties ne bougent pas.</p>}
+      {pack.level === 'recent' && <p>Ton pack (version {pack.version}) est plus récent que cette page (version {CURRENT}). Recharge-la pour mettre le jeu à jour.</p>}
       {recent && <button class="primary" onClick={() => play(recent.slot, recent.save)}><Icon name="play" /><span>Continuer<Summary save={recent.save} /><Team save={recent.save} pack={pack} /></span></button>}
       {filled.filter(f => f.slot !== recent?.slot).map(f => <button key={f.slot} onClick={() => play(f.slot, f.save)}><Icon name="play" /><span>Jouer avec {f.save.name}<Summary save={f.save} /></span></button>)}
       <button onClick={() => { if (free) setView({ at: 'create', slot: free }); else setView({ at: 'slots', placing: 'new' }); }}><Icon name="plus" />Nouvelle partie</button>
       <FileButton icon="upload" accept=".json,application/json" onFile={importSave}>Importer une sauvegarde</FileButton>
       {slots && <button onClick={() => setView({ at: 'slots' })}><Icon name="history" />Gérer mes parties</button>}
-      <FileButton icon="upload" accept=".pack" onFile={importPack}>Changer le pack de graphismes</FileButton>
+      <FileButton icon="upload" accept=".pack" onFile={importPack}><span>Changer le pack de graphismes<small>Version {pack.version}{pack.level === 'complet' ? ', à jour' : ''}</small></span></FileButton>
       <a class="button" href="wiki/"><Icon name="quest" />Guide du jeu</a></section>;
   };
   const s = view.at === 'create' && spawn !== null ? SPAWNS[spawn] : null;

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { beacons } from './beacon.ts';
 import { cast } from './cast.ts';
+import { guess, levelOf, type PackLevel } from './packs.ts';
 import { tints } from './teintes.ts';
 
 export interface BuildingMesh { texture: string; size: [number, number]; alpha: number; repeat: [boolean, boolean]; flip: [boolean, boolean]; pos: number[]; uv: number[]; color: number[] }
@@ -17,6 +18,8 @@ export class Pack {
   private made = new Map<string, () => string>();
   /** Pixels vides sous chaque sprite de combat. */
   pads: Record<string, number> = {};
+  /** Numero de version (voir packs.ts). */
+  version = 1;
   private data: ArrayBuffer;
 
   private constructor(data: ArrayBuffer) {
@@ -31,6 +34,8 @@ export class Pack {
 
   static async from(data: ArrayBuffer): Promise<Pack> {
     const pack = new Pack(data);
+    pack.version = pack.has('data/pack.json') ? Number(JSON.parse(new TextDecoder().decode(pack.bytes('data/pack.json'))).version) : guess(p => pack.has(p));
+    if (!Number.isInteger(pack.version)) throw new Error('Version du pack illisible');
     pack.chars = JSON.parse(new TextDecoder().decode(pack.bytes('char/index.json')));
     if (pack.has('battle/pads.json')) pack.pads = JSON.parse(new TextDecoder().decode(pack.bytes('battle/pads.json')));
     cast(pack);
@@ -51,10 +56,9 @@ export class Pack {
   /** Ajoute une image fabriquee par le jeu. */
   draw(path: string, url: string): void { this.made.set(path, () => url); }
 
+  get level(): PackLevel { return levelOf(this.version); }
   /** Pack trop ancien pour cette version du jeu : il faut importer le nouveau. */
-  get outdated(): boolean { return !this.has('sol/sylve-sol.png'); }
-  /** Pack jouable, mais d'avant les cris et les bruitages (15/12/2026). */
-  get silent(): boolean { return !this.has('son/cris.json'); }
+  get outdated(): boolean { return this.level === 'ancien'; }
 
   has(path: string): boolean { return this.made.has(path) || path in this.index; }
 

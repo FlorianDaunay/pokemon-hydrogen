@@ -24,6 +24,9 @@ const need = (g: 'platinum' | 'soulsilver' | 'white') => {
 };
 const pt = need('platinum'), ss = need('soulsilver'), wh = need('white');
 const files = new Map<string, Buffer>();
+// Numero lu par le jeu : toujours le dernier de content/pack.json, a augmenter des que le contenu du pack change.
+const { version } = (JSON.parse(fs.readFileSync(path.join(root, 'content/pack.json'), 'utf8')) as { versions: { version: number }[] }).versions.at(-1)!;
+files.set('data/pack.json', Buffer.from(JSON.stringify({ version })));
 
 /** Sols, falaises et arbres de chaque biome (voir biomes.ts). */
 function terrain(): void {
@@ -335,4 +338,4 @@ const head = Buffer.from(JSON.stringify(index)), size = Buffer.alloc(4);
 size.writeUInt32LE(head.length);
 fs.mkdirSync(path.join(root, 'packs'), { recursive: true });
 fs.writeFileSync(path.join(root, 'packs/hydrogen.pack'), Buffer.concat([size, head, ...files.values()]));
-console.log(`packs/hydrogen.pack : ${files.size} fichiers, ${(at / 1048576).toFixed(1)} Mio`);
+console.log(`packs/hydrogen.pack, version ${version} : ${files.size} fichiers, ${(at / 1048576).toFixed(1)} Mio`);
