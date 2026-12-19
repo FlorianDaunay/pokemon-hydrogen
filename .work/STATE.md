@@ -77,7 +77,7 @@
 - Cris et bruitages (037) : jamais écoutés par un humain.
 - Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
 - Difficulté de la Ligue, des coupes et des légendaires : jamais éprouvée avec une équipe normale. Les légendaires autres que Raikou et Celebi n’ont pas été joués à l’écran.
-- Le pack reconstruit le 14/12 doit être redonné aux joueurs ; l'import par quelqu'un qui a l'ancien n'a pas été essayé.
+- Le pack du 15/12 (cris, bruitages) doit être redonné aux joueurs. C'est la version 4. Versions et compatibilité dans `content/pack.json` : le menu dit ce qui manque et permet de changer de pack (essayé par `published.ts`).
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.

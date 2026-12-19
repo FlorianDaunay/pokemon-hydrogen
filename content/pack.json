@@ -1,0 +1,9 @@
+{
+ "minimum": 2,
+ "versions": [
+  { "version": 1, "date": "2026-12-12", "adds": "les premiers graphismes" },
+  { "version": 2, "date": "2026-12-14", "adds": "les textures de la forêt profonde et des lieux cachés", "proof": "sol/sylve-sol.png" },
+  { "version": 3, "date": "2026-12-14", "adds": "les Méga-évolutions", "proof": "battle/mega-charizardmegax-front.png" },
+  { "version": 4, "date": "2026-12-15", "adds": "les cris et les bruitages", "proof": "son/cris.json" }
+ ]
+}
