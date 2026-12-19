@@ -46,7 +46,7 @@
 | [043 CT, Maître des capacités, Ressouvenir](tasks/043-ct-maitres.md) | **faite**, à jouer par Florian | opus |
 | [044 Lio, le rival](tasks/044-rival.md) | **faite**, à jouer par Florian | opus |
 | [045 Tout s’attrape : refuges des starters, nouveaux biomes](tasks/045-tout-s-attrape.md) | **faite**, à jouer par Florian | opus |
-| [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | idée gardée, pas prioritaire | |
+| [011 Statistiques joueurs](tasks/011-stats-joueurs.md) | **à faire**, spécification prête ; Florian crée d’abord le dépôt et les jetons | opus |
 
 ## Vérifié
 - `npm test` : 222 tests, dont chaque Pokémon non légendaire obtenable et les refuges des starters, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).

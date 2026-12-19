@@ -105,3 +105,4 @@
 | 101 | 30 % des sauvages gardent leur première forme quels que soient les Badges | Sinon les formes de base deviennent introuvables en fin de partie |
 | 102 | La nuit compte sous la mer mais pas sous terre ; les saisons comptent partout | Plus de diversité sans contredire le décor |
 | 103 | Pack numéroté (`content/pack.json`, écrit dans le pack par `build-pack.ts`). Tout changement du contenu du pack ajoute une version ; on ne monte `minimum` que si le jeu ne marche plus sans. Trois niveaux : à jour, jouable avec la liste des manques, trop ancien. Packs d’avant la numérotation reconnus à leur contenu (versions 1 à 4) | Demande de Florian, 19/12/2026 |
+| 104 | Stats des joueurs : résumés JSON dans un dépôt GitHub séparé et privé, jeton limité à ce dépôt et transporté par le pack (version 5), page `/admin/` | Florian, 19/12/2026 ; sans serveur (décision 2), et un jeton sur le dépôt du jeu donnerait accès au site publié |
