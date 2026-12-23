@@ -30,6 +30,14 @@ Version infiltrée : la trame principale ne change pas.
 - Moteur : commandes de script `order` et `sell`, `{rang}` et `{points}` dans les textes, suiveur rafraîchi quand l'équipe change.
 - Fichiers : `src/game/atomic.ts`, `content/atomic.json`, `tools/atomia/infiltre.ts` (une seule fois), `test/atomic.test.ts`, `test/e2e/atomic.ts`.
 
+## Musiques (23/12/2026)
+- `content/music.json` : `classBattle` et `classVictory` (combat et victoire par classe de dresseur), modifiables dans l'onglet Musique de l'éditeur.
+- Repéré : `pl.EYE_GINGA` pour sbires, capitaines et lieutenants ; `pl.THE_AKAGI` pour le Boss et le Masque, qui joue aussi pendant leur discussion d'avant combat.
+- Combats : sbires `ss.GS_VS_ROCKET`, capitaines et lieutenants `pl.BA_GINGA3`, Masque `pl.BA_GINGA`, Boss `pl.BA_AKAGI`. Victoires : `pl.WINGINGA`, Boss `pl.WINAKAGI`.
+- QG (tous les étages) : `pl.D_AGITO`.
+- Avec un pack sans ces morceaux, la musique commune joue à la place. Jamais écoutés par un humain.
+- Une scène de la Team sans dresseur à combattre (recrutement par le Masque) garde la musique du lieu.
+
 ## Pas encore fait
 - Missions « escorter une caisse » et « voler un relevé » ailleurs que chez la professeure.
 - Uniforme de la Team pour le joueur.

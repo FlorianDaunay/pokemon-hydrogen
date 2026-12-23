@@ -8,13 +8,13 @@ import { MAPS } from '../game/places.ts';
 import type { Pack } from '../world/assets.ts';
 import { Bar, Find, plain, useDoc, type Option } from './kit.tsx';
 
-type Group = 'places' | 'interiors' | 'battle' | 'victory' | 'legends' | 'spotted' | 'jingles' | 'effects' | 'typeSounds';
+type Group = 'places' | 'interiors' | 'battle' | 'victory' | 'legends' | 'spotted' | 'classBattle' | 'classVictory' | 'jingles' | 'effects' | 'typeSounds';
 const SINGLES = { title: 'Écran titre', default: 'Lieu sans musique', surf: 'En surfant', lava: 'Sur la lave', bike: 'À vélo', evolution: 'Évolution', trade: 'Échange' } as const;
 const GROUPS: Record<Group, [string, Record<string, string>]> = {
   places: ['Lieux', {}], interiors: ['Intérieurs', { centre: 'Centre Pokémon', boutique: 'Boutique', arene: 'Arènes', ligue: 'Ligue Pokémon', fonds: 'Fonds marins', donjon: 'Temples sous-marins' }],
   battle: ['Combats', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs', elite: 'Conseil 4', master: 'Maître', legend: 'Légendaire' }], victory: ['Victoires', { wild: 'Sauvage', trainer: 'Dresseur', leader: 'Champion', duel: 'Duel entre joueurs', elite: 'Conseil 4', master: 'Maître', legend: 'Légendaire' }],
   legends: ['Légendaires', Object.fromEntries([...GUARDIANS, ...RUNAWAYS].map(l => [l.id, speciesName(l.id)]))],
-  spotted: ['Repéré par un dresseur', { default: 'Les autres classes' }], jingles: ['Petits airs', { level: 'Niveau gagné', item: 'Objet trouvé', quest: 'Quête finie', caught: 'Capture', evolved: 'Évolution finie', badge: 'Badge', heal: 'Soins' }],
+  spotted: ['Repéré par un dresseur', { default: 'Les autres classes' }], classBattle: ['Combats, par classe de dresseur', {}], classVictory: ['Victoires, par classe de dresseur', {}], jingles: ['Petits airs', { level: 'Niveau gagné', item: 'Objet trouvé', quest: 'Quête finie', caught: 'Capture', evolved: 'Évolution finie', badge: 'Badge', heal: 'Soins' }],
   effects: ['Bruitages', { hit: 'Coup', hitStrong: 'Coup super efficace', hitWeak: 'Coup peu efficace', throw: 'Lancer de Ball', open: 'Ball qui s’ouvre', shake: 'Ball qui bouge', click: 'Ball qui se ferme', absorb: 'Pokémon rappelé', faint: 'K.O.', flee: 'Fuite', statUp: 'Statistique en hausse', statDown: 'Statistique en baisse', heal: 'Soin', status: 'Changement de statut', sparkle: 'Brillance' }],
   typeSounds: ['Attaques sans son propre, par type', Object.fromEntries(['Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'].map(t => [t, typeName(t)]))],
 };
@@ -48,6 +48,6 @@ export function MusicEditor({ pack }: { pack: Pack }) {
       <section class="tier"><header><h2>Général</h2></header>{(Object.keys(SINGLES) as (keyof typeof SINGLES)[]).filter(k => plain(SINGLES[k]).includes(plain(search))).map(k => row(k, SINGLES[k], t[k], id => doc.edit(d => { d[k] = id; })))}</section>
       {(Object.keys(GROUPS) as Group[]).map(g => { const of = t[g] as Record<string, string>, names = GROUPS[g][1]; return <section class="tier" key={g}><header><h2>{GROUPS[g][0]}</h2>
         {g === 'places' && areas.length > 0 && <label>Ajouter un lieu <select aria-label="Ajouter un lieu" value="" onChange={e => { const a = e.currentTarget.value; if (a) doc.edit(d => { d.places[a] = d.default; }); }}><option value="">{areas.length} sans musique propre</option>{areas.map(a => <option key={a} value={a}>{a}</option>)}</select></label>}
-        {g === 'spotted' && <button onClick={() => { const c = prompt('Classe de dresseur (exemple : Gamin)')?.trim(); if (c && !(c in of)) doc.edit(d => { d.spotted[c] = d.spotted.default; }); }}>Ajouter une classe</button>}</header>
-        {Object.entries(of).filter(([k]) => plain(names[k] ?? k).includes(plain(search))).map(([k, id]) => row(`${g}.${k}`, names[k] ?? k, id, v => doc.edit(d => { (d[g] as Record<string, string>)[k] = v; }), g === 'places' || (g === 'spotted' && k !== 'default') ? () => doc.edit(d => { delete (d[g] as Record<string, string>)[k]; }) : undefined))}</section>; })}</main></>;
+        {(g === 'spotted' || g === 'classBattle' || g === 'classVictory') && <button onClick={() => { const c = prompt('Classe de dresseur (exemple : Gamin)')?.trim(); if (c && !(c in of)) doc.edit(d => { d[g][c] = g === 'spotted' ? d.spotted.default : g === 'classBattle' ? d.battle.trainer : d.victory.trainer; }); }}>Ajouter une classe</button>}</header>
+        {Object.entries(of).filter(([k]) => plain(names[k] ?? k).includes(plain(search))).map(([k, id]) => row(`${g}.${k}`, names[k] ?? k, id, v => doc.edit(d => { (d[g] as Record<string, string>)[k] = v; }), g === 'places' || g === 'classBattle' || g === 'classVictory' || (g === 'spotted' && k !== 'default') ? () => doc.edit(d => { delete (d[g] as Record<string, string>)[k]; }) : undefined))}</section>; })}</main></>;
 }

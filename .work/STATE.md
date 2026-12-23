@@ -80,7 +80,7 @@
 - Cris et bruitages (037) : jamais écoutés par un humain.
 - Nouveaux lieux (030) : accessibilité contrôlée par test, une douzaine de vues regardées à l'écran. Pas joués, ni les niveaux de leurs dresseurs.
 - Difficulté de la Ligue, des coupes et des légendaires : jamais éprouvée avec une équipe normale. Les légendaires autres que Raikou et Celebi n’ont pas été joués à l’écran.
-- Le pack 5 (19/12, cris, bruitages et classement) doit être donné aux joueurs. Reconstruit le 23/12 sur le second PC : 11 272 fichiers, 21,4 Mio, Méga-évolutions retéléchargées dans `packs/megas/`. Versions et compatibilité dans `content/pack.json` : le menu dit ce qui manque et permet de changer de pack (essayé par `published.ts`).
+- Le pack 5 (19/12, cris, bruitages et classement) doit être donné aux joueurs. Reconstruit le 23/12 sur le second PC : 11 281 fichiers, 21,6 Mio, Méga-évolutions retéléchargées dans `packs/megas/`, 9 musiques de la Team Atomic (fiche 036). Versions et compatibilité dans `content/pack.json` : le menu dit ce qui manque et permet de changer de pack (essayé par `published.ts`).
 - Musiques jamais écoutées : justesse contrôlée par calcul seulement.
 - Décors de combat autres que la prairie et le duel : pas relus à l'oeil.
 - Un duel s'est terminé une fois sans résultat dans un test automatique. Cause non établie. Depuis, les messages perdus sont redemandés ; 4 passages de suite corrects.

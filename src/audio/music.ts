@@ -63,8 +63,9 @@ export class Music {
   /** A appeler a chaque changement du jeu. */
   follow(m: Moment): void {
     const before = this.place;
-    this.place = placeTrack(table, m) ?? (this.place || variant(table.default, m.night));
-    const event = eventTrack(table, m);
+    const has = (id: string) => !this.pack || this.pack.has(`son/${id}.json`);
+    this.place = placeTrack(table, m, has) ?? (this.place || variant(table.default, m.night));
+    const event = eventTrack(table, m, has);
     this.want(event ?? this.place, !event && this.current === before && !!before);
   }
 

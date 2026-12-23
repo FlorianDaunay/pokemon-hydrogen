@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import table from '../content/music.json';
+import trainers from '../content/trainers.json';
 import { allTracks, eventTrack, placeTrack, type Moment } from '../src/audio/soundtrack.ts';
 import { decodeWave, Player, type Region, type Song } from '../src/audio/synth.ts';
 import { areaAt, KINDS, MAPS } from '../src/game/places.ts';
@@ -79,6 +80,22 @@ describe('choix des musiques', () => {
     expect(eventTrack(table, at({ facing: 'Inconnu' }))).toBe('pl.EYE_BOY');
     expect(eventTrack(table, at({ facing: 'Champion', battle: 'leader' }))).toBe('pl.BA_GYM');
     expect(eventTrack(table, at({ battle: 'wild', won: true }))).toBe('pl.WINPOKE');
+  });
+  it('la Team Atomic a ses musiques : repérage, combat, victoire, QG', () => {
+    expect(eventTrack(table, at({ facing: 'Sbire Atomic' }))).toBe('pl.EYE_GINGA');
+    expect(eventTrack(table, at({ facing: 'Boss Atomic' }))).toBe('pl.THE_AKAGI');
+    expect(eventTrack(table, at({ facing: 'Sbire Atomic', battle: 'trainer' }))).toBe('ss.GS_VS_ROCKET');
+    expect(eventTrack(table, at({ facing: 'Capitaine Atomic', battle: 'trainer' }))).toBe('pl.BA_GINGA3');
+    expect(eventTrack(table, at({ facing: 'Boss Atomic', battle: 'trainer', won: true }))).toBe('pl.WINAKAGI');
+    expect(eventTrack(table, at({ facing: 'Gamin', battle: 'trainer' }))).toBe('pl.BA_TRAIN');
+    for (const map of ['qg', 'qg/1']) expect(placeTrack(table, at({ map }))).toBe('pl.D_AGITO');
+    // Pack d'avant ces morceaux : la musique commune, pas le silence.
+    const old = (id: string) => !/GINGA|AKAGI|ROCKET|AGITO/.test(id);
+    expect(eventTrack(table, at({ facing: 'Sbire Atomic', battle: 'trainer' }), old)).toBe('pl.BA_TRAIN');
+    expect(eventTrack(table, at({ facing: 'Boss Atomic' }), old)).toBe('pl.EYE_BOY');
+    expect(placeTrack(table, at({ map: 'qg', area: 'Métropole' }), old)).toBe('pl.CITY01_D');
+    const classes = new Set(Object.values(trainers).map(t => t.class));
+    for (const c of [...Object.keys(table.classBattle), ...Object.keys(table.classVictory)]) expect(classes, c).toContain(c);
   });
   it('la liste du pack est complète et bien écrite', () => {
     const all = allTracks(table);

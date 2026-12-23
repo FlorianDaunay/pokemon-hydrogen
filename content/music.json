@@ -87,7 +87,8 @@
   "boutique": "pl.FS",
   "arene": "pl.GYM",
   "donjon": "ss.GS_D_UNKNOWN_ISEKI",
-  "ligue": "pl.D_LEAGUE"
+  "ligue": "pl.D_LEAGUE",
+  "qg": "pl.D_AGITO"
  },
  "battle": {
   "wild": "pl.BA_POKE",
@@ -149,7 +150,29 @@
   "Aviatrice": "pl.EYE_LADY",
   "Champion": "pl.EYE_ELITE",
   "Conseil 4": "pl.EYE_TENNO",
-  "Maître": "pl.EYE_CHAMP"
+  "Maître": "pl.EYE_CHAMP",
+  "Sbire Atomic": "pl.EYE_GINGA",
+  "Capitaine Atomic": "pl.EYE_GINGA",
+  "Lieutenant Atomic": "pl.EYE_GINGA",
+  "Lieutenante Atomic": "pl.EYE_GINGA",
+  "Boss Atomic": "pl.THE_AKAGI",
+  "Le Masque": "pl.THE_AKAGI"
+ },
+ "classBattle": {
+  "Sbire Atomic": "ss.GS_VS_ROCKET",
+  "Capitaine Atomic": "pl.BA_GINGA3",
+  "Lieutenant Atomic": "pl.BA_GINGA3",
+  "Lieutenante Atomic": "pl.BA_GINGA3",
+  "Le Masque": "pl.BA_GINGA",
+  "Boss Atomic": "pl.BA_AKAGI"
+ },
+ "classVictory": {
+  "Sbire Atomic": "pl.WINGINGA",
+  "Capitaine Atomic": "pl.WINGINGA",
+  "Lieutenant Atomic": "pl.WINGINGA",
+  "Lieutenante Atomic": "pl.WINGINGA",
+  "Le Masque": "pl.WINGINGA",
+  "Boss Atomic": "pl.WINAKAGI"
  },
  "evolution": "pl.SHINKA",
  "trade": "pl.KOUKAN",
