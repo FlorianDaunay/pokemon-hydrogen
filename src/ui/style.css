@@ -28,7 +28,11 @@ input:not([type=radio]) { font: inherit; padding: .45rem .6rem; border: 2px soli
 .error { color: var(--danger); background: #fff; border: 2px solid var(--danger); border-radius: var(--r); padding: .6rem .8rem; }
 .empty { display: grid; justify-items: center; gap: .6rem; text-align: center; color: var(--soft); padding: 1.6rem 1rem; margin: 0; }
 .empty small { display: block; max-width: 30rem; font-size: .85rem; }
-.netline { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 0 0 .6rem; font-size: .9rem; color: var(--soft); }
+.salon { display: grid; gap: .5rem; padding: .7rem .8rem; margin-bottom: .7rem; background: var(--card); border: 2px solid var(--line); border-radius: var(--r); }
+.salon p { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 0; }
+.salon .code { font-size: 1.5rem; letter-spacing: .2em; font-family: ui-monospace, monospace; }
+.salon .row { flex-wrap: wrap; } .salon form input { flex: 1; min-width: 8rem; width: auto; text-transform: uppercase; letter-spacing: .1em; }
+.netline {display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: 0 0 .6rem; font-size: .9rem; color: var(--soft); }
 .hint { background: #e6eeea; border-radius: var(--r); padding: .5rem .8rem; font-size: .9rem; margin: .6rem 0; }
 .money { display: inline-flex; align-items: center; gap: .3rem; font-weight: bold; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .money .icon { color: #a97900; }

@@ -6,6 +6,7 @@ import { check, objective } from '../game/quests.ts';
 import type { Condition, Mon, Quest, Save } from '../game/types.ts';
 import { Board, report, setTold, told, tokenFor } from '../net/stats.ts';
 import { isLocked } from '../net/trade.ts';
+import { choose, cleanCode, linkRoom, newCode, PUBLIC, remember, startRoom } from '../net/salon.ts';
 import type { Store } from '../save/store.ts';
 import { CLIMATE, force, hourAt, phase, SEASON_NAMES, seasonAt, weatherAt, type Season, type Weather } from '../world/climate.ts';
 import type { Pack } from '../world/assets.ts';
@@ -23,8 +24,6 @@ import { monName } from './names.ts';
 import { Title } from './title.tsx';
 import { Controls, PadNotice } from './controls.tsx';
 
-/** Salon du lien : `#salon=...`, ou `?salon=...` tape a la main. */
-const room = () => (new URLSearchParams(location.hash.slice(1)).get('salon') || new URLSearchParams(location.search).get('salon') || 'hydrogen').trim().slice(0, 60) || 'hydrogen';
 if (import.meta.env.DEV) Object.assign(window, { music, climate: force, champions: forced });
 export function App({ store }: { store: Store }) {
   const [playing, setPlaying] = useState<{ save: Save; pack: Pack } | null>(null);
@@ -76,7 +75,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
   const [game, setGame] = useState<Game | null>(null), [panel, setPanel] = useState<Panel | null>(null), [error, setError] = useState(''), [boxes, setBoxes] = useState(false), [telling, setTelling] = useState(() => !!tokenFor(pack) && !told()), [board] = useState(() => { const t = tokenFor(pack); return t ? new Board(t) : null; });
   const [, refresh] = useReducer((n: number, _: void) => n + 1, 0), touch = useTouch();
   useEffect(() => {
-    const g = new Game(canvas.current!, save, store, pack, room());
+    const g = new Game(canvas.current!, save, store, pack, startRoom());
     const off = g.subscribe(() => { refresh(); music.follow(g.moment()); });
     g.onOpen = () => { setBoxes(true); setPanel('party'); };
     g.jingle = name => music.jingle(name);
@@ -87,7 +86,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && g.choice) g.choose(-1); else if (e.key === 'Escape' && !g.engaged) { setBoxes(false); setPanel(p => p ? null : 'party'); } };
     addEventListener('keydown', key);
     // Lien d'invitation colle dans un onglet deja en jeu : la page ne se recharge pas, le salon change quand meme.
-    const moved = () => { g.room = room(); };
+    const moved = () => { const link = linkRoom(location.hash, location.search); if (link) { remember(link); g.room = link; } };
     addEventListener('hashchange', moved);
     return () => { off(); quiet(); rest?.(); g.stop(); removeEventListener('keydown', key); removeEventListener('hashchange', moved); };
   }, []);
@@ -208,19 +207,37 @@ function Meet({ game, id }: { game: Game; id: string }) {
   return <><button onClick={() => game.ask(id, 'trade')}><Icon name="swap" size={18} />Échanger</button><button onClick={() => game.ask(id, 'battle', true)}><Icon name="sword" size={18} />Duel niveau 50</button><button onClick={() => game.ask(id, 'battle')}><Icon name="sword" size={18} />Duel, niveaux réels</button></>;
 }
 
+/** Salon du joueur : un code court a donner aux autres, ou le salon commun. */
+function Salon({ game }: { game: Game }) {
+  const [typed, setTyped] = useState(''), [copied, setCopied] = useState(''), code = cleanCode(typed);
+  const go = (room: string) => { choose(room); game.room = room; setTyped(''); setCopied(''); };
+  const copy = (what: string, text: string) => { void navigator.clipboard.writeText(text).then(() => setCopied(what)); };
+  const shared = game.room === PUBLIC;
+  return <div class="salon">
+    {shared ? <p>Tu es dans le <b>salon commun</b> : tous ceux qui n'ont pas de code s'y retrouvent.</p>
+      : <p>Code du salon <b class="code">{game.room}</b><button onClick={() => copy('code', game.room)} aria-label="Copier le code"><Icon name={copied === 'code' ? 'check' : 'link'} size={16} />{copied === 'code' ? 'Copié' : 'Copier'}</button></p>}
+    <form class="row" onSubmit={e => { e.preventDefault(); if (code) go(code); }}>
+      <input aria-label="Code d'un salon" placeholder="Code d'un salon" value={typed} maxLength={14} autocapitalize="characters" autocomplete="off" spellcheck={false} onInput={e => setTyped(e.currentTarget.value)} />
+      <button type="submit" disabled={!code || code === game.room}><Icon name="next" size={18} />Rejoindre</button>
+    </form>
+    <div class="row"><button onClick={() => go(newCode())}><Icon name="plus" size={18} />Nouveau salon</button>
+      {!shared && <button onClick={() => go(PUBLIC)}><Icon name="home" size={18} />Salon commun</button>}
+      <button onClick={() => copy('link', `${location.origin}${location.pathname}#salon=${encodeURIComponent(game.room)}`)}><Icon name={copied === 'link' ? 'check' : 'link'} size={18} />{copied === 'link' ? 'Lien copié' : 'Copier le lien'}</button></div>
+  </div>;
+}
+
 function Players({ game, pack }: { game: Game; pack: Pack }) {
-  const [copied, setCopied] = useState(false);
-  const link = `${location.origin}${location.pathname}#salon=${encodeURIComponent(game.room)}`;
   const pending = game.save.trades.pending;
   return <>
-    <p class="netline"><Icon name="link" size={16} />Salon <b>{game.room}</b> · {game.offline ? 'réseau injoignable, partie en solo' : game.peers ? `${game.peers} navigateur${game.peers > 1 ? 's' : ''} relié${game.peers > 1 ? 's' : ''}` : 'en attente des autres'}</p>
-    {game.remotes.size === 0 && <p class="empty"><Icon name="players" size={40} />Personne d'autre pour l'instant. Les autres apparaîtront dès qu'ils se connectent.<small>Ils doivent ouvrir le même lien d'invitation, même avec une copie de ta partie. À deux sur un même ordinateur : deux navigateurs différents, ou une fenêtre privée.</small></p>}
+    <Salon game={game} />
+    <p class="netline"><Icon name="players" size={16} />{game.offline ? 'Réseau injoignable, partie en solo' : game.peers ? `${game.peers} navigateur${game.peers > 1 ? 's' : ''} relié${game.peers > 1 ? 's' : ''}` : 'En attente des autres'}</p>
+    {game.remotes.size === 0 && <p class="empty"><Icon name="players" size={40} />Personne d'autre pour l'instant. Les autres apparaîtront dès qu'ils se connectent.<small>Donne-leur le code du salon, ou rejoins le leur. Une copie de ta partie compte comme un autre joueur. À deux sur un même ordinateur : deux navigateurs différents, ou une fenêtre privée.</small></p>}
     {[...game.remotes.values()].map(r => <article class="player" key={r.profile.playerId}><Person pack={pack} id={r.profile.look} scale={2} /><div class="grow"><b>{r.profile.name}</b>
       <div class="row"><Meet game={game} id={r.profile.playerId} /></div></div></article>)}
     {pending.length > 0 && <><h3>Échanges en attente</h3>{pending.map(p => <article class="player" key={p.id}><Icon name="clock" size={26} /><div class="grow">
       <p>Avec {p.partnerName} : la connexion a coupé pendant l'échange. Il se terminera tout seul quand vous serez tous les deux connectés.</p>
       <button onClick={() => { if (confirm('Abandonner cet échange et garder ton Pokémon ?')) void game.trades.forget(p.id); }}>Abandonner</button></div></article>)}</>}
-    <button class="wide" onClick={() => { void navigator.clipboard.writeText(link).then(() => setCopied(true)); }}><Icon name={copied ? 'check' : 'link'} size={18} />{copied ? 'Lien copié' : "Copier le lien d'invitation"}</button></>;
+  </>;
 }
 
 /** Carte de dresseur : l'avancement en un coup d'oeil. */

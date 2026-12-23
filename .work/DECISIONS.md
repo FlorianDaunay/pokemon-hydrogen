@@ -108,3 +108,4 @@
 | 104 | Stats des joueurs : résumés JSON dans un dépôt GitHub séparé et privé, jeton limité à ce dépôt et transporté par le pack (version 5), page `/admin/` | Florian, 19/12/2026 ; sans serveur (décision 2), et un jeton sur le dépôt du jeu donnerait accès au site publié |
 | 105 | Classement public entre joueurs, avec leur accord. Ace : plus haut total de statistiques réelles de l’équipe. Le pseudo, l’équipe, les combats, l’argent et le lieu sont lisibles par qui a le pack | Demande de Florian, 19/12/2026 |
 | 106 | Tout le monde figure au classement, sans accord à donner ni retrait possible ; le jeu annonce une fois ce qui est visible. Remplace l’accord de la décision 105 | Demande de Florian, 19/12/2026 |
+| 107 | Multijoueur par code de salon de 5 lettres (sans I ni O), gardé par le navigateur et non par la sauvegarde ; sans code, salon commun ; les liens restent acceptés | Demande de Florian, 23/12/2026 |
