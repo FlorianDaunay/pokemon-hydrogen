@@ -296,19 +296,21 @@ export class BattleSession {
   }
 
   private drain(): void {
-    const lines = this.engine.drainLog(this.me);
+    const lines = this.engine.drainLines(this.me);
     // Entree en scene : l'adversaire d'abord.
-    const first = this.active.me ? -1 : lines.findIndex((l, i) => l.startsWith(`|switch|${this.me}`) && lines[i + 1]?.startsWith(`|switch|${this.foe}`));
+    const first = this.active.me ? -1 : lines.findIndex((l, i) => l.line.startsWith(`|switch|${this.me}`) && lines[i + 1]?.line.startsWith(`|switch|${this.foe}`));
     if (first >= 0) lines.splice(first, 2, lines[first + 1], lines[first]);
     for (let i = 0; i < lines.length; i++) {
-      const [, kind, ident, what] = lines[i].split('|');
+      const [, kind, shown, what] = lines[i].line.split('|');
+      // Le texte montre l'Illusion ; l'experience et les K.O. vont au vrai Pokemon.
+      const ident = lines[i].real ?? shown;
       if (kind === 'switch' || kind === 'drag' || kind === 'replace') {
         this.active[this.voice.who(ident)] = this.voice.mon(ident).uid;
         this.meet();
       }
-      this.events.push(...this.voice.read(lines[i]));
+      this.events.push(...this.voice.read(lines[i].line));
       if (this.kind === 'player') continue;
-      if (this.kind === 'wild' && kind === 'move' && this.endsFight(ident, what, lines[i + 1] ?? '')) {
+      if (this.kind === 'wild' && kind === 'move' && this.endsFight(ident, what, lines[i + 1]?.line ?? '')) {
         this.say('Le combat est interrompu !');
         this.outcome = 'fled';
         return;

@@ -144,6 +144,26 @@ describe('règles', () => {
     expect(expRatio(lead)).toBeGreaterThanOrEqual(0);
     expect(expAt('snivy', 100)).toBe(1_059_860); expect(expAt('blissey', 100)).toBe(800_000); expect(expAt('magikarp', 100)).toBe(1_250_000); expect(expAt('zangoose', 100)).toBe(600_000); expect(expAt('seviper', 100)).toBe(1_640_000);
   });
+  it('Zorua sous Illusion gagne lui-même son expérience', () => {
+    const zorua = mon('zorua', 20, { ability: 'illusion', moves: [{ id: 'tackle', pp: 35 }] }), copied = mon('snivy', 10), s = save([zorua, copied]);
+    const b = new BattleSession({ kind: 'trainer', save: s, foes: [mon('blissey', 30, { hp: 1, moves: splash.map(x => ({ ...x })) })], foeName: 'X', money: 10, random: rng(1) });
+    const before = { zorua: zorua.exp, copied: copied.exp };
+    for (let i = 0; i < 20 && !b.outcome; i++) b.act({ move: 'tackle' });
+    expect(b.outcome).toBe('win');
+    expect(zorua.exp).toBeGreaterThan(before.zorua);
+    expect(copied.exp).toBe(before.copied);
+  });
+  it('un Zorua adverse K.O. par le poison sous Illusion rapporte sa propre expérience', () => {
+    const lead = mon('snivy', 10, { moves: splash.map(x => ({ ...x })) }), s = save([lead]);
+    const zorua = mon('zorua', 5, { ability: 'illusion', hp: 1, status: 'psn', moves: splash.map(x => ({ ...x })) }), big = mon('blissey', 90, { moves: splash.map(x => ({ ...x })) });
+    const b = new BattleSession({ kind: 'trainer', save: s, foes: [zorua, big], foeName: 'X', money: 10, random: rng(1) });
+    const before = lead.exp;
+    // Le poison met Zorua K.O. a la fin du premier tour ; Leveinard entre ensuite.
+    for (let i = 0; i < 2; i++) b.act({ move: 'splash' });
+    // Leveinard niveau 90 donnerait des milliers de points ; Zorua niveau 5, quelques dizaines.
+    expect(lead.exp - before).toBeGreaterThan(0);
+    expect(lead.exp - before).toBeLessThan(200);
+  });
   it('un Pokémon endormi avant le combat finit par se réveiller', () => {
     const { s, b } = wild([mon('snorlax', 60, { status: 'slp' })], mon('magikarp', 5, { moves: splash.map(x => ({ ...x })) }));
     for (let i = 0; i < 8 && !b.outcome; i++) b.act({ move: b.view.moves[0].id });

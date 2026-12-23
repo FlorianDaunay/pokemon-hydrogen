@@ -6,6 +6,8 @@ import type { Mon, Stats, StatusId } from '../game/types.ts';
 export type SideId = 'p1' | 'p2';
 export type Choice = { move: string; mega?: boolean } | { switch: string };
 export interface SideSetup { name: string; team: Mon[] }
+/** Ligne du journal. `real` : vrai Pokemon quand la ligne le designe sous une Illusion (Zorua, Zoroark). */
+export interface LogLine { line: string; real?: string }
 export interface View {
   active: Mon; hp: number; maxHp: number; status: StatusId;
   moves: { id: string; pp: number; disabled: boolean }[];
@@ -24,6 +26,8 @@ export class BattleEngine {
   private battle: Battle;
   private mons = new Map<Pokemon, Mon>();
   private read = 0;
+  /** Rang dans le journal -> vrai Pokemon, pour les lignes ecrites sous une Illusion. */
+  private real = new Map<number, string>();
 
   constructor(sides: Record<SideId, SideSetup>, seed: [number, number, number, number], weather?: string) {
     const spec = (s: SideSetup) => ({
@@ -34,6 +38,13 @@ export class BattleEngine {
       })),
     });
     this.battle = new Battle({ formatid: 'gen6customgame' as never, seed: seed as never, p1: { ...spec(sides.p1), name: 'p1' }, p2: { ...spec(sides.p2), name: 'p2' } });
+    // Sous une Illusion, le journal nomme le Pokemon imite : on garde le vrai pour l'experience, l'amitie et les K.O.
+    const add = this.battle.add.bind(this.battle);
+    this.battle.add = (...parts: Parameters<Battle['add']>) => {
+      const at = this.battle.log.length, p = parts[1] as Pokemon | undefined;
+      add(...parts);
+      if (p && typeof p === 'object' && 'illusion' in p && p.illusion) this.real.set(at, `${p.side.id}a: ${p.name}`);
+    };
     for (const id of ['p1', 'p2'] as const) order(sides[id].team).forEach((m, i) => {
       const p = this.battle[id].pokemon[i];
       this.mons.set(p, m);
@@ -151,16 +162,21 @@ export class BattleEngine {
   get turn(): number { return this.battle.turn; }
 
   /** Nouvelles lignes du journal, telles que `viewer` a le droit de les voir. */
-  drainLog(viewer: SideId): string[] {
-    const log = this.battle.log, out: string[] = [];
+  drainLog(viewer: SideId): string[] { return this.drainLines(viewer).map(l => l.line); }
+
+  /** Comme `drainLog`, avec le vrai Pokemon des lignes ecrites sous une Illusion. */
+  drainLines(viewer: SideId): LogLine[] {
+    const log = this.battle.log, out: LogLine[] = [];
     while (this.read < log.length) {
-      const line = log[this.read++];
-      if (!line.startsWith('|split|')) { out.push(line); continue; }
-      const mine = line.endsWith(viewer);
-      out.push(log[this.read + (mine ? 0 : 1)]);
-      this.read += 2;
+      const at = this.read, line = log[this.read++];
+      let shown = line;
+      if (line.startsWith('|split|')) {
+        shown = log[this.read + (line.endsWith(viewer) ? 0 : 1)];
+        this.read += 2;
+      }
+      out.push({ line: shown, ...this.real.has(at) ? { real: this.real.get(at) } : {} });
     }
-    return out.filter(l => l && l !== '|' && !l.startsWith('|t:|'));
+    return out.filter(({ line: l }) => l && l !== '|' && !l.startsWith('|t:|'));
   }
 
   /** Reporte PV, statuts et PP dans l'equipe d'origine. */
