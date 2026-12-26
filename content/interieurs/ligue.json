@@ -477,9 +477,9 @@
         "wall": "vitrail",
         "dark": true,
         "needs": {
-          "flag": "ligue.victoires"
+          "flag": "serie.ligue.5"
         },
-        "refuse": "Le dernier étage ne s’ouvre qu’aux Maîtres.",
+        "refuse": "L’ascenseur ne fait que redescendre. Pour revoir Marya, il faut repasser par les quatre gardiens.",
         "rows": [
           "==AA=============AA==",
           "......p..b.b..p......",

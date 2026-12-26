@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import trainersJson from '../content/trainers.json';
 import { GUARDIANS } from '../src/game/legends.ts';
 import { dex } from '../src/game/mons.ts';
+import { runScript } from '../src/game/quests.ts';
+import { newGame } from '../src/game/start.ts';
 import { atDoor, BUILDINGS, doorOf, interiorOf, KINDS, liftOf, MAPS, openMap, passageOf, refuge, stairsOf } from '../src/game/places.ts';
 import { landing } from '../src/game/rooms.ts';
 import type { Trainer } from '../src/game/types.ts';
@@ -160,6 +162,14 @@ describe('maisons et immeubles', () => {
       expect(doorOf(m.id), m.id).toEqual(doorOf(m.id.split('/')[0]));
     }
     expect(hidden).toEqual([]);
+  });
+  it('l’ascenseur de la Ligue ne monte chez la Maître qu’après l’avoir battue dans le défi en cours', async () => {
+    const lift = MAPS.ligue.props.find(p => KINDS[p.model].lift)!, s = newGame({ name: 'Flo', look: 'pt-m', colors: {}, starter: 'shinx', spawn: 0 });
+    const ride = async () => { const went: string[] = []; await runScript(lift.script!, { save: s, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() {}, ask: async (_, list) => list.findIndex(l => l.includes('5')), go: async id => { went.push(id); } }); return went; };
+    s.flags['ligue.victoires'] = 3;
+    expect(await ride()).toEqual([]);
+    s.flags['serie.ligue.5'] = 1;
+    expect(await ride()).toEqual(['ligue/5']);
   });
   it('tous les étages se rejoignent depuis la porte', () => {
     for (const id of Object.keys(BUILDINGS)) {

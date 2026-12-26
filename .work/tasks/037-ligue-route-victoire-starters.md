@@ -32,3 +32,6 @@ Dépend de : 033, 027
 - 15/12 : 37 allées recentrées, 16 escaliers élargis. Restent 78 escaliers de 2 cases (taillés dans des tranchées, les élargir crée des pièges) et les doubles portes (boutique, musée) avec une allée de 4.
 - 15/12 : Route Victoire : massif de 3 441 cases, chemin de 992. Parcourue en vues, pas jouée à pied de bout en bout.
 - 15/12 : quatre PNJ sortis de l'axe de la porte (colocation, marin, maison aux volets clos, musée). Le maître du dojo reste face à l'entrée, exprès.
+
+## Ascenseur (26/12/2026)
+« Une fois la Ligue finie, il ne faut pas pouvoir revenir à la boss directement. » L’ascenseur du hall ne monte à la salle de Marya qu’après l’avoir battue dans le défi en cours (`serie.ligue.5`) : il sert à redescendre. Avant, il suffisait d’avoir vaincu la Ligue une fois. Contrôlé par `test/places.test.ts`.
