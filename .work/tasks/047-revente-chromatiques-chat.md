@@ -26,6 +26,9 @@ Puis : « un petit chat, et un message global quand un joueur a réussi quelque 
 ## Vente par lot (26/12/2026)
 « Pouvoir en sélectionner plusieurs d'un coup, et voir le total avant de confirmer. » Bouton « Choisir plusieurs » (ou Ctrl/Maj + clic, ou « Ajouter au lot » dans la fiche) : coche sur les icônes, cadre « Lot : n Pokémon » avec le total, « Vendre le lot » puis confirmation qui nomme chacun. Le lot ne peut jamais prendre tous les Pokémon en forme de l'équipe ; chacun est revérifié au moment de partir. `test/e2e/atomic.ts` vend un lot de deux et compare le total affiché.
 
+## Objets tenus à la revente (26/12/2026)
+Ils revenaient déjà dans le sac ; le comptoir le dit maintenant : icône de l'objet sur la case, rappel à la confirmation (seul ou en lot) et après la vente. Test dans `test/atomic.test.ts`.
+
 ## Chat en combat (26/12/2026)
 Le chat et les annonces passent devant l'écran de combat, en haut à droite ; T marche aussi en combat. `test/e2e/chat.ts` le vérifie.
 

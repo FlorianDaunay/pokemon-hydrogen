@@ -62,6 +62,15 @@ describe('eau', () => {
     expect([w.move(1, 0, 'down', undefined, on), w.move(1, 1, 'down', undefined, on), w.move(1, 1, 'right', undefined, on)]).toEqual(['walk', 'walk', 'walk']);
     expect([w.move(1, 1, 'down', undefined, { badges: 0 }), w.move(1, 1, 'right', undefined, { badges: 0 })]).toEqual([null, 'walk']);
   });
+  it('un ponton au niveau de l’eau : on monte dessus en surfant, et on en repart à la nage', () => {
+    const w = water(['~~~', '===', '~~~'], ['111', '111', '111']), on = { badges: 0, afloat: true };
+    expect(w.move(1, 0, 'down', undefined, on)).toBe('walk');
+    expect(w.afloat(1, 1, true)).toBe(false);
+    expect([w.move(1, 1, 'down', undefined, { badges: 0 }), w.move(1, 1, 'down')]).toEqual(['walk', null]);
+    // Un pont plus haut que l'eau : on passe dessous, sans monter.
+    const high = water(['~~~', '===', '~~~'], ['111', '222', '111']);
+    expect([high.move(1, 0, 'down', undefined, on), high.afloat(1, 1, true)]).toEqual(['walk', true]);
+  });
   it('on n’entre et ne sort de l’eau que de plain-pied', () => {
     const w = water(['.~.'], ['211']), s = { badges: 0 };
     expect([w.move(0, 0, 'right', undefined, s), w.move(1, 0, 'left', undefined, s), w.move(1, 0, 'right', undefined, s), w.move(2, 0, 'left', undefined, s), w.move(2, 0, 'left')]).toEqual([null, null, 'walk', 'walk', null]);

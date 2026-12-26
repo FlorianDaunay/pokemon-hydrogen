@@ -81,6 +81,11 @@ describe('Team Atomic', () => {
     expect(sellMon(s, shiny)).toBeGreaterThan(0);
     expect(points(s)).toBe(ATOMIC.sale.rare);
     expect(s.box).not.toContain(shiny);
+    // L'objet tenu revient dans le sac.
+    const held = { ...same('zubat', 10), item: 'leftovers' }, had = s.bag.leftovers ?? 0;
+    s.box.push(held);
+    sellMon(s, held);
+    expect(s.bag.leftovers).toBe(had + 1);
   });
   it('les sauvages visibles brillent plus souvent, et le Charme Chroma double la chance', () => {
     const s = start();

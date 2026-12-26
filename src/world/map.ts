@@ -159,6 +159,8 @@ export const DELTA: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1],
 export const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
 export const DIRS = Object.keys(DELTA) as Dir[];
 const STAIRS = new Set<Terrain | null>(DIRS);
+/** Hauteur minimale d'un pont au-dessus de l'eau, en niveaux, pour passer dessous en nageant. Plus bas, c'est un ponton : on monte dessus. */
+const BRIDGE_CLEARANCE = 1;
 
 export class World {
   readonly map: GameMap;
@@ -225,7 +227,7 @@ export class World {
     return low;
   }
   /** Celui qui nage est-il encore sur l'eau dans cette case ? */
-  afloat(x: number, y: number, before: boolean): boolean { return this.wet(x, y) || (before && this.water(x, y) !== null); }
+  afloat(x: number, y: number, before: boolean): boolean { const w = this.water(x, y); return this.wet(x, y) || (before && w !== null && this.level(x, y) - w >= BRIDGE_CLEARANCE); }
   /** Badges exiges par le courant de cette case. */
   current(x: number, y: number): number {
     let n = 0;
@@ -262,7 +264,8 @@ export class World {
       if (to === null) return this.wet(x, y) && this.open(nx, ny) && this.edge(nx, ny, OPPOSITE[dir]) === from ? 'walk' : null;
       return to === from ? 'walk' : to < from ? 'fall' : swim.climb ? 'climb' : null;
     }
-    if (swim && this.wet(nx, ny)) return this.terrain(x, y) !== 'bridge' && this.edge(x, y, dir) === this.level(nx, ny) ? 'walk' : null;
+    // D'un ponton au niveau de l'eau, on repart a la nage ; d'un pont plus haut, jamais.
+    if (swim && this.wet(nx, ny)) return this.edge(x, y, dir) === this.level(nx, ny) ? 'walk' : null;
     if (!this.open(nx, ny)) return null;
     const drop = this.edge(x, y, dir) - this.edge(nx, ny, OPPOSITE[dir]);
     if (drop === 0) return 'walk';

@@ -180,7 +180,8 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 .movecard[aria-pressed=true] { background: var(--card); color: var(--ink); border-color: var(--t); box-shadow: 0 0 0 2px var(--t); }
 .movetype { display: grid; place-items: center; width: 2.1rem; flex: none; color: #fff; background: var(--t); }
 .movecard .grow { align-self: center; padding: .15rem 0; } .movecard b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.movecard .grow small { display: flex; align-items: center; gap: .35rem; }
+.movecard .grow { min-width: 0; } .movecard .grow small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .35rem; }
+.movecard .acc { display: inline-flex; align-items: center; gap: .1rem; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kind.Physical { color: #b5432c; } .kind.Special { color: #3d5fb0; } .kind.Status { color: #6b7780; }
 .pp { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; } .pp[data-low=true] { color: var(--danger); font-weight: bold; }
 .movecard.new { border: 2px solid var(--t); border-radius: var(--r); margin-bottom: .7rem; } .movecard .desc { flex: 2; align-self: center; padding: .3rem 0; }
@@ -207,7 +208,7 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 .market .slot[data-locked=true] { opacity: .5; }
 .market .slot[data-lot=true] { background: #f1e8fb; border-color: #6b3fa0; }
 .market .slot .tick { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #6b3fa0; color: #fff; }
-.market .slot { position: relative; }
+.market .slot { position: relative; } .market .slot .holds { position: absolute; top: 1px; left: 1px; }
 .market .lotmode { align-items: center; gap: .5rem; } .market .lotmode small { color: var(--soft); font-size: .8rem; }
 .market .lot { border: 2px solid #6b3fa0; border-radius: var(--r); background: #f7f1fc; padding: .5rem .6rem; display: grid; gap: .4rem; }
 .market .lot p { margin: 0; display: flex; align-items: center; gap: .5rem; } .market .lot .sum { margin-left: auto; font-weight: bold; font-size: 1.1rem; font-variant-numeric: tabular-nums; }

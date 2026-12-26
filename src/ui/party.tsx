@@ -23,11 +23,13 @@ export function MonRow({ pack, mon, now = mon.hp }: { pack: Pack; mon: Mon; now?
       <span class="under"><span class="num">{now > 0 ? `${now}/${max}` : 'K.O.'}</span>{now > 0 && <Status id={mon.status} />}{mon.item && <span class="holds" title={`Tient ${itemName(mon.item)}`}><ItemIcon pack={pack} id={mon.item} size={20} /></span>}</span></span></>;
 }
 
-/** Une attaque : couleur et symbole du type, categorie, puissance, PP. */
+/** Une attaque : couleur et symbole du type, categorie, puissance, precision, PP. */
 export function MoveCard({ move, pp }: { move: MoveSlot['id']; pp?: number }) {
-  const d = dex.moves.get(move);
+  const d = dex.moves.get(move), sure = d.accuracy === true;
   return <><span class="movetype"><TypeGlyph type={d.type} size={20} /></span>
-    <span class="grow"><b>{moveName(move)}</b><small><Kind kind={d.category} />{d.basePower > 0 ? `${d.basePower}` : ''}{pp !== undefined && <span class="pp" data-low={pp <= basePp(move) / 4}>PP {pp}/{basePp(move)}</span>}</small></span></>;
+    <span class="grow"><b>{moveName(move)}</b><small><Kind kind={d.category} />{d.basePower > 0 && <span title="Puissance">{d.basePower}</span>}
+      {(d.category !== 'Status' || !sure) && <span class="acc" title={sure ? 'Précision : ne rate jamais' : `Précision : ${d.accuracy} %`}><Icon name="aim" size={13} />{sure ? '∞' : `${d.accuracy} %`}</span>}
+      {pp !== undefined && <span class="pp" data-low={pp <= basePp(move) / 4}>PP {pp}/{basePp(move)}</span>}</small></span></>;
 }
 export const moveStyle = (move: string) => ({ '--t': TYPE_COLORS[dex.moves.get(move).type] });
 

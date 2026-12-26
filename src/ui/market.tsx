@@ -31,17 +31,21 @@ export function MarketView({ game, pack }: { game: Game; pack: Pack }) {
     setLot([...lot, m.uid]);
   };
   const pick = (m: Mon, e: MouseEvent) => { setOpen(m.uid); setSure(false); if (many || e.ctrlKey || e.metaKey || e.shiftKey) toggle(m); };
-  const sell = (m: Mon) => { const gain = sellMon(save, m); setOpen(null); setSure(false); setLot(lot.filter(u => u !== m.uid)); setNote(`Marché conclu : ${money(gain)}. ${monName(m)} s’en va dans une caisse percée de trous.`); game.sold(); };
+  /** Les objets tenus reviennent dans le sac : on le dit. */
+  const back = (list: Mon[]) => { const items = list.flatMap(m => m.item ? [itemName(m.item)] : []); return items.length ? ` ${items.join(', ')} ${items.length > 1 ? 'reviennent' : 'revient'} dans ton sac.` : ''; };
+  const sell = (m: Mon) => { const gain = sellMon(save, m); setOpen(null); setSure(false); setLot(lot.filter(u => u !== m.uid)); setNote(`Marché conclu : ${money(gain)}. ${monName(m)} s’en va dans une caisse percée de trous.${back([m])}`); game.sold(); };
   const sellLot = () => {
-    let gain = 0, n = 0;
+    let gain = 0;
+    const gone: Mon[] = [];
     // Chacun est reverifie au moment de partir : l'equipe garde toujours un Pokemon en forme.
-    for (const m of chosen) if (spare(save).includes(m)) { gain += sellMon(save, m); n++; }
+    for (const m of chosen) if (spare(save).includes(m)) { gain += sellMon(save, m); gone.push(m); }
     setLot([]); setSureLot(false); setOpen(null); setMany(false);
-    setNote(`Marché conclu : ${n} Pokémon pour ${money(gain)}. Ils partent ce soir, dans des caisses percées de trous.`);
+    setNote(`Marché conclu : ${gone.length} Pokémon pour ${money(gain)}. Ils partent ce soir, dans des caisses percées de trous.${back(gone)}`);
     game.sold();
   };
   const slot = (m: Mon) => <button key={m.uid} class="slot" aria-pressed={shown === m} data-locked={!ok.has(m)} data-lot={lot.includes(m.uid)} aria-label={`${monName(m)} N. ${m.level}, ${money(worth.get(m)!.total)}${lot.includes(m.uid) ? ', dans le lot' : ''}`} onClick={e => pick(m, e)}>
     {lot.includes(m.uid) && <span class="tick"><Icon name="check" size={14} /></span>}
+    {m.item && <span class="holds" title={`Tient ${itemName(m.item)} : il revient dans ton sac`}><ItemIcon pack={pack} id={m.item} size={18} /></span>}
     <MonIcon pack={pack} species={m.species} size={48} still={m.hp <= 0} /><small>{m.level}{m.shiny && ' ★'}</small><small class="tag">{short(worth.get(m)!.total)}</small></button>;
 
   return <div class="modal"><div class="window market">
@@ -58,7 +62,7 @@ export function MarketView({ game, pack }: { game: Game; pack: Pack }) {
         <div class="boxgrid">{[...save.box].sort(by).map(slot)}{!save.box.length && <p class="empty"><Icon name="box" size={40} />La boîte est vide.</p>}</div>
         {chosen.length > 0 && <div class="lot" role="region" aria-label="Lot à vendre">
           <p><b>Lot : {chosen.length} Pokémon</b><span class="sum">{money(total)}</span></p>
-          {sureLot ? <><p class="names">{chosen.map(m => monName(m)).join(', ')} partiront pour de bon.</p>
+          {sureLot ? <><p class="names">{chosen.map(m => monName(m)).join(', ')} partiront pour de bon.{back(chosen)}</p>
             <div class="row"><button class="primary" autoFocus onClick={() => setSureLot(false)}>Non, je les garde</button><button class="danger" onClick={sellLot}>Oui, je vends le lot</button></div></>
             : <div class="row"><button onClick={() => { setLot([]); setSureLot(false); }}>Vider</button><button onClick={() => setSureLot(true)}><Icon name="coin" size={18} />Vendre le lot pour {money(total)}</button></div>}
         </div>}
@@ -89,6 +93,6 @@ function Appraisal({ pack, m, worth, can, sure, onSure, onSell, inLot, onLot }: 
     {!can ? <p class="hint">Celui-là, je n’y touche pas : c’est ton dernier Pokémon en forme, ou il est promis dans un échange.</p>
       : sure ? <div class="row"><button class="primary" autoFocus onClick={() => onSure(false)}>Non, je le garde</button><button class="danger" onClick={onSell}>Oui, je le vends</button></div>
       : <div class="row"><button onClick={() => onSure(true)}><Icon name="coin" size={18} />Vendre pour {money(worth.total)}</button><button onClick={onLot}><Icon name={inLot ? 'minus' : 'plus'} size={18} />{inLot ? 'Retirer du lot' : 'Ajouter au lot'}</button></div>}
-    {sure && <p class="hint">{monName(m)} partira pour de bon. Tu ne le reverras pas.</p>}
+    {sure && <p class="hint">{monName(m)} partira pour de bon. Tu ne le reverras pas.{m.item && ` ${itemName(m.item)} revient dans ton sac.`}</p>}
   </div>;
 }

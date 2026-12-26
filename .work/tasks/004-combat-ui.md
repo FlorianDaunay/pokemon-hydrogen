@@ -13,3 +13,6 @@ Combats doubles, CT, pêche et surf, sons.
 
 ## Attaque apprise en plein combat (26/12/2026)
 Bug signalé par Florian : après une montée de niveau avec une nouvelle attaque, le menu montrait encore l'ancienne, refusée par le simulateur. Cause : le simulateur avait déjà préparé la demande du tour suivant avant la distribution de l'expérience. `BattleEngine.sync` refait cette demande. `test/battle.test.ts` : l'attaque apprise se choisit, l'oubliée est refusée.
+
+## Précision des attaques (26/12/2026)
+Sur chaque carte d'attaque (combat, fiche, CT, apprentissage, comptoir) : puissance, puis précision avec une mire (« 70 % », « ∞ » pour une attaque qui ne rate jamais ; rien pour une attaque de statut sûre). Sur téléphone, la ligne passe à la ligne si besoin (`test/e2e/phone.ts`).

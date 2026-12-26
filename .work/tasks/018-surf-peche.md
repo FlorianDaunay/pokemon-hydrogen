@@ -27,3 +27,6 @@ Demandes de Florian : surf et pêche ; cascades de tailles variées, descendues 
 - Le pack a changé : redistribuer `hydrogen.pack`.
 
 Passages sous l'eau et sous terre : au moins deux cases de large partout (test), coraux et rochers seulement au large. Florian avait été bloqué par un corail au nord du Siphon de Sub-Atoma.
+
+## Pontons (26/12/2026)
+« Ici, je ne devrais pas être sur mon Pokémon de surf, je suis sur le pont. » 121 cases de pont sur 127 sont au niveau de l'eau : en surfant vers elles, le jeu faisait passer « dessous », le joueur restait sur sa monture par-dessus le tablier. Désormais, un pont au niveau de l'eau est un ponton : on y monte en descendant de sa monture, et on en repart à la nage. Sous un pont d'au moins un niveau (celui de la rivière au nord des Gorges, 476-477,235), on passe toujours dessous : c'est la seule sortie de ce bras de rivière. `test/water.test.ts`.
