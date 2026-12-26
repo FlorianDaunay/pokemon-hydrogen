@@ -22,7 +22,9 @@ import type { Versus } from '../game/game.ts';
 /** Ce que le joueur sait d'un Pokemon adverse deja vu. */
 interface Seen { species: string; name: string; hp: number; max: number; status: StatusId }
 interface Shown { look: Look; hp: number; max: number; status: StatusId; exp: number; gone: boolean }
-type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party';
+type Panel = 'play' | 'wait' | 'main' | 'moves' | 'bag' | 'party' | 'forfeit';
+/** Sous-menus que l'arrivee d'un message de l'autre joueur ne doit pas refermer. */
+const OPEN: Panel[] = ['moves', 'bag', 'party', 'forfeit'];
 
 /** Biome -> decor et plateforme. */
 const ARENAS: Record<string, [string, string]> = {
@@ -205,8 +207,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         const v = session.view;
         // Attaque imposee : le tour s'enchaine sans rien demander.
         if (session.asking && v.locked) { session.act({ move: v.moves[0].id }); continue; }
-        if (session.asking) { setText(v.forced ? 'Quel Pokémon envoyer ?' : `Que doit faire ${monName(v.active)} ?`); setPanel(v.forced ? 'party' : 'main'); }
-        else { setText(`En attente de ${session.foeName ?? "l'adversaire"}...`); setPanel('wait'); }
+        if (session.asking) { setText(v.forced ? 'Quel Pokémon envoyer ?' : `Que doit faire ${monName(v.active)} ?`); setPanel(p => v.forced && p !== 'forfeit' ? 'party' : OPEN.includes(p) ? p : 'main'); }
+        else { setText(`En attente de ${session.foeName ?? "l'adversaire"}...`); setPanel(p => p === 'forfeit' ? p : 'wait'); }
         await new Promise<void>(ok => { wake = ok; });
       }
     })();
@@ -245,6 +247,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         if (panel === 'main') root.current?.querySelector<HTMLButtonElement>('.actions button:not(:disabled)')?.click();
         return;
       }
+      if (e.key === 'Escape' && panel === 'forfeit') { e.stopPropagation(); setPanel(session.asking ? session.view.forced ? 'party' : 'main' : 'wait'); return; }
       if (e.key === 'Escape' && (panel === 'moves' || panel === 'bag' || panel === 'party')) { e.stopPropagation(); back(); return; }
       const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
       const from = document.activeElement;
@@ -296,14 +299,17 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
             <button class="fight" onClick={() => { setError(''); setPanel('moves'); }}><Icon name="sword" size={30} />Attaque</button>
             <button class="sack" disabled={session.kind === 'player'} onClick={() => { setError(''); setPanel('bag'); }}><Icon name="bag" size={26} />Sac</button>
             <button class="team" onClick={() => { setError(''); setPanel('party'); }}><Icon name="ball" size={26} />Pokémon</button>
-            {session.kind === 'player' ? <button class="flee" onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}><Icon name="flag" size={26} />Abandonner</button>
+            {session.kind === 'player' ? <button class="flee" onClick={() => { setError(''); setPanel('forfeit'); }}><Icon name="flag" size={26} />Abandonner</button>
               : <button class="flee" disabled={session.kind === 'trainer'} onClick={() => act({ run: true })}><Icon name="run" size={26} />Fuite</button>}
           </>}
           {panel === 'moves' && <>{v.moves.map(m => <button key={m.id} class="move movecard" style={moveStyle(m.id)} disabled={m.disabled || m.pp <= 0} title={moveDescription(m.id)} onClick={() => act({ move: m.id, ...mega && session.mega && { mega: true } })}><MoveCard move={m.id} pp={m.pp} /></button>)}{session.mega && <button class="megabtn" aria-pressed={mega} onClick={() => setMega(!mega)}><Icon name="mega" size={22} />{mega ? `${speciesName(session.mega)} : choisis une attaque` : 'Méga-Évolution'}</button>}<button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button></>}
-          {panel === 'party' && <>{session.team.map(m => <button key={m.uid} class="pickmon" disabled={!v.switches.includes(m.uid)} onClick={() => act({ switch: m.uid })}><MonRow pack={pack} mon={m} now={m === v.active ? v.hp : m.hp} /></button>)}
+          {panel === 'party' && <>{session.team.map(m => <button key={m.uid} class="pickmon" disabled={!v.switches.includes(m.uid)} onClick={() => act({ switch: m.uid })}><MonRow pack={pack} mon={session.live(m)} /></button>)}
             {!v.forced && <button class="quiet" onClick={back}><Icon name="back" size={18} />Retour</button>}</>}
           {panel === 'bag' && <BattleBag game={game} session={session} pack={pack} onUse={act} onBack={back} />}
-          {panel === 'wait' && session.kind === 'player' && <button onClick={() => { if (confirm('Abandonner le duel ?')) session.forfeit(); }}>Abandonner</button>}
+          {panel === 'wait' && session.kind === 'player' && <button class="quiet giveup" onClick={() => setPanel('forfeit')}><Icon name="flag" size={18} />Abandonner le duel</button>}
+          {panel === 'forfeit' && <><p class="sure">Abandonner le duel ? {session.foeName} gagne, et le combat s’arrête tout de suite.</p>
+            <button class="primary" onClick={() => setPanel(session.asking ? session.view.forced ? 'party' : 'main' : 'wait')}><Icon name="back" size={20} />Non, je continue</button>
+            <button class="danger" onClick={() => session.forfeit()}><Icon name="flag" size={20} />Oui, j’abandonne</button></>}
         </div>}
     </div>
   </div>;

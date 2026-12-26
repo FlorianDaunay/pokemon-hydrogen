@@ -343,7 +343,8 @@ button.danger { background: #b5432c; border-color: #b5432c; color: #fff; }
 .actions.bag, .actions.party { align-content: start; }
 .actions .pockets { grid-column: 1 / -1; margin: 0; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); } .actions .pockets button { color: var(--ink); } .actions .pockets button[aria-pressed=true] { color: #fff; } .actions > .line { padding: .1rem .7rem .1rem .4rem; }
 .actions .learn { grid-column: 1 / -1; } .actions .learn .movecard { color: var(--ink); }
-.actions.wait { align-content: center; }
+.actions.wait { align-content: end; } .actions.wait .giveup { position: static; justify-self: end; grid-column: 2; width: auto; padding: .3rem .8rem; gap: .4rem; }
+.actions.forfeit { align-content: center; } .actions.forfeit .sure { grid-column: 1 / -1; margin: 0; font-weight: bold; } .actions.forfeit button { justify-content: center; gap: .5rem; font-weight: bold; } .actions.forfeit .primary { color: var(--accent-ink); }
 @media (prefers-reduced-motion: reduce) { .battle, .fighter { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .monicon, .dialog .more { animation: none; } }
 
@@ -491,6 +492,8 @@ button.danger { background: #b5432c; border-color: #b5432c; color: #fff; }
 .chat.open .lines { max-height: min(14rem, 40dvh); overflow: auto; } .chat.open .lines li { background: none; padding: .1rem .3rem; } .chat .lines .empty { color: #cfd8d5; }
 .chat form { display: flex; gap: .3rem; width: 100%; } .chat input { flex: 1; min-width: 0; font: inherit; padding: .35rem .6rem; border-radius: 8px; border: 1px solid #c9d3cf; } .chat form button { padding: .3rem .55rem; }
 [data-touch=true] .chat { bottom: auto; top: 5.2rem; }
+/* En combat : devant l'ecran de combat, en haut a droite sous le reglage du son */
+.chat[data-battle=true], [data-touch=true] .chat[data-battle=true] { z-index: 7; top: 3.4rem; bottom: auto; left: auto; right: .6rem; transform: none; width: min(22rem, calc(100% - 1.2rem)); align-items: flex-end; }
 .corner { position: absolute; right: .7rem; bottom: .7rem; width: 18rem; color: #fff; background: rgb(20 35 40 / .72); border-radius: var(--r); font-size: .85rem; overflow: hidden; }
 .corner > header { display: flex; align-items: center; } .corner > header button { background: none; border: 0; color: inherit; padding: .3rem .6rem; font-weight: bold; } .corner .open { flex: 1; } .corner .open .icon { color: #ffd75a; } .corner .open small { font-weight: normal; opacity: .85; } .corner .fold { font-size: 1rem; }
 .corner ol, .ladder { list-style: none; margin: 0; padding: 0; } .corner ol { padding-bottom: .25rem; }

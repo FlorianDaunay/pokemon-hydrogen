@@ -148,6 +148,8 @@ export class BattleEngine {
     const req = p.side.activeRequest as { active?: unknown[] } | null;
     if (p.isActive && p.side.requestState === 'move' && req?.active) req.active[p.position] = p.getMoveRequestData();
   }
+  /** PV et statut du moment, sans toucher au Pokemon : l'equipe d'un duel n'est jamais reecrite. */
+  live(mon: Mon): { hp: number; status: StatusId } { const p = this.pokemon(mon); return { hp: p.hp, status: (p.hp ? p.status === 'tox' ? 'psn' : p.status : '') as StatusId }; }
   calm(mon: Mon): void { this.pokemon(mon).removeVolatile('confusion'); }
   /** Objets X et Muscle + : renvoie faux si sans effet. */
   raise(id: SideId, stat: keyof Stats | 'accuracy' | 'focus'): boolean {

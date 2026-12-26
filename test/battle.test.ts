@@ -97,6 +97,26 @@ describe('duel sur un mauvais réseau', () => {
   }, 120_000);
 });
 
+describe('duel entre joueurs', () => {
+  it('ne touche jamais aux équipes : objets tenus consommés rendus, PV et PP intacts, sac refusé', () => {
+    const A = [mon('machamp', 50, { item: 'focussash', moves: [{ id: 'closecombat', pp: 8 }] }), mon('snorlax', 50, { item: 'sitrusberry', moves: [{ id: 'bodyslam', pp: 24 }] })];
+    const B = [mon('blissey', 50, { item: 'focussash', moves: [{ id: 'seismictoss', pp: 32 }] }), mon('chansey', 50, { item: 'leftovers', moves: [{ id: 'seismictoss', pp: 32 }] })];
+    const before = structuredClone([A, B]), wire: [BattleSession, BattleMsg][] = [], s = save(A);
+    s.bag = { potion: 5 };
+    // Pire cas : la session recoit les objets de la sauvegarde eux-memes, sans copie.
+    const make = (me: 'p1' | 'p2', mine: Mon[], foes: Mon[], other: () => BattleSession) => new BattleSession({ kind: 'player', save: me === 'p1' ? s : save(B), foes, foeName: 'Autre', seed: [5, 6, 7, 8], duel: { id: 'd', me, team: mine, send: m => wire.push([other(), structuredClone(m)]) } });
+    const a: BattleSession = make('p1', A, B, () => b), b: BattleSession = make('p2', B, A, () => a);
+    expect(a.act({ item: 'potion', target: A[0].uid })).toBe('Impossible pendant un duel.');
+    for (let t = 0; t < 2000 && !(a.outcome && b.outcome); t++) {
+      if (wire.length) { const [to, m] = wire.shift()!; to.receive(m); continue; }
+      for (const x of [a, b]) if (x.asking) { const v = x.view; x.act(v.forced ? { switch: v.switches[0] } : { move: (v.moves.find(m => !m.disabled && m.pp > 0) ?? v.moves[0]).id }); }
+    }
+    expect([a.outcome, b.outcome].sort().join()).toMatch(/^(loss,win|tie,tie)$/);
+    expect([A, B]).toEqual(before);
+    expect(s.bag).toEqual({ potion: 5 });
+  });
+});
+
 describe('règles', () => {
   it('une attaque apprise en montant de niveau se choisit dans le même combat, l’oubliée non', () => {
     const me = mon('charmander', 9, { moves: ['scratch', 'growl', 'leer', 'tailwhip'].map(id => ({ id, pp: 30 })) });

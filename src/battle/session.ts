@@ -142,6 +142,8 @@ export class BattleSession {
 
   private say(text: string): void { this.events.push({ t: 'text', text }); }
   get view() { return this.engine.view(this.me); }
+  /** Mon Pokemon tel qu'il est en ce moment dans le combat. */
+  live(m: Mon): Mon { return { ...m, ...this.engine.live(m) }; }
   /** Forme que mon Pokemon peut prendre, si j'ai le bracelet. */
   get mega(): string | null { return this.save.bag[MEGA_RING] > 0 ? this.view.mega : null; }
   /** Le joueur doit choisir quelque chose. */

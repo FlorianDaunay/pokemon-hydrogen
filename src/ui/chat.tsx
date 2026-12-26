@@ -17,11 +17,12 @@ export function Chat({ game }: { game: Game }) {
   if (!chatting && !game.remotes.size && !chat.length) return null;
   const close = () => { setText(''); game.openChat(false); };
   const line = (l: typeof chat[number]) => <li key={l.id} data-feat={l.feat} data-mine={l.mine}>{l.feat ? <><Icon name="star" size={14} />{l.text}</> : <><b>{l.who}</b> {l.text}</>}</li>;
-  if (!chatting) return <section class="chat" aria-label="Chat">
+  const fighting = !!game.battle;
+  if (!chatting) return <section class="chat" data-battle={fighting} aria-label="Chat">
     {fresh.length > 0 && <ol class="lines" aria-live="polite">{fresh.map(line)}</ol>}
     <button class="bubble" title="Chat (T)" aria-label="Ouvrir le chat" onClick={e => { e.currentTarget.blur(); game.openChat(true); }}><Icon name="chat" size={20} /></button>
   </section>;
-  return <section class="chat open" aria-label="Chat">
+  return <section class="chat open" data-battle={fighting} aria-label="Chat">
     <ol class="lines" ref={list}>{chat.length ? chat.map(line) : <li class="empty">{game.remotes.size ? 'Dis bonjour aux autres joueurs !' : 'Personne d’autre dans le salon pour l’instant.'}</li>}</ol>
     <form onSubmit={e => { e.preventDefault(); game.sendChat(text); close(); }}>
       <input ref={field} value={text} maxLength={CHAT_MAX} placeholder="Message à tout le salon" aria-label="Message"

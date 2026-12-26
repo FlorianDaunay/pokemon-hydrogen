@@ -46,5 +46,19 @@ await b.getByRole('button', { name: 'Envoyer' }).click();
 await a.locator('.chat .lines').getByText('bravo !').waitFor({ timeout: 20_000 });
 await a.keyboard.press('KeyT');
 await a.screenshot({ path: `${shots}/chat-historique.png` });
+await a.keyboard.press('Escape');
+
+// Beta en plein combat : le chat et les annonces passent devant l'ecran de combat.
+await b.evaluate(() => (window as any).game.meetWild());
+await b.locator('.battle').waitFor();
+await a.evaluate(() => { const g = (window as any).game; g.save.badges.push('roche'); g.progressed(); g.sendChat('tu combats quoi ?'); });
+const top = async (text: string) => { const line = b.locator('.chat .lines li', { hasText: text }); await line.waitFor({ timeout: 20_000 }); const r = (await line.boundingBox())!; return b.evaluate(([x, y, t]) => !!document.elementFromPoint(x as number, y as number)?.closest('.chat')?.textContent?.includes(t as string), [r.x + r.width / 2, r.y + r.height / 2, text]); };
+assert.ok(await top('2e badge'), 'annonce visible en combat');
+assert.ok(await top('tu combats quoi'), 'message visible en combat');
+await b.keyboard.press('KeyT');
+await b.getByLabel('Message').fill('un Étourmi');
+await b.keyboard.press('Enter');
+await a.locator('.chat .lines').getByText('un Étourmi').waitFor({ timeout: 20_000 });
+await b.screenshot({ path: `${shots}/chat-combat.png` });
 await browser.close();
-console.log('OK : chat et exploit annoncé');
+console.log('OK : chat et exploit annoncé, aussi en combat');
