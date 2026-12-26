@@ -98,6 +98,22 @@ describe('duel sur un mauvais réseau', () => {
 });
 
 describe('règles', () => {
+  it('une attaque apprise en montant de niveau se choisit dans le même combat, l’oubliée non', () => {
+    const me = mon('charmander', 9, { moves: ['scratch', 'growl', 'leer', 'tailwhip'].map(id => ({ id, pp: 30 })) });
+    me.exp = expAt('charmander', 10) - 1;
+    const learnt = levelUp({ ...structuredClone(me) })[0];
+    expect(learnt).toBeTruthy();
+    const s = save([me]), b = new BattleSession({ kind: 'trainer', save: s, foes: [mon('magikarp', 2, { moves: [{ id: 'splash', pp: 40 }] }), mon('magikarp', 2, { moves: [{ id: 'splash', pp: 40 }] })], foeName: 'Pêcheur', money: 10, random: rng(3) });
+    let asked = false;
+    for (let t = 0; t < 30 && !asked; t++) {
+      for (const e of b.events.splice(0)) if (e.t === 'learn') { b.learned(e.uid, e.move, 0); asked = true; }
+      if (!asked) b.act(b.view.forced ? { switch: b.view.switches[0] } : { move: 'scratch' });
+    }
+    expect(asked).toBe(true);
+    expect(b.view.moves.map(m => m.id)).toEqual([learnt, 'growl', 'leer', 'tailwhip']);
+    expect(b.act({ move: 'scratch' })).not.toBeNull();
+    expect(b.act({ move: learnt })).toBeNull();
+  });
   const splash = [{ id: 'splash', pp: 40 }];
   const wild = (party: Mon[], foe: Mon, bag = {}, random = rng(3)) => { const s = save(party); s.bag = bag; return { s, b: new BattleSession({ kind: 'wild', save: s, foes: [foe], random }) }; };
   it('capture : la Ball est consommée, le Pokémon rejoint l’équipe ou la boîte', () => {

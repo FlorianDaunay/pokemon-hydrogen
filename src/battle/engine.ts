@@ -144,6 +144,9 @@ export class BattleEngine {
     slots(p.baseMoveSlots);
     if (!p.transformed && p.moveSlots !== p.baseMoveSlots) slots(p.moveSlots);
     p.set.moves = mon.moves.map(m => m.id);
+    // Le simulateur a deja prepare la demande du tour suivant, avec les anciennes attaques : on la refait.
+    const req = p.side.activeRequest as { active?: unknown[] } | null;
+    if (p.isActive && p.side.requestState === 'move' && req?.active) req.active[p.position] = p.getMoveRequestData();
   }
   calm(mon: Mon): void { this.pokemon(mon).removeVolatile('confusion'); }
   /** Objets X et Muscle + : renvoie faux si sans effet. */

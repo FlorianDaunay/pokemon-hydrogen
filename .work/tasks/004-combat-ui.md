@@ -10,3 +10,6 @@ Difficulté connue : `@pkmn/sim` ne gère ni capture, ni objets du sac, ni expé
 
 ## Non fait
 Combats doubles, CT, pêche et surf, sons.
+
+## Attaque apprise en plein combat (26/12/2026)
+Bug signalé par Florian : après une montée de niveau avec une nouvelle attaque, le menu montrait encore l'ancienne, refusée par le simulateur. Cause : le simulateur avait déjà préparé la demande du tour suivant avant la distribution de l'expérience. `BattleEngine.sync` refait cette demande. `test/battle.test.ts` : l'attaque apprise se choisit, l'oubliée est refusée.
