@@ -163,7 +163,7 @@
     "id": "geants",
     "title": "Les trois géants",
     "steps": [
-      {"text":"Réveiller les trois géants, dans l’ordre de ton choix : aux Ruines du Canyon, au Sanctuaire Gelé et derrière les Monts Métalliques.","done":{"all":[{"flag":"legende.regirock.vu"},{"flag":"legende.regice.vu"},{"flag":"legende.registeel.vu"}]}},
+      {"text":"Réveiller les trois géants, dans l’ordre de ton choix : aux Ruines du Canyon, au Sanctuaire Gelé et aux Monts Métalliques.","done":{"all":[{"flag":"legende.regirock.vu"},{"flag":"legende.regice.vu"},{"flag":"legende.registeel.vu"}]}},
       {"text":"Réunir les trois géants dans ton équipe, devant le colosse des Ruines d’Isotopia.","done":{"flag":"legende.regigigas.vu"}}
     ]
   },
