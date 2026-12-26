@@ -51,7 +51,7 @@ assert.equal(await run(g => g.save.party.length), 1);
 assert.ok(await run(g => g.save.money) > money);
 
 // Revente au comptoir : l'equipe et la boite, la fiche et le devis, puis la vente confirmee.
-await page.evaluate(`import('/src/game/mons.ts').then(m => { window.game.save.party.push(m.createMon({ species: 'rattata', level: 8 }, { id: 'x', name: 'x' })); window.game.save.box.push(m.createMon({ species: 'raikou', level: 40, shiny: true }, { id: 'x', name: 'x' })); })`);
+await page.evaluate(`import('/src/game/mons.ts').then(m => { window.game.save.party.push(m.createMon({ species: 'rattata', level: 8 }, { id: 'x', name: 'x' })); window.game.save.box.push(m.createMon({ species: 'raikou', level: 40, shiny: true }, { id: 'x', name: 'x' }), m.createMon({ species: 'zubat', level: 9, shiny: false }, { id: 'x', name: 'x' }), m.createMon({ species: 'geodude', level: 9, shiny: false }, { id: 'x', name: 'x' })); })`);
 await page.keyboard.press('Space');
 await answer('Revendre');
 await page.locator('.window.market').waitFor();
@@ -63,10 +63,21 @@ await page.locator('.market .teamrow .slot').nth(1).click();
 await page.getByRole('button', { name: /Vendre pour/ }).click();
 await page.getByRole('button', { name: 'Oui, je le vends' }).click();
 await page.locator('.market [role=status]').getByText('Marché conclu').waitFor();
+// Un lot : deux Pokemon de la boite, le total affiche avant de confirmer.
+await page.getByRole('button', { name: 'Choisir plusieurs' }).click();
+const slots = page.locator('.market .boxgrid .slot');
+await slots.nth(1).click(); await slots.nth(2).click();
+const sum = await page.evaluate(`import('/src/game/atomic.ts').then(a => { const s = window.game.save; return s.box.slice(1).reduce((n, m) => n + a.price(m, s), 0); })`) as number;
+await page.locator('.market .lot').getByText('Lot : 2 Pokémon').waitFor();
+assert.equal((await page.locator('.market .lot .sum').innerText()).replace(/\s/g, ''), `${sum.toLocaleString('fr-FR')}₽`.replace(/\s/g, ''));
+await page.getByRole('button', { name: /Vendre le lot/ }).click();
+await shot('lot');
+await page.getByRole('button', { name: 'Oui, je vends le lot' }).click();
+await page.locator('.market [role=status]').getByText('2 Pokémon').waitFor();
 await page.getByRole('button', { name: 'Quitter' }).click();
 await idle();
 await shot('fin');
-assert.equal(await run(g => g.save.flags['atomic.points']), 3);
+assert.equal(await run(g => g.save.flags['atomic.points']), 5);
 assert.equal(await run(g => g.save.party.length), 1);
 assert.equal(await run(g => g.save.box.length), 1);
 await b.close();

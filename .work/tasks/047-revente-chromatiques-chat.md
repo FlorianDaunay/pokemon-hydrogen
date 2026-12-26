@@ -23,6 +23,9 @@ Puis : « un petit chat, et un message global quand un joueur a réussi quelque 
 - Pas de touche réglable ni de bouton manette pour le chat (T fixe).
 - Coupes gagnées et rangs de la Team non annoncés.
 
+## Vente par lot (26/12/2026)
+« Pouvoir en sélectionner plusieurs d'un coup, et voir le total avant de confirmer. » Bouton « Choisir plusieurs » (ou Ctrl/Maj + clic, ou « Ajouter au lot » dans la fiche) : coche sur les icônes, cadre « Lot : n Pokémon » avec le total, « Vendre le lot » puis confirmation qui nomme chacun. Le lot ne peut jamais prendre tous les Pokémon en forme de l'équipe ; chacun est revérifié au moment de partir. `test/e2e/atomic.ts` vend un lot de deux et compare le total affiché.
+
 ## Escaliers (26/12/2026)
 « Certains escaliers sont mal placés. »
 - 14 escaliers de la région ne reliaient pas deux niveaux voisins : 9 posés un niveau trop haut, 2 décalés d’une case dans la neige (Sanctuaire Gelé, à plat sur le plateau), 1 qui montait à l’envers et 1 bout de volée contre la falaise (Dorsale), 1 palier sur un arbre (marais), 1 palier du haut au niveau du bas (jungle). Les 2 qui sortent du lac de l’automne restent : c’est voulu.

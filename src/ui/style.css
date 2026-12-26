@@ -205,6 +205,13 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 .window.market { --c: #6b3fa0; width: min(58rem, 100%); max-height: 100%; } .window.market .body { overflow: auto; }
 .market .slot .tag { color: #6b3fa0; font-weight: bold; font-size: .68rem; }
 .market .slot[data-locked=true] { opacity: .5; }
+.market .slot[data-lot=true] { background: #f1e8fb; border-color: #6b3fa0; }
+.market .slot .tick { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #6b3fa0; color: #fff; }
+.market .slot { position: relative; }
+.market .lotmode { align-items: center; gap: .5rem; } .market .lotmode small { color: var(--soft); font-size: .8rem; }
+.market .lot { border: 2px solid #6b3fa0; border-radius: var(--r); background: #f7f1fc; padding: .5rem .6rem; display: grid; gap: .4rem; }
+.market .lot p { margin: 0; display: flex; align-items: center; gap: .5rem; } .market .lot .sum { margin-left: auto; font-weight: bold; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.market .lot .names { font-size: .85rem; display: block; } .market .lot .row { flex-wrap: wrap; }
 .market .sheetmon .held { display: flex; align-items: center; gap: .3rem; }
 .stats.ivs div { grid-template-columns: 5.2rem 1fr 2.4rem 3rem; } .stats .iv { font-size: .75rem; color: var(--soft); text-align: right; } .stats .iv[data-max=true] { color: #b98400; font-weight: bold; }
 .quote { width: 100%; border-collapse: collapse; font-size: .9rem; } .quote td { padding: .15rem .2rem; border-top: 1px solid var(--line); } .quote td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
