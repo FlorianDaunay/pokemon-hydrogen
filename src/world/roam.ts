@@ -23,6 +23,27 @@ const MARGIN: [number, number] = [8, 7];
 const LIFE = 150, VIEW_DEFAULT = VIEW;
 /** Les sauvages de l'eau vont partout, sauf dans les cascades. */
 const FISH: Swim = { badges: Infinity, suit: true };
+/** Tout ce que le joueur saura faire un jour : un sauvage n'apparait que la ou il pourra aller. */
+const ALL: Swim = { badges: Infinity, climb: true, suit: true };
+/** Marge du cadre explore autour de la zone entretenue : un detour peut sortir un peu de l'ecran. */
+const DETOUR = 16, REFRESH = 6;
+
+/** Cases que le joueur peut atteindre sans sortir d'un cadre autour de lui : a pied, en sautant, a la nage. */
+export function reachableNear(w: World, x0: number, y0: number, rx: number, ry: number): Set<number> {
+  const W = w.map.width, seen = new Set<number>(), cells = new Set<number>(), start = w.wet(x0, y0) ? 1 : 0, todo = [(y0 * W + x0) * 2 + start];
+  seen.add(todo[0]);
+  while (todo.length) {
+    const k = todo.pop()!, afloat = k & 1, i = k >> 1, x = i % W, y = (i - x) / W;
+    cells.add(i);
+    for (const dir of DIRS) {
+      const [dx, dy] = DELTA[dir], nx = x + dx, ny = y + dy;
+      if (Math.abs(nx - x0) > rx || Math.abs(ny - y0) > ry || !w.move(x, y, dir, undefined, { ...ALL, afloat: !!afloat })) continue;
+      const n = (ny * W + nx) * 2 + (w.afloat(nx, ny, !!afloat) ? 1 : 0);
+      if (!seen.has(n)) { seen.add(n); todo.push(n); }
+    }
+  }
+  return cells;
+}
 
 /** Case ou un sauvage peut se tenir : eau, herbes, ou tout pres, mais ni chemin, ni pont, ni escalier. */
 export function roamable(w: World, x: number, y: number): boolean {
@@ -44,10 +65,12 @@ export class Roam {
   private fresh = true;
   /** Place du joueur au dernier peuplement : donne le sens de sa marche. */
   private last: [number, number] = [0, 0];
+  /** Cases accessibles autour du joueur, et d'ou elles ont ete calculees. */
+  private reach: { world: World; x: number; y: number; cells: Set<number> } | null = null;
 
   at(x: number, y: number): Roamer | undefined { return this.list.find(r => r.x === x && r.y === y); }
   remove(r: Roamer): void { const i = this.list.indexOf(r); if (i >= 0) this.list.splice(i, 1); }
-  clear(): void { this.list.length = 0; this.fresh = true; this.clock = 0; }
+  clear(): void { this.list.length = 0; this.fresh = true; this.clock = 0; this.reach = null; }
 
   /** Fait vivre les sauvages. Renvoie ceux qui ont bouge, et celui qui vient de toucher le joueur. */
   tick(dt: number, a: Around): { moved: Roamer[]; touch: Roamer | null } {
@@ -88,12 +111,17 @@ export class Roam {
     // Un grand ecran montre plus de terrain : autant de sauvages par case qu'ailleurs, jusqu'au double.
     const more = Math.min(2, Math.max(1, (RING[0] * RING[1]) / ((VIEW_DEFAULT[0] + MARGIN[0]) * (VIEW_DEFAULT[1] + MARGIN[1])))), room = [Math.round(MOST * more), Math.round(SCHOOL * more)];
     for (const r of this.list) room[+w.wet(r.x, r.y)]--;
+    let reach = this.reach;
+    if (!reach || reach.world !== w || Math.max(Math.abs(reach.x - a.x), Math.abs(reach.y - a.y)) >= REFRESH || !reach.cells.has(a.y * w.map.width + a.x))
+      reach = this.reach = { world: w, x: a.x, y: a.y, cells: reachableNear(w, a.x, a.y, RING[0] + DETOUR, RING[1] + DETOUR) };
     for (let k = 0; k < 300 && (room[0] > 0 || room[1] > 0); k++) {
       const dx = Math.floor(a.random() * (RING[0] * 2 + 1)) - RING[0], dy = Math.floor(a.random() * (RING[1] * 2 + 1)) - RING[1], x = a.x + dx, y = a.y + dy;
       if (Math.abs(dx) + Math.abs(dy) < 5 || (!this.fresh && (!hidden(dx, dy) || (moving && behind(dx, dy))))) continue;
       if (w.wet(x, y)) {
         if (room[1] <= 0 || a.busy(x, y) || this.at(x, y)) continue;
       } else if (room[0] <= 0 || !w.open(x, y) || a.busy(x, y) || this.at(x, y) || (w.map.wild ? !roamable(w, x, y) : w.terrain(x, y) !== 'tall')) continue;
+      // Jamais sur un plateau ou une ile qu'on ne peut pas atteindre.
+      if (!reach.cells.has(y * w.map.width + x)) continue;
       if (this.list.some(r => Math.max(Math.abs(r.home[0] - x), Math.abs(r.home[1] - y)) < 4)) continue;
       room[+w.wet(x, y)]--;
       this.list.push({ mon: a.make(x, y), x, y, dir: DIRS[Math.floor(a.random() * 4)], home: [x, y], wait: a.random() * 3, age: 0 });

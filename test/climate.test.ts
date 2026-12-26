@@ -136,6 +136,19 @@ describe('sauvages visibles', () => {
     for (let t = 0; t < 1200 && !touch; t++) touch = roam.tick(0.1, here).touch;
     expect(touch).not.toBeNull();
   });
+  it('aucun n’apparaît sur un plateau ou une île inaccessible', () => {
+    const s = world.map.spawns[0], all = reachable(world, s.x, s.y, undefined, false, { badges: 99, climb: true, suit: true }), W = world.map.width, N = W * world.map.height;
+    const ok = (x: number, y: number) => !!(all[y * W + x] || all[y * W + x + N] || all[y * W + x + 2 * N]);
+    const random = dice(), roam = new Roam(), stops = [...all.keys()].filter(i => i < N && all[i] && world.terrain(i % W, i / W | 0) === 'path' && random() < 0.004), bad: string[] = [];
+    let n = 0;
+    for (const i of stops) {
+      roam.clear();
+      roam.tick(0.4, { world, x: i % W, y: i / W | 0, busy: () => false, make: () => ({}) as Mon, random });
+      for (const r of roam.list) { n++; if (!ok(r.x, r.y)) bad.push(`${r.x},${r.y}`); }
+    }
+    expect(n).toBeGreaterThan(200);
+    expect(bad).toEqual([]);
+  });
   it('il y en a toujours devant un joueur qui court', () => {
     // Route 15, d'un bout a l'autre, a 0,13 s par case.
     const random = dice(), roam = new Roam(), W = world.map.width, from = [...reachable(world, world.map.spawns[0].x, world.map.spawns[0].y).keys()].filter(i => world.area(i % W, i / W | 0) === 'Route 15' && world.terrain(i % W, i / W | 0) === 'path');

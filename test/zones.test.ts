@@ -57,7 +57,8 @@ describe('Vol', () => {
     const all = stops(s, map.places);
     expect(all.length).toBeGreaterThan(ZONES.length + 10);
     for (const p of all) { const to = landing(world, p, 8); expect(to && world.open(to.x, to.y), p.name).toBeTruthy(); /* L’île de la Forge se gagne par la lave : on se pose sur la rive. */ expect(Math.hypot(to!.x - p.x, to!.y - p.y), p.name).toBeLessThan(p.name === 'Forge du Volcan' ? 14 : 9); }
-  }, 60_000);
+    // Une trentaine de secondes seul, le double quand toute la suite tourne en parallele.
+  }, 180_000);
 });
 
 describe('Pokédex', () => {
