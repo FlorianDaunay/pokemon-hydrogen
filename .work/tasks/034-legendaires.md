@@ -32,3 +32,8 @@ Raikou, Entei et Suicune (quête « Trois éclairs »), Latias et Latios (quête
 
 ## Plus tard
 Rayquaza.
+
+## Retours du 27/12/2026
+- Un gardien appelé par une action (Glas devant le vieil arbre, énigme de la roche gravée...) n'apparaissait qu'après s'être éloigné : le jeu refusait de faire bouger légendaires et champions sous les yeux du joueur. À la fin de chaque script, la carte se met à jour aussitôt. Les déplacements selon l'heure gardent la règle.
+- Capture : le point « déjà attrapé » de la jauge adverse lisait le Pokédex en direct, mis à jour avant la fin des secousses. Il lit maintenant le Pokédex du début du combat.
+- `test/e2e/legends.ts` : Celebi apparaît dès que le Glas tinte ; la jauge ne dit rien pendant les secousses (échoue sans la correction).

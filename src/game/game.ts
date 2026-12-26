@@ -1252,6 +1252,8 @@ export class Game {
       this.facing = null;
       this.busy = false;
       this.dialog = null;
+      // Ce que le joueur vient de faire fait apparaitre un legendaire (cloche, enigme...) : tout de suite, sans attendre qu'il s'eloigne.
+      if (this.roster !== this.rosterNow()) { this.populate(); this.refreshNpcs(); }
       this.emit();
     }
   }

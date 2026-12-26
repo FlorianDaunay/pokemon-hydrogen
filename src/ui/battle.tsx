@@ -50,6 +50,8 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
   const [scale, setScale] = useState(3), [roomy, setRoomy] = useState(false), [mega, setMega] = useState(false);
   const hurry = useRef<() => void>(() => {});
   const [versus, setVersus] = useState<{ vs: Versus; done: () => void } | null>(null);
+  // Especes deja attrapees au debut du combat : la capture en cours ne doit pas se voir avant la fin des secousses.
+  const [owned] = useState(() => new Set(Object.keys(game.save.dex).filter(id => game.save.dex[id] === 2)));
 
   useEffect(() => {
     let alive = true, wake = () => {};
@@ -285,7 +287,7 @@ export function BattleView({ game, session, pack }: { game: Game; session: Battl
         <i class="floor foe" style={{ backgroundImage: image(`sol-${floor}`) }} /><i class="floor me" style={{ backgroundImage: image(`sol-${floor}`) }} />
         {sprite('foe')}{sprite('me')}
         <canvas class="fx" ref={layer} width={Math.round(256 * scale * (devicePixelRatio || 1))} height={Math.round(144 * scale * (devicePixelRatio || 1))} /><div class="ball" ref={ball} hidden />
-        {(['foe', 'me'] as const).map(who => shown[who] && <Plate key={who} who={who} s={shown[who]!} caught={session.kind === 'wild' && who === 'foe' && game.save.dex[shown.foe!.look.species] === 2} />)}
+        {(['foe', 'me'] as const).map(who => shown[who] && <Plate key={who} who={who} s={shown[who]!} caught={session.kind === 'wild' && who === 'foe' && owned.has(shown.foe!.look.species)} />)}
         {session.kind !== 'wild' && shown.foe && <Squad pack={pack} name={session.foeName ?? ''} count={session.foes.length} seen={seen} now={shown.foe.look.uid} />}
       </div>
     </div>

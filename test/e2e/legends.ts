@@ -39,7 +39,7 @@ await page.evaluate(`(async () => {
   const ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, evs = { hp: 252, spa: 252, spe: 6, atk: 0, def: 0, spd: 0 };
   g.save.party = ['kyogre', 'arceus', 'kyogre'].map(species => createMon({ species, level: 100, moves: species === 'arceus' ? ['judgment', 'earthpower'] : ['surf', 'icebeam'], ivs, evs, item: 'leftovers' }, { id: 'x', name: 'x' }));
   g.save.badges = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']; g.save.bag.masterball = 3;
-  Object.assign(g.save.flags, { 'eclairs.libres': 1, 'freres.libres': 1, 'temps.sonne': 1 });
+  Object.assign(g.save.flags, { 'eclairs.libres': 1, 'freres.libres': 1 }); g.save.bag.grelot = 1;
 })()`);
 
 // --- Fuyards : sur la carte, puis en vrai ---
@@ -60,7 +60,13 @@ const left = await page.evaluate(`(async () => { const l = await import('/src/ga
 assert.ok(left.hiding || left.ko, 'Raikou a fui ou est K.O.');
 assert.equal(await run(g => g.npcs.filter((n: { def: { id: string } }) => n.def.id === 'legende.raikou').length), 0);
 
-// --- Un gardien, attrape ---
+// --- Un gardien, appele par une action puis attrape ---
+// Le Glas tinte devant le vieil arbre : Celebi apparait aussitot, sans qu'il faille s'eloigner.
+await go('atomia', 244, 208);
+assert.equal(await run(g => g.npcs.filter((n: { def: { id: string } }) => n.def.id === 'legende.celebi').length), 0);
+await page.keyboard.press('Space');
+await play(`g.save.flags['temps.sonne'] === 1 && !g.engaged`);
+assert.equal(await run(g => g.npcs.filter((n: { def: { id: string }; actor: { hidden: boolean } }) => n.def.id === 'legende.celebi' && !n.actor.hidden).length), 1, 'Celebi apparaît tout de suite');
 await go('atomia', 245, 209);
 await shot('celebi');
 await page.keyboard.press('Space');
@@ -69,6 +75,14 @@ await page.locator('.actions.main').waitFor({ timeout: 30_000 }).catch(() => und
 for (let i = 0; i < 60 && !(await page.locator('.actions.main').isVisible()); i++) { await page.locator('.say').click({ timeout: 400 }).catch(() => undefined); await page.waitForTimeout(80); }
 await shot('celebi-combat');
 await run(g => { g.battle.act({ item: 'masterball' }); });
+// Pendant les secousses, la jauge ne dit pas encore « deja attrape ».
+let spoiled = false, shaking = 0;
+for (let i = 0; i < 120 && await run(g => !!g.battle); i++) {
+  if (await page.locator('.battle .ball:not([hidden]):not(.shut)').count()) { shaking++; if (await page.locator('.plate.foe .dot').count()) spoiled = true; }
+  await page.waitForTimeout(40);
+}
+assert.ok(shaking > 3, 'les secousses ont été observées');
+assert.ok(!spoiled, 'la capture ne se voit pas avant la fin des secousses');
 await play('!g.battle && !g.engaged');
 assert.equal(await run(g => g.save.flags['legende.celebi.pris']), 1, 'Celebi attrapé');
 assert.ok(await run(g => [...g.save.party, ...g.save.box].some((m: { species: string }) => m.species === 'celebi')));
