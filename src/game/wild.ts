@@ -34,11 +34,12 @@ export function odds(at: Spot, all: Encounters = ENCOUNTERS): { species: string;
   return list.map(m => ({ ...m, chance: m.chance / total }));
 }
 
-export function wildMon(at: Spot, badges: number, random = Math.random): Mon {
+/** `shiny` : chance d'un chromatique. */
+export function wildMon(at: Spot, badges: number, random = Math.random, shiny = 1 / 4096): Mon {
   const { levels: [min, max] } = tableAt(at, ENCOUNTERS), list = odds(at);
   let roll = random();
   const { species } = list.find(m => (roll -= m.chance) < 0) ?? list[0];
   const level = Math.min(100, min + Math.floor(random() * (max - min + 1)) + badges * PER_BADGE + (typeof at.water === 'number' ? (at.water - 1) * PER_ROD : 0));
   const id = random() < YOUNG ? dex.species.get(species).id : grown(species, level);
-  return createMon({ species: id, level, item: wildItem(id, random()) }, { id: 'sauvage', name: 'Sauvage' }, random);
+  return createMon({ species: id, level, item: wildItem(id, random()), shiny: random() < shiny }, { id: 'sauvage', name: 'Sauvage' }, random);
 }

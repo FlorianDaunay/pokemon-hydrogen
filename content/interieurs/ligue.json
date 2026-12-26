@@ -563,6 +563,20 @@
                               {
                                 "find": "rarecandy",
                                 "count": 3
+                              },
+                              {
+                                "if": {
+                                  "item": "shinycharm"
+                                },
+                                "then": [],
+                                "else": [
+                                  {
+                                    "say": "Tiens, je ne t’avais pas donné ça ? Le Charme Chroma : les chromatiques se montreront deux fois plus souvent."
+                                  },
+                                  {
+                                    "find": "shinycharm"
+                                  }
+                                ]
                               }
                             ],
                             "else": [
@@ -577,6 +591,12 @@
                               },
                               {
                                 "find": "amuletcoin"
+                              },
+                              {
+                                "say": "Et ceci. Il scintille quand un Pokémon rare n’est pas loin : les chromatiques se montreront deux fois plus souvent."
+                              },
+                              {
+                                "find": "shinycharm"
                               },
                               {
                                 "say": "Le Stade de Métropole organise une coupe pour les gens comme nous. J’y serai. Les autres aussi."

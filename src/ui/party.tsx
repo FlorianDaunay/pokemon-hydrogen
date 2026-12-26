@@ -31,7 +31,7 @@ export function MoveCard({ move, pp }: { move: MoveSlot['id']; pp?: number }) {
 }
 export const moveStyle = (move: string) => ({ '--t': TYPE_COLORS[dex.moves.get(move).type] });
 
-const STATS: [keyof Stats, string][] = [['hp', 'PV'], ['atk', 'Attaque'], ['def', 'Défense'], ['spa', 'Atq. Spé.'], ['spd', 'Déf. Spé.'], ['spe', 'Vitesse']];
+export const STATS: [keyof Stats, string][] = [['hp', 'PV'], ['atk', 'Attaque'], ['def', 'Défense'], ['spa', 'Atq. Spé.'], ['spd', 'Déf. Spé.'], ['spe', 'Vitesse']];
 
 function Sheet({ game, pack, m, inBox, onGone, onHold }: { game: Game; pack: Pack; m: Mon; inBox: boolean; onGone: () => void; /** Mode « Deplacer » du rangement. */ onHold?: () => void }) {
   const { save } = game, locked = isLocked(save, m.uid), all = statsOf(m), top = Math.max(...Object.values(all)), nature = dex.natures.get(m.nature), i = save.party.indexOf(m);

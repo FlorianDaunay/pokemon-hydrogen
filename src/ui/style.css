@@ -202,6 +202,14 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 .item[data-open=true] { border-color: var(--c); } .item .more { padding: 0 .8rem .7rem; font-size: .92rem; }
 .target > .line { margin-bottom: .6rem; font-size: 1.1rem; } .target .quiet { margin-top: .6rem; }
 .window.shop { width: min(42rem, 100%); }
+.window.market { --c: #6b3fa0; width: min(58rem, 100%); max-height: 100%; } .window.market .body { overflow: auto; }
+.market .slot .tag { color: #6b3fa0; font-weight: bold; font-size: .68rem; }
+.market .slot[data-locked=true] { opacity: .5; }
+.market .sheetmon .held { display: flex; align-items: center; gap: .3rem; }
+.stats.ivs div { grid-template-columns: 5.2rem 1fr 2.4rem 3rem; } .stats .iv { font-size: .75rem; color: var(--soft); text-align: right; } .stats .iv[data-max=true] { color: #b98400; font-weight: bold; }
+.quote { width: 100%; border-collapse: collapse; font-size: .9rem; } .quote td { padding: .15rem .2rem; border-top: 1px solid var(--line); } .quote td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quote .sum td { font-weight: bold; font-size: 1.05rem; border-top: 2px solid var(--c); }
+button.danger { background: #b5432c; border-color: #b5432c; color: #fff; }
 .goods { height: min(46vh, 24rem); overflow: auto; scrollbar-width: thin; } .goods .line { padding: .3rem .2rem; border-top: 1px solid var(--line); } .goods .line:first-child { border-top: 0; } .goods small { color: var(--soft); } .goods button { padding: .3rem .6rem; }
 .shop .hint { min-height: 3.6em; margin-bottom: 0; }
 .evolve { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
@@ -464,6 +472,18 @@ button.movecard:hover:not(:disabled) { border-color: var(--t); box-shadow: 0 0 0
 }
 
 /* Classement */
+/* Chat du salon, en bas au milieu */
+.chat { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); width: min(26rem, calc(100% - 2rem)); display: flex; flex-direction: column; align-items: center; gap: .3rem; pointer-events: none; z-index: 2; }
+.chat > * { pointer-events: auto; }
+.chat .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; width: 100%; font-size: .9rem; line-height: 1.3; }
+.chat .lines li { color: #fff; background: rgb(20 35 40 / .72); border-radius: 8px; padding: .25rem .6rem; overflow-wrap: anywhere; }
+.chat .lines li b { color: #9fe0ff; } .chat .lines li[data-mine=true] b { color: #b9f3b0; }
+.chat .lines li[data-feat=true] { color: #ffe9a8; font-weight: bold; } .chat .lines li[data-feat=true] .icon { display: inline-block; vertical-align: -2px; margin-right: .3rem; color: #ffd75a; }
+.chat .bubble { padding: .35rem .5rem; color: #fff; background: rgb(20 35 40 / .6); border-color: transparent; }
+.chat.open { background: rgb(20 35 40 / .8); border-radius: var(--r); padding: .4rem; }
+.chat.open .lines { max-height: min(14rem, 40dvh); overflow: auto; } .chat.open .lines li { background: none; padding: .1rem .3rem; } .chat .lines .empty { color: #cfd8d5; }
+.chat form { display: flex; gap: .3rem; width: 100%; } .chat input { flex: 1; min-width: 0; font: inherit; padding: .35rem .6rem; border-radius: 8px; border: 1px solid #c9d3cf; } .chat form button { padding: .3rem .55rem; }
+[data-touch=true] .chat { bottom: auto; top: 5.2rem; }
 .corner { position: absolute; right: .7rem; bottom: .7rem; width: 18rem; color: #fff; background: rgb(20 35 40 / .72); border-radius: var(--r); font-size: .85rem; overflow: hidden; }
 .corner > header { display: flex; align-items: center; } .corner > header button { background: none; border: 0; color: inherit; padding: .3rem .6rem; font-weight: bold; } .corner .open { flex: 1; } .corner .open .icon { color: #ffd75a; } .corner .open small { font-weight: normal; opacity: .85; } .corner .fold { font-size: 1rem; }
 .corner ol, .ladder { list-style: none; margin: 0; padding: 0; } .corner ol { padding-bottom: .25rem; }

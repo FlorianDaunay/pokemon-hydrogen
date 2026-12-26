@@ -51,6 +51,6 @@
       { "species": "milotic", "level": 40, "by": "Une cliente très riche. Elle dit que c’est pour sa piscine." }
     ] }
   ],
-  "sale": { "perBase": 30, "perLevel": 40, "shiny": 4, "points": 1, "bonus": 0.25 },
+  "sale": { "perBase": 30, "perLevel": 40, "perfect": 2, "shiny": 25, "legend": { "Sub-Legendary": 10, "Mythical": 20, "Restricted Legendary": 30 }, "points": 1, "rare": 5, "bonus": 0.25 },
   "shelf": "atomic"
 }

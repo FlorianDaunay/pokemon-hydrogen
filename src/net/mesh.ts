@@ -6,6 +6,7 @@ import { joinRoom, type MessageAction, type Room } from 'trystero';
 import type { Dir } from '../game/types.ts';
 import type { BattleMsg } from '../battle/session.ts';
 import type { Mon } from '../game/types.ts';
+import { readNews, type News } from './news.ts';
 import type { TradeMsg } from './trade.ts';
 
 /** `playerId` : identifiant reseau, celui de la partie suivi de celui du navigateur (voir `netId`). */
@@ -38,6 +39,8 @@ export interface MeshEvents {
   place(playerId: string, at: Place): void;
   left(playerId: string): void;
   direct(playerId: string, msg: Direct): void;
+  /** Chat et exploits, envoyes a tout le salon. */
+  news(playerId: string, msg: News): void;
   /** Navigateurs relies, et le reseau en panne. */
   status(peers: number, offline: boolean): void;
 }
@@ -53,6 +56,7 @@ export class Mesh {
   private profileAct!: MessageAction<Profile>;
   private placeAct!: MessageAction<Place>;
   private directAct!: MessageAction<string>;
+  private newsAct!: MessageAction<News>;
   roomId: string;
   private profile: Profile;
   private place: Place;
@@ -75,6 +79,11 @@ export class Mesh {
       this.profileAct = room.makeAction<Profile>('profile');
       this.placeAct = room.makeAction<Place>('place');
       this.directAct = room.makeAction<string>('direct');
+      this.newsAct = room.makeAction<News>('news');
+      this.newsAct.onMessage((m, { peerId }) => {
+        const id = this.players.get(peerId), msg = readNews(m);
+        if (id && msg) this.on.news(id, msg);
+      });
       this.profileAct.onMessage((p, { peerId }) => {
         if (!str(p?.playerId, 80) || !str(p.name, 20) || !str(p.look, 200) || typeof p.follower !== 'string' || p.playerId === this.profile.playerId) return;
         // Meme joueur revenu avec une nouvelle connexion : l'ancienne est oubliee sans le faire disparaitre.
@@ -129,6 +138,11 @@ export class Mesh {
   update(profile: Profile): void {
     this.profile = profile;
     if (this.players.size) this.safe(this.profileAct.send(profile));
+  }
+
+  /** A tout le salon. Personne n'est la : rien ne part, rien n'est garde. */
+  tell(msg: News): void {
+    if (this.players.size) this.safe(this.newsAct.send(msg));
   }
 
   send(playerId: string, msg: Direct): void {

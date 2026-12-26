@@ -5,6 +5,7 @@ import type { Jingle, Moment } from '../audio/soundtrack.ts';
 import { BattleSession, ITEMS, type Outcome } from '../battle/session.ts';
 import { summary, tally, type Summary } from './summary.ts';
 import { Mesh, netId, type Meeting, type Place, type Profile } from '../net/mesh.ts';
+import { cleanChat, featText, feats, tally as tallyFeats, type News, type Tally } from '../net/news.ts';
 import { Trades } from '../net/trade.ts';
 import { isMon } from '../save/schema.ts';
 import type { Store } from '../save/store.ts';
@@ -31,6 +32,7 @@ import { withStarter } from './rival.ts';
 import type { Command, Dir, Mon, Position, Quest, Save, Trainer } from './types.ts';
 import { CLIMATE, hourAt, seasonAt, weatherAt } from '../world/climate.ts';
 import { Roam, type Roamer } from '../world/roam.ts';
+import { shinyChance } from './shiny.ts';
 import { RATE, WATER_RATE, wildMon, type Spot } from './wild.ts';
 import type { Way } from './pokedex.ts';
 import { START_MAP } from './start.ts';
@@ -66,6 +68,9 @@ export interface Versus { foe: { name: string; title: string; look: Partial<Look
 interface Duel { id: string; partner: string; name: string; flat: boolean; seed: number[]; team: Mon[] }
 
 /** Une proposition faite au joueur, avec l'objet ou le Pokemon a montrer devant. */
+/** Une ligne du chat : message d'un joueur, ou exploit annonce. */
+export interface ChatLine { id: number; who: string; text: string; feat: boolean; mine: boolean; at: number }
+
 export interface Choice { label: string; /** Simple reponse a une question, sans image. */ plain?: boolean; item?: string; mon?: Pick<Mon, 'species' | 'shiny' | 'gender'>; run: () => void }
 
 export class Game {
@@ -73,6 +78,11 @@ export class Game {
   world: World;
   puzzle: Puzzle;
   readonly remotes = new Map<string, Remote>();
+  /** Chat du salon et exploits annonces, les plus recents a la fin. Jamais sauvegardes. */
+  chat: ChatLine[] = [];
+  /** Zone de saisie du chat ouverte (touche T). */
+  chatting = false;
+  private achieved: Tally | null = null;
   readonly trades: Trades;
   readonly save: Save;
   dialog: string | null = null;
@@ -84,6 +94,8 @@ export class Game {
   readonly prompts: Prompt[] = [];
   /** Boutique ouverte : `true` pour celle de la ville, ou nom d'un rayon du Grand magasin. */
   shop: boolean | string = false;
+  /** Comptoir de revente du Masque ouvert. */
+  market = false;
   /** Legendaire affronte, pour la musique. */
   private prey: string | null = null;
   /** Ecran noir pendant un changement de lieu. */
@@ -148,6 +160,7 @@ export class Game {
   private leap: { x: number; y: number } | null = null;
   private rocks: { boulder: Boulder; actor: Actor }[] = [];
   private shopDone: (() => void) | null = null;
+  private marketDone: (() => void) | null = null;
   private held: Dir[] = [];
   private running = false;
   /** Bouton Courir tactile enclenche. */
@@ -205,10 +218,12 @@ export class Game {
       },
     });
     this.netId = netId(save.playerId);
+    this.achieved = tallyFeats(save);
     this.mesh = new Mesh(room, this.profile(), this.place(), {
       profile: p => this.onProfile(p),
       place: (id, at) => this.onPlace(id, at),
       left: id => this.onLeft(id),
+      news: (id, m) => this.onNews(id, m),
       status: (n, offline) => { this.peers = n; this.offline = offline; this.emit(); },
       direct: (id, m) => {
         const name = this.remotes.get(id)?.profile.name ?? '???';
@@ -478,6 +493,7 @@ export class Game {
       if (this.save.quests[q.id] >= q.steps.length) this.jingle('quest');
       this.say(this.save.quests[q.id] >= q.steps.length ? `Quête terminée : ${q.title}` : `Quête mise à jour : ${q.title}`);
     }
+    this.announce();
     this.refreshNpcs();
     if (this.scene.badges !== this.save.badges.length) { this.scene.badges = this.save.badges.length; this.scene.gusts(); }
     this.persist().catch(() => undefined);
@@ -491,6 +507,37 @@ export class Game {
   }
 
   // --- Autres joueurs ---
+
+  /** Exploit nouveau : annonce a tout le salon, sans dire lequel. */
+  private announce(): void {
+    if (!this.achieved) return;
+    const now = tallyFeats(this.save), news = feats(this.achieved, now);
+    this.achieved = now;
+    for (const n of news) { this.mesh.tell(n); this.log(this.save.name, n, true); }
+  }
+
+  private log(who: string, n: News, mine: boolean): void {
+    const text = n.t === 'chat' ? n.text : featText(who, n.feat, n.n), last = this.chat.at(-1);
+    this.chat = [...this.chat.slice(-49), { id: (last?.id ?? 0) + 1, who, text, feat: n.t === 'feat', mine, at: Date.now() }];
+    this.emit();
+  }
+
+  private onNews(id: string, n: News): void {
+    const who = this.remotes.get(id)?.profile.name;
+    if (!who) return;
+    if (n.t === 'feat') this.jingle('quest');
+    this.log(who, n, false);
+  }
+
+  /** Message tape dans le chat. */
+  sendChat(text: string): void {
+    const clean = cleanChat(text);
+    if (!clean) return;
+    this.mesh.tell({ t: 'chat', text: clean });
+    this.log(this.save.name, { t: 'chat', text: clean }, true);
+  }
+
+  openChat(open: boolean): void { this.chatting = open; this.held = []; this.emit(); }
 
   private onProfile(p: Profile): void {
     let r = this.remotes.get(p.playerId);
@@ -576,16 +623,16 @@ export class Game {
   // --- Combats ---
 
   /** Occupe a autre chose qu'a marcher. */
-  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || !!this.shop || !!this.choice || !!this.meeting || this.fading; }
+  get engaged(): boolean { return this.busy || !!this.battle || !!this.duel || !!this.trades.session || this.prompts.length > 0 || !!this.shop || this.market || !!this.choice || !!this.meeting || this.fading; }
   private around(): Surroundings { return { biome: this.world.map.arena ?? this.world.biome(this.save.pos.x, this.save.pos.y), party: this.save.party, hour: hourAt(Date.now()) }; }
   /** Decor de combat : le biome, habille par la saison. */
   private backdrop(): string { const { map } = this.world, { x, y } = this.save.pos; return map.arena ?? (this.molten ? 'volcan' : this.afloat || this.fishing ? 'mer' : this.world.skin(x, y)); }
   /** Il fait nuit dehors et sous la mer, jamais sous terre. */
   private dark(now: number): boolean { return (this.world.outdoors || !!this.world.map.sea) && isNight(hourAt(now)); }
   private weather() { const { x, y } = this.save.pos; return this.world.outdoors ? weatherAt(Date.now(), this.world.biome(x, y)) : 'clair' as const; }
-  private wild(x = this.save.pos.x, y = this.save.pos.y, rod?: number): Mon {
+  private wild(x = this.save.pos.x, y = this.save.pos.y, rod?: number, visible = false): Mon {
     const now = Date.now();
-    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.dark(now), water: rod ?? (this.world.hot(x, y) ? 'lave' : this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length);
+    return wildMon({ biome: this.world.biome(x, y), area: this.world.area(x, y), season: seasonAt(now), weather: this.weather(), night: this.dark(now), water: rod ?? (this.world.hot(x, y) ? 'lave' : this.world.wet(x, y) ? 'surf' : undefined) }, this.save.badges.length, Math.random, shinyChance(this.save, visible));
   }
 
   /** Ce qui peut apparaitre la ou se tient le joueur, par milieu (Pokedex). */
@@ -816,7 +863,8 @@ export class Game {
       if (dir) {
         e.preventDefault();
         if (!this.held.includes(dir)) this.held.push(dir);
-      } else if (!e.repeat && e.code === 'KeyB') { if (!this.battle && !this.engaged) this.pedal(); }
+      } else if (!e.repeat && e.code === 'KeyT' && !(e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); this.openChat(true); }
+      else if (!e.repeat && e.code === 'KeyB') { if (!this.battle && !this.engaged) this.pedal(); }
       else if (!e.repeat && !(e.target instanceof HTMLButtonElement) && ['Enter', 'Space', 'KeyE'].includes(e.code)) {
         e.preventDefault();
         this.interact();
@@ -932,7 +980,7 @@ export class Game {
   /** Fait bouger les sauvages. Renvoie vrai si l'un d'eux vient de toucher le joueur. */
   private wander(dt: number, busy: (x: number, y: number) => boolean): boolean {
     if (this.world.map.exits) return false;
-    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.up ? -99 : this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y), random: Math.random, view: this.sight() });
+    const { moved, touch } = this.roam.tick(dt, { world: this.world, x: this.up ? -99 : this.me.x, y: this.me.y, busy, make: (x, y) => this.wild(x, y, undefined, true), random: Math.random, view: this.sight() });
     this.showRoamers();
     for (const r of moved) this.roamers.get(r)?.walk(r.x, r.y, r.dir, 0.4);
     if (!touch || this.repelled(touch.mon)) return false;
@@ -1154,6 +1202,16 @@ export class Game {
     this.shore();
   }
 
+  closeMarket(): void {
+    this.market = false;
+    this.marketDone?.();
+    this.marketDone = null;
+    this.emit();
+  }
+
+  /** Vente conclue au comptoir du Masque. */
+  sold(): void { this.jingle('item'); this.refreshFollower(); this.progressed(); }
+
   closeShop(): void {
     this.shop = false;
     this.shopDone?.();
@@ -1180,6 +1238,7 @@ export class Game {
         enter: char => { const n = this.npcs.find(n => n.def.id.endsWith('.rival')); if (n && char) void n.actor.look(this.pack, char); },
         cup: id => cupScript(id, this.save),
         shop: shelf => new Promise(ok => { this.dialog = null; this.shop = shelf ?? true; this.shopDone = ok; this.emit(); }),
+        market: () => new Promise(ok => { this.dialog = null; this.market = true; this.marketDone = ok; this.emit(); }),
         battle: id => { this.dialog = null; return this.meetTrainer(id); },
         // Un Pokemon livre ou revendu peut etre le suiveur.
         changed: () => { this.progressed(); this.refreshFollower(); },

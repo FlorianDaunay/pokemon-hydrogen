@@ -1,7 +1,8 @@
 /** Infiltrer la Team Atomic : commandes du jour, revente, rangs et choix final, joues au comptoir du Masque. */
 import { describe, expect, it } from 'vitest';
 import questsJson from '../content/quests.json';
-import { ATOMIC, dayOf, deliveredToday, FLAGS, ordersOf, price, spare } from '../src/game/atomic.ts';
+import { appraise, ATOMIC, dayOf, deliveredToday, FLAGS, ordersOf, points, price, sellMon, spare } from '../src/game/atomic.ts';
+import { shinyChance, SHINY } from '../src/game/shiny.ts';
 import { createMon, dex } from '../src/game/mons.ts';
 import { MAPS } from '../src/game/places.ts';
 import { advanceQuests, check, runScript, type ScriptHost } from '../src/game/quests.ts';
@@ -61,6 +62,46 @@ describe('Team Atomic', () => {
     const before = price(high, s);
     s.flags[FLAGS.rank] = 2;
     expect(price(high, s)).toBeGreaterThan(before);
+  });
+  it('un légendaire, un fabuleux ou un chromatique valent énormément plus', () => {
+    const s = start(), same = (species: string, level: number, shiny = false) => ({ ...createMon({ species, level, shiny, ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 } }, ot) });
+    const chomp = price(same('garchomp', 50), s);
+    expect(price(same('raikou', 50), s)).toBeGreaterThan(chomp * 5);
+    expect(price(same('mewtwo', 70), s)).toBeGreaterThan(price(same('raikou', 70), s) * 2);
+    expect(price(same('rattata', 10, true), s)).toBeGreaterThan(price(same('rattata', 10), s) * 20);
+    expect(price(same('rattata', 10, true), s)).toBeGreaterThan(chomp);
+    // Des IV parfaits triplent le prix.
+    const best = createMon({ species: 'garchomp', level: 50, shiny: false, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 } }, ot), worst = { ...best, ivs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
+    expect(price(best, s) / price(worst, s)).toBeCloseTo(1 + ATOMIC.sale.perfect, 1);
+    // Le devis montre chaque raison du prix.
+    expect(appraise(same('mew', 30, true), s).terms.map(t => t.label)).toEqual(expect.arrayContaining(['Fabuleux', 'Chromatique']));
+    // Et un chromatique vendu rapporte plus de confiance.
+    const shiny = same('zubat', 10, true);
+    s.box.push(shiny);
+    expect(sellMon(s, shiny)).toBeGreaterThan(0);
+    expect(points(s)).toBe(ATOMIC.sale.rare);
+    expect(s.box).not.toContain(shiny);
+  });
+  it('les sauvages visibles brillent plus souvent, et le Charme Chroma double la chance', () => {
+    const s = start();
+    expect(shinyChance(s, true)).toBeGreaterThan(shinyChance(s, false));
+    const before = shinyChance(s, true);
+    s.bag[SHINY.objet] = 1;
+    expect(shinyChance(s, true)).toBeCloseTo(before * 2);
+  });
+  it('Marya donne le Charme Chroma au nouveau Maître, et à qui l’avait battue avant lui', async () => {
+    const marya = Object.values(MAPS).flatMap(m => m.npcs).find(n => n.id === 'ligue.maitre')!;
+    const beat = async (s: Save) => { s.flags['serie.ligue.4'] = 1; delete s.flags['serie.ligue.5']; await runScript(marya.script!, { save: s, say: async () => {}, heal() {}, shop: async () => {}, battle: async () => true, changed() {} }); };
+    const s = start();
+    await beat(s);
+    expect(s.bag[SHINY.objet]).toBe(1);
+    await beat(s);
+    expect(s.bag[SHINY.objet]).toBe(1);
+    // Une partie qui avait vaincu la Ligue avant le charme le recoit a la revanche.
+    const old = start();
+    old.flags['ligue.victoires'] = 1;
+    await beat(old);
+    expect(old.bag[SHINY.objet]).toBe(1);
   });
   it('de Recrue à Lieutenant : commandes, revente, relevé, Vesna, puis le choix', async () => {
     const s = start();

@@ -1,4 +1,4 @@
-# Avancement (23/12/2026)
+# Avancement (26/12/2026)
 
 | Tâche | Statut | Modèle |
 |---|---|---|
@@ -48,6 +48,7 @@
 | [045 Tout s’attrape : refuges des starters, nouveaux biomes](tasks/045-tout-s-attrape.md) | **faite**, à jouer par Florian | opus |
 | [011 Classement et statistiques des joueurs](tasks/011-stats-joueurs.md) | **faite**, essayée avec le vrai dépôt ; reste à donner le pack 5 aux joueurs (jeton valable jusqu’au 30/11/2027) | opus |
 | [046 Salons à code](tasks/046-salons-code.md) | **faite** : code de 5 lettres dans le panneau Joueurs, salon gardé par le navigateur, liens toujours acceptés. Avis de Florian attendu | opus |
+| [047 Comptoir du Masque, chromatiques, chat et annonces](tasks/047-revente-chromatiques-chat.md) | **faite**, avis de Florian attendu | opus |
 
 ## Vérifié
 - `npm test` : 246 tests, dont chaque Pokémon non légendaire obtenable et les refuges des starters, dont les 92 CT placées une fois chacune, le Maître des capacités et le starter du rival, dont les commandes changées et les marques de manettes, dont les deux temples sous-marins explorés case par case, dont l'accès à la Ligue seulement par le sommet de la Route Victoire, dont l'échange coupé après chaque message, 300 combats aléatoires, 100 duels simulés, 60 duels avec messages perdus ou dans le désordre, migration de sauvegarde 1 vers 2, portes et passages, énigmes de l'arène explorées case par case (finissables sans combattre, jamais de blocage), eaux et fonds marins explorés case par case (toujours un retour, cols non contournés).
@@ -66,6 +67,7 @@
 - `test/e2e/water.ts` : pêche, surf, cascade, plongée.
 - `test/e2e/versus.ts` : écran VS au début d'un combat de championne, abrégé par un clic.
 - Illusion (Zorua, Zoroark), corrigée le 23/12 : le journal du simulateur nomme le Pokémon imité ; `BattleEngine.drainLines` donne le vrai, pour l'expérience, l'amitié et les K.O. (`test/battle.test.ts`, dont le K.O. par le poison sous Illusion). Jamais vu à l'écran.
+- `test/e2e/chat.ts` : chat entre deux navigateurs (touche T, bulle), badge annoncé sans le nom de l’arène. `test/e2e/atomic.ts` passe par le nouveau comptoir du Masque.
 - `test/e2e/salon-code.ts` : salon créé par un joueur, code tapé par l'autre, gardé après rechargement.
 - `test/e2e/salon.ts` : `?salon=` accepté, lien collé dans un onglet déjà en jeu (le salon change sans recharger), copie importée de la même partie dans un autre navigateur vue comme un autre joueur (décision 92). Le menu Joueurs affiche le salon et l'état du réseau.
 - `test/e2e/storage.ts` : boîte et équipe rangées à la souris (glisser, échange, double-clic, « Déplacer… », tri). `test/e2e/ct.ts` : rayon des CT, poche du sac, Maître des capacités et Ressouvenir. `test/e2e/rival.ts` : écran VS de Lio et starter choisi.

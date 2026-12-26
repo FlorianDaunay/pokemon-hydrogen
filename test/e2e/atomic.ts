@@ -50,15 +50,24 @@ await idle();
 assert.equal(await run(g => g.save.party.length), 1);
 assert.ok(await run(g => g.save.money) > money);
 
-// Revente.
-await page.evaluate(`import('/src/game/mons.ts').then(m => window.game.save.party.push(m.createMon({ species: 'rattata', level: 8 }, { id: 'x', name: 'x' })))`);
+// Revente au comptoir : l'equipe et la boite, la fiche et le devis, puis la vente confirmee.
+await page.evaluate(`import('/src/game/mons.ts').then(m => { window.game.save.party.push(m.createMon({ species: 'rattata', level: 8 }, { id: 'x', name: 'x' })); window.game.save.box.push(m.createMon({ species: 'raikou', level: 40, shiny: true }, { id: 'x', name: 'x' })); })`);
 await page.keyboard.press('Space');
 await answer('Revendre');
-await answer('₽', 'revente');
-await answer('Oui');
+await page.locator('.window.market').waitFor();
+await page.locator('.market .boxgrid .slot').first().click();
+await page.locator('.quote').getByText('Légendaire').waitFor();
+await page.locator('.quote').getByText('Chromatique').waitFor();
+await shot('comptoir');
+await page.locator('.market .teamrow .slot').nth(1).click();
+await page.getByRole('button', { name: /Vendre pour/ }).click();
+await page.getByRole('button', { name: 'Oui, je le vends' }).click();
+await page.locator('.market [role=status]').getByText('Marché conclu').waitFor();
+await page.getByRole('button', { name: 'Quitter' }).click();
 await idle();
 await shot('fin');
 assert.equal(await run(g => g.save.flags['atomic.points']), 3);
 assert.equal(await run(g => g.save.party.length), 1);
+assert.equal(await run(g => g.save.box.length), 1);
 await b.close();
 console.log('OK : recrutement, commande, revente');

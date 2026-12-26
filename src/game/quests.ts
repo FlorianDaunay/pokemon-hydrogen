@@ -1,4 +1,4 @@
-import { ATOMIC, dayOf, deliveredToday, FLAGS, fits, ordersOf, part, points, price, rankName, reward, score, spare } from './atomic.ts';
+import { dayOf, deliveredToday, FLAGS, fits, ordersOf, part, points, price, rankName, reward, score, sellMon, spare } from './atomic.ts';
 import { monName, speciesName } from '../ui/names.ts';
 import { remind, tutor } from './teach.ts';
 import type { Command, Condition, Mon, Quest, Save } from './types.ts';
@@ -63,6 +63,8 @@ export interface ScriptHost {
   go?(map: string): Promise<void>;
   /** Pokemon offert. */
   receive?(species: string, level: number): void;
+  /** Comptoir de revente du Masque : se termine quand le joueur le ferme. */
+  market?(): Promise<void>;
   /** Le joueur vient de recevoir quelque chose. */
   got?(what: 'item' | 'badge'): void;
 }
@@ -142,19 +144,23 @@ async function deliver(host: ScriptHost): Promise<void> {
   await host.say(`${monName(m)} monte dans une caisse. Tu reçois ${pay} ₽.`);
 }
 
-/** Revente : le prix depend de l'espece, du niveau et des IV. */
+/** Revente : le prix depend de l'espece, du niveau, des IV et de la rarete. Avec un ecran, le comptoir s'ouvre ; sinon, une liste. */
 async function resell(host: ScriptHost): Promise<void> {
   const s = host.save, ask = host.ask, list = spare(s);
-  if (!ask) return;
   if (!list.length) { await host.say('Rien à vendre. Ton dernier Pokémon, je n’en veux pas : sans lui, tu ne repartirais pas.'); return; }
+  if (host.market) {
+    const sold = s.flags[FLAGS.sold] ?? 0, cash = s.money;
+    await host.market();
+    const n = (s.flags[FLAGS.sold] ?? 0) - sold;
+    await host.say(n ? `${n > 1 ? `${n} Pokémon` : 'Un Pokémon'} pour ${(s.money - cash).toLocaleString('fr-FR')} ₽. Ils partent ce soir, dans des caisses percées de trous.` : 'Les sentiments, ça ne paie pas. Mais je comprends.');
+    return;
+  }
+  if (!ask) return;
   const m = list[await ask('Montre-moi ce que tu as. Ta boîte aussi, je prends tout.', [...list.map(m => `${monName(m)}, N. ${m.level}${where(s, m)} : ${price(m, s)} ₽`), 'Rien'])];
   if (!m) return;
   const gain = price(m, s);
   if (await ask(`${gain} ₽ pour ${monName(m)}. Tu ne le reverras pas. On fait affaire ?`, ['Non, je le garde', 'Oui, je le vends']) !== 1) { await host.say('Les sentiments, ça ne paie pas. Mais je comprends.'); return; }
-  part(s, m);
-  s.money += gain;
-  score(s, ATOMIC.sale.points);
-  s.flags[FLAGS.sold] = (s.flags[FLAGS.sold] ?? 0) + 1;
+  sellMon(s, m);
   host.got?.('item');
   host.changed();
   await host.say(`Marché conclu : ${gain} ₽. ${monName(m)} s’en va dans une caisse percée de trous.`);

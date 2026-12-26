@@ -17,6 +17,8 @@ import { Icon, MonIcon, ItemIcon, Sex, Types, type IconName } from './icons.tsx'
 import { DexPanel } from './dex.tsx';
 import { date, exportSave, music, Person, playTime, Sprite, Volume } from './kit.tsx';
 import { MapPanel } from './map.tsx';
+import { MarketView } from './market.tsx';
+import { Chat } from './chat.tsx';
 import { MonImage } from './mon.tsx';
 import { Pad, useTouch } from './pad.tsx';
 import { PartyPanel, PartyStrip } from './party.tsx';
@@ -104,6 +106,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
       {!game.battle && <nav>{tab('map', 'Carte')}{tab('party', 'Équipe')}{tab('bag', 'Sac')}{tab('dex', 'Pokédex')}{tab('quests', 'Quêtes')}{tab('players', game.remotes.size ? `Joueurs (${game.remotes.size})` : 'Joueurs')}{tab('options', 'Options')}{tab('save', 'Sauvegarde')}</nav>}
       {game.saveError && <p class="error over" role="alert">{game.saveError} <button onClick={() => exportSave(save)}>Exporter maintenant</button></p>}
       {game.notice && <p class="notice" role="status">{game.notice}</p>}
+      <Chat game={game} />
       {panel === 'map' && !game.battle && <MapPanel game={game} pack={pack} onClose={() => setPanel(null)} />}
       {panel === 'board' && board && !game.battle && <Calm onFail={() => setPanel(null)}><BoardPanel game={game} pack={pack} board={board} onClose={() => setPanel(null)} /></Calm>}
       {!game.battle && board && !panel && <Calm><BoardCorner game={game} pack={pack} board={board} onOpen={() => setPanel('board')} /></Calm>}
@@ -128,6 +131,7 @@ function Play({ save, store, pack }: { save: Save; store: Store; pack: Pack }) {
         <Meet game={game} id={game.meeting} /><button class="quiet" onClick={() => { game.meeting = null; refresh(); }}>Rien</button></div></div></div>}
       {game.choice && <Choices key={game.question} game={game} pack={pack} />}
       {game.shop && <ShopView game={game} pack={pack} />}
+      {game.market && <MarketView game={game} pack={pack} />}
       {!game.battle && !game.trades.session && game.prompts[0] && <PromptView game={game} pack={pack} prompt={game.prompts[0]} />}
       <div class="fade" data-on={game.fading} />
       {game.battle && <BattleView key={game.battle} game={game} session={game.battle} pack={pack} />}
