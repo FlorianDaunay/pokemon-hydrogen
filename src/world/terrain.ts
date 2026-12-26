@@ -297,13 +297,17 @@ function walls(b: Builder, w: World, x: number, y: number, top: number, names: (
   wall(x + 1, y, [X + CELL, Z + CELL], [X + CELL, Z], y);
 }
 
-/** `newstep` fait 2 cases de large : une bordure de chaque cote de la volee. */
+/**
+ * `newstep` fait 2 cases de large : une bordure de chaque cote de la volee. Une volee plus large prend le milieu de la texture
+ * entre ses deux bords ; une volee d'une case, la texture entiere.
+ */
 function ramp(b: Builder, w: World, x: number, y: number, Y: number, dir: Dir, biome: string): void {
   const X = x * CELL, Z = y * CELL, hi = Y + CELL, vertical = dir === 'up' || dir === 'down';
-  const second = w.stairs(x - (vertical ? 1 : 0), y - (vertical ? 0 : 1)) === dir ? 16 : 0;
+  const twin = (k: number) => { const a = x + (vertical ? k : 0), c = y + (vertical ? 0 : k); return w.stairs(a, c) === dir && w.level(a, c) === w.level(x, y); };
+  const before = twin(-1), after = twin(1), [u0, u1] = before ? after ? [8, 24] : [16, 32] : after ? [0, 16] : [0, 32];
   const h = { up: [hi, Y, Y, hi], down: [Y, hi, hi, Y], left: [hi, hi, Y, Y], right: [Y, Y, hi, hi] }[dir];
   const p = [[X, h[0], Z], [X, h[1], Z + CELL], [X + CELL, h[2], Z + CELL], [X + CELL, h[3], Z]];
-  const uv = vertical ? [[second, 0], [second, 16], [second + 16, 16], [second + 16, 0]] : [[second, 0], [second + 16, 0], [second + 16, 16], [second, 16]];
+  const uv = vertical ? [[u0, 0], [u0, 16], [u1, 16], [u1, 0]] : [[u0, 0], [u1, 0], [u1, 16], [u0, 16]];
   b.quad('escalier', p, uv);
   // Joues laterales, pour ne pas voir sous la volee.
   const side = (q: number[][]) => b.quad(`${biome}-paroi`, q, [[0, 0], [0, 32], [16, 32], [16, 0]]);

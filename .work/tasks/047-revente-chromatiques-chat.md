@@ -22,3 +22,9 @@ Puis : « un petit chat, et un message global quand un joueur a réussi quelque 
 ## Pas encore fait
 - Pas de touche réglable ni de bouton manette pour le chat (T fixe).
 - Coupes gagnées et rangs de la Team non annoncés.
+
+## Escaliers (26/12/2026)
+« Certains escaliers sont mal placés. »
+- 14 escaliers de la région ne reliaient pas deux niveaux voisins : 9 posés un niveau trop haut, 2 décalés d’une case dans la neige (Sanctuaire Gelé, à plat sur le plateau), 1 qui montait à l’envers et 1 bout de volée contre la falaise (Dorsale), 1 palier sur un arbre (marais), 1 palier du haut au niveau du bas (jungle). Les 2 qui sortent du lac de l’automne restent : c’est voulu.
+- Volées de 3 cases et plus (54) : les cases du milieu prennent le milieu de la texture, plus de bordure au milieu de la volée. Une volée d’une case prend la texture entière.
+- `test/stairs.test.ts` : chaque escalier, sur toutes les maps, a son bas au même niveau et son haut un niveau au-dessus.
